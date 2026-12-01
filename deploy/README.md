@@ -47,6 +47,20 @@ cd /srv/mamedics/repo/erp && sudo -u deploy docker compose -p mamedics-erp --env
 | `/srv/mamedics/cache` | Cached Chromium pins |
 | `/home/deploy/actions-runner` | GitHub runner (systemd service `actions.runner.*`) |
 
+## Backups
+
+`/usr/local/sbin/mamedics-erp-backup` runs nightly at 02:00 (`/etc/cron.d/mamedics-erp-backup`)
+and writes a compressed `pg_dump` of the ERP database to `/srv/mamedics/backups`, keeping 14
+days. Log: `/var/log/mamedics-erp-backup.log`. Copy backups off the server regularly; a backup
+on the same machine does not protect against losing the server.
+
+Restore only into an empty database (for example after recreating the `postgres-data`
+volume), with web and worker stopped:
+
+```bash
+gunzip -c /srv/mamedics/backups/erp-<date>.sql.gz | docker exec -i mamedics-erp-postgres-1 psql -U openbooks_owner -d openbooks
+```
+
 ## TLS and Cloudflare
 
 - DNS: `mamedics.com` and `erp.mamedics.com` A records and a `www` CNAME, all proxied.
