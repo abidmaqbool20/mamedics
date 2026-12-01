@@ -30,8 +30,8 @@ pagetype: ContactPage
     </div>
     <div class="form-card reveal">
       <h2>Send us a message</h2>
-      <p class="form-note mt-0">Complete the form and send it to us through WhatsApp or email.</p>
-      <form data-enquiry data-subject="General enquiry from website" class="mt-24">
+      <p class="form-note mt-0">Send your message straight to our team, or through WhatsApp if you prefer. We respond within one business day.</p>
+      <form data-enquiry data-form="contact" data-subject="General enquiry from website" class="mt-24">
         <div class="form-grid">
           <div class="field"><label for="c-name">Full name <span class="req">*</span></label><input id="c-name" name="name" data-label="Name" autocomplete="name" required></div>
           <div class="field"><label for="c-org">Hospital, clinic, veterinary practice or farm</label><input id="c-org" name="facility" data-label="Facility" autocomplete="organization"></div>
@@ -51,11 +51,13 @@ pagetype: ContactPage
           </div>
           <div class="field full"><label for="c-msg">Message <span class="req">*</span></label><textarea id="c-msg" name="message" data-label="Message" required></textarea></div>
         </div>
+        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="turnstile-slot"></div>
         <div class="form-actions">
-          <button class="btn btn-primary btn-lg" type="submit">{{icon:chat}} Send via WhatsApp</button>
-          <button class="btn btn-outline btn-lg" type="button" data-send-email>{{icon:mail}} Send via Email</button>
+          <button class="btn btn-primary btn-lg" type="submit">{{icon:mail}} Send Enquiry</button>
+          <button class="btn btn-outline btn-lg" type="button" data-send-whatsapp>{{icon:chat}} Send via WhatsApp</button>
         </div>
-        <div class="notice form-status" role="status">{{icon:check}}<p>Your message has been prepared. Please complete sending it in WhatsApp or your email application.</p></div>
+        <div class="notice form-status" role="status" aria-live="polite">{{icon:check}}<p></p></div>
       </form>
     </div>
   </div>

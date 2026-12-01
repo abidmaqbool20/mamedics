@@ -15,7 +15,7 @@ nav: services
   <div class="container split split-wide top">
     <div class="form-card reveal">
       <h2>Service request</h2>
-      <form data-enquiry data-subject="Service request from website" class="mt-24">
+      <form data-enquiry data-form="service" data-subject="Service request from website" class="mt-24">
         <div class="form-grid">
           <div class="field"><label for="s-sector">Sector</label>
             <select id="s-sector" name="sector" data-label="Sector">
@@ -27,6 +27,7 @@ nav: services
           <div class="field"><label for="s-name">Full name <span class="req">*</span></label><input id="s-name" name="name" data-label="Name" autocomplete="name" required></div>
           <div class="field"><label for="s-org">Hospital, clinic, practice or farm <span class="req">*</span></label><input id="s-org" name="facility" data-label="Facility" autocomplete="organization" required></div>
           <div class="field"><label for="s-phone">Phone or WhatsApp <span class="req">*</span></label><input id="s-phone" name="phone" data-label="Phone" type="tel" autocomplete="tel" required></div>
+          <div class="field"><label for="s-email">Email <span class="hint">(for your confirmation)</span></label><input id="s-email" name="email" data-label="Email" type="email" autocomplete="email"></div>
           <div class="field"><label for="s-city">City <span class="req">*</span></label><input id="s-city" name="city" data-label="City" autocomplete="address-level2" required></div>
           <div class="field"><label for="s-service">Service required <span class="req">*</span></label>
             <select id="s-service" name="service" data-label="Service" required>
@@ -66,11 +67,13 @@ nav: services
             </select>
           </div>
         </div>
+        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="turnstile-slot"></div>
         <div class="form-actions">
-          <button class="btn btn-primary btn-lg" type="submit">{{icon:chat}} Send via WhatsApp</button>
-          <button class="btn btn-outline btn-lg" type="button" data-send-email>{{icon:mail}} Send via Email</button>
+          <button class="btn btn-primary btn-lg" type="submit">{{icon:mail}} Send Enquiry</button>
+          <button class="btn btn-outline btn-lg" type="button" data-send-whatsapp>{{icon:chat}} Send via WhatsApp</button>
         </div>
-        <div class="notice form-status" role="status">{{icon:check}}<p>Your request has been prepared. Please complete sending it in WhatsApp or your email application.</p></div>
+        <div class="notice form-status" role="status" aria-live="polite">{{icon:check}}<p></p></div>
         <p class="form-note">Your details are used only to respond to your request. See our <a href="{{root}}privacy-policy.html">Privacy Policy</a>.</p>
       </form>
     </div>

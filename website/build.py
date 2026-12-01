@@ -197,7 +197,7 @@ def layout(meta, body, rel):
 <link rel="stylesheet" href="{{{{root}}}}assets/css/style.css">
 {schema}
 </head>
-<body class="{body_class}" data-wa="{{{{site.whatsapp}}}}" data-email="{{{{site.email}}}}">
+<body class="{body_class}" data-wa="{{{{site.whatsapp}}}}" data-email="{{{{site.email}}}}" data-turnstile="{{{{site.turnstileSiteKey}}}}">
 <a class="skip" href="#main">Skip to content</a>
 <div class="progress" aria-hidden="true"></div>
 <svg class="svg-defs" aria-hidden="true" focusable="false"><defs>

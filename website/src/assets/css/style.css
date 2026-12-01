@@ -454,6 +454,13 @@ table.compare { width: 100%; border-collapse: collapse; min-width: 620px; font-s
 .form-note { font-size: .84rem; color: var(--ink-3); margin: 14px 0 0; }
 .form-status { display: none; margin-top: 18px; }
 .form-status.is-visible { display: flex; animation: rise .5s var(--ease) both; }
+.hp { position: absolute !important; left: -10000px; width: 1px; height: 1px; overflow: hidden; opacity: 0; }
+.turnstile-slot { margin-top: 22px; min-height: 0; }
+.turnstile-slot:empty { margin-top: 0; }
+.form-status.is-error { background: #fdecec; border-color: #f5c2c3; }
+.form-status.is-error .i { color: var(--red); }
+.btn.is-loading { pointer-events: none; opacity: .75; }
+.btn.is-loading::before { content: ""; width: 16px; height: 16px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: spin .7s linear infinite; }
 .radio-row { display: flex; flex-wrap: wrap; gap: 10px; }
 .radio-row label { display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid var(--line-2); border-radius: 11px; font-weight: 500; cursor: pointer; background: var(--bg-soft); transition: border-color .2s, background .2s; }
 .radio-row label:hover { border-color: var(--blue); }

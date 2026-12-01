@@ -15,7 +15,7 @@ nav:
   <div class="container split split-wide top">
     <div class="form-card reveal">
       <h2>Your requirement</h2>
-      <form data-enquiry data-subject="Quotation request from website" class="mt-24">
+      <form data-enquiry data-form="quote" data-subject="Quotation request from website" class="mt-24">
         <div class="form-grid">
           <div class="field"><label for="q-sector">Sector</label>
             <select id="q-sector" name="sector" data-label="Sector">
@@ -52,11 +52,13 @@ nav:
           <div class="field"><label for="q-budget">Budget range (PKR)</label><input id="q-budget" name="budget" data-label="Budget" placeholder="Optional"></div>
           <div class="field full"><label for="q-msg">Additional details</label><textarea id="q-msg" name="message" data-label="Details" placeholder="Existing system details, timeline or any other requirement"></textarea></div>
         </div>
+        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="turnstile-slot"></div>
         <div class="form-actions">
-          <button class="btn btn-primary btn-lg" type="submit">{{icon:chat}} Send via WhatsApp</button>
-          <button class="btn btn-outline btn-lg" type="button" data-send-email>{{icon:mail}} Send via Email</button>
+          <button class="btn btn-primary btn-lg" type="submit">{{icon:mail}} Send Enquiry</button>
+          <button class="btn btn-outline btn-lg" type="button" data-send-whatsapp>{{icon:chat}} Send via WhatsApp</button>
         </div>
-        <div class="notice form-status" role="status">{{icon:check}}<p>Your request has been prepared. Please complete sending it in WhatsApp or your email application.</p></div>
+        <div class="notice form-status" role="status" aria-live="polite">{{icon:check}}<p></p></div>
         <p class="form-note">Your details are used only to respond to your enquiry. See our <a href="{{root}}privacy-policy.html">Privacy Policy</a>.</p>
       </form>
     </div>

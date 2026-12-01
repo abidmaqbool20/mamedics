@@ -98,6 +98,36 @@ Backups: `/usr/local/sbin/mamedics-mail-backup` runs nightly at 02:30 into
 
 Updates: `cd /opt/mailcow-dockerized && sudo ./update.sh` (monthly, after reading the release notes).
 
+## Website forms (enquiry service)
+
+The Contact, Request a Quote and Book a Service forms post to `/api/enquiry`, which nginx proxies
+(10 requests per minute per visitor, 32 KB maximum) to `mamedics-enquiry`, a hardened systemd
+service running `website/api/enquiry_service.py` as the unprivileged `enquiry` user.
+
+| Form | Delivered to |
+| --- | --- |
+| Request a Quote | `sales@mamedics.com` |
+| Book a Service | `service@mamedics.com` |
+| Contact | `info@mamedics.com` |
+
+- Spam protection: Cloudflare Turnstile (managed mode), a honeypot field and a per-visitor limit.
+- Every enquiry is stored first in `/var/lib/mamedics-enquiry/enquiries.db` (SQLite) with a
+  reference such as `MA-261201-4F2A`, so nothing is lost if email delivery fails.
+- Team emails come from `noreply@` with Reply-To set to the customer. Customers who give an email
+  address receive a confirmation with their reference.
+- Visitors can still send the same enquiry through WhatsApp.
+- Secrets live in `/etc/mamedics/enquiry.env` (root only): Turnstile secret and the `noreply@`
+  SMTP password. The public Turnstile site key is `turnstileSiteKey` in `website/site.json`.
+- Deploys: `deploy/website.sh` installs a changed service file to `/srv/mamedics/enquiry` and
+  restarts the service (the deploy user may restart only this unit).
+
+List recent enquiries on the server:
+
+```bash
+sudo sqlite3 -header -column /var/lib/mamedics-enquiry/enquiries.db \
+  "SELECT ref, created_at, form, name, phone, email, team_email_status FROM enquiries ORDER BY id DESC LIMIT 20"
+```
+
 ## TLS and Cloudflare
 
 - DNS: `mamedics.com` and `erp.mamedics.com` A records and a `www` CNAME, all proxied.

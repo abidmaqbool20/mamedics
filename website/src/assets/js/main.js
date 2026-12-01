@@ -162,42 +162,107 @@
     }
   });
 
-  /* Enquiry forms: compose the request and hand it to WhatsApp or email */
-  function compose(form) {
-    var lines = [form.getAttribute("data-subject") || "Website enquiry", ""];
+  /* Enquiry forms: submit to the MA Medics enquiry service (emailed to the
+     team and stored with a reference); WhatsApp remains an alternative. */
+  var SKIP_FIELDS = { "website": 1, "cf-turnstile-response": 1 };
+
+  function eachField(form, fn) {
     Array.prototype.forEach.call(form.elements, function (el) {
-      if (!el.name || el.type === "submit" || el.type === "button") return;
+      if (!el.name || SKIP_FIELDS[el.name] || el.type === "submit" || el.type === "button") return;
       if ((el.type === "radio" || el.type === "checkbox") && !el.checked) return;
       var value = (el.value || "").trim();
-      if (!value) return;
-      var label = el.getAttribute("data-label") || el.name;
-      lines.push(label + ": " + value);
+      if (value) fn(el.getAttribute("data-label") || el.name, value);
     });
+  }
+
+  function compose(form) {
+    var lines = [form.getAttribute("data-subject") || "Website enquiry", ""];
+    eachField(form, function (label, value) { lines.push(label + ": " + value); });
     return lines.join("\n");
+  }
+
+  var turnstileKey = body.getAttribute("data-turnstile");
+  var turnstileReady = null;
+  function loadTurnstile() {
+    if (!turnstileReady) {
+      turnstileReady = new Promise(function (resolve) {
+        window.maTurnstileLoaded = function () { resolve(window.turnstile); };
+        var script = document.createElement("script");
+        script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=maTurnstileLoaded";
+        script.async = true;
+        script.onerror = function () { resolve(null); };
+        document.head.appendChild(script);
+      });
+    }
+    return turnstileReady;
   }
 
   document.querySelectorAll("form[data-enquiry]").forEach(function (form) {
     var status = form.querySelector(".form-status");
-    function send(channel) {
-      if (!form.reportValidity()) return;
-      var text = compose(form);
-      var url;
-      if (channel === "email") {
-        url = "mailto:" + body.getAttribute("data-email") +
-          "?subject=" + encodeURIComponent(form.getAttribute("data-subject") || "Website enquiry") +
-          "&body=" + encodeURIComponent(text);
-        window.location.href = url;
-      } else {
-        url = "https://wa.me/" + body.getAttribute("data-wa") + "?text=" + encodeURIComponent(text);
-        window.open(url, "_blank", "noopener");
-      }
-      if (status) status.classList.add("is-visible");
+    var statusText = status ? status.querySelector("p") : null;
+    var submitBtn = form.querySelector('[type="submit"]');
+    var slot = form.querySelector(".turnstile-slot");
+    var widgetId = null;
+
+    if (turnstileKey && slot) {
+      loadTurnstile().then(function (ts) {
+        if (ts) widgetId = ts.render(slot, { sitekey: turnstileKey, theme: "light", size: "flexible", action: form.getAttribute("data-form") });
+      });
     }
+
+    function show(kind, message) {
+      if (!status) return;
+      status.classList.add("is-visible");
+      status.classList.toggle("is-error", kind === "error");
+      if (statusText) statusText.textContent = message;
+      status.scrollIntoView({ block: "nearest", behavior: reduceMotion ? "auto" : "smooth" });
+    }
+
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      send("whatsapp");
+      if (!form.reportValidity()) return;
+      var token = widgetId !== null && window.turnstile ? window.turnstile.getResponse(widgetId) : "";
+      if (!token) {
+        show("error", "Please wait for the security check above to complete, then press Send again.");
+        return;
+      }
+      var fields = [];
+      eachField(form, function (label, value) { fields.push({ label: label, value: value }); });
+      var honeypot = form.elements.website ? form.elements.website.value : "";
+      submitBtn.disabled = true;
+      submitBtn.classList.add("is-loading");
+      fetch("/api/enquiry", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ form: form.getAttribute("data-form"), fields: fields, token: token, website: honeypot })
+      })
+        .then(function (res) {
+          return res.json().catch(function () { return {}; }).then(function (data) { return { ok: res.ok, data: data }; });
+        })
+        .then(function (result) {
+          if (result.ok && result.data.ok) {
+            form.reset();
+            show("ok", "Thank you. Your enquiry has been sent, reference " + result.data.ref + ". " +
+              (result.data.confirmation ? "A confirmation is on its way to your email. " : "") +
+              "Our team will respond within one business day.");
+          } else {
+            show("error", result.data.error || "We could not send your enquiry. Please try again or send it to us on WhatsApp.");
+          }
+        })
+        .catch(function () {
+          show("error", "We could not reach our server. Please check your connection or send your enquiry on WhatsApp.");
+        })
+        .then(function () {
+          submitBtn.disabled = false;
+          submitBtn.classList.remove("is-loading");
+          if (widgetId !== null && window.turnstile) window.turnstile.reset(widgetId);
+        });
     });
-    var emailBtn = form.querySelector("[data-send-email]");
-    if (emailBtn) emailBtn.addEventListener("click", function () { send("email"); });
+
+    var whatsappBtn = form.querySelector("[data-send-whatsapp]");
+    if (whatsappBtn) whatsappBtn.addEventListener("click", function () {
+      if (!form.reportValidity()) return;
+      window.open("https://wa.me/" + body.getAttribute("data-wa") + "?text=" + encodeURIComponent(compose(form)), "_blank", "noopener");
+    });
   });
 })();
