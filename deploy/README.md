@@ -107,7 +107,7 @@ service running `website/api/enquiry_service.py` as the unprivileged `enquiry` u
 | Form | Delivered to |
 | --- | --- |
 | Request a Quote | `sales@mamedics.com` |
-| Book a Service | `service@mamedics.com` |
+| Book a Service | `sales@mamedics.com` |
 | Contact | `info@mamedics.com` |
 
 - Spam protection: Cloudflare Turnstile (managed mode), a honeypot field and a per-visitor limit.

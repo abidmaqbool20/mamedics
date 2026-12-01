@@ -45,7 +45,7 @@ SITE_URL = "https://mamedics.com"
 
 FORMS = {
     "quote": {"to": "sales@mamedics.com", "title": "Quotation request"},
-    "service": {"to": "service@mamedics.com", "title": "Service request"},
+    "service": {"to": "sales@mamedics.com", "title": "Service request"},
     "contact": {"to": "info@mamedics.com", "title": "General enquiry"},
 }
 MAX_BODY = 32 * 1024
