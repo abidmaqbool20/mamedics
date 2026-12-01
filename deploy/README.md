@@ -61,6 +61,43 @@ volume), with web and worker stopped:
 gunzip -c /srv/mamedics/backups/erp-<date>.sql.gz | docker exec -i mamedics-erp-postgres-1 psql -U openbooks_owner -d openbooks
 ```
 
+## Email (Mailcow)
+
+Business email runs on the same server with [Mailcow](https://mailcow.email) in
+`/opt/mailcow-dockerized` (Postfix, Dovecot, Rspamd spam filtering, ClamAV, SOGo webmail).
+
+| Address | Purpose |
+| --- | --- |
+| https://webmail.mamedics.com | Webmail for staff (SOGo) |
+| https://webmail.mamedics.com/admin | Admin panel: create mailboxes, aliases, quotas, 2FA |
+| `mail.mamedics.com` | IMAP 993 (SSL), SMTP 465 (SSL) or 587 (STARTTLS) for phones and Outlook |
+
+Mailboxes: `info@`, `sales@`, `service@`, `noreply@` (website sender). Aliases `postmaster@`,
+`abuse@` and `dmarc@` deliver to `info@`.
+
+How it fits the server:
+
+- Mailcow's web interface listens on 127.0.0.1:8443 only; nginx serves it as
+  `webmail.mamedics.com` behind Cloudflare. `autodiscover` and `autoconfig` set up mail apps.
+- Only ports 25, 465, 587 and 993 are public. POP3, plain IMAP and Sieve are bound to localhost.
+- The certificate `mail.mamedics.com` (also webmail, autodiscover, autoconfig) comes from certbot;
+  `/etc/letsencrypt/renewal-hooks/deploy/mailcow-certs` copies it into Mailcow on renewal.
+- Mailcow bans IPs after repeated failed logins (its own netfilter container).
+
+DNS (Cloudflare): `mail` A and AAAA (DNS only), MX 10 `mail.mamedics.com`,
+SPF `v=spf1 mx ip4:139.99.106.21 ip6:2402:1f00:8000:800::54d8 -all`, DKIM selector `dkim`
+(2048-bit), DMARC `p=none` with reports to `dmarc@` (tighten to `quarantine` once reports are
+clean), TLS-RPT, and SRV records for autodiscover, IMAPS and submission.
+
+Reverse DNS for 139.99.106.21 and 2402:1f00:8000:800::54d8 should be `mail.mamedics.com`
+(OVH control panel, IP section).
+
+Backups: `/usr/local/sbin/mamedics-mail-backup` runs nightly at 02:30 into
+`/srv/mamedics/backups/mail`, keeping 7 days. Restore with
+`./helper-scripts/backup_and_restore.sh restore` in the Mailcow folder.
+
+Updates: `cd /opt/mailcow-dockerized && sudo ./update.sh` (monthly, after reading the release notes).
+
 ## TLS and Cloudflare
 
 - DNS: `mamedics.com` and `erp.mamedics.com` A records and a `www` CNAME, all proxied.
