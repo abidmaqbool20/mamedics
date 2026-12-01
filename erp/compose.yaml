@@ -82,7 +82,10 @@ services:
     restart: unless-stopped
 
   minio:
-    image: minio/minio:RELEASE.2025-04-22T22-12-26Z@sha256:a1ea29fa28355559ef137d71fc570e508a214ec84ff8083e39bc5428980b015e
+    # MinIO no longer publishes free official images, so object storage uses
+    # Chainguard's minimal, daily-patched MinIO build, pinned by digest. It
+    # bundles mc (health check and init) and runs as a non-root user.
+    image: cgr.dev/chainguard/minio@sha256:fdbc0d5b977a24ad86a8525f49c6bec64fe869742f92b9009957e67f80729ae4
     command: server /data --console-address ":9001"
     environment:
       MINIO_ROOT_USER: ${MINIO_ROOT_USER}
@@ -101,7 +104,8 @@ services:
     restart: unless-stopped
 
   minio-init:
-    image: minio/mc:RELEASE.2025-04-16T18-13-26Z@sha256:aead63c77f9db9107f1696fb08ecb0faeda23729cde94b0f663edf4fe09728e3
+    # Same pinned image as the server: it ships both mc and a shell for this script.
+    image: cgr.dev/chainguard/minio@sha256:fdbc0d5b977a24ad86a8525f49c6bec64fe869742f92b9009957e67f80729ae4
     depends_on:
       minio:
         condition: service_healthy
@@ -119,16 +123,16 @@ services:
         # Dedicated least-privilege app identity: web/worker get these
         # credentials (never root) with a custom policy scoped to the app
         # bucket only. Every step is idempotent so re-running this one-shot
-        # is safe; `policy set` re-attaching is a no-op success.
+        # is safe; the policy is attached only when missing.
         # Rotation: the password is only applied at creation. To rotate,
         # remove the user and re-run this service:
-        #   docker compose exec minio mc admin user remove local "$APP_USER"
+        #   docker compose exec minio mc admin user remove local "$$APP_USER"
         #   docker compose up minio-init --force-recreate
         APP_USER="$${MINIO_APP_USER:-openbooks-app}"
-        mc admin user info local "$APP_USER" >/dev/null 2>&1 \
-          || mc admin user add local "$APP_USER" "$${MINIO_APP_PASSWORD}"
-        POLICY_FILE="$(mktemp)"
-        cat > "$POLICY_FILE" <<'POLICY_JSON'
+        mc admin user info local "$$APP_USER" >/dev/null 2>&1 \
+          || mc admin user add local "$$APP_USER" "$${MINIO_APP_PASSWORD}"
+        POLICY_FILE="$$(mktemp)"
+        cat > "$$POLICY_FILE" <<'POLICY_JSON'
         {
           "Version": "2012-10-17",
           "Statement": [{
@@ -148,9 +152,11 @@ services:
         }
         POLICY_JSON
         mc admin policy info local openbooks-app >/dev/null 2>&1 \
-          || mc admin policy create local openbooks-app "$POLICY_FILE"
-        rm -f "$POLICY_FILE"
-        mc admin policy set local openbooks-app "user=$APP_USER"
+          || mc admin policy create local openbooks-app "$$POLICY_FILE"
+        rm -f "$$POLICY_FILE"
+        # Attach is idempotent here: an already-attached policy is accepted.
+        mc admin user info local "$$APP_USER" | grep -q "openbooks-app" \
+          || mc admin policy attach local openbooks-app --user "$$APP_USER"
     restart: "no"
 
   bootstrap:

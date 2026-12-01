@@ -44,13 +44,18 @@ PY
   fi
   cp "$cached" "$manifest"
 }
-sync_pdf_browser
-
-echo "Building $IMAGE"
-docker build --pull --build-arg OPENBOOKS_VERSION="$SHA" -t "$IMAGE" "$ROOT/erp"
+if docker image inspect "$IMAGE" >/dev/null 2>&1 && [ "${FORCE_BUILD:-0}" != 1 ]; then
+  echo "Image $IMAGE already built, reusing it"
+else
+  sync_pdf_browser
+  echo "Building $IMAGE"
+  docker build --pull --build-arg OPENBOOKS_VERSION="$SHA" -t "$IMAGE" "$ROOT/erp"
+fi
 
 # Point the stack at the new image and force the bootstrap (migrations) to rerun
-sed -i -e "s|^OPENBOOKS_IMAGE=.*|OPENBOOKS_IMAGE=$IMAGE|" -e "s|^OPENBOOKS_BOOTSTRAP_REV=.*|OPENBOOKS_BOOTSTRAP_REV=$SHA|" "$ENV_FILE"
+# (rewritten in place: the deploy user owns the file but not /etc/mamedics)
+updated=$(sed -e "s|^OPENBOOKS_IMAGE=.*|OPENBOOKS_IMAGE=$IMAGE|" -e "s|^OPENBOOKS_BOOTSTRAP_REV=.*|OPENBOOKS_BOOTSTRAP_REV=$SHA|" "$ENV_FILE")
+printf '%s\n' "$updated" > "$ENV_FILE"
 
 compose() { docker compose -p "$PROJECT" --env-file "$ENV_FILE" -f "$ROOT/erp/compose.yaml" "$@"; }
 compose up -d --remove-orphans
