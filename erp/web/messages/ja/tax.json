@@ -1,0 +1,356 @@
+{
+  "title": "税務申告",
+  "description": "元帳から政府向けの税務申告書を作成し、申告した内容を保存します。",
+  "setup": "税務申告のセットアップ",
+  "notice": "注意",
+  "period": "{from} から {to}",
+  "form": "申告書",
+  "from": "開始",
+  "to": "終了",
+  "compute": "計算",
+  "computing": "計算中…",
+  "empty": "申告書と期間を選択してから計算してください。",
+  "columns": {
+    "line": "行",
+    "description": "説明",
+    "amount": "金額"
+  },
+  "noForms": {
+    "title": "税務申告書が構成されていません",
+    "description": "管轄区域パックをインポートするか、セットアップ → 税で申告書を作成してください。",
+    "openSetup": "税務申告のセットアップを開く"
+  },
+  "export": {
+    "label": "作業コピーのエクスポート",
+    "pdf": "作業コピー PDF",
+    "csv": "作業コピー CSV",
+    "xlsx": "作業コピー Excel",
+    "menu": "エクスポート",
+    "groupForm": "申告書式",
+    "groupData": "作業コピーデータ",
+    "facsimile": "書式PDF",
+    "json": "構造化JSON"
+  },
+  "official": {
+    "download": "記入済みの正式フォーム"
+  },
+  "submission": {
+    "title": "この申告書の提出方法",
+    "description": "申告書を確認したうえで、下記の構成済み提出チャネルとアクションを使用してください。",
+    "channelLabel": "提出チャネル",
+    "actionLabel": "必要なアクション",
+    "openGovernment": "提出手順を開く",
+    "exportNotice": "作業コピーのエクスポートは確認と記録用です。構成された提出方法で明示的に指定されていない限り、政府への提出ファイルにはなりません。",
+    "gst34Notice": "GST34 は通常、CRA アカウントまたは NETFILE で入力します。CRA にアップロード可能な .tax ファイルは CRA 認定ソフトウェアでのみ作成でき、PDF、CSV、Excel は認められた提出形式ではありません。"
+  },
+  "channels": {
+    "print_pdf": "印刷して郵送",
+    "file_upload": "電子ファイルのアップロード",
+    "efile_api": "政府の電子申告 API",
+    "portal_manual": "政府のオンラインポータル"
+  },
+  "governmentFormats": {
+    "portal_entry": "申告書をオンラインで入力",
+    "certified_file": "認定された政府ファイル",
+    "api": "対応ソフトウェア/API が必要",
+    "paper": "正式な紙のフォーム"
+  },
+  "history": {
+    "title": "過去の申告",
+    "description": "作成および提出された申告書の、バージョン管理された変更不可のスナップショット。",
+    "search": "申告履歴を検索…",
+    "statusLabel": "ステータス",
+    "empty": "これらのフィルターに一致する保存済み申告はありません。",
+    "save": "履歴に保存",
+    "saving": "保存中…",
+    "saved": "申告書のスナップショットを保存しました",
+    "status": {
+      "prepared": "作成済み",
+      "filed": "提出済み"
+    },
+    "columns": {
+      "form": "申告書",
+      "period": "期間",
+      "version": "バージョン",
+      "status": "ステータス",
+      "reference": "参照番号",
+      "saved": "保存日"
+    },
+    "drawerDescription": "{from} から {to} · バージョン {version}",
+    "formCode": "申告書コード",
+    "country": "国",
+    "reference": "政府の確認番号/参照番号",
+    "referencePlaceholder": "確認番号または受領参照",
+    "filedAt": "提出日時",
+    "markFiledHint": "政府が受理した後にのみ、このスナップショットを提出済みとしてマークしてください。この操作は取り消せません。",
+    "markFiled": "提出済みとしてマーク",
+    "markingFiled": "提出済みとしてマーク中…",
+    "filedSuccess": "申告を提出済みとしてマークしました",
+    "errors": {
+      "periodNotClosed": "この申告を提出済みにするには、期間を締める必要があります。期間を締めてから、もう一度お試しください。",
+      "alreadyFiled": "この申告はすでに提出済みとしてマークされています。",
+      "stale": "この申告は作成後に変更されています。更新して再度作成してから、提出済みにしてください。"
+    },
+    "line": "行",
+    "lineDescription": "説明",
+    "amount": "金額",
+    "hash": "スナップショット SHA-256: {hash}",
+    "snapshotWatermark": "保存された変更不可のスナップショット · SHA-256 {hash}",
+    "export": {
+      "pdf": "PDF",
+      "xlsx": "Excel",
+      "csv": "CSV"
+    },
+    "adjustments": {
+      "title": "調整",
+      "reason": "理由",
+      "recordedBy": "入力者",
+      "noReason": "理由は記録されていません"
+    }
+  },
+  "provisions": {
+    "title": "法人税等の税金計算",
+    "description": "ASC 740 / IAS 12 — 当期税額と繰延税金、評価性引当額、税率調整表。",
+    "empty": "税金計算はまだありません。最初の年度計算を実行してください。",
+    "emptyNoGrant": "まだ引当金の計算がありません。組織全体のレポート作成アクセスを持つ担当者のみが最初の計算を実行できます。",
+    "fiscalYearLabel": "{year}年度",
+    "versionLabel": "v{version}",
+    "columns": {
+      "fiscalYear": "会計年度",
+      "version": "版",
+      "status": "状態",
+      "totalExpense": "費用合計",
+      "effectiveRate": "実効税率",
+      "created": "作成日"
+    },
+    "status": {
+      "draft": "下書き",
+      "posted": "転記済",
+      "superseded": "置換済"
+    },
+    "post": "転記",
+    "posting": "転記中…",
+    "categories": {
+      "fixed_assets": "固定資産",
+      "revenue_recognition": "収益認識",
+      "provisions": "引当金",
+      "loss_carryforward": "繰越欠損金",
+      "other": "その他"
+    },
+    "compute": {
+      "button": "税金計算を実行",
+      "title": "年度の税金計算を実行",
+      "fiscalYear": "会計年度",
+      "permanent": "永久差異",
+      "temporary": "追加の一時差異",
+      "addLine": "行を追加",
+      "descriptionPlaceholder": "摘要",
+      "lossUsed": "使用する繰越欠損金",
+      "valuationAllowance": "評価性引当額",
+      "cancel": "キャンセル",
+      "compute": "計算",
+      "computing": "計算中…",
+      "categories": {
+        "fixed_assets": "固定資産",
+        "revenue_recognition": "収益認識",
+        "provisions": "引当金",
+        "loss_carryforward": "繰越欠損金",
+        "other": "その他"
+      },
+      "valuationAllowanceIas12": "繰延税金資産の認識調整額",
+      "rowDescriptionRequiredPermanent": "永久差異の{row}行目に説明が必要です。説明を追加するか、金額をクリアしてください。",
+      "rowDescriptionRequiredTemporary": "一時差異の{row}行目に説明が必要です。説明を追加するか、行をクリアしてください。",
+      "computeFailed": "税金計算を実行できませんでした。",
+      "rowAmountRequiredPermanent": "永久差異の{row}行目に金額が必要です。金額を追加するか、説明をクリアしてください。",
+      "rowDifferenceRequiredTemporary": "一時差異の{row}行目に差異金額が必要です。金額を追加するか、説明をクリアしてください。",
+      "rowObjectRequiredPermanent": "永久差異の{row}行目は説明と金額のある有効な行にしてください。行を修正してもう一度お試しください。",
+      "rowObjectRequiredTemporary": "一時差異の{row}行目は説明、カテゴリーと差異金額のある有効な行にしてください。行を修正してもう一度お試しください。"
+    },
+    "detail": {
+      "title": "{year}年度 税金計算 · v{version}",
+      "reconciliation": "税率調整表",
+      "amount": "金額",
+      "percent": "税引前 %",
+      "pretax": "税引前当期利益",
+      "total": "法人税等費用合計",
+      "taxableIncome": "課税所得",
+      "currentTax": "当期税額",
+      "deferredExpense": "繰延税金（変動）",
+      "balances": {
+        "dta": "繰延税金資産（総額）",
+        "dtl": "繰延税金負債",
+        "va": "評価性引当額",
+        "vaIas12": "繰延税金資産の認識調整額"
+      },
+      "differences": "一時差異",
+      "noDifferences": "測定された一時差異はありません。",
+      "columns": {
+        "item": "項目",
+        "bookBasis": "簿価",
+        "taxBasis": "税務簿価",
+        "difference": "差異",
+        "effect": "税効果"
+      },
+      "auto": "自動",
+      "manual": "手動"
+    },
+    "postFailed": "引当金を計上できませんでした。"
+  },
+  "tabs": {
+    "prepare": "申告書を作成する",
+    "history": "過去の申告",
+    "activity": "プロバイダー履歴"
+  },
+  "activity": {
+    "emptyTitle": "プロバイダーへの送信はまだありません",
+    "emptyDescription": "税金プロバイダーを設定した状態で売上請求書またはクレジットメモを計上すると、各送信がステータス付きでここに表示されます。",
+    "title": "{document} のプロバイダー送信",
+    "document": "伝票",
+    "direction": "取引区分",
+    "direction_sale": "売上",
+    "direction_return": "返金",
+    "providerCode": "プロバイダー側の伝票コード",
+    "attempts": "試行回数",
+    "nextAttempt": "次回試行",
+    "committedAt": "送信済み",
+    "providerDetail": "プロバイダーの証跡",
+    "postedTax": "計上済み税額",
+    "merchantTax": "自社税額",
+    "providerTax": "プロバイダー税額",
+    "status": {
+      "pending": "処理待ち",
+      "committed": "送信済み",
+      "voided": "無効化済み",
+      "failed": "失敗",
+      "skipped": "スキップ済み"
+    },
+    "columns": {
+      "document": "伝票",
+      "provider": "プロバイダー",
+      "status": "ステータス",
+      "attempts": "試行回数",
+      "nextAttempt": "次回試行",
+      "committedAt": "送信済み"
+    },
+    "summaryPending": "{provider}は{document}をまだ送信していません。",
+    "summaryCommitted": "{document}は{provider}に送信済みです。",
+    "summaryFailed": "{provider}は{document}を送信できませんでした。以下の理由を確認して再試行してください。",
+    "summaryVoided": "{document}は伝票の無効化に伴い{provider}側でも無効化されました。",
+    "summarySkipped": "{document}にプロバイダー送信は不要のため、何も送信されませんでした。",
+    "retryNow": "今すぐ再試行",
+    "retryConfirmTitle": "この送信を再試行しますか?",
+    "retryConfirmDescription": "{document}を{provider}に再送信します。同じ伝票コードで再送されるため、プロバイダー側で二重計上されることはありません。",
+    "retryStarted": "再試行をキューに入れました。次回のスキャンで送信されます。",
+    "retryFailed": "再試行を開始できませんでした。もう一度お試しください。",
+    "mismatchNotice": "{provider}は{providerTax}を記録しましたが、OpenBooksには自社税額{merchantTax}が計上されています。プロバイダーの数値は確認用に保持され、自動調整されることはありません。"
+  },
+  "registration": "申告用登録",
+  "oss": {
+    "title": "ワンストップショップ申告",
+    "description": "計上済みクロスボーダー売上から、消費加盟国・税率別に集計する四半期ユニオンOSSおよび月次輸入OSS申告。",
+    "scheme": "制度",
+    "schemes": {
+      "union": "ユニオンOSS（四半期）",
+      "nonUnion": "非ユニオンOSS（四半期）",
+      "ioss": "輸入OSS（月次）"
+    },
+    "from": "開始",
+    "to": "終了",
+    "prepare": "申告を作成",
+    "preparing": "作成中…",
+    "prepareFailed": "申告を作成できませんでした。",
+    "emptyTitle": "申告はまだありません",
+    "emptyDescription": "制度と期間を選んで申告を作成してください。先に税務設定でOSS識別登録が必要です — 登録がないと申告は拒否されます。",
+    "setupAction": "OSS登録を開く",
+    "totalBase": "課税標準（EUR）",
+    "totalVat": "VAT納付額（EUR）",
+    "registration": "登録",
+    "columns": {
+      "record": "区分",
+      "country": "消費国",
+      "rate": "税率",
+      "base": "課税標準",
+      "vat": "VAT"
+    },
+    "current": "当期",
+    "correction": "訂正 {quarter}",
+    "noLinesTitle": "クロスボーダー売上なし",
+    "noLinesDescription": "この期間に顧客国判定で計上されたものはありません。",
+    "format": "ファイル形式",
+    "export": "申告をエクスポート",
+    "formats": {
+      "generic": "汎用EU CSV",
+      "DE": "ドイツ (BOPポータルCSV)",
+      "FR": "フランス (ポータルCSV)",
+      "NL": "オランダ (ポータルCSV)",
+      "IE": "アイルランド (ROS XML)"
+    },
+    "exportNotes": {
+      "generic": "ポータル手入力用の汎用EU OSSレイアウト。",
+      "DE": "ドイツポータル用レイアウト: BOPアップロード用に同じ申告数値をグループ化したもの。アップロード前にポータルのテンプレートを確認してください。",
+      "FR": "フランスポータル用レイアウト: ポータルアップロード用に同じ申告数値をグループ化したもの。アップロード前にポータルのテンプレートを確認してください。",
+      "NL": "オランダポータル用レイアウト: ポータルアップロード用に同じ申告数値をグループ化したもの。アップロード前にポータルのテンプレートを確認してください。",
+      "IE": "アイルランドROS XML: Revenueアップロードレイアウトでの同じ申告数値。アップロード前にROSテンプレートを確認してください。"
+    },
+    "conflicts": {
+      "badge": "{count, plural, other {#件の文書に注意が必要です}}",
+      "title": "転記前に証拠の矛盾を解消",
+      "description": "これらの未転記文書は国境を越える取引として申告されていますが、所在地シグナルが複数の国を示しています。証拠が一致するまで転記は拒否されます — 各文書はその文書のある場所で修正してください。",
+      "countries": "シグナルは{countries}を示しています",
+      "fix": "文書を開く",
+      "clearTitle": "証拠の矛盾はありません",
+      "clearDescription": "現在、国の証拠が矛盾している未記帳の書類はありません。"
+    },
+    "advanced": {
+      "title": "申告の証拠としきい値",
+      "summary": "ECB換算証拠と遠隔販売しきい値"
+    },
+    "fx": {
+      "title": "ECB換算証拠",
+      "pending": "この期間の証拠はまだ保存されていません — 申告のエクスポート時に保存され、申告済みユーロ金額の再現性が保たれます。",
+      "columns": {
+        "currency": "通貨",
+        "rate": "単位あたりユーロ",
+        "asOf": "レート日",
+        "source": "ソース"
+      }
+    },
+    "threshold": {
+      "title": "遠隔販売しきい値 (10,000ユーロ)",
+      "crossed": "しきい値超過",
+      "within": "しきい値内",
+      "status": "{year}年の転記済みB2C売上€{total} / €{threshold} (VAT除く)。",
+      "translated": "{currency}基準{base}、{asOf}レート{rate}",
+      "uncovered": "{currencies}のECBレートがありません — 合計から除外されています。この数値を利用する前にレートを追加してください。"
+    },
+    "tabs": {
+      "return": "申告",
+      "conflicts": "証拠の矛盾",
+      "fx": "通貨換算",
+      "threshold": "売上基準額"
+    },
+    "contextUnavailable": "申告の証拠を読み込めませんでした。内容を利用する前に再試行してください。"
+  },
+  "adjustments": {
+    "title": "調整",
+    "description": "調整行に計上する金額のうち、このシステムの元帳にないもの（移行前の取引など）を入力します。各調整には理由が必要で、申告書の保存時に入力者とともに記録されます。",
+    "entryLabel": "調整",
+    "line": "行",
+    "amount": "金額",
+    "amountPlaceholder": "0.00",
+    "reason": "理由",
+    "reasonPlaceholder": "例: 2025年1月〜8月の移行前取引（旧システムより）",
+    "add": "調整を追加",
+    "remove": "削除",
+    "removeAria": "調整を削除: {reason}",
+    "errors": {
+      "lineCode": "この申告書の調整行を選択してください。",
+      "amount": "小数点以下4桁までの金額を入力してください（例: 3018.84、-50）。",
+      "reason": "この調整の理由を入力してください（500文字以内）。"
+    }
+  },
+  "conversion": {
+    "notice": "この申告期間は移行日（{date}）より前から始まっています。旧システムの移行前の金額を追加してください。",
+    "action": "移行前の金額を追加"
+  }
+}

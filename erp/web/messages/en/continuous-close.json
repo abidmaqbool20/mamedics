@@ -1,0 +1,353 @@
+{
+  "metaTitle": "Continuous close",
+  "title": "Continuous close",
+  "description": "Continuously monitors close readiness and surfaces evidence-backed accounting and finance exceptions for review.",
+  "search": "Search findings…",
+  "tabs": { "ariaLabel": "Continuous close sections", "findings": "Findings", "reports": "Reports" },
+  "agents": {
+    "accounting": "Accounting",
+    "finance": "Finance",
+    "forensics": "Forensics",
+    "collections": "Collections",
+    "payables": "Payables",
+    "reconciliation": "Bank reconciliation",
+    "hygiene": "Data hygiene",
+    "tax": "Tax",
+    "payroll": "Payroll",
+    "projects": "Projects",
+    "cash": "Cash"
+  },
+  "metrics": {
+    "active": "Active",
+    "critical": "Critical",
+    "accounting": "Accounting findings",
+    "finance": "Finance findings",
+    "collections": "Collections findings",
+    "payables": "Payables findings",
+    "reconciliation": "Reconciliation findings",
+    "hygiene": "Hygiene findings",
+    "forensics": "Forensics findings"
+  },
+  "filters": {
+    "agent": "Agent",
+    "severity": "Severity"
+  },
+  "severity": {
+    "info": "Information",
+    "warning": "Warning",
+    "critical": "Critical"
+  },
+  "status": {
+    "open": "Open",
+    "in_review": "In review",
+    "resolved": "Resolved",
+    "dismissed": "Dismissed"
+  },
+  "table": {
+    "finding": "Finding",
+    "agent": "Agent",
+    "severity": "Severity",
+    "materiality": "Materiality",
+    "detected": "Last detected"
+  },
+  "findings": {
+    "unmatched_bank_activity": {
+      "title": "Unmatched bank activity",
+      "description": "Bank statement activity remains unmatched to ledger transactions."
+    },
+    "reconciliation_difference": {
+      "title": "Reconciliation difference",
+      "description": "An in-progress bank reconciliation does not agree with its statement balance."
+    },
+    "stale_accounting_documents": {
+      "title": "Stale accounting documents",
+      "description": "Draft or pending accounting documents have remained unfinished beyond the configured age."
+    },
+    "forensic_weekend_postings": {
+      "title": "Weekend spend posting",
+      "description": "A spend document was posted on a weekend."
+    },
+    "forensic_round_dollar": {
+      "title": "Round-dollar spend",
+      "description": "A spend document is priced at a whole thousand."
+    },
+    "forensic_threshold_trap": {
+      "title": "Just-below-limit amount",
+      "description": "A spend document sits just below a round approval limit."
+    },
+    "forensic_duplicate_bills": {
+      "title": "Possible duplicate bill",
+      "description": "Two payable documents share party, kind, and amount within days of each other."
+    },
+    "tax_missing_codes": {
+      "title": "Documents missing tax codes",
+      "description": "Posted documents have untaxed lines the return will not see."
+    },
+    "tax_missing_registration": {
+      "title": "Missing tax registration",
+      "description": "A return form has no registration number on file."
+    },
+    "tax_return_blocked": {
+      "title": "Blocked tax return",
+      "description": "A configured return cannot be computed."
+    },
+    "tax_unlocked_period": {
+      "title": "Unlocked tax period",
+      "description": "The latest completed period has no closed tax lock."
+    },
+    "payroll_remittance_due": {
+      "title": "Remittance due",
+      "description": "Withholding is due and no bill covers it."
+    },
+    "payroll_unknown_accounts": {
+      "title": "Unknown payroll account",
+      "description": "A committed run has stubs no filing or liability account can take."
+    },
+    "payroll_missing_elections": {
+      "title": "Missing statutory elections",
+      "description": "Employees have no claim elections on file."
+    },
+    "payroll_yearend_gaps": {
+      "title": "Year-end filing gap",
+      "description": "A slip requirement is unmet."
+    },
+    "project_negative_margin": {
+      "title": "Negative project margin",
+      "description": "A project is running at a loss."
+    },
+    "project_budget_overrun": {
+      "title": "Project budget overrun",
+      "description": "Cost plus commitments passed the approved budget."
+    },
+    "project_stale_unbilled": {
+      "title": "Stale unbilled work",
+      "description": "Billable work is still uninvoiced past the cutoff."
+    },
+    "cash_low_balance": {
+      "title": "Low cash balance",
+      "description": "Bank cash is under the floor."
+    },
+    "cash_bill_crunch": {
+      "title": "Bill crunch",
+      "description": "Bills due soon outrun cash on hand."
+    },
+    "cash_forecast_shortfall": {
+      "title": "Forecast shortfall",
+      "description": "The cash forecast dips below zero."
+    },
+    "missing_approved_budget": {
+      "title": "No approved budget",
+      "description": "Finance monitoring cannot compare actuals because no approved budget is available."
+    },
+    "unfavorable_budget_variance": {
+      "title": "Unfavorable budget variance",
+      "description": "Actual performance is materially worse than the approved budget."
+    },
+    "period_revenue_decline": {
+      "title": "Revenue decline",
+      "description": "Revenue declined materially from the prior completed accounting period."
+    },
+    "gross_margin_decline": {
+      "title": "Gross margin decline",
+      "description": "Gross margin fell beyond the configured threshold from the prior completed period."
+    },
+    "overdue_customer_balance": {
+      "title": "Overdue customer",
+      "description": "A customer carries arrears past the configured floor and joins the priority call list."
+    },
+    "broken_payment_promise": {
+      "title": "Broken payment promise",
+      "description": "An invoice passed its expected pay date without payment."
+    },
+    "credit_hold_candidate": {
+      "title": "Credit-hold candidate",
+      "description": "Aged arrears justify requiring prepayment on new orders."
+    },
+    "duplicate_bills": {
+      "title": "Duplicate bills",
+      "description": "Two bills share vendor, kind, and amount within the duplicate window."
+    },
+    "bills_due_before_payrun": {
+      "title": "Bills due before pay run",
+      "description": "Open bills fall due inside the pay-run horizon."
+    },
+    "early_pay_discount_opportunity": {
+      "title": "Early-pay discount",
+      "description": "Open bills sit inside an active discount window."
+    },
+    "bills_missing_approval": {
+      "title": "Bills missing approval",
+      "description": "Bills stall in draft or pending approval past the stale window."
+    },
+    "bank_line_match_candidate": {
+      "title": "Bank line match candidate",
+      "description": "An unmatched statement line has a confident journal-leg match."
+    },
+    "stale_reconciliation": {
+      "title": "Stale reconciliation",
+      "description": "An in-progress session sat untouched past the stale window."
+    },
+    "never_reconciled_account": {
+      "title": "Never-reconciled account",
+      "description": "A reconcilable account shows activity but never had a session."
+    },
+    "control_account_type_mismatch": {
+      "title": "Control-account mismatch",
+      "description": "An account carries open items or a name its type contradicts."
+    },
+    "duplicate_party_identity": {
+      "title": "Duplicate party",
+      "description": "Two parties share a normalized name or tax identity."
+    },
+    "item_missing_tax_code": {
+      "title": "Item missing tax code",
+      "description": "An active item has no tax code assigned."
+    },
+    "project_missing_cost_budget": {
+      "title": "Project missing cost budget",
+      "description": "An active project has no budget lines."
+    },
+    "budget_scenario_without_lines": {
+      "title": "Budget scenario without lines",
+      "description": "An approved or submitted scenario holds no lines."
+    },
+    "unmapped_payroll_component": {
+      "title": "Unmapped payroll component",
+      "description": "A pay component misses posting accounts or its remittance party."
+    },
+    "stranded_background_work": {
+      "title": "Stranded background work",
+      "description": "Durable posting, scheduling, report generation or email work has failed permanently or remained overdue beyond the configured age. Review its retained evidence before controlled recovery."
+    }
+  },
+  "summary": {
+    "records": "{count, plural, one {# record} other {# records}}",
+    "review": "Review the supporting evidence"
+  },
+  "reports": {
+    "title": "Agent reports",
+    "description": "Open a generated brief or export it as PDF.",
+    "search": "Search reports…",
+    "empty": "No generated reports match these filters."
+  },
+  "narrative": {
+    "title": "Latest agent brief",
+    "agent": "Generated by {agent}",
+    "generated": "Generated {date}",
+    "generatedLabel": "Generated",
+    "open": "Open report",
+    "downloadPdf": "PDF",
+    "executiveSummary": "Executive summary",
+    "highlights": "Performance highlights",
+    "risks": "Risks and anomalies",
+    "recommendations": "Recommended actions",
+    "sources": "Supporting sources",
+    "sourceLabel": "Source",
+    "sourcePath": "In-product path"
+  },
+  "analysis": {
+    "title": "Agent analysis",
+    "rootCauses": "Likely drivers",
+    "recommendations": "Recommended actions",
+    "evidenceNotice": "Model-generated analysis is grounded in the linked records and remains subject to review."
+  },
+  "empty": {
+    "title": "No findings yet",
+    "description": "Enable an agent and run its first scan. Cleared conditions are resolved automatically on later scans.",
+    "action": "Configure agents"
+  },
+  "details": {
+    "materiality": "Materiality",
+    "confidence": "Confidence",
+    "lastDetected": "Last detected",
+    "summary": "Summary",
+    "evidence": "Supporting evidence",
+    "noEvidence": "This finding is based on a missing prerequisite, so there are no source records to display.",
+    "dismissalReason": "Dismissal reason"
+  },
+  "fields": {
+    "account": "Account",
+    "count": "Records",
+    "oldestDate": "Oldest date",
+    "throughDate": "Reconciled through",
+    "difference": "Difference",
+    "budget": "Budget",
+    "budgetAmount": "Budget amount",
+    "actual": "Actual",
+    "variance": "Variance",
+    "period": "Periods",
+    "revenueChange": "Revenue change",
+    "marginChange": "Margin change",
+    "points": "points"
+  },
+  "evidence": {
+    "bank_transaction": "Bank transaction",
+    "document": "Accounting document",
+    "reconciliation": "Reconciliation",
+    "budget_variance": "Budget variance",
+    "period_comparison": "Period comparison",
+    "account_mismatch": "Account mismatch details",
+    "accounting_period": "Accounting period",
+    "broken_promise": "Broken payment promise",
+    "cash_balance": "Cash balance",
+    "cash_crunch": "Cash crunch",
+    "cash_forecast": "Cash forecast",
+    "credit_hold_case": "Credit-hold case",
+    "discount_bill": "Discount-window bill",
+    "duplicate_bill_pair": "Duplicate bill pair",
+    "duplicate_party": "Duplicate party",
+    "employee": "Employee",
+    "empty_scenario": "Empty budget scenario",
+    "match_candidate": "Match candidate",
+    "overdue_invoice": "Overdue invoice",
+    "pay_run": "Pay run",
+    "payment_behaviour": "Payment behavior",
+    "payrun_bill": "Pay-run bill",
+    "project_budget": "Project budget",
+    "project_margin": "Project margin",
+    "project_unbilled": "Unbilled project work",
+    "remittance_group": "Remittance group",
+    "stalled_bill": "Stalled bill",
+    "tax_return": "Tax return",
+    "tax_return_form": "Tax return form",
+    "unbudgeted_project": "Unbudgeted project",
+    "unmapped_component": "Unmapped pay component",
+    "unreconciled_activity": "Unreconciled activity",
+    "untaxed_item": "Untaxed item",
+    "customerless_invoice": "Invoice without a customer",
+    "remittance_gap": "Payroll remittance gap"
+  },
+  "actions": {
+    "settings": "Agent settings",
+    "startReview": "Start review",
+    "resolve": "Resolve",
+    "dismiss": "Dismiss",
+    "reopen": "Reopen",
+    "openSource": "Open source",
+    "cancel": "Cancel",
+    "confirmDismiss": "Dismiss finding"
+  },
+  "dismiss": {
+    "title": "Dismiss this finding",
+    "description": "Record why this valid detector result should not remain in the active queue.",
+    "placeholder": "Reason for dismissal"
+  },
+  "feedback": {
+    "review": "Finding moved to review.",
+    "resolve": "Finding resolved.",
+    "dismiss": "Finding dismissed.",
+    "reopen": "Finding reopened.",
+    "actionFailed": "The finding could not be updated.",
+    "errors": {
+      "invalid_transition": "That action isn't available for this finding anymore. Refresh to see its current status.",
+      "reason_required": "A dismissal reason is required.",
+      "conflict": "Someone else updated this finding just now. Refresh and try again.",
+      "forbidden": "You don't have permission to change this finding.",
+      "not_found": "This finding no longer exists. Refresh the list."
+    },
+    "recorded": "Feedback recorded.",
+    "wasHelpful": "Was this finding useful?",
+    "helpful": "Helpful",
+    "notHelpful": "Not helpful"
+  }
+}

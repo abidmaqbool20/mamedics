@@ -1,0 +1,134 @@
+{
+  "pagination": {
+    "outOfRange": "La page {page} dépasse la fin de ces résultats.",
+    "showing": "Affichage de <strong>{from}</strong> à <strong>{to}</strong> sur <strong>{total}</strong>",
+    "goToLastPageAria": "Aller à la dernière page, page {page}",
+    "goToPage": "Aller à la page {page}",
+    "previousPageAria": "Page précédente",
+    "nextPageAria": "Page suivante",
+    "prev": "Préc.",
+    "pageOf": "Page {page} sur {pages}",
+    "selectAllMatching": "Sélectionner toutes les lignes correspondantes",
+    "perPage": "Lignes par page",
+    "pageOnly": "Page {page}",
+    "showingLoaded": "Affichage {from}–{to}"
+  },
+  "search": {
+    "placeholder": "Rechercher…",
+    "clearAria": "Effacer la recherche"
+  },
+  "confirm": {
+    "defaultTitle": "Confirmer"
+  },
+  "fieldHelp": {
+    "open": "Expliquer ce champ",
+    "generic": "Définit la valeur {field} pour cet enregistrement ou cette opération."
+  },
+  "tagInput": {
+    "placeholder": "Ajouter…",
+    "remove": "Retirer {tag}",
+    "add": "Ajouter « {value} »",
+    "noMatches": "Aucun résultat"
+  },
+  "select": {
+    "placeholder": "Sélectionner…",
+    "searchPlaceholder": "Rechercher…",
+    "noMatches": "Aucune correspondance",
+    "searching": "Recherche…",
+    "scan": "Scanner le code-barres",
+    "scanCamera": "Scanner avec la caméra",
+    "scanResolving": "Résolution du scan…",
+    "cameraUnavailable": "Le scan par caméra n’est pas disponible dans ce navigateur.",
+    "scanUnavailable": "L’enregistrement scanné n’est pas un choix disponible pour cette ligne.",
+    "scanNetworkError": "Le scan n’a pas pu être résolu. Vérifiez la connexion et réessayez.",
+    "scanNotFound": "Aucun enregistrement ne correspond exactement à ce scan. Vérifiez la valeur ou choisissez un enregistrement dans la liste.",
+    "scanAmbiguous": "Ce scan correspond à plusieurs enregistrements. Choisissez l’enregistrement voulu parmi les candidats.",
+    "recent": "Récents",
+    "allOptions": "Tous",
+    "create": "Créer « {query} »",
+    "createFailed": "Impossible de créer cet élément."
+  },
+  "sparkline": {
+    "noTrend": "Aucune donnée de tendance",
+    "trend": "Tendance : {count} points de {first} à {last}"
+  },
+  "attachments": {
+    "tooLarge": "{name} dépasse la limite de 25 Mo",
+    "attached": "{name} joint",
+    "attachFailed": "Impossible de joindre {name}",
+    "removed": "{name} retiré",
+    "removeFailed": "Impossible de retirer la pièce jointe",
+    "retainedNote": "Les pièces jointes des écritures comptabilisées sont conservées et ne peuvent pas être retirées.",
+    "loadFailed": "Impossible de charger les pièces jointes",
+    "empty": "Aucun fichier joint pour l’instant.",
+    "noMatches": "Aucune pièce jointe ne correspond à ces filtres.",
+    "fileCount": "{count, plural, one {# fichier} other {# fichiers}}",
+    "addFiles": "Ajouter des fichiers",
+    "searchPlaceholder": "Rechercher dans les pièces jointes…",
+    "typeFilter": "Type",
+    "types": {
+      "pdf": "PDF",
+      "image": "Image",
+      "other": "Autre"
+    },
+    "downloadAria": "Télécharger {name}",
+    "openAria": "Ouvrir {name} dans un nouvel onglet",
+    "removeAria": "Retirer {name}",
+    "expandPreviewAria": "Agrandir l’aperçu pour remplir le volet",
+    "restorePreviewAria": "Restaurer la liste des pièces jointes",
+    "previewTitle": "Aperçu de {name}",
+    "previewEmptyTitle": "Sélectionnez une pièce jointe",
+    "previewEmptyDescription": "Les PDF et les images s’ouvrent ici sans quitter la transaction.",
+    "previewUnavailable": "Ce type de fichier peut être téléchargé, mais pas prévisualisé ici.",
+    "uploading": "{count, plural, one {Téléversement de # fichier…} other {Téléversement de # fichiers…}}",
+    "dropShort": "Déposez des fichiers ici ou parcourez",
+    "dropFiles": "Déposez les fichiers ici ou <browse>parcourez</browse>",
+    "acceptHint": "PDF, images, CSV, XLSX, DOCX, TXT · jusqu’à 25 Mo"
+  },
+  "recordFields": {
+    "inactiveSelected": "(actuellement sélectionné — inactif)",
+    "ratingAria": "Note sur {max}",
+    "ratingValueAria": "{value} sur {max}",
+    "loadAccountsFailed": "Impossible de charger les comptes — rechargez pour réessayer.",
+    "loadPartiesFailed": "Impossible de charger les tiers — rechargez pour réessayer.",
+    "selectAccount": "Sélectionner un compte…",
+    "selectParty": "Sélectionner un tiers…",
+    "noFields": "Aucun champ à afficher — ce type d’enregistrement n’a aucun champ visible.",
+    "lineItems": "Lignes",
+    "rowCount": "{count, plural, one {# ligne} other {# lignes}}",
+    "noRows": "Aucune ligne pour l’instant.",
+    "rowActions": "Actions de ligne",
+    "removeRow": "Retirer la ligne",
+    "addRow": "Ajouter une ligne",
+    "maxRowsReached": "Maximum de {count} lignes atteint."
+  },
+  "lineGrid": {
+    "lineNumberHeader": "Ligne",
+    "selectAll": "Sélectionner toutes les lignes",
+    "selectRow": "Sélectionner la ligne {row}",
+    "addLine": "Ajouter une ligne",
+    "keyboardHint": "Enter ligne suivante · Tab après la fin ajoute une ligne · F8 copie depuis le dessus · Alt+Enter insère · ⌘D duplique · ⌘⌫ retire · collez des lignes depuis un tableur",
+    "lineActionsAria": "Actions de la ligne {number}",
+    "insertAbove": "Insérer au-dessus",
+    "insertBelow": "Insérer en dessous",
+    "removeLine": "Retirer la ligne",
+    "clearLine": "Effacer la ligne",
+    "tax": {
+      "overriddenAria": "Taxe remplacée manuellement",
+      "overriddenTitle": "Taxe remplacée manuellement — diffère du taux calculé",
+      "overriddenShortTitle": "Taxe remplacée manuellement",
+      "computedOverriddenTitle": "Calculée {amount} · remplacée",
+      "resetAria": "Rétablir la taxe calculée",
+      "resetTitle": "Rétablir la valeur calculée {amount}"
+    },
+    "keyboardHintEnterAdvances": "Enter champ suivant · Shift+Enter ligne précédente · F8 copie depuis le dessus · Alt+Enter insère · ⌘D duplique · ⌘⌫ retire · collez des lignes depuis un tableur",
+    "paste": {
+      "tooManyRows": "Collez au maximum {count} lignes à la fois. Aucune valeur n’a été collée.",
+      "done": "{count, plural, one {# ligne collée} other {# lignes collées}}.",
+      "unmatched": "{count, plural, one {# valeur collée nécessite} other {# valeurs collées nécessitent}} votre attention — les cellules signalées indiquent ce qui a été collé.",
+      "unmatchedCell": "La valeur collée « {value} » ne correspond ici à aucun choix ni montant"
+    },
+    "moreColumns": "Afficher toutes les colonnes",
+    "fewerColumns": "Afficher moins de colonnes"
+  }
+}

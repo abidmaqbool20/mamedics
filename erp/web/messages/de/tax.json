@@ -1,0 +1,356 @@
+{
+  "title": "Steuererklärungen",
+  "description": "Bereiten Sie behördliche Steuererklärungen aus dem Hauptbuch vor und bewahren Sie das Eingereichte auf.",
+  "setup": "Einrichtung der Steuererklärung",
+  "notice": "Hinweis",
+  "period": "{from} bis {to}",
+  "form": "Erklärung",
+  "from": "Von",
+  "to": "Bis",
+  "compute": "Berechnen",
+  "computing": "Wird berechnet…",
+  "empty": "Wählen Sie eine Erklärung und einen Zeitraum aus und berechnen Sie dann.",
+  "columns": {
+    "line": "Zeile",
+    "description": "Beschreibung",
+    "amount": "Betrag"
+  },
+  "noForms": {
+    "title": "Keine Steuererklärungen konfiguriert",
+    "description": "Importieren Sie ein Jurisdiktionspaket oder erstellen Sie eine Erklärung unter Setup → Steuern.",
+    "openSetup": "Einrichtung der Steuererklärung öffnen"
+  },
+  "export": {
+    "label": "Export der Arbeitskopie",
+    "pdf": "Arbeitskopie als PDF",
+    "csv": "Arbeitskopie als CSV",
+    "xlsx": "Arbeitskopie als Excel",
+    "menu": "Exportieren",
+    "groupForm": "Erklärungsformular",
+    "groupData": "Arbeitskopie-Daten",
+    "facsimile": "Formular-PDF",
+    "json": "Strukturiertes JSON"
+  },
+  "official": {
+    "download": "Ausgefülltes amtliches Formular"
+  },
+  "submission": {
+    "title": "So reichen Sie diese Erklärung ein",
+    "description": "Verwenden Sie nach Prüfung der Erklärung den konfigurierten Einreichungskanal und die untenstehende Aktion.",
+    "channelLabel": "Einreichungskanal",
+    "actionLabel": "Erforderliche Aktion",
+    "openGovernment": "Einreichungsanweisungen öffnen",
+    "exportNotice": "Exporte der Arbeitskopie dienen der Prüfung und Aufbewahrung. Sie sind keine behördlichen Einreichungsdateien, es sei denn, die konfigurierte Einreichungsmethode gibt dies ausdrücklich an.",
+    "gst34Notice": "GST34 wird normalerweise im CRA-Konto oder per NETFILE eingegeben. Die hochladbare .tax-Datei der CRA kann nur von CRA-zertifizierter Software erstellt werden; PDF, CSV und Excel sind keine akzeptierten Einreichungsformate."
+  },
+  "channels": {
+    "print_pdf": "Drucken und versenden",
+    "file_upload": "Elektronischer Datei-Upload",
+    "efile_api": "Behördliche E-File-API",
+    "portal_manual": "Behördliches Online-Portal"
+  },
+  "governmentFormats": {
+    "portal_entry": "Erklärung online eingeben",
+    "certified_file": "Zertifizierte behördliche Datei",
+    "api": "Kompatible Software/API erforderlich",
+    "paper": "Amtliches Papierformular"
+  },
+  "history": {
+    "title": "Frühere Einreichungen",
+    "description": "Versionierte, unveränderliche Snapshots vorbereiteter und eingereichter Erklärungen.",
+    "search": "Einreichungsverlauf durchsuchen…",
+    "statusLabel": "Status",
+    "empty": "Keine gespeicherten Einreichungen entsprechen diesen Filtern.",
+    "save": "Im Verlauf speichern",
+    "saving": "Wird gespeichert…",
+    "saved": "Snapshot der Erklärung gespeichert",
+    "status": {
+      "prepared": "Vorbereitet",
+      "filed": "Eingereicht"
+    },
+    "columns": {
+      "form": "Erklärung",
+      "period": "Zeitraum",
+      "version": "Version",
+      "status": "Status",
+      "reference": "Referenz",
+      "saved": "Gespeichert"
+    },
+    "drawerDescription": "{from} bis {to} · Version {version}",
+    "formCode": "Erklärungscode",
+    "country": "Land",
+    "reference": "Behördliche Bestätigung/Referenz",
+    "referencePlaceholder": "Bestätigungsnummer oder Belegreferenz",
+    "filedAt": "Eingereicht am",
+    "markFiledHint": "Markieren Sie diesen Snapshot erst als eingereicht, nachdem die Behörde ihn akzeptiert hat. Diese Aktion kann nicht rückgängig gemacht werden.",
+    "markFiled": "Als eingereicht markieren",
+    "markingFiled": "Wird als eingereicht markiert…",
+    "filedSuccess": "Einreichung als eingereicht markiert",
+    "errors": {
+      "periodNotClosed": "Die Periode muss geschlossen sein, bevor diese Einreichung als eingereicht markiert werden kann. Schließen Sie die Periode und versuchen Sie es erneut.",
+      "alreadyFiled": "Diese Einreichung ist bereits als eingereicht markiert.",
+      "stale": "Diese Einreichung hat sich seit der Vorbereitung geändert. Aktualisieren Sie sie und bereiten Sie sie erneut vor, bevor Sie sie als eingereicht markieren."
+    },
+    "line": "Zeile",
+    "lineDescription": "Beschreibung",
+    "amount": "Betrag",
+    "hash": "Snapshot-SHA-256: {hash}",
+    "snapshotWatermark": "Gespeicherter unveränderlicher Snapshot · SHA-256 {hash}",
+    "export": {
+      "pdf": "PDF",
+      "xlsx": "Excel",
+      "csv": "CSV"
+    },
+    "adjustments": {
+      "title": "Anpassungen",
+      "reason": "Begründung",
+      "recordedBy": "Erfasst von",
+      "noReason": "Keine Begründung erfasst"
+    }
+  },
+  "provisions": {
+    "title": "Ertragsteuerabgrenzung",
+    "description": "ASC 740 / IAS 12 — laufende und latente Steuern, Wertberichtigung und Steuersatzüberleitung.",
+    "empty": "Noch keine Abgrenzungen. Berechnen Sie die erste Jahresabgrenzung.",
+    "emptyNoGrant": "Noch keine Rückstellungsläufe. Nur Ersteller mit organisationsweitem Berichtserstellungszugriff können die erste Rückstellung berechnen.",
+    "fiscalYearLabel": "GJ {year}",
+    "versionLabel": "v{version}",
+    "columns": {
+      "fiscalYear": "Geschäftsjahr",
+      "version": "Version",
+      "status": "Status",
+      "totalExpense": "Aufwand gesamt",
+      "effectiveRate": "Effektivsatz",
+      "created": "Erstellt"
+    },
+    "status": {
+      "draft": "Entwurf",
+      "posted": "gebucht",
+      "superseded": "ersetzt"
+    },
+    "post": "Buchen",
+    "posting": "Buchen…",
+    "categories": {
+      "fixed_assets": "Anlagevermögen",
+      "revenue_recognition": "Erfolgserfassung",
+      "provisions": "Rückstellungen",
+      "loss_carryforward": "Verlustvortrag",
+      "other": "Sonstige"
+    },
+    "compute": {
+      "button": "Abgrenzung berechnen",
+      "title": "Jahresabgrenzung berechnen",
+      "fiscalYear": "Geschäftsjahr",
+      "permanent": "Permanente Differenzen",
+      "temporary": "Zusätzliche temporäre Differenzen",
+      "addLine": "Zeile hinzufügen",
+      "descriptionPlaceholder": "Beschreibung",
+      "lossUsed": "Genutzter Verlustvortrag",
+      "valuationAllowance": "Wertberichtigung",
+      "cancel": "Abbrechen",
+      "compute": "Berechnen",
+      "computing": "Berechne…",
+      "categories": {
+        "fixed_assets": "Anlagevermögen",
+        "revenue_recognition": "Erfolgserfassung",
+        "provisions": "Rückstellungen",
+        "loss_carryforward": "Verlustvortrag",
+        "other": "Sonstige"
+      },
+      "valuationAllowanceIas12": "Ansatzkorrektur aktive latente Steuern",
+      "rowDescriptionRequiredPermanent": "Zeile {row} der permanenten Differenzen braucht eine Beschreibung – bitte ergänzen oder den Betrag entfernen.",
+      "rowDescriptionRequiredTemporary": "Zeile {row} der temporären Differenzen braucht eine Beschreibung – bitte ergänzen oder die Zeile leeren.",
+      "computeFailed": "Die Abgrenzung konnte nicht berechnet werden.",
+      "rowAmountRequiredPermanent": "Zeile {row} der permanenten Differenzen braucht einen Betrag – bitte ergänzen oder die Beschreibung entfernen.",
+      "rowDifferenceRequiredTemporary": "Zeile {row} der temporären Differenzen braucht eine Differenz – bitte ergänzen oder die Beschreibung entfernen.",
+      "rowObjectRequiredPermanent": "Zeile {row} der permanenten Differenzen muss eine gültige Zeile mit Beschreibung und Betrag sein – bitte korrigieren und erneut versuchen.",
+      "rowObjectRequiredTemporary": "Zeile {row} der temporären Differenzen muss eine gültige Zeile mit Beschreibung, Kategorie und Differenz sein – bitte korrigieren und erneut versuchen."
+    },
+    "detail": {
+      "title": "Abgrenzung {year} · v{version}",
+      "reconciliation": "Steuersatzüberleitung",
+      "amount": "Betrag",
+      "percent": "% des Ergebnisses",
+      "pretax": "Ergebnis vor Steuern",
+      "total": "Ertragsteueraufwand gesamt",
+      "taxableIncome": "Steuerpflichtiges Einkommen",
+      "currentTax": "Laufende Steuer",
+      "deferredExpense": "Latente Steuer (Veränderung)",
+      "balances": {
+        "dta": "Aktive latente Steuern (brutto)",
+        "dtl": "Passive latente Steuern",
+        "va": "Wertberichtigung",
+        "vaIas12": "Ansatzkorrektur aktive latente Steuern"
+      },
+      "differences": "Temporäre Differenzen",
+      "noDifferences": "Keine temporären Differenzen ermittelt.",
+      "columns": {
+        "item": "Position",
+        "bookBasis": "Buchwert",
+        "taxBasis": "Steuerwert",
+        "difference": "Differenz",
+        "effect": "Steuerwirkung"
+      },
+      "auto": "Automatisch",
+      "manual": "manuell"
+    },
+    "postFailed": "Die Rückstellung konnte nicht gebucht werden."
+  },
+  "tabs": {
+    "prepare": "Erklärung vorbereiten",
+    "history": "Frühere Einreichungen",
+    "activity": "Anbieteraktivität"
+  },
+  "activity": {
+    "emptyTitle": "Noch keine Übermittlungen",
+    "emptyDescription": "Buchen Sie eine Ausgangsrechnung oder Gutschrift, während ein Steueranbieter konfiguriert ist – jede Übermittlung erscheint hier mit ihrem Status.",
+    "title": "Anbieterübermittlung für {document}",
+    "document": "Beleg",
+    "direction": "Vorgang",
+    "direction_sale": "Verkauf",
+    "direction_return": "Gutschrift",
+    "providerCode": "Belegnummer beim Anbieter",
+    "attempts": "Versuche",
+    "nextAttempt": "Nächster Versuch",
+    "committedAt": "Übermittelt",
+    "providerDetail": "Anbieternachweis",
+    "postedTax": "Gebuchte Steuer",
+    "merchantTax": "Eigene Steuer",
+    "providerTax": "Anbieter-Steuer",
+    "status": {
+      "pending": "Ausstehend",
+      "committed": "Übermittelt",
+      "voided": "Storniert",
+      "failed": "Fehlgeschlagen",
+      "skipped": "Übersprungen"
+    },
+    "columns": {
+      "document": "Beleg",
+      "provider": "Anbieter",
+      "status": "Status",
+      "attempts": "Versuche",
+      "nextAttempt": "Nächster Versuch",
+      "committedAt": "Übermittelt"
+    },
+    "summaryPending": "{provider} hat {document} noch nicht übermittelt.",
+    "summaryCommitted": "{document} ist an {provider} übermittelt.",
+    "summaryFailed": "{provider} konnte {document} nicht übermitteln. Prüfen Sie unten den Grund und wiederholen Sie den Vorgang.",
+    "summaryVoided": "{document} wurde nach dem Storno auch bei {provider} storniert.",
+    "summarySkipped": "{document} benötigt keine Anbieterübermittlung – es wurde nichts gesendet.",
+    "retryNow": "Jetzt wiederholen",
+    "retryConfirmTitle": "Diese Übermittlung wiederholen?",
+    "retryConfirmDescription": "{document} wird erneut an {provider} gesendet. Die Übermittlung läuft unter derselben Belegnummer, sodass der Anbieter sie nicht doppelt buchen kann.",
+    "retryStarted": "Wiederholung vorgemerkt – der nächste Lauf übermittelt sie.",
+    "retryFailed": "Die Wiederholung wurde nicht gestartet. Versuchen Sie es erneut.",
+    "mismatchNotice": "{provider} hat {providerTax} erfasst, gebucht sind jedoch {merchantTax} eigene Steuern. Der Anbieterwert bleibt zur Prüfung erhalten und wird nie automatisch angepasst."
+  },
+  "registration": "Registrierung für Meldungen",
+  "oss": {
+    "title": "One-Stop-Shop-Meldungen",
+    "description": "Vierteljährliche Unions- und monatliche Import-OSS-Meldungen aus gebuchten grenzüberschreitenden Umsätzen, gruppiert nach Verbrauchsmitgliedstaat und Satz.",
+    "scheme": "Verfahren",
+    "schemes": {
+      "union": "Union-OSS (vierteljährlich)",
+      "nonUnion": "Nicht-Unions-OSS (vierteljährlich)",
+      "ioss": "Import-OSS (monatlich)"
+    },
+    "from": "Von",
+    "to": "Bis",
+    "prepare": "Meldung erstellen",
+    "preparing": "Wird erstellt…",
+    "prepareFailed": "Die Meldung konnte nicht erstellt werden.",
+    "emptyTitle": "Noch keine Meldung erstellt",
+    "emptyDescription": "Wählen Sie Verfahren und Zeitraum und erstellen Sie die Meldung. Registrieren Sie zuerst die OSS-Identifizierung in der Steuer-Einrichtung — ohne sie wird die Meldung abgewiesen.",
+    "setupAction": "OSS-Registrierungen öffnen",
+    "totalBase": "Bemessungsgrundlage (EUR)",
+    "totalVat": "USt-Schuld (EUR)",
+    "registration": "Registrierung",
+    "columns": {
+      "record": "Position",
+      "country": "Verbrauchsstaat",
+      "rate": "Satz",
+      "base": "Bemessungsgrundlage",
+      "vat": "USt"
+    },
+    "current": "Laufend",
+    "correction": "Korrektur {quarter}",
+    "noLinesTitle": "Keine grenzüberschreitenden Umsätze",
+    "noLinesDescription": "In diesem Zeitraum wurde nichts mit Kundenland-Feststellung gebucht.",
+    "format": "Dateilayout",
+    "export": "Erklärung exportieren",
+    "formats": {
+      "generic": "Generische EU-CSV",
+      "DE": "Deutschland (BOP-Portal-CSV)",
+      "FR": "Frankreich (Portal-CSV)",
+      "NL": "Niederlande (Portal-CSV)",
+      "IE": "Irland (ROS-XML)"
+    },
+    "exportNotes": {
+      "generic": "Generisches EU-OSS-Layout zur manuellen Portalübertragung.",
+      "DE": "Deutsches Portal-Layout: dieselben Erklärungswerte, gruppiert für den BOP-Upload. Prüfen Sie vor dem Hochladen die Portalvorlage.",
+      "FR": "Französisches Portal-Layout: dieselben Erklärungswerte, gruppiert für den Portal-Upload. Prüfen Sie vor dem Hochladen die Portalvorlage.",
+      "NL": "Niederländisches Portal-Layout: dieselben Erklärungswerte, gruppiert für den Portal-Upload. Prüfen Sie vor dem Hochladen die Portalvorlage.",
+      "IE": "Irisches ROS-XML: dieselben Erklärungswerte im Upload-Layout von Revenue. Prüfen Sie vor dem Hochladen die ROS-Vorlage."
+    },
+    "conflicts": {
+      "badge": "{count, plural, one {# Dokument braucht Aufmerksamkeit} other {# Dokumente brauchen Aufmerksamkeit}}",
+      "title": "Nachweiskonflikte vor dem Buchen beheben",
+      "description": "Diese noch nicht gebuchten Dokumente beanspruchen eine grenzüberschreitende Behandlung, doch ihre Standortnachweise nennen mehr als ein Land. Das Buchen bleibt verweigert, bis die Nachweise übereinstimmen — korrigieren Sie jedes Dokument dort, wo es liegt.",
+      "countries": "Nachweise nennen {countries}",
+      "fix": "Dokument öffnen",
+      "clearTitle": "Keine Nachweiskonflikte",
+      "clearDescription": "Derzeit hat kein ungebuchter Beleg widersprüchliche Ländernachweise."
+    },
+    "advanced": {
+      "title": "Nachweise und Schwelle",
+      "summary": "EZB-Umrechnungsnachweise und die Versandhandelsschwelle"
+    },
+    "fx": {
+      "title": "EZB-Umrechnungsnachweise",
+      "pending": "Für diesen Zeitraum sind noch keine Nachweise gespeichert — sie werden beim Export der Erklärung gespeichert, damit die eingereichten Euro-Werte reproduzierbar bleiben.",
+      "columns": {
+        "currency": "Währung",
+        "rate": "Euro je Einheit",
+        "asOf": "Kursdatum",
+        "source": "Quelle"
+      }
+    },
+    "threshold": {
+      "title": "Versandhandelsschwelle (EUR 10.000)",
+      "crossed": "Schwelle überschritten",
+      "within": "Unter der Schwelle",
+      "status": "€{total} von €{threshold} gebuchtem B2C-Umsatz in {year}, ohne MwSt.",
+      "translated": "{currency}-Basis {base} zu {rate} am {asOf}",
+      "uncovered": "Kein EZB-Kurs für {currencies} — die Summe schließt sie aus. Ergänzen Sie die Kurse, bevor Sie sich auf diesen Wert verlassen."
+    },
+    "tabs": {
+      "return": "Meldung",
+      "conflicts": "Nachweiskonflikte",
+      "fx": "Währungsumrechnung",
+      "threshold": "Umsatzschwelle"
+    },
+    "contextUnavailable": "Die Meldungsnachweise konnten nicht geladen werden. Wiederholen Sie den Vorgang, bevor Sie sich darauf verlassen."
+  },
+  "adjustments": {
+    "title": "Anpassungen",
+    "description": "Erfassen Sie Beträge, die in eine Anpassungszeile gehören, aber nicht im Hauptbuch dieses Systems stehen, etwa Geschäftsvorfälle vor Ihrer Umstellung. Jede Anpassung benötigt eine Begründung und wird beim Speichern der Steuererklärung mit ihrem Bearbeiter erfasst.",
+    "entryLabel": "Anpassung",
+    "line": "Zeile",
+    "amount": "Betrag",
+    "amountPlaceholder": "0.00",
+    "reason": "Begründung",
+    "reasonPlaceholder": "z. B. Geschäftsvorfälle Jan.–Aug. 2025 laut Vorsystem",
+    "add": "Anpassung hinzufügen",
+    "remove": "Entfernen",
+    "removeAria": "Anpassung entfernen: {reason}",
+    "errors": {
+      "lineCode": "Wählen Sie eine Anpassungszeile dieser Steuererklärung.",
+      "amount": "Geben Sie einen Betrag mit bis zu vier Dezimalstellen ein, zum Beispiel 3018.84 oder -50.",
+      "reason": "Geben Sie die Begründung für diese Anpassung ein (höchstens 500 Zeichen)."
+    }
+  },
+  "conversion": {
+    "notice": "Dieser Steuerzeitraum beginnt vor Ihrer Umstellung am {date}. Erfassen Sie die Beträge vor der Umstellung aus Ihrem bisherigen System.",
+    "action": "Beträge vor Umstellung erfassen"
+  }
+}

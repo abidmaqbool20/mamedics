@@ -1,0 +1,54 @@
+import { z } from "zod";
+import { defineRoute } from "@/lib/api/route";
+import { apiErrorResponse } from "@/lib/api/error-response";
+import { guardCloseScope } from "@/lib/close-scope";
+
+import { NextResponse } from "next/server";
+import { CloseError } from "@openbooks/engine/periods/period-policy";
+import { updateCloseTask } from "@openbooks/engine/close/tasks";
+import { guardFeaturePermission } from "../../../../../../../lib/feature-gates";
+import { isUuid } from "../../../../../../../lib/list-params";
+
+const requestBodySchema = z.discriminatedUnion("action", [
+  z.object({ action: z.literal("start"), notes: z.string().max(2000).optional() }),
+  z.object({ action: z.literal("submit"), notes: z.string().max(2000).optional() }),
+  z.object({ action: z.literal("complete"), notes: z.string().max(2000).optional() }),
+  z.object({ action: z.literal("waive"), notes: z.string().max(2000).optional() }),
+]);
+
+export const runtime = "nodejs";
+
+const ACTIONS = new Set(["start", "submit", "complete", "waive"]);
+
+export const POST = defineRoute({
+  public: "session",
+  params: z.object({ id: z.string(), taskId: z.string() }),
+  body: requestBodySchema,
+  handler: async ({ body, params }) => {
+    const { id, taskId } = params;
+    if (!isUuid(id) || !isUuid(taskId))
+      return NextResponse.json({ error: "invalid run or task id" }, { status: 400 });
+
+    if (!body.action || !ACTIONS.has(body.action))
+      return NextResponse.json({ error: "invalid task action" }, { status: 400 });
+    const permission = "close.run";
+    const gate = await guardFeaturePermission(permission, "continuousClose");
+    if (gate instanceof NextResponse) return gate;
+    const scopeDenied = guardCloseScope(gate);
+    if (scopeDenied) return scopeDenied;
+    try {
+      await updateCloseTask({
+        orgId: gate.user.orgId,
+        runId: id,
+        taskId,
+        actorId: gate.user.id,
+        action: body.action as Parameters<typeof updateCloseTask>[0]["action"],
+        notes: typeof body.notes === "string" ? body.notes : undefined,
+      });
+      return NextResponse.json({ ok: true });
+    } catch (error) {
+      if (error instanceof CloseError) return apiErrorResponse(error, { safeStatus: 422 });
+      throw error;
+    }
+  },
+});

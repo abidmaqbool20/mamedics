@@ -1,0 +1,595 @@
+{
+  "title": "Planificación",
+  "description": "Planifique personas y recursos por día u hora en tableros configurables. Los cronogramas de proyecto se encuentran en los registros de proyecto.",
+  "views": {
+    "grid": "Cuadrícula",
+    "targets": "Por destino",
+    "timeline": "Línea de tiempo",
+    "calendar": "Mes",
+    "gantt": "Diagrama de Gantt",
+    "progress": "Avance",
+    "dispatch": "Despacho"
+  },
+  "kinds": {
+    "customer": "Cliente",
+    "project": "Proyecto",
+    "location": "Ubicación",
+    "code": "Código de planificación"
+  },
+  "groupBy": {
+    "none": "Sin agrupar",
+    "department": "Por departamento",
+    "trade": "Por oficio",
+    "jobTitle": "Por puesto"
+  },
+  "toolbar": {
+    "board": "Tablero",
+    "peopleBoards": "Tableros de personas",
+    "taskBoards": "Tableros de tareas",
+    "views": "Vistas",
+    "previous": "Anterior",
+    "next": "Siguiente",
+    "today": "Hoy",
+    "range": "Días mostrados",
+    "days": "{count, plural, one {# día} other {# días}}",
+    "search": "Buscar personas, recursos o trabajos",
+    "groupBy": "Agrupar filas",
+    "density": "Alternar filas compactas",
+    "undo": "Deshacer",
+    "undoWhat": "Deshacer {what}",
+    "redo": "Rehacer",
+    "settings": "Configuración del tablero",
+    "newBoard": "Nuevo tablero",
+    "more": "Más",
+    "details": "Detalles",
+    "date": "Ir a la fecha",
+    "resourceBoards": "Recursos",
+    "manageBoards": "Gestionar tableros",
+    "display": "Opciones de visualización",
+    "showHoursColumn": "Mostrar columna de horas reservadas",
+    "email": "Enviar horario por correo",
+    "openBoard": "Abrir tablero",
+    "returnProject": "Volver al proyecto",
+    "retry": "Reintentar la carga del horario"
+  },
+  "empty": {
+    "title": "Configure su primer tablero",
+    "description": "Un tablero es la planificación de una parte de su negocio: una cuadrilla asignada por día, un equipo por turnos o sus cronogramas de proyectos.",
+    "create": "Crear un tablero",
+    "askAdmin": "Pida a un administrador que cree un tablero de planificación en Configuración."
+  },
+  "grid": {
+    "label": "Cuadrícula de planificación",
+    "people": "{count, plural, one {# persona} other {# personas}}",
+    "hours": "Horas",
+    "onSite": "Asignado",
+    "holiday": "Festivo",
+    "ungrouped": "Sin asignar",
+    "borrowed": "De visita",
+    "fromElsewhere": "Asignado aquí desde {department}",
+    "fillHandle": "Arrastre para repetir la selección",
+    "noPeople": "No hay personas ni recursos en el alcance de este tablero.",
+    "noMatch": "Ninguna fila coincide con la búsqueda.",
+    "selected": "{count} celdas seleccionadas: escriba para asignarlas todas, Supr para vaciarlas, Ctrl+D o Ctrl+R para rellenar",
+    "hint": "Haga clic en una celda y escriba un código para asignar. Arrastre sobre varias celdas para asignar muchas a la vez; pegue directamente desde una hoja de cálculo.",
+    "readOnly": "Puede ver este tablero. Para asignar necesita permiso para gestionar planificaciones.",
+    "saving": "Guardando…",
+    "clearSpotlight": "Mostrar todos los trabajos",
+    "resources": "{count, plural, one {# recurso} other {# recursos}}",
+    "noPeopleEditScope": "Editar a quién incluye este tablero",
+    "noPeopleAsk": "Quién aparece en un tablero lo define, en su alcance, quien gestiona los tableros de planificación. Pide a tu administrador que te añada a ti o a tu equipo."
+  },
+  "chip": {
+    "unassigned": "Sin destino",
+    "draft": "Aún no publicado",
+    "elsewhere": "Asignado en {board}",
+    "leave": "{type}: {hours} horas de ausencia",
+    "removal": "Eliminación pendiente de publicación",
+    "closed": "Cerrado"
+  },
+  "picker": {
+    "placeholder": "Escriba un código, cliente, proyecto o ubicación",
+    "results": "Destinos coincidentes",
+    "cells": "{count} celdas",
+    "detail": "Detalle: {detail}",
+    "unavailable": "No trabaja",
+    "searching": "Buscando…",
+    "none": "No hay coincidencias. Revise el código o cree primero el cliente, el proyecto o el código de planificación.",
+    "hint": "Añada /detail o un intervalo horario como 6-14:30",
+    "keys": "↑↓ elegir · Enter asignar · Esc cancelar"
+  },
+  "menu": {
+    "book": "Asignar…",
+    "details": "Editar detalles",
+    "split": "Dividir en dos medias jornadas",
+    "copy": "Copiar",
+    "cut": "Cortar",
+    "paste": "Pegar",
+    "fillDown": "Rellenar hacia abajo",
+    "fillRight": "Rellenar hacia la derecha",
+    "clear": "Borrar asignaciones"
+  },
+  "history": {
+    "book": "la asignación a {target}",
+    "clear": "{count, plural, one {la eliminación de una asignación} other {la eliminación de # asignaciones}}",
+    "paste": "{count, plural, one {el pegado de una celda} other {el pegado de # celdas}}",
+    "fill": "el relleno",
+    "copy": "la copia de una asignación",
+    "move": "el traslado a {name}",
+    "split": "la división del día",
+    "edit": "la edición de una asignación",
+    "reschedule": "la reprogramación",
+    "discard": "{count, plural, one {el descarte de un cambio} other {el descarte de # cambios}}"
+  },
+  "notices": {
+    "someRefused": "No se guardaron {count} de {total} cambios: {reason}",
+    "skippedLeave": "{count, plural, one {Se omitió un día con una ausencia registrada.} other {Se omitieron # días con ausencias registradas.}}",
+    "skippedLeaveRemedy": "Si la persona trabaja, modifique la ausencia a través de su solicitud.",
+    "copied": "{count, plural, one {Se copió una celda.} other {Se copiaron # celdas.}}",
+    "unknownCodes": "{count, plural, one {No se reconoció este código: {codes}.} other {No se reconocieron # códigos: {codes}.}}",
+    "unknownCodesRemedy": "Créelos como códigos de planificación, clientes o proyectos y vuelva a pegar.",
+    "published": "{count, plural, one {Se publicó un cambio.} other {Se publicaron # cambios.}}",
+    "dismiss": "Descartar"
+  },
+  "publish": {
+    "pending": "{count, plural, one {# cambio sin publicar} other {# cambios sin publicar}} para {people, plural, one {# fila} other {# filas}}",
+    "explain": "Las reservas publicadas son visibles para el equipo.",
+    "action": "Publicar",
+    "discard": "Descartar cambios",
+    "submit": "Enviar a publicación",
+    "submitted": "{count, plural, one {Se envió un cambio a publicación.} other {Se enviaron # cambios a publicación.}}",
+    "flowExplain": "La publicación envía estos cambios a los Flows de su organización. Sin etapas de aprobación, se publican de inmediato.",
+    "awaiting": "{count, plural, one {# cambio espera} other {# cambios esperan}} la decisión sobre la publicación.",
+    "awaitingFlow": "Un flujo de aprobación decide esta publicación en Aprobaciones. Hasta entonces, los cambios enviados quedan bloqueados.",
+    "openApprovals": "Abrir Aprobaciones"
+  },
+  "drawer": {
+    "title": "Asignación",
+    "save": "Guardar",
+    "remove": "Eliminar asignación",
+    "updatedBy": "Último cambio por {name}",
+    "otherBoard": "Esta asignación pertenece a {board}. Abra ese tablero para modificarla.",
+    "readOnly": "Puede ver esta asignación. Para modificarla necesita permiso para gestionar planificaciones.",
+    "draft": "Este cambio aún no está publicado.",
+    "where": "Dónde",
+    "pickTarget": "Elegir el destino de la reserva",
+    "change": "Cambiar",
+    "task": "Tarea",
+    "noTask": "Todo el proyecto",
+    "detail": "Detalle",
+    "detailPlaceholder": "Zona, unidad o instrucción",
+    "when": "Cuándo",
+    "wholeDay": "Jornada completa ({hours})",
+    "customHours": "Definir horario",
+    "starts": "Inicio",
+    "ends": "Fin",
+    "break": "Pausa (minutos)",
+    "overnight": "Termina al día siguiente.",
+    "booked": "{hours} asignadas tras la pausa.",
+    "repeat": "Asignar también el",
+    "notes": "Notas",
+    "notesPlaceholder": "Lo que la cuadrilla necesita saber",
+    "removalDraft": "Este borrador elimina la asignación publicada cuando se aplique su publicación.",
+    "awaitingApproval": "Este cambio está en una publicación que espera su decisión y no se puede editar.",
+    "governed": "Publicado con publicación gobernada. Los cambios crean una nueva revisión que se publica con la siguiente publicación.",
+    "closedOn": "Cerrado el {date}. Un turno cerrado no puede cambiar.",
+    "openRequest": {
+      "awaiting_counterpart": "Una solicitud ({kind}) espera la respuesta del compañero.",
+      "pending": "Una solicitud ({kind}) espera aprobación."
+    },
+    "attendance": "Asistencia",
+    "noAttendance": "Aún no se ha observado la asistencia de este turno.",
+    "close": "Cerrar turno",
+    "closeTitle": "Cerrar este turno",
+    "closeExplain": "El cierre registra la asistencia del turno como revisada. Un turno cerrado no puede cambiar después.",
+    "closed": "Se cerró el turno."
+  },
+  "targets": {
+    "where": "Destino",
+    "count": "{count} filas reservadas",
+    "add": "Añadir un destino",
+    "empty": "Todavía no hay nada asignado en estas fechas.",
+    "available": "Disponibles",
+    "allBooked": "Todas las filas están reservadas o no disponibles este día."
+  },
+  "timeline": {
+    "zoomIn": "Acercar",
+    "zoomOut": "Alejar"
+  },
+  "calendar": {
+    "person": "Persona o recurso",
+    "everyone": "Todos",
+    "onLeave": "{count} ausentes",
+    "more": "{count} más"
+  },
+  "tasks": {
+    "searchProjects": "Buscar un proyecto",
+    "noCustomer": "Sin cliente",
+    "noProjects": "No hay proyectos activos en el alcance de este tablero.",
+    "pickProject": "Elija un proyecto.",
+    "openInScheduling": "Abrir en Planificación",
+    "addTask": "Añadir tarea",
+    "taskName": "Nombre de la tarea",
+    "addMilestone": "Añadir hito"
+  },
+  "progress": {
+    "task": "Tarea",
+    "budget": "Horas presupuestadas",
+    "actual": "Horas reales",
+    "complete": "Completado",
+    "completeFor": "Porcentaje completado de {task}",
+    "earned": "Horas ganadas",
+    "factor": "Productividad",
+    "toComplete": "Horas para terminar",
+    "estimate": "Al finalizar",
+    "variance": "Desviación",
+    "pending": "+{hours} pendientes",
+    "used": "{percent} % de las horas presupuestadas consumidas",
+    "noTasks": "Este proyecto aún no tiene tareas. Añádalas en el diagrama de Gantt o en el desglose del trabajo del proyecto.",
+    "explain": "Las horas ganadas son el porcentaje completado × las horas presupuestadas. La productividad es horas ganadas ÷ horas reales: por encima de 1,00 el trabajo va por delante del presupuesto. Las horas para terminar suponen que se mantiene el ritmo actual. Las horas reales cuentan el tiempo aprobado."
+  },
+  "newBoard": {
+    "title": "Nuevo tablero",
+    "description": "Elija cómo planifica esta parte del negocio. Todo se puede ajustar después en la configuración del tablero.",
+    "presets": {
+      "dispatch": {
+        "title": "Despacho diario",
+        "description": "Envíe personas a un cliente, obra o trabajo durante el día. Una cuadrícula de dos semanas en la que se escribe directamente; los cambios se aplican al instante."
+      },
+      "shifts": {
+        "title": "Cuadrante de turnos",
+        "description": "Turnos parciales por horas para tiendas, cocinas y recepciones. Prepare la semana y luego publíquela."
+      },
+      "continuous": {
+        "title": "Operación continua",
+        "description": "Turnos de día y de noche que cruzan la medianoche, planificados de cuatro en cuatro semanas para plantas y equipos que trabajan sin interrupción."
+      },
+      "projects": {
+        "title": "Cronograma de proyecto",
+        "description": "Tareas del proyecto en un diagrama de Gantt con dependencias y ruta crítica, además del avance de producción."
+      },
+      "resources": {
+        "title": "Equipos y ubicaciones",
+        "description": "Reserve equipos o ubicaciones compartidos por día u hora entre proyectos."
+      },
+      "roster": {
+        "title": "Cuadrante de turnos gestionado",
+        "description": "Patrones de turnos recurrentes, solicitudes de turnos de los empleados, aprobación opcional de la publicación y asistencia por reloj con avisos de retraso, salida anticipada y ausencia."
+      },
+      "service": {
+        "title": "Despacho de servicio",
+        "description": "Columnas por técnico en un eje horario con la cola de visitas por programar; las asignaciones se publican al instante."
+      }
+    },
+    "name": "Nombre",
+    "namePlaceholder": "Cuadrillas de campo",
+    "code": "Código",
+    "subsidiary": "Entidad jurídica",
+    "allSubsidiaries": "Todas las entidades jurídicas",
+    "department": "Departamento",
+    "allDepartments": "Todos los departamentos",
+    "location": "Ubicación",
+    "allLocations": "Todas las ubicaciones",
+    "project": "Proyecto",
+    "allProjects": "Todos los proyectos activos",
+    "afterwards": "El horario de las asignaciones, la publicación y el prellenado de partes de horas se pueden cambiar en cualquier momento en la configuración del tablero.",
+    "cancel": "Cancelar",
+    "create": "Crear tablero",
+    "resourceKind": "Tipo de recurso",
+    "equipment": "Unidades de equipo",
+    "locations": "Ubicaciones"
+  },
+  "errors": {
+    "load": "No se pudo cargar la planificación.",
+    "save": "No se pudo guardar el cambio.",
+    "publish": "No se pudo publicar el tablero.",
+    "search": "No se pudo completar la búsqueda."
+  },
+  "prefill": {
+    "fill": "Rellenar desde la planificación",
+    "timesheetHint": "Añade a los días vacíos las horas de sus asignaciones publicadas. Revíselas y guarde.",
+    "crewHint": "Añade las personas asignadas a este proyecto en este día. Revise las horas y guarde las líneas.",
+    "ticketHint": "Añade la cuadrilla asignada a este proyecto en el período del parte. Revise las horas y guarde.",
+    "nothing": "Todos los días planificados ya tienen horas.",
+    "filled": "{count, plural, one {Se rellenó # día desde la planificación.} other {Se rellenaron # días desde la planificación.}} {skipped, plural, =0 {} one {# día ya tenía horas.} other {# días ya tenían horas.}} Revise y guarde.",
+    "crewFilled": "{count, plural, one {Se añadió # persona desde la planificación.} other {Se añadieron # personas desde la planificación.}} Revise las horas y guarde las líneas.",
+    "crewNothing": "Todas las personas asignadas hoy a este proyecto ya están en la hoja.",
+    "timeType": "Elegir tipo de tiempo regular",
+    "reload": "Algunas personas, tareas o tipos de tiempo programados cambiaron. Cierre y vuelva a abrir este parte para cargar las opciones actuales y vuelva a rellenarlo."
+  },
+  "notify": {
+    "subject": "Su planificación ha cambiado: {board}",
+    "intro": "Hola, {name}: {count, plural, one {ha cambiado un día de su planificación.} other {han cambiado # días de su planificación.}}",
+    "booked": "{date}: asignado a {target} {hours}",
+    "changed": "{date}: ahora {target} {hours}",
+    "removed": "{date}: retirado de {target}",
+    "link": "Ver su planificación",
+    "footer": "Recibe este mensaje porque {board} avisa a las personas cuando cambia su planificación.",
+    "noTransport": "El correo electrónico no está configurado, así que solo se avisó a las personas en OpenBooks. Configure el correo en Administración → Correo electrónico.",
+    "nativeDistribution": "Envíe los horarios por correo mediante un Flujo de distribución de horarios revisado."
+  },
+  "mine": {
+    "tab": "Planificación",
+    "title": "Mi planificación",
+    "description": "Dónde y cuándo está asignado, según lo publicado por sus planificadores.",
+    "summary": "{days, plural, one {# día asignado} other {# días asignados}} · {hours}",
+    "empty": "No tiene nada asignado del {from} al {through}.",
+    "request": {
+      "open": "Solicitar cambio",
+      "title": "Solicitar un cambio de turno",
+      "submit": "Enviar solicitud",
+      "explain": "Si hay un flujo de aprobación configurado, decide la solicitud; si no, se aplica en cuanto la envía.",
+      "kind": "Solicitud",
+      "changeExplain": "Pedir otro horario el mismo día.",
+      "swapExplain": "Ofrecer un intercambio con el turno de un compañero. El compañero acepta primero.",
+      "releaseExplain": "Pedir que le retiren de este turno.",
+      "noCandidates": "Ningún compañero tiene un turno publicado en este tablero en las próximas dos semanas para intercambiar.",
+      "swapWith": "Turno del compañero",
+      "pickShift": "Elija un turno",
+      "applied": "Su solicitud se aplicó a la planificación.",
+      "offered": "Su oferta de intercambio se envió a {name}.",
+      "submitted": "Su solicitud espera aprobación."
+    },
+    "requests": {
+      "title": "Solicitudes de turnos",
+      "empty": "No tiene solicitudes de turnos.",
+      "offer": "{name} ofrece un intercambio",
+      "offers": "{count, plural, one {Un compañero le pidió intercambiar turnos.} other {# compañeros le pidieron intercambiar turnos.}}",
+      "review": "Revisar",
+      "accept": "Aceptar",
+      "decline": "Rechazar",
+      "withdraw": "Retirar",
+      "acceptTitle": "Aceptar el intercambio",
+      "declineTitle": "Rechazar el intercambio"
+    }
+  },
+  "source": {
+    "explanation": "Los datos importados son de solo lectura. Conservan la fecha y las instrucciones sin crear tiempo trabajado, cambiar el estado del empleado ni reservar disponibilidad.",
+    "unknownHours": "La fuente no proporcionó horas.",
+    "hidden": "Esta fila estaba oculta en el tablero original; se conserva.",
+    "multiple": "La fuente conserva {count} registros para esta persona y fecha. No se presupone que uno sustituya a otro.",
+    "select": "Seleccionar registro de origen",
+    "label": "Etiqueta de origen",
+    "result": "Descripción de origen",
+    "hours": "Horas",
+    "origin": "Origen"
+  },
+  "boards": {
+    "description": "Listar, configurar y archivar tableros de planificación.",
+    "return": "Volver al calendario"
+  },
+  "recipients": {
+    "title": "Destinatarios de recursos del tablero"
+  },
+  "distribution": {
+    "title": "Enviar horario por correo",
+    "close": "Cerrar",
+    "preview": "Vista previa del informe",
+    "send": "Enviar horario revisado",
+    "working": "Preparando…",
+    "refused": "No se pudo completar la distribución del horario.",
+    "explanation": "Elija informes personales o un informe de todo el tablero para cada destinatario seleccionado. Las reservas publicadas y las observaciones literales de fechas de origen se muestran por separado. El envío usa su Flujo de distribución de horarios habilitado y el proveedor de correo configurado.",
+    "everyone": "Todos los destinatarios elegidos",
+    "reason": "Motivo del envío",
+    "queued": "El horario revisado está en cola para su envío por correo.",
+    "deliveryStatus": "En cola no significa entregado. Consulte la ejecución del Flujo nativo, el registro de correo y la auditoría de entregas para conocer los resultados reales del proveedor.",
+    "version": "Versión revisada",
+    "recipients": "Destinatarios exactos y horarios asociados",
+    "missingEmail": "Falta el correo electrónico",
+    "report": "Vista previa del informe de horario del destinatario",
+    "flows": "Configurar Flujos nativos",
+    "contacts": "Contactos de envío de recursos",
+    "sharing": "Uso compartido del informe",
+    "personal": "El horario o los recursos propios de cada destinatario",
+    "wholeBoard": "El horario completo visible del tablero para cada destinatario",
+    "wholeBoardReview": "Todos los destinatarios seleccionados recibirán el informe revisado de todo el tablero, incluidas otras personas y recursos. La configuración del tablero debe permitir expresamente este uso compartido dentro de la entidad legal del tablero.",
+    "cohort": "Destinatarios empleados",
+    "cohorts": {
+      "scope": "Empleados actuales del ámbito y prestados",
+      "scheduled": "Empleados actuales programados en estas fechas",
+      "supervisors": "Supervisores de empleados relevantes",
+      "self": "Mi propio horario"
+    },
+    "includePdf": "Adjuntar PDF horizontal",
+    "message": "Mensaje del correo",
+    "additionalContacts": "Contactos nativos adicionales",
+    "additionalHelp": "Estos contactos opcionales reciben todo el informe revisado, aunque no tengan horario. Elija contactos visibles y revise el uso compartido antes del envío.",
+    "contactSearch": "Buscar contactos nativos",
+    "chooseContact": "Elegir contacto adicional",
+    "refineSearch": "Hay más contactos. Precise la búsqueda.",
+    "downloadPdf": "Descargar PDF revisado",
+    "excludedHistory": "{count} personas históricas permanecen en el informe, pero se excluyen del envío a empleados actuales.",
+    "additionalRoles": "Destinatarios por rol o grupo nativo",
+    "roleHelp": "Los roles opcionales resuelven sus miembros activos en contactos visibles de Personas en cada envío. Revise el informe completo antes de incluir un grupo.",
+    "chooseRole": "Elegir rol nativo",
+    "recipientMode": "Selección de destinatarios",
+    "modes": {
+      "selected": "Solo destinatarios nativos seleccionados",
+      "automatic": "Solo destinatarios automáticos del tablero",
+      "combined": "Destinatarios automáticos y seleccionados"
+    },
+    "nativeContacts": "Contactos nativos destinatarios",
+    "pdfLayout": "Diseño del PDF",
+    "pdfFields": {
+      "paperSize": "Tamaño de papel",
+      "orientation": "Orientación",
+      "marginMm": "Márgenes (mm)",
+      "density": "Espaciado",
+      "daysPerSection": "Columnas de fecha por sección (7 o 14)",
+      "detail": "Detalle de celdas",
+      "style": "Estilo visual",
+      "accentColor": "Color de acento",
+      "showLegend": "Mostrar leyenda de colores",
+      "shadeWeekends": "Sombrear los fines de semana configurados",
+      "colorTreatment": "Tratamiento del color",
+      "colorIntensity": "Intensidad del tinte (%)"
+    },
+    "pdfOptions": {
+      "paperSize": {
+        "letter": "Carta (EE. UU.)",
+        "a4": "A4",
+        "legal": "Oficio (EE. UU.)",
+        "tabloid": "Tabloide"
+      },
+      "orientation": {
+        "portrait": "Vertical",
+        "landscape": "Horizontal"
+      },
+      "density": {
+        "standard": "Normal",
+        "compact": "Compacto"
+      },
+      "detail": {
+        "assignments": "Asignaciones",
+        "hours": "Asignaciones y horas",
+        "full": "Evidencia completa"
+      },
+      "style": {
+        "modern": "Moderno",
+        "classic": "Clásico"
+      },
+      "colorTreatment": {
+        "subtle": "Acentos sutiles",
+        "strong": "Rellenos intensos"
+      }
+    },
+    "editor": {
+      "bold": "Negrita",
+      "italic": "Cursiva",
+      "underline": "Subrayado",
+      "bullets": "Viñetas",
+      "numbered": "Lista numerada",
+      "link": "Enlace",
+      "linkAddress": "Dirección del enlace",
+      "apply": "Aplicar enlace",
+      "invalid": "Use hasta 4000 caracteres y enlaces seguros."
+    }
+  },
+  "roster": {
+    "title": "Cuadrante",
+    "reason": "Motivo",
+    "tabs": {
+      "recurring": "Turnos recurrentes",
+      "requests": "Solicitudes de turnos",
+      "attendance": "Asistencia"
+    },
+    "recurring": {
+      "explain": "Asigne un patrón de turnos a una persona para programar sus turnos automáticamente. Las asignaciones cambiadas a mano se conservan; los turnos iniciados nunca se modifican.",
+      "assign": "Asignar patrón",
+      "noPatterns": "Ningún patrón de turnos activo se aplica a este tablero.",
+      "noPatternsRemedy": "Añada uno en Configuración → Patrones de turnos, para la entidad legal de este tablero o para todas.",
+      "person": "Persona",
+      "pickPerson": "Elija una persona",
+      "pattern": "Patrón",
+      "pickPattern": "Elija un patrón",
+      "from": "Desde",
+      "to": "Hasta (opcional)",
+      "empty": "Nadie en este tablero tiene todavía un patrón de turnos recurrente.",
+      "window": "Del {from} al {to}",
+      "openWindow": "Desde el {from}",
+      "status": {
+        "active": "Activo",
+        "ended": "Finalizado",
+        "cancelled": "Cancelado"
+      },
+      "generatedThrough": "Programado hasta el {date}",
+      "generated": "Generado hasta el {through}: {created} añadidos, {revised} actualizados, {removed} eliminados, {kept} conservados por cambios manuales.",
+      "generate": "Generar",
+      "omit": "Omitir un día",
+      "end": "Finalizar",
+      "cancel": "Cancelar",
+      "endTitle": "Finalizar el patrón de {name}",
+      "endExplain": "Elija la primera fecha en la que el patrón deja de programar. Se eliminan sus asignaciones futuras desde esa fecha.",
+      "cancelTitle": "Cancelar el patrón de {name}",
+      "cancelExplain": "La asignación se detiene y se eliminan sus asignaciones futuras. Los turnos iniciados y pasados se mantienen.",
+      "omitTitle": "Omitir una ocurrencia",
+      "omitExplain": "Elija la fecha que el patrón no debe programar.",
+      "slot": "Turno",
+      "slotLabel": "Día del ciclo {day}: {starts}–{ends}",
+      "chooseTitle": "Usar estas horas",
+      "starts": "Hora de inicio",
+      "ends": "Hora de fin",
+      "useTimes": "Usar estas horas",
+      "omitted": "{date} omitido",
+      "selected": "{date}: de {starts} a {ends}",
+      "revoke": "Restaurar",
+      "revokeTitle": "Restaurar la ocurrencia"
+    },
+    "requests": {
+      "explain": "Los empleados piden ceder, cambiar o intercambiar sus turnos publicados desde Mi planificación. Un flujo de aprobación configurado los decide en Aprobaciones; sin él, se aplican al enviarse.",
+      "show": "Mostrar",
+      "open": "Abiertas",
+      "all": "Recientes",
+      "empty": "No hay solicitudes de turnos.",
+      "kinds": {
+        "release": "Ceder",
+        "change": "Cambiar",
+        "swap": "Intercambiar"
+      },
+      "status": {
+        "awaiting_counterpart": "Esperando al compañero",
+        "pending": "Esperando aprobación",
+        "approved": "Aplicada",
+        "declined": "Rechazada",
+        "withdrawn": "Retirada"
+      },
+      "proposed": "Solicitado: {span}",
+      "swapWith": "Intercambio con {name}: {span}",
+      "noApproval": "No se aplicó ningún flujo de aprobación; se aplicó al enviarse.",
+      "decidedBy": "Decidida por {name}",
+      "openApprovals": "Abrir en Aprobaciones"
+    },
+    "attendance": {
+      "observeTitle": "Observar asistencia",
+      "observeExplain": "Compara los turnos publicados del {from} al {through} con los fichajes de dispositivo recibidos hasta ahora.",
+      "observe": "Observar asistencia",
+      "report": "Excepciones de asistencia",
+      "summary": "{present} presentes, {absent} ausentes, {waiting} esperando un dispositivo, {refused} sin observar.",
+      "importTitle": "Importar fichajes",
+      "importExplain": "Suba una exportación del dispositivo en CSV con las columnas source_event_id, source_worker_id, kind (clock_in, clock_out, break_start, break_end o void), occurred_at con su desfase UTC y, opcionalmente, source_version. Cada columna se conserva como evidencia.",
+      "noDevices": "No hay dispositivos de asistencia activos registrados para sus entidades legales.",
+      "noDevicesRemedy": "Registre uno en Configuración → Dispositivos de asistencia y asigne sus identificadores de trabajador.",
+      "device": "Dispositivo",
+      "file": "Archivo CSV",
+      "completeThrough": "Completo hasta (opcional)",
+      "completeThroughHelp": "El instante, con su desfase, hasta el que el dispositivo ha enviado todos los fichajes; el reloj del dispositivo está en {zone}. Déjelo vacío si la exportación puede ser parcial.",
+      "badWatermark": "La hora de completitud necesita fecha, hora y desfase UTC.",
+      "parsed": "{count} fichajes leídos, {problems} líneas rechazadas.",
+      "admit": "Importar fichajes",
+      "admitted": "Se importaron {count} fichajes; {replayed} ya estaban registrados.",
+      "csv": {
+        "empty": "El archivo no tiene filas de fichajes.",
+        "missingColumn": "La cabecera no tiene la columna {column}.",
+        "duplicate": "La línea {line} repite el evento y la versión de la línea {first}.",
+        "kind": "La línea {line} tiene un tipo distinto de clock_in, clock_out, break_start, break_end o void.",
+        "time": "La línea {line} necesita occurred_at como fecha y hora con su desfase UTC.",
+        "version": "La línea {line} necesita source_version como número entero de al menos 1.",
+        "blank": "La línea {line} no tiene source_event_id ni source_worker_id.",
+        "columns": "La línea {line} tiene un número de columnas distinto al de la cabecera.",
+        "remedy": "Corrija la exportación y vuelva a elegir el archivo; no se importó nada."
+      }
+    }
+  },
+  "attendance": {
+    "status": {
+      "waiting_for_sync": "Esperando dispositivo",
+      "absent": "Ausente",
+      "present": "Presente",
+      "voided": "Anulado"
+    },
+    "flags": {
+      "absent": "Ausente",
+      "late": "Llegó tarde",
+      "leftEarly": "Salió antes",
+      "overBreak": "Pausa mayor que la prevista",
+      "waiting": "Esperando fichajes del dispositivo"
+    },
+    "short": {
+      "absent": "Ausente",
+      "late": "Tarde",
+      "leftEarly": "Antes",
+      "overBreak": "Pausa",
+      "waiting": "Sinc."
+    }
+  }
+}

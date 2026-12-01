@@ -1,0 +1,468 @@
+{
+  "cockpit": {
+    "title": "Ressourcen",
+    "description": "Personaleinsatz, Kapazität und Plan gegen Ist.",
+    "vitals": {
+      "capacity": "Nettokapazität · 4 Wochen",
+      "capacityUnknown": "{count} ohne ermittelte Kapazität ausgenommen",
+      "capacityResolved": "Alle Kapazitäten ermittelt",
+      "bench": "Verfügbar",
+      "rolloffs": "Einsatz endet",
+      "overallocated": "Überbuchte Wochen",
+      "utilization": "Auslastung",
+      "utilizationUndefined": "Keine Kapazität erfasst",
+      "utilizationSub": "{from} – {to}"
+    },
+    "tieout": {
+      "title": "Plan gegen Ist",
+      "hint": "Geplante Stunden gegen genehmigte Zeit und Nettokapazität.",
+      "empty": "Keine geplanten oder genehmigten Stunden in diesen Wochen.",
+      "person": "Mitarbeiter",
+      "week": "Woche",
+      "planned": "Geplant",
+      "approved": "Genehmigt",
+      "variance": "Abweichung",
+      "capacity": "Kapazität",
+      "evidence": "Nachweise",
+      "noCapacity": "Keine Kapazität",
+      "overallocated": "Über",
+      "assignments": "Buchung",
+      "absences": "Abwesenheit",
+      "leaveRequest": "Urlaubsantrag",
+      "holidays": "Feiertage",
+      "scheduleTier": "Arbeitszeitmodell"
+    },
+    "tabs": {
+      "overview": "Übersicht",
+      "board": "Besetzungsplanung",
+      "assignments": "Zuweisungen",
+      "requests": "Personalbedarf",
+      "demand": "Personalbedarf",
+      "retainers": "Retainer",
+      "reports": "Auslastungsprognose"
+    }
+  },
+  "busySeason": {
+    "title": "Hochsaison {year}",
+    "hint": "Saisonzeiträume: {spans}.",
+    "empty": "Keine Abteilung überschreitet die Kapazität in den Saisonzeiträumen.",
+    "noMarkers": "Keine saisonalen Planmarkierungen in diesem Jahr: ohne generelle Planzeilen gibt es keine Hochsaisonkurve.",
+    "featureRemedy": "Um Anfragen zu erstellen, aktivieren Sie Ressourcenanfragen unter Unternehmenseinstellungen → Funktionen.",
+    "weekOf": "Woche ab",
+    "gap": "Lücke",
+    "demand": "Bedarf",
+    "capacity": "Kapazität",
+    "plan": "Planstunden",
+    "evidence": "Nachweise",
+    "staff": "Mitarbeitende",
+    "opportunities": "Verkaufschancen",
+    "requestAction": "Neue Entwurfsanfrage",
+    "noProjects": "Kein aktives Projekt im Zugriff: legen Sie eines an oder aktivieren Sie eines, um Personal anzufordern.",
+    "confirmTitle": "Personal anfordern für {department}, {week}",
+    "projectLabel": "Projekt",
+    "confirm": "Entwurf erstellen",
+    "created": "Entwurfsanfrage erstellt:",
+    "requestFailed": "Die Entwurfsanfrage konnte nicht erstellt werden.",
+    "reason": "Hochsaisonlücke in {department} für {week}: {gap} Std. über Kapazität."
+  },
+  "prefill": { "badge": "Geplant: {hours} Std." },
+  "requests": {
+    "title": "Personalbedarf",
+    "description": "Beantragen Sie Projektpersonal und leiten Sie jeden Vorschlag zur Genehmigung weiter.",
+    "newRequest": "Neue Anfrage",
+    "drawer": {
+      "title": "Personalbedarf",
+      "newTitle": "Neue Personalbedarfsmeldung",
+      "description": "Vorschlag zur Projektbesetzung und Genehmigungsverlauf.",
+      "unsaved": "Ungespeicherte Änderungen",
+      "requestFailed": "Die Anfrage konnte nicht gespeichert werden. Prüfen Sie die Angaben und versuchen Sie es erneut.",
+      "decisionComment": "Entscheidungskommentar",
+      "tabs": { "label": "Abschnitte der Personalbedarfsmeldung", "details": "Angaben", "weeks": "Wochen", "approval": "Genehmigung" },
+      "status": { "draft": "Entwurf", "submitted": "Eingereicht", "approved": "Genehmigt", "rejected": "Abgelehnt", "cancelled": "Storniert" },
+      "fields": {
+        "project": "Projekt", "person": "Person", "jobTitle": "Berufsbezeichnung", "requestFor": "Angefragt für",
+        "firstWeek": "Erste Woche", "lastWeek": "Letzte Woche", "hoursPerWeek": "Stunden pro Woche",
+        "billable": "Abrechenbar", "billItem": "Abrechnungsposition", "reason": "Begründung", "choose": "Auswahl treffen",
+        "yes": "Ja", "no": "Nein", "noBillItem": "Keine Abrechnungsposition"
+      },
+      "weeks": {
+        "week": "Woche ab", "requested": "Angefragte Stunden", "netCapacity": "Verfügbare Kapazität",
+        "bookedHard": "Fest gebuchte Stunden", "overallocation": "Überlastung", "unknown": "Unbekannt",
+        "over": "Kapazität überschritten", "within": "Innerhalb der Kapazität", "empty": "Es wurden keine Wochen angefragt.",
+        "saveFirst": "Speichern Sie den Entwurf, um die Wochenkapazität zu prüfen."
+      },
+      "approval": { "saveFirst": "Speichern Sie den Entwurf, bevor Sie den Genehmigungsverlauf öffnen." },
+      "actions": { "save": "Speichern", "saving": "Wird gespeichert …", "submit": "Zur Genehmigung einreichen", "cancelRequest": "Anfrage stornieren" },
+      "cancelReasonTitle": "Personalbedarf stornieren",
+      "cancelReasonLabel": "Grund der Stornierung",
+      "cancelConfirmTitle": "Stornierung bestätigen",
+      "cancelConfirmMessage": "Die Anfrage wird storniert und der Grund wird protokolliert.",
+      "continue": "Weiter"
+    }
+  },
+  "demand": {
+    "basis": {
+      "manual": "Manuelle Eingabe",
+      "pipeline": "Vertriebspipeline",
+      "excluded": "Ausgeschlossen"
+    },
+    "exclusion": {
+      "won": "Verkaufschance gewonnen: Weisen Sie Ressourcen über eine Ressourcenanfrage zu",
+      "closed": "Verkaufschance geschlossen",
+      "omitted": "Nicht in der Prognose berücksichtigt",
+      "inactive": "Verkaufschance inaktiv",
+      "out_of_scope": "Verkaufschance außerhalb Ihrer Tochtergesellschaften"
+    },
+    "weightedHours": "Gewichtete Stunden",
+    "probability": "Wahrscheinlichkeit"
+  },
+  "board": {
+    "title": "Besetzungsplanung",
+    "description": "Wöchentliche feste und vorläufige Buchungen, verfügbare Kapazität und Bedarfsevidenz.",
+    "noPeople": "Keine verfügbaren Personen entsprechen diesen Filtern.",
+    "noCapacity": "Keine Kapazität",
+    "capacityRemedy": "Geben Sie dieser Person einen Zyklusplan (Einrichtung → Lohnabrechnung → Arbeitszeitpläne).",
+    "hard": "Fest",
+    "soft": "Vorläufig",
+    "available": "Verfügbar",
+    "week": "Woche",
+    "person": "Person",
+    "project": "Projekt",
+    "departments": "Abteilung",
+    "jobTitles": "Stellenbezeichnung",
+    "skills": "Qualifikation",
+    "projects": "Projekt",
+    "all": "Alle",
+    "demandTitle": "Bedarf nach Woche",
+    "generic": "Allgemeine Buchung",
+    "excluded": "Ausgeschlossen",
+    "manual": "Manuell",
+    "pipeline": "Vertriebspipeline",
+    "release": "Buchung freigeben",
+    "addAssignment": "Zuweisung hinzufügen",
+    "page": "Seite {page}; {total} Personen",
+    "backToPeople": "Zurück zu Personen",
+    "noAssignments": "Keine Zuweisungen",
+    "dragToAssign": "Auf eine Personen-Wochen-Zelle ziehen, um eine Zuweisung vorzubereiten",
+    "weeks": "Wochen",
+    "startDate": "Ab",
+    "view": "Ansicht",
+    "excludedReasons": "Ausgeschlossener Bedarf",
+    "previousPage": "Vorherige Personenseite",
+    "nextPage": "Nächste Personenseite",
+    "excludedGenericAssignments": "{count} allgemeine Zuweisungen werden durch den Abteilungsfilter ausgeschlossen.",
+    "noDemand": "In diesem Zeitraum gibt es keine allgemeinen Buchungen oder Bedarfszeilen."
+  },
+  "assignments": {
+    "title": "Zuweisungen",
+    "description": "Geplante Projektbuchungen nach Person oder Stellenbezeichnung und Woche.",
+    "new": "Neue Zuweisung",
+    "notFound": "Zuweisung nicht gefunden",
+    "notFoundDescription": "Diese Zuweisung ist nicht verfügbar oder liegt außerhalb Ihres Tochterunternehmensbereichs.",
+    "saveFailed": "Die Zuweisung konnte nicht gespeichert werden.",
+    "actionFailed": "Die Aktion für diese Zuweisung konnte nicht abgeschlossen werden.",
+    "deleteConfirm": "Diese Zuweisung löschen? Erfasste Zeiten bleiben erhalten und können das Löschen verhindern.",
+    "delete": "Löschen",
+    "tabs": "Zuweisungsdetails",
+    "details": "Details",
+    "capacityEvidence": "Kapazitätsnachweise",
+    "actuals": "Ist-Zeiten",
+    "project": "Projekt",
+    "chooseProject": "Projekt auswählen",
+    "subjectType": "Zuweisungsart",
+    "person": "Person",
+    "jobTitle": "Stellenbezeichnung",
+    "chooseJobTitle": "Stellenbezeichnung auswählen",
+    "choosePerson": "Person auswählen",
+    "week": "Woche ab Sonntag",
+    "hours": "Geplante Stunden",
+    "billItem": "Abrechnungsartikel",
+    "noBillItem": "Kein Abrechnungsartikel",
+    "task": "Projektaufgabe",
+    "noTask": "Keine Aufgabe",
+    "booking": "Buchung",
+    "hard": "Fest",
+    "soft": "Vorläufig",
+    "billable": "Abrechenbar",
+    "source": "Quelle",
+    "request": "Ressourcenanforderung",
+    "noRequest": "Keine verknüpfte Anforderung",
+    "customFields": "Benutzerdefinierte Felder",
+    "capacityTier": "Kapazitätsquelle",
+    "capacitySchedule": "Arbeitszeitplan",
+    "capacityStandard": "Standard der Arbeitskostenrechnung",
+    "capacityMixed": "Gemischter Arbeitszeitplan und Standard",
+    "capacityUnavailable": "Kapazität nicht verfügbar",
+    "holidays": "Feiertage",
+    "noHolidays": "In dieser Woche gelten keine Feiertage.",
+    "absences": "Abwesenheitszeilen",
+    "noAbsences": "In dieser Woche sind keine Abwesenheiten erfasst.",
+    "netCapacity": "Nettokapazität",
+    "capacityOverage": "Abwesenheiten und Feiertage überschreiten die Kapazität",
+    "approvedActualHours": "Genehmigte Ist-Stunden",
+    "noActuals": "Keine genehmigten Zeiteinträge für diese Person, dieses Projekt und diese Woche.",
+    "close": "Schließen",
+    "release": "Freigeben",
+    "saving": "Wird gespeichert…",
+    "save": "Speichern"
+  },
+  "demandLines": {
+    "title": "Personalbedarf",
+    "description": "Planen Sie den Bedarf je Abteilung, Rolle und Woche; die Gewichtung nach Verkaufschancen bleibt aktuell.",
+    "actions": { "new": "Neue Bedarfszeile" },
+    "tabs": { "aria": "Bereiche der Bedarfszeile", "details": "Einzelheiten", "weighting": "Gewichtung" },
+    "fields": {
+      "department": "Abteilung",
+      "jobTitle": "Berufsbezeichnung",
+      "firstWeek": "Erste Woche (Sonntag)",
+      "lastWeek": "Letzte Woche (Sonntag)",
+      "hoursPerWeek": "Stunden pro Woche",
+      "note": "Notiz",
+      "opportunity": "Verkaufschance",
+      "manual": "Manueller Bedarf"
+    },
+    "departmentInactive": "inaktiv",
+    "drawer": {
+      "newTitle": "Neuer Personalbedarf",
+      "deleteConfirm": "Diese Bedarfszeile löschen? Der Prüfverlauf bleibt erhalten.",
+      "unsavedChanges": "Nicht gespeicherte Änderungen am Personalbedarf"
+    },
+    "weighting": {
+      "week": "Woche",
+      "storedHours": "Gespeicherte Stunden",
+      "basis": "Grundlage",
+      "exclusion": "Ausschlussgrund",
+      "liveDescription": "Die Wahrscheinlichkeit und Prognoseberechtigung der Verkaufschance werden aktuell gelesen. Diese Ansicht ändert den gespeicherten Personalbedarf nicht.",
+      "empty": "Keine wöchentlichen Bedarfszeilen verfügbar."
+    },
+    "errors": {
+      "saveFailed": "Die Bedarfszeile konnte nicht gespeichert werden. Versuchen Sie es erneut.",
+      "deleteFailed": "Die Bedarfszeile konnte nicht gelöscht werden. Versuchen Sie es erneut.",
+      "customFields": "Korrigieren Sie die markierten benutzerdefinierten Felder."
+    }
+  },
+  "reports": {
+    "utilization": {
+      "title": "Auslastungsprognose",
+      "description": "Prognostizierte abrechenbare Auslastung im Verhältnis zur wöchentlichen Nettokapazität.",
+      "periodPhrase": "Wochen ab {from} bis {to}",
+      "jobTitleSearch": "Stellentitel suchen",
+      "breakout": "Aufschlüsselung",
+      "breakouts": {
+        "person": "Person",
+        "department": "Abteilung",
+        "job_title": "Stellentitel"
+      },
+      "measures": {
+        "utilization": "Auslastung",
+        "booked": "Gebucht",
+        "gap": "Bedarfslücke",
+        "fill": "Kapazitätsauslastung",
+        "margin": "Marge",
+        "marginPercent": "Margenquote",
+        "personCount": "Personen",
+        "unknownCapacity": "Wochen mit unbekannter Kapazität",
+        "unpricedCount": "Nicht bepreiste Aufträge",
+        "uncostedCount": "Nicht kalkulierte Aufträge",
+        "pricedCount": "Bepreiste Aufträge",
+        "costedCount": "Aufträge mit kalkulierten Kosten"
+      },
+      "guards": {
+        "noCapacity": "Keine Kapazität erfasst",
+        "noRevenue": "Kein Umsatz erfasst",
+        "undefined": "Für diese Gruppe nicht definiert.",
+        "noCost": "Keine Arbeitskosten erfasst"
+      }
+    },
+    "bench": {
+      "title": "Leerlaufkapazität",
+      "description": "Wöchentliche Kapazität ohne feste Buchungen.",
+      "periodPhrase": "Wochen ab {from} bis {to}",
+      "jobTitleSearch": "Stellentitel suchen",
+      "breakout": "Aufschlüsselung",
+      "breakouts": {
+        "department": "Abteilung",
+        "job_title": "Stellentitel"
+      },
+      "measures": {
+        "utilization": "Auslastung",
+        "booked": "Gebucht",
+        "gap": "Bedarfslücke",
+        "fill": "Kapazitätsauslastung",
+        "margin": "Marge",
+        "marginPercent": "Margenquote",
+        "personCount": "Personen",
+        "unknownCapacity": "Wochen mit unbekannter Kapazität",
+        "unpricedCount": "Nicht bepreiste Aufträge",
+        "uncostedCount": "Nicht kalkulierte Aufträge",
+        "pricedCount": "Bepreiste Aufträge",
+        "costedCount": "Aufträge mit kalkulierten Kosten"
+      },
+      "guards": {
+        "noCapacity": "Keine Kapazität erfasst",
+        "noRevenue": "Kein Umsatz erfasst",
+        "undefined": "Für diese Gruppe nicht definiert.",
+        "noCost": "Keine Arbeitskosten erfasst"
+      }
+    },
+    "capacity-demand": {
+      "title": "Kapazität und Bedarf",
+      "description": "Nettokapazität mit namentlichen, allgemeinen und gewichteten Pipeline-Bedarfen vergleichen.",
+      "periodPhrase": "Wochen ab {from} bis {to}",
+      "jobTitleSearch": "Stellentitel suchen",
+      "breakout": "Aufschlüsselung",
+      "breakouts": {
+        "department": "Abteilung",
+        "job_title": "Stellentitel"
+      },
+      "measures": {
+        "utilization": "Auslastung",
+        "booked": "Gebucht",
+        "gap": "Bedarfslücke",
+        "fill": "Kapazitätsauslastung",
+        "margin": "Marge",
+        "marginPercent": "Margenquote",
+        "personCount": "Personen",
+        "unknownCapacity": "Wochen mit unbekannter Kapazität",
+        "unpricedCount": "Nicht bepreiste Aufträge",
+        "uncostedCount": "Nicht kalkulierte Aufträge",
+        "pricedCount": "Bepreiste Aufträge",
+        "costedCount": "Aufträge mit kalkulierten Kosten"
+      },
+      "guards": {
+        "noCapacity": "Keine Kapazität erfasst",
+        "noRevenue": "Kein Umsatz erfasst",
+        "undefined": "Für diese Gruppe nicht definiert.",
+        "noCost": "Keine Arbeitskosten erfasst"
+      }
+    },
+    "engagement": {
+      "title": "Auftragsprognose",
+      "description": "Prognostizierte Stunden, Umsätze, Arbeitskosten und Margen nach Monat und Währung.",
+      "periodPhrase": "Monate mit Wochen vom {from} bis {to}",
+      "jobTitleSearch": "Stellentitel suchen",
+      "breakout": "Aufschlüsselung",
+      "breakouts": {
+        "customer": "Kunde",
+        "project": "Projekt"
+      },
+      "measures": {
+        "utilization": "Auslastung",
+        "booked": "Gebucht",
+        "gap": "Bedarfslücke",
+        "fill": "Kapazitätsauslastung",
+        "margin": "Marge",
+        "marginPercent": "Margenquote",
+        "personCount": "Personen",
+        "unknownCapacity": "Wochen mit unbekannter Kapazität",
+        "unpricedCount": "Nicht bepreiste Aufträge",
+        "uncostedCount": "Nicht kalkulierte Aufträge",
+        "pricedCount": "Bepreiste Aufträge",
+        "costedCount": "Aufträge mit kalkulierten Kosten"
+      },
+      "guards": {
+        "noCapacity": "Keine Kapazität erfasst",
+        "noRevenue": "Kein Umsatz erfasst",
+        "undefined": "Für diese Gruppe nicht definiert.",
+        "noCost": "Keine Arbeitskosten erfasst"
+      }
+    }
+  },
+  "retainers": {
+    "title": "Retainer",
+    "description": "Vorausbezahlte Stunden oder Honorare für Projektarbeit.",
+    "newRetainer": "Neuer Retainer",
+    "kpi": {
+      "balance": "Restguthaben ({currency})",
+      "drawn": "Verbraucht ({currency})",
+      "expiring": "Läuft bald ab",
+      "expiringSub": "Aktiv, endet innerhalb von 30 Tagen"
+    },
+    "drawer": {
+      "title": "Beratungsretainer",
+      "newTitle": "Neuer Retainer",
+      "description": "Vertragsbedingungen, Entnahmen, Nachweise und Umsatzrealisierung.",
+      "saveFailed": "Der Retainer konnte nicht gespeichert werden. Prüfen Sie die Angaben und versuchen Sie es erneut.",
+      "unsaved": "Ungespeicherte Änderungen",
+      "balance": "Verbleibendes Guthaben",
+      "noInvoiceHint": "Noch keine Retainer-Rechnung. Erstellen Sie eine, um abzurechnen.",
+      "activatesOnPost": "Wird aktiv, sobald diese Rechnung gebucht ist:",
+      "activatesHint": "Ein Retainer im Entwurf. Entnahmen sind möglich, sobald seine Rechnung gebucht ist.",
+      "noEligibleItem": "Kein Serviceartikel hat eine passende Realisierungsregel. Geben Sie dem Serviceartikel eine Usage- (Stunden) oder Milestone- (Honorare) Realisierungsregel.",
+      "extendTitle": "Retainer verlängern",
+      "extendLabel": "Neues Enddatum",
+      "closeConfirm": "Diesen Retainer schließen? Sein Restguthaben muss null sein.",
+      "tabs": {
+        "label": "Retainer-Bereiche",
+        "terms": "Bedingungen",
+        "drawdowns": "Entnahmen",
+        "evidence": "Nachweise",
+        "recognition": "Realisierung"
+      },
+      "status": {
+        "draft": "Entwurf",
+        "active": "Aktiv",
+        "exhausted": "Aufgebraucht",
+        "expired": "Abgelaufen",
+        "closed": "Geschlossen"
+      },
+      "fields": {
+        "project": "Projekt",
+        "customer": "Kunde",
+        "kind": "Art",
+        "totalAmount": "Gesamtbetrag",
+        "totalHours": "Gesamtstunden",
+        "unitRate": "Stundensatz",
+        "startsOn": "Beginn",
+        "endsOn": "Ende",
+        "retainerItem": "Retainer-Artikel",
+        "choose": "Bitte wählen"
+      },
+      "kind": {
+        "hours": "Stunden",
+        "fees": "Honorare"
+      },
+      "actions": {
+        "save": "Speichern",
+        "saving": "Wird gespeichert…",
+        "createInvoice": "Retainer-Rechnung erstellen",
+        "draftDrawdown": "Woche entwerfen…",
+        "post": "Buchen",
+        "extend": "Verlängern",
+        "close": "Schließen"
+      },
+      "drawdowns": {
+        "week": "Woche ab",
+        "hours": "Stunden",
+        "amount": "Betrag",
+        "state": "Status",
+        "empty": "Noch keine Entnahmen.",
+        "weekTitle": "Entnahmewoche entwerfen",
+        "weekLabel": "Sonntag zum Wochenbeginn",
+        "amountTitle": "Entnahmebetrag",
+        "amountLabel": "Zu entnehmender Betrag"
+      },
+      "drawdownState": {
+        "draft": "Entwurf",
+        "posted": "Gebucht"
+      },
+      "evidence": {
+        "date": "Geleistet am",
+        "person": "Person",
+        "hours": "Stunden",
+        "empty": "Noch keine entnommenen Zeiteinträge."
+      },
+      "recognition": {
+        "month": "Monat",
+        "amount": "Betrag",
+        "posted": "Gebucht",
+        "hint": "Realisierungsereignisse des Umsatzlaufs für diese Retainer-Verpflichtung.",
+        "runLink": "Umsatzrealisierung öffnen",
+        "empty": "Noch keine Realisierungsereignisse.",
+        "isPosted": "Gebucht",
+        "pending": "Ausstehend",
+        "reversed": "Storniert"
+      }
+    }
+  }
+}

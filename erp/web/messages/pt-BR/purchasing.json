@@ -1,0 +1,69 @@
+{
+  "home": {
+    "title": "Compras",
+    "unknownVendor": "Fornecedor desconhecido",
+    "description": "Seu espaço de compra a pagamento — compromissos, faturas, pagamentos e gastos com fornecedores em um só lugar.",
+    "subsidiary": "Subsidiária",
+    "tabs": {
+      "overview": "Visão geral"
+    },
+    "vitals": {
+      "openAp": "Contas a pagar",
+      "openApSub": "{count} faturas em aberto",
+      "overdue": "Vencido",
+      "dueNext7": "Vence em 7 dias",
+      "openPos": "OCs abertas",
+      "openPosSub": "{count} pedidos",
+      "spend30d": "Gasto 30 dias",
+      "spend30dSub": "Faturas de fornecedor lançadas",
+      "activeVendors": "Fornecedores ativos",
+      "paymentsWeek": "Pagamentos esta semana",
+      "paymentsWeekSub": "{count} lançados · últimos 7 dias",
+      "unposted": "Despesas não lançadas",
+      "unpostedSub": "aguardando lançamento"
+    },
+    "hero": {
+      "title": "Compromissos com fornecedores",
+      "hint": "Ordens de compra abertas ao lado de faturas abertas, maior exposição primeiro",
+      "empty": "Sem compromissos ou contas a pagar em aberto. Crie um pedido de compra ou registre uma fatura de fornecedor e a exposição aparecerá aqui.",
+      "createOrder": "Novo pedido de compra",
+      "createBill": "Nova fatura de fornecedor",
+      "vendor": "Fornecedor",
+      "openPos": "OCs abertas",
+      "openBills": "Faturas",
+      "oldestDue": "Mais antiga",
+      "overdue": "Vencido",
+      "billedOpen": "Faturado em aberto",
+      "hintBillsOnly": "Faturas de fornecedor abertas, maior exposição primeiro",
+      "emptyBillsOnly": "Sem contas a pagar em aberto. Registre uma fatura de fornecedor e a exposição aparecerá aqui.",
+      "emptyOrdersOff": "Sem contas a pagar em aberto. Registre uma fatura de fornecedor e a exposição aparecerá aqui. Pedidos de compra fazem parte de Orçamentos e pedidos, que está desativado — um administrador pode ativá-lo em Configurações da empresa → Recursos."
+    },
+    "trend": {
+      "title": "Tendência de gastos",
+      "hint": "13 semanas de faturas lançadas",
+      "series": "Faturado",
+      "empty": "Nenhuma fatura de fornecedor lançada nas últimas 13 semanas."
+    },
+    "directory": {
+      "title": "Espaço de trabalho",
+      "posHint": "{value} comprometido",
+      "billsHint": "{overdue} vencido",
+      "paymentsHint": "pagamentos esta semana",
+      "expensesHint": "aguardando lançamento",
+      "vendorsHint": "fornecedores ativos"
+    },
+    "attention": {
+      "title": "Requer atenção",
+      "allClear": "Tudo certo — nada vencido.",
+      "overdueVendor": "{vendor} está com {amount} vencido",
+      "unpostedExpenses": "{count} relatórios de despesas aguardando lançamento"
+    },
+    "pulse": {
+      "title": "Pulso de contas a pagar",
+      "open": "Em aberto",
+      "overdue": "Vencido",
+      "due7": "Vence em 7 dias",
+      "cta": "Abrir contas a pagar"
+    }
+  }
+}

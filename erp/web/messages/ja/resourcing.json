@@ -1,0 +1,468 @@
+{
+  "cockpit": {
+    "title": "リソース",
+    "description": "人員配置、キャパシティ、計画対実績。",
+    "vitals": {
+      "capacity": "正味キャパシティ・4週間",
+      "capacityUnknown": "キャパシティ不明の{count}人を除く",
+      "capacityResolved": "全員のキャパシティを算出済み",
+      "bench": "待機中",
+      "rolloffs": "終了予定",
+      "overallocated": "過剰割当の週",
+      "utilization": "稼働率",
+      "utilizationUndefined": "キャパシティ未登録",
+      "utilizationSub": "{from} – {to}"
+    },
+    "tieout": {
+      "title": "計画対実績",
+      "hint": "計画工数と承認済み工数・正味キャパシティの照合。",
+      "empty": "これらの週に計画・承認済み工数はありません。",
+      "person": "要員",
+      "week": "週",
+      "planned": "計画",
+      "approved": "承認済み",
+      "variance": "差異",
+      "capacity": "キャパシティ",
+      "evidence": "根拠",
+      "noCapacity": "キャパシティなし",
+      "overallocated": "超過",
+      "assignments": "割当",
+      "absences": "休暇",
+      "leaveRequest": "休暇申請",
+      "holidays": "祝日",
+      "scheduleTier": "勤務体系"
+    },
+    "tabs": {
+      "overview": "概要",
+      "board": "要員配置ボード",
+      "assignments": "割り当て",
+      "requests": "リソース依頼",
+      "demand": "要員需要",
+      "retainers": "リテイナー",
+      "reports": "稼働率予測"
+    }
+  },
+  "busySeason": {
+    "title": "繁忙期 {year}",
+    "hint": "繁忙期間: {spans}。",
+    "empty": "繁忙期間中にキャパシティを超える部門はありません。",
+    "noMarkers": "今年は季節プランのマーカーがありません。汎用プラン行がなければ繁忙期カーブはありません。",
+    "featureRemedy": "リクエストを作成するには、会社設定 → 機能でリソースリクエストをオンにしてください。",
+    "weekOf": "週",
+    "gap": "不足",
+    "demand": "需要",
+    "capacity": "キャパシティ",
+    "plan": "計画",
+    "evidence": "根拠",
+    "staff": "要員",
+    "opportunities": "商談",
+    "requestAction": "新規ドラフト依頼",
+    "noProjects": "対象範囲に有効なプロジェクトがありません。要員を依頼するには作成または有効化してください。",
+    "confirmTitle": "{department}、{week} の要員を依頼",
+    "projectLabel": "案件",
+    "confirm": "ドラフトを作成",
+    "created": "ドラフト依頼を作成しました:",
+    "requestFailed": "ドラフト依頼を作成できませんでした。",
+    "reason": "{department} の {week} の繁忙期不足: キャパシティを {gap} 時間超過。"
+  },
+  "prefill": { "badge": "予定 {hours} 時間" },
+  "requests": {
+    "title": "リソース依頼",
+    "description": "プロジェクトの人員を依頼し、各案を承認手続きに送ります。",
+    "newRequest": "依頼を作成",
+    "drawer": {
+      "title": "リソース依頼",
+      "newTitle": "新しいリソース依頼",
+      "description": "プロジェクトの人員案と承認履歴。",
+      "unsaved": "未保存の変更があります",
+      "requestFailed": "依頼を保存できませんでした。内容を確認して、もう一度お試しください。",
+      "decisionComment": "決定コメント",
+      "tabs": { "label": "リソース依頼のセクション", "details": "詳細", "weeks": "週別", "approval": "承認" },
+      "status": { "draft": "下書き", "submitted": "申請済み", "approved": "承認済み", "rejected": "却下", "cancelled": "取消済み" },
+      "fields": {
+        "project": "プロジェクト", "person": "担当者", "jobTitle": "職種", "requestFor": "依頼対象",
+        "firstWeek": "開始週", "lastWeek": "最終週", "hoursPerWeek": "週あたりの時間",
+        "billable": "請求対象", "billItem": "請求項目", "reason": "理由", "choose": "選択してください",
+        "yes": "はい", "no": "いいえ", "noBillItem": "請求項目なし"
+      },
+      "weeks": {
+        "week": "週の開始日", "requested": "依頼時間", "netCapacity": "実質稼働可能時間",
+        "bookedHard": "確定済みの割当時間", "overallocation": "稼働超過", "unknown": "不明",
+        "over": "上限超過", "within": "上限内", "empty": "依頼対象の週がありません。",
+        "saveFirst": "下書きを保存すると週ごとの稼働状況を確認できます。"
+      },
+      "approval": { "saveFirst": "承認履歴を開く前に下書きを保存してください。" },
+      "actions": { "save": "保存", "saving": "保存中…", "submit": "承認に申請", "cancelRequest": "依頼を取り消す" },
+      "cancelReasonTitle": "リソース依頼の取消",
+      "cancelReasonLabel": "取消理由",
+      "cancelConfirmTitle": "取消の確認",
+      "cancelConfirmMessage": "依頼を取り消し、その理由を記録します。",
+      "continue": "続行"
+    }
+  },
+  "demand": {
+    "basis": {
+      "manual": "手動入力",
+      "pipeline": "商談パイプライン",
+      "excluded": "対象外"
+    },
+    "exclusion": {
+      "won": "商談の受注済みです：リソース依頼を作成して要員を割り当ててください",
+      "closed": "商談はクローズ済みです",
+      "omitted": "予測対象外です",
+      "inactive": "商談は無効です",
+      "out_of_scope": "貴社の子会社の範囲外です"
+    },
+    "weightedHours": "加重時間",
+    "probability": "確度"
+  },
+  "board": {
+    "title": "要員配置ボード",
+    "description": "週ごとの確定・仮予約、利用可能な能力、需要の根拠を表示します。",
+    "noPeople": "条件に一致する配置可能な人員はいません。",
+    "noCapacity": "能力未設定",
+    "capacityRemedy": "この人に周期スケジュールを設定してください（設定 → 給与 → 勤務スケジュール）。",
+    "hard": "確定",
+    "soft": "仮予約",
+    "available": "利用可能",
+    "week": "週",
+    "person": "人員",
+    "project": "プロジェクト",
+    "departments": "部門",
+    "jobTitles": "職種",
+    "skills": "資格",
+    "projects": "プロジェクト",
+    "all": "すべて",
+    "demandTitle": "週別需要",
+    "generic": "職種別予約",
+    "excluded": "対象外",
+    "manual": "手動",
+    "pipeline": "商談パイプライン",
+    "release": "予約を解除",
+    "addAssignment": "新しい割り当て",
+    "page": "{total} 人中 {page} ページ",
+    "backToPeople": "人員に戻る",
+    "noAssignments": "割り当てなし",
+    "dragToAssign": "人員と週のセルにドラッグして割り当てを準備",
+    "weeks": "週数",
+    "startDate": "開始日",
+    "view": "表示",
+    "excludedReasons": "対象外の需要",
+    "previousPage": "前の人員ページ",
+    "nextPage": "次の人員ページ",
+    "excludedGenericAssignments": "部門フィルターにより職種別の割り当て {count} 件が除外されています。",
+    "noDemand": "この期間に職種別予約や需要明細はありません。"
+  },
+  "assignments": {
+    "title": "割り当て",
+    "description": "人員または職種ごとの週次プロジェクト予約。",
+    "new": "新しい割り当て",
+    "notFound": "割り当てが見つかりません",
+    "notFoundDescription": "割り当てが利用できないか、アクセス可能な子会社の範囲外です。",
+    "saveFailed": "割り当てを保存できませんでした。",
+    "actionFailed": "割り当ての操作を完了できませんでした。",
+    "deleteConfirm": "この割り当てを削除しますか？記録済みの実績時間は保持され、削除を妨げる場合があります。",
+    "delete": "削除",
+    "tabs": "割り当ての詳細",
+    "details": "詳細",
+    "capacityEvidence": "能力の根拠",
+    "actuals": "実績",
+    "project": "プロジェクト",
+    "chooseProject": "プロジェクトを選択",
+    "subjectType": "割り当て対象",
+    "person": "人員",
+    "jobTitle": "職種",
+    "chooseJobTitle": "職種を選択",
+    "choosePerson": "人員を選択",
+    "week": "日曜日開始の週",
+    "hours": "計画時間",
+    "billItem": "請求項目",
+    "noBillItem": "請求項目なし",
+    "task": "プロジェクトタスク",
+    "noTask": "タスクなし",
+    "booking": "予約",
+    "hard": "確定",
+    "soft": "仮予約",
+    "billable": "請求対象",
+    "source": "起点",
+    "request": "リソース要求",
+    "noRequest": "関連する要求なし",
+    "customFields": "カスタム項目",
+    "capacityTier": "能力の情報源",
+    "capacitySchedule": "勤務スケジュール",
+    "capacityStandard": "労務原価の標準",
+    "capacityMixed": "勤務スケジュールと標準の併用",
+    "capacityUnavailable": "能力を取得できません",
+    "holidays": "祝日",
+    "noHolidays": "この週に適用される祝日はありません。",
+    "absences": "休暇記録",
+    "noAbsences": "この週に適用される休暇はありません。",
+    "netCapacity": "純能力",
+    "capacityOverage": "休暇と祝日が能力を超えています",
+    "approvedActualHours": "承認済み実績時間",
+    "noActuals": "この人員・プロジェクト・週に承認済みの時間記録はありません。",
+    "close": "閉じる",
+    "release": "解除",
+    "saving": "保存中…",
+    "save": "保存"
+  },
+  "demandLines": {
+    "title": "要員需要",
+    "description": "部門、職種、週ごとの要員需要を計画し、商談の加重値を最新の状態に保ちます。",
+    "actions": { "new": "需要明細を新規作成" },
+    "tabs": { "aria": "需要明細のセクション", "details": "詳細", "weighting": "加重結果" },
+    "fields": {
+      "department": "部門",
+      "jobTitle": "職種",
+      "firstWeek": "開始週（日曜日）",
+      "lastWeek": "終了週（日曜日）",
+      "hoursPerWeek": "週あたりの時間",
+      "note": "メモ",
+      "opportunity": "商談",
+      "manual": "手動の需要"
+    },
+    "departmentInactive": "無効",
+    "drawer": {
+      "newTitle": "要員需要を新規作成",
+      "deleteConfirm": "この需要明細を削除しますか？監査履歴は保持されます。",
+      "unsavedChanges": "要員需要に未保存の変更があります"
+    },
+    "weighting": {
+      "week": "週",
+      "storedHours": "登録済み時間",
+      "basis": "区分",
+      "exclusion": "除外理由",
+      "liveDescription": "商談の確度と予測対象かどうかを最新情報から表示します。この画面では登録済みの要員需要は変更されません。",
+      "empty": "週ごとの需要データはありません。"
+    },
+    "errors": {
+      "saveFailed": "需要明細を保存できませんでした。もう一度お試しください。",
+      "deleteFailed": "需要明細を削除できませんでした。もう一度お試しください。",
+      "customFields": "強調表示されたカスタム項目を修正してください。"
+    }
+  },
+  "reports": {
+    "utilization": {
+      "title": "稼働率予測",
+      "description": "週次の正味稼働可能時間に対する請求対象稼働率の予測です。",
+      "periodPhrase": "{from} から {to} までの週",
+      "jobTitleSearch": "職種を検索",
+      "breakout": "内訳",
+      "breakouts": {
+        "person": "担当者",
+        "department": "部門",
+        "job_title": "職種"
+      },
+      "measures": {
+        "utilization": "稼働率",
+        "booked": "予約済み",
+        "gap": "需要差",
+        "fill": "稼働能力充足率",
+        "margin": "利益",
+        "marginPercent": "利益率",
+        "personCount": "担当者数",
+        "unknownCapacity": "稼働能力不明の週",
+        "unpricedCount": "未価格設定の割当",
+        "uncostedCount": "未原価計算の割当",
+        "pricedCount": "価格設定済みの割当",
+        "costedCount": "原価計算済みの割当"
+      },
+      "guards": {
+        "noCapacity": "容量が記録されていません",
+        "noRevenue": "収益が記録されていません",
+        "undefined": "このグループでは未定義です。",
+        "noCost": "人件費が記録されていません"
+      }
+    },
+    "bench": {
+      "title": "待機稼働能力",
+      "description": "確定予約のない週次稼働可能時間です。",
+      "periodPhrase": "{from} から {to} までの週",
+      "jobTitleSearch": "職種を検索",
+      "breakout": "内訳",
+      "breakouts": {
+        "department": "部門",
+        "job_title": "職種"
+      },
+      "measures": {
+        "utilization": "稼働率",
+        "booked": "予約済み",
+        "gap": "需要差",
+        "fill": "稼働能力充足率",
+        "margin": "利益",
+        "marginPercent": "利益率",
+        "personCount": "担当者数",
+        "unknownCapacity": "稼働能力不明の週",
+        "unpricedCount": "未価格設定の割当",
+        "uncostedCount": "未原価計算の割当",
+        "pricedCount": "価格設定済みの割当",
+        "costedCount": "原価計算済みの割当"
+      },
+      "guards": {
+        "noCapacity": "容量が記録されていません",
+        "noRevenue": "収益が記録されていません",
+        "undefined": "このグループでは未定義です。",
+        "noCost": "人件費が記録されていません"
+      }
+    },
+    "capacity-demand": {
+      "title": "稼働能力と需要",
+      "description": "正味稼働能力を担当者指定、一般、加重パイプラインの需要と比較します。",
+      "periodPhrase": "{from} から {to} までの週",
+      "jobTitleSearch": "職種を検索",
+      "breakout": "内訳",
+      "breakouts": {
+        "department": "部門",
+        "job_title": "職種"
+      },
+      "measures": {
+        "utilization": "稼働率",
+        "booked": "予約済み",
+        "gap": "需要差",
+        "fill": "稼働能力充足率",
+        "margin": "利益",
+        "marginPercent": "利益率",
+        "personCount": "担当者数",
+        "unknownCapacity": "稼働能力不明の週",
+        "unpricedCount": "未価格設定の割当",
+        "uncostedCount": "未原価計算の割当",
+        "pricedCount": "価格設定済みの割当",
+        "costedCount": "原価計算済みの割当"
+      },
+      "guards": {
+        "noCapacity": "容量が記録されていません",
+        "noRevenue": "収益が記録されていません",
+        "undefined": "このグループでは未定義です。",
+        "noCost": "人件費が記録されていません"
+      }
+    },
+    "engagement": {
+      "title": "案件予測",
+      "description": "月および通貨別に、予定時間、売上、労務費、利益を予測します。",
+      "periodPhrase": "{from} から {to} までの週を含む月",
+      "jobTitleSearch": "職種を検索",
+      "breakout": "内訳",
+      "breakouts": {
+        "customer": "顧客",
+        "project": "案件"
+      },
+      "measures": {
+        "utilization": "稼働率",
+        "booked": "予約済み",
+        "gap": "需要差",
+        "fill": "稼働能力充足率",
+        "margin": "利益",
+        "marginPercent": "利益率",
+        "personCount": "担当者数",
+        "unknownCapacity": "稼働能力不明の週",
+        "unpricedCount": "未価格設定の割当",
+        "uncostedCount": "未原価計算の割当",
+        "pricedCount": "価格設定済みの割当",
+        "costedCount": "原価計算済みの割当"
+      },
+      "guards": {
+        "noCapacity": "容量が記録されていません",
+        "noRevenue": "収益が記録されていません",
+        "undefined": "このグループでは未定義です。",
+        "noCost": "人件費が記録されていません"
+      }
+    }
+  },
+  "retainers": {
+    "title": "リテイナー",
+    "description": "プロジェクト作業に充当する前払いの時間または料金。",
+    "newRetainer": "新規リテイナー",
+    "kpi": {
+      "balance": "残高（{currency}）",
+      "drawn": "消費額（{currency}）",
+      "expiring": "まもなく期限切れ",
+      "expiringSub": "有効、30日以内に終了"
+    },
+    "drawer": {
+      "title": "リテイナー",
+      "newTitle": "新規リテイナー",
+      "description": "条件、取崩し、証跡と収益認識。",
+      "saveFailed": "リテイナーを保存できませんでした。内容を確認して再試行してください。",
+      "unsaved": "未保存の変更",
+      "balance": "残高",
+      "noInvoiceHint": "リテイナー請求書がありません。請求を開始するには作成してください。",
+      "activatesOnPost": "この請求書の転記で有効化されます：",
+      "activatesHint": "下書きのリテイナーです。請求書の転記後に取崩しが可能になります。",
+      "noEligibleItem": "適合する認識ルールを持つサービス品目がありません。サービス品目に使用量（時間）またはマイルストーン（料金）の認識ルールを設定してください。",
+      "extendTitle": "リテイナーを延長",
+      "extendLabel": "新しい終了日",
+      "closeConfirm": "このリテイナーをクローズしますか？残高はゼロである必要があります。",
+      "tabs": {
+        "label": "リテイナーのセクション",
+        "terms": "条件",
+        "drawdowns": "取崩し",
+        "evidence": "証跡",
+        "recognition": "収益認識"
+      },
+      "status": {
+        "draft": "下書き",
+        "active": "有効",
+        "exhausted": "消費済み",
+        "expired": "期限切れ",
+        "closed": "クローズ済み"
+      },
+      "fields": {
+        "project": "プロジェクト",
+        "customer": "顧客",
+        "kind": "種別",
+        "totalAmount": "合計金額",
+        "totalHours": "合計時間",
+        "unitRate": "時間単価",
+        "startsOn": "開始日",
+        "endsOn": "終了日",
+        "retainerItem": "リテイナー品目",
+        "choose": "選択してください"
+      },
+      "kind": {
+        "hours": "時間",
+        "fees": "料金"
+      },
+      "actions": {
+        "save": "保存",
+        "saving": "保存中…",
+        "createInvoice": "リテイナー請求書を作成",
+        "draftDrawdown": "週を起案…",
+        "post": "転記",
+        "extend": "延長",
+        "close": "クローズ"
+      },
+      "drawdowns": {
+        "week": "週開始日",
+        "hours": "時間",
+        "amount": "金額",
+        "state": "状態",
+        "empty": "取崩しはまだありません。",
+        "weekTitle": "取崩しの週",
+        "weekLabel": "週開始の日曜日",
+        "amountTitle": "取崩し金額",
+        "amountLabel": "取り崩す金額"
+      },
+      "drawdownState": {
+        "draft": "下書き",
+        "posted": "転記済み"
+      },
+      "evidence": {
+        "date": "作業日",
+        "person": "担当者",
+        "hours": "時間",
+        "empty": "取り崩された時間はまだありません。"
+      },
+      "recognition": {
+        "month": "月",
+        "amount": "金額",
+        "posted": "転記済み",
+        "hint": "このリテイナー債務に対する収益処理の認識イベント。",
+        "runLink": "収益認識を開く",
+        "empty": "認識イベントはまだありません。",
+        "isPosted": "転記済み",
+        "pending": "保留中",
+        "reversed": "取消済み"
+      }
+    }
+  }
+}

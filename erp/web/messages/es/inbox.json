@@ -1,0 +1,56 @@
+{
+  "title": "Bandeja de entrada",
+  "description": "Aprobaciones, pasos de listas, solicitudes y firmas que le esperan — complételos aquí.",
+  "filters": {
+    "all": "Todo",
+    "approvals": "Aprobaciones",
+    "myTasks": "Mis tareas",
+    "signatures": "Firmas",
+    "notices": "Avisos",
+    "overdue": "Vencido"
+  },
+  "columns": {
+    "task": "Tarea",
+    "kind": "Tipo",
+    "detail": "Detalle",
+    "due": "Vence",
+    "priority": "Prioridad",
+    "actions": "Acciones"
+  },
+  "priorities": {
+    "overdue": "Vencido",
+    "dueSoon": "Pronto",
+    "normal": "Normal"
+  },
+  "kinds": {
+    "flows_approval": "Aprobación",
+    "hrm_process_step": "Paso de lista",
+    "hrm_leave_request": "Vacaciones",
+    "hrm_change_request": "Solicitud de cambio",
+    "hrm_review": "Evaluación",
+    "hrm_benefit_enrollment_window": "Beneficios",
+    "hrm_qualification_alert": "Cualificación",
+    "field_ticket_signature": "Firma",
+    "timesheet_week": "Parte de horas",
+    "timesheet_approval": "Aprobación de parte de horas",
+    "expense_report": "Gasto",
+    "document_signature": "Firma",
+    "payroll_anomaly_block": "Control de nómina",
+    "ai_capability_review": "Revisión de IA",
+    "notification": "Notificación",
+    "hrm_feedback_request": "Solicitud de comentarios",
+    "crew_time_batch": "Tiempo de cuadrilla",
+    "close_reopen_request": "Reapertura de período",
+    "equity_action": "Acción de capital"
+  },
+  "emptyTitle": "Todo al día",
+  "emptyDescription": "Nada le espera ahora mismo.",
+  "open": "Abrir",
+  "acted": "Hecho",
+  "refused": "No se pudo completar: {message}",
+  "sourceUnavailable": "{source} no disponible: {reason}",
+  "delegatePlaceholder": "Delegar a…",
+  "count": "{count, plural, one {# elemento} other {# elementos}}",
+  "sourceFailed": "No se pudieron cargar ahora las tareas de {source}. Se muestran sus demás tareas; vuelva a intentarlo en un momento y avise a su administrador si sigue ocurriendo.",
+  "waitingSince": "En espera desde {date}"
+}

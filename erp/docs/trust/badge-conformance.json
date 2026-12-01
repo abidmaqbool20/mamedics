@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "label": "standards conformance",
+  "message": "106 passing, 0 gaps",
+  "color": "brightgreen",
+  "gitSha": "035a6286dfe90d68f5492f0ad5320bcbd1b49fcf"
+}

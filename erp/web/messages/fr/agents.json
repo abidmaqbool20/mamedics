@@ -1,0 +1,131 @@
+{
+  "metaTitle": "Agents",
+  "title": "Agents",
+  "description": "Tous les constats des agents dans une boîte classée — trier, appliquer les propositions et bien commencer la journée.",
+  "configure": "Configurer les agents",
+  "search": "Rechercher des constats…",
+  "facets": {
+    "pack": "Agent",
+    "severity": "Gravité",
+    "status": "Statut",
+    "subsidiary": "Filiale",
+    "proposal": "Proposition",
+    "all": "Tous",
+    "withProposal": "Avec proposition",
+    "unresolved": "Sans filiale liée",
+    "assignment": "Assignation",
+    "assignedToMe": "Assignés à moi",
+    "unassigned": "Non assignés",
+    "overdue": "En retard",
+    "since": "Depuis"
+  },
+  "subsidiaryHelp": "La filiale est déduite des constats liés à un compte ; les autres restent non rattachés.",
+  "lastVisit": "Nouveautés depuis le {date}",
+  "lastVisitLoadFailed": "Impossible de charger les nouveaux constats.",
+  "markSeen": "Marquer comme vu",
+  "triage": {
+    "hint": "j/k naviguer · Entrée ouvrir · x sélectionner · a appliquer (tiroir) · d rejeter (tiroir) · s classer à examiner",
+    "selected": "{count, plural, one {# sélectionné} other {# sélectionnés}}",
+    "review": "Commencer l'examen",
+    "resolve": "Résoudre",
+    "bulkPartial": "{applied} appliqués — {failed} refusés",
+    "clear": "Effacer"
+  },
+  "empty": {
+    "title": "Boîte vide",
+    "description": "Aucun constat ne correspond à ces filtres.",
+    "action": "Effacer les filtres"
+  },
+  "proposal": {
+    "badge": "Proposition"
+  },
+  "tabs": {
+    "ariaLabel": "Sections des agents",
+    "inbox": "Boîte",
+    "proposals": "Propositions",
+    "briefing": "Briefing",
+    "activity": "Activité"
+  },
+  "briefing": {
+    "title": "Briefing du matin",
+    "generate": "Générer le briefing",
+    "generating": "Génération…",
+    "send": "Envoyer par e-mail",
+    "sent": "Briefing envoyé.",
+    "sendFailed": "Échec de la mise en file de l'e-mail.",
+    "empty": "Pas encore de briefing aujourd'hui.",
+    "noAi": "Le briefing nécessite un modèle d'IA configuré.",
+    "generatedAt": "Généré le {date}",
+    "errors": {
+      "failed": "Impossible de terminer cette action.",
+      "ai_not_configured": "L'IA n'est pas configurée pour cette organisation.",
+      "briefing_empty": "Le modèle a renvoyé un briefing vide.",
+      "briefing_failed": "La génération du briefing a échoué.",
+      "no_briefing": "Aucun briefing à envoyer pour le moment.",
+      "invalid_action": "Action inconnue."
+    }
+  },
+  "lane": {
+    "emptyTitle": "Aucune proposition",
+    "emptyDescription": "Aucun constat ne porte de proposition pour le moment."
+  },
+  "drawer": {
+    "askAboutThis": "Poser une question",
+    "askAboutThisHint": "Ouvrir la discussion avec les pièces de ce constat",
+    "assignment": {
+      "title": "Assignation",
+      "unassigned": "Non assigné — choisissez un responsable ou une équipe.",
+      "owner": "Responsable",
+      "team": "Équipe",
+      "nobody": "Personne",
+      "noTeam": "Aucune équipe",
+      "roles": {
+        "accountant": "Comptable",
+        "administrator": "Administrateur",
+        "approver": "Approbateur",
+        "controller": "Contrôleur",
+        "salesManager": "Responsable commercial",
+        "salesRepresentative": "Représentant commercial",
+        "viewer": "Lecteur",
+        "production": "Production",
+        "buyer": "Acheteur",
+        "cashier": "Caissier",
+        "projectCoordinator": "Coordinateur de projets",
+        "serviceDispatcher": "Répartiteur de service",
+        "fieldTechnician": "Technicien terrain"
+      },
+      "due": "Échéance",
+      "overdue": "En retard",
+      "save": "Enregistrer",
+      "clear": "Effacer",
+      "saved": "Assignation mise à jour.",
+      "saveFailed": "Impossible de mettre à jour l'assignation."
+    },
+    "notes": {
+      "title": "Notes",
+      "empty": "Aucune note pour le moment.",
+      "placeholder": "Ajouter une note…",
+      "add": "Ajouter",
+      "added": "Note ajoutée.",
+      "addFailed": "Impossible d'ajouter la note."
+    }
+  },
+  "assignment": {
+    "unassigned": "Non assigné"
+  },
+  "since": {
+    "day": "Dernières 24 heures",
+    "week": "7 derniers jours"
+  },
+  "columns": {
+    "age": "Ancienneté",
+    "due": "Échéance"
+  },
+  "kpis": {
+    "open": "Constats ouverts",
+    "proposals": "Propositions en attente",
+    "overdue": "Assignations en retard",
+    "lastRun": "Dernière exécution",
+    "never": "Jamais"
+  }
+}

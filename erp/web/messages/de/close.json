@@ -1,0 +1,1121 @@
+{
+  "title": "Periodenabschluss",
+  "description": "Schließen Sie Module je Periode mit datenbankseitig durchgesetzten Buchungskontrollen.",
+  "workspaceDescription": "Führen Sie einen kontrollierten, nachweisgestützten Abschluss von der Bereitschaft bis zur Veröffentlichung durch. Jede Freigabe bleibt mit dem Hauptbuchzustand verbunden, den sie genehmigt hat.",
+  "importedPeriodLockReason": "Importierter Periodenstatus des Quellsystems",
+  "searchPlaceholder": "Perioden durchsuchen…",
+  "stageNavigation": "Abschlussphasen",
+  "continuousValidation": "Kontinuierlich gegen das Hauptbuch validiert · zuletzt geprüft {at}",
+  "runTitle": "Abschluss {period}",
+  "runDescription": "{book} · {blueprint} v{version}",
+  "filters": {
+    "book": "Rechnungslegungsbuch",
+    "fiscalYear": "Geschäftsjahr",
+    "fyOption": "GJ {year}",
+    "status": "Status"
+  },
+  "table": {
+    "period": "Periode",
+    "range": "Zeitraum",
+    "entries": "Buchungen",
+    "debits": "Soll",
+    "rangeValue": "{start} → {end}",
+    "status": "Status",
+    "readiness": "Bereitschaft",
+    "closedBy": "Abgeschlossen von",
+    "closedByDetail": "{name} am {date}",
+    "action": "Aktion",
+    "lockedDetail": "{modules} gesperrt · {book}"
+  },
+  "modules": {
+    "ar": "Debitoren",
+    "ap": "Kreditoren",
+    "banking": "Bank",
+    "assets": "Anlagen",
+    "tax": "Steuer",
+    "gl": "Hauptbuch"
+  },
+  "status": {
+    "closed": "geschlossen",
+    "open": "offen"
+  },
+  "runStatus": {
+    "not_started": "Nicht begonnen",
+    "draft": "Entwurf",
+    "in_progress": "In Bearbeitung",
+    "review": "In Prüfung",
+    "approved": "Genehmigt",
+    "closed": "Geschlossen",
+    "published": "Veröffentlicht",
+    "cancelled": "Abgebrochen"
+  },
+  "stages": {
+    "scope": "Umfang",
+    "readiness": "Bereitschaft",
+    "execute": "Durchführung",
+    "review": "Prüfung",
+    "lock": "Sperrung",
+    "publish": "Veröffentlichung"
+  },
+  "actions": {
+    "start": "Abschluss starten",
+    "starting": "Wird gestartet…",
+    "manageBooks": "Bücher verwalten",
+    "resume": "Fortsetzen",
+    "backToPeriods": "Zurück zu Perioden",
+    "revalidate": "Erneut validieren",
+    "runRevaluation": "Fremdwährungsbewertung durchführen",
+    "runConsolidation": "Konsolidierung ausführen",
+    "startTask": "Starten",
+    "complete": "Abschließen",
+    "submitReview": "Zur Prüfung einreichen",
+    "approve": "Genehmigen",
+    "requestChanges": "Änderungen anfordern",
+    "addEvidence": "Nachweis hinzufügen",
+    "resolveException": "Arbeitsbereich öffnen",
+    "takeAction": "Maßnahme ergreifen",
+    "requestApproval": "Genehmigung anfordern",
+    "attest": "Abschluss bestätigen und genehmigen",
+    "reviewApprovals": "Genehmigungen prüfen",
+    "configureApprovalFlow": "Genehmigungsablauf konfigurieren",
+    "documentation": "Dokumentation",
+    "lockPeriod": "Periode sperren",
+    "publish": "Paket veröffentlichen",
+    "downloadBinder": "Unveränderlichen Prüfungsordner herunterladen",
+    "viewReopenRequests": "Wiedereröffnungsanträge"
+  },
+  "errors": {
+    "actionFailed": "Die Abschlussaktion konnte nicht abgeschlossen werden"
+  },
+  "messages": {
+    "refresh": "Abschlussstatus aktualisiert",
+    "request_approval": "Abschluss zur Genehmigung eingereicht",
+    "attest": "Inhaberbestätigung erfasst",
+    "close": "Periode gesperrt",
+    "publish": "Abschlusspaket veröffentlicht",
+    "taskUpdated": "Aufgabe aktualisiert",
+    "revaluationPosted": "Fremdwährungssalden neu bewertet",
+    "consolidationPosted": "Beteiligungsbuchungen, Kurse und Eliminierungen gebucht",
+    "consolidationReversed": "Frühere Eliminierung storniert; für die Periode ist keine Eliminierung wirksam",
+    "evidenceAdded": "Nachweis angehängt",
+    "automationComplete": "Abschlussautomatisierung abgeschlossen"
+  },
+  "metrics": {
+    "readiness": "Bereitschaft",
+    "liveLedger": "Live-Hauptbuchkontrollen",
+    "progress": "Fortschritt",
+    "tasksComplete": "{completed} von {total} Aufgaben",
+    "criticalPath": "Kritischer Pfad",
+    "clear": "Frei",
+    "historicalDays": "Wird historisch bis Tag {days} abgeschlossen",
+    "noPredictedBlocker": "Kein historischer Blocker"
+  },
+  "scope": {
+    "title": "Abschlussumfang",
+    "description": "Der unveränderliche Kontext für diesen Abschlusslauf.",
+    "period": "Buchungsperiode",
+    "book": "Rechnungslegungsbuch",
+    "blueprint": "Blaupause",
+    "target": "Ziel-Abschlussdatum",
+    "entities": "Gesellschaften",
+    "selectedEntities": "{count, plural, one {# ausgewählte Gesellschaft} other {# ausgewählte Gesellschaften}}",
+    "allEntities": "Alle Gesellschaften",
+    "package": "Berichtspaket",
+    "noPackage": "Kein Paket ausgewählt"
+  },
+  "rehearsal": {
+    "title": "Abschlussprobe",
+    "description": "Erstellen Sie eine Stichtags-Sandbox, um Anpassungen, Konsolidierung und Berichte zu proben, ohne die Produktivbücher zu berühren.",
+    "action": "In Sandbox proben"
+  },
+  "readiness": {
+    "title": "Hauptbuchbereitschaft",
+    "description": "Live-Diagnosen erkennen Blocker und machen veraltete Freigaben ungültig, wenn sich die Bücher ändern.",
+    "score": "bereit",
+    "clear": "Es verbleiben keine blockierenden Hauptbuchausnahmen.",
+    "affectedDocuments": "Betroffene Belege: {list}",
+    "periodRemedyNeedsCloseRun": "Zum Anlegen der Buchungsperiode ist die Berechtigung „Abschlussaufgaben und Validierung ausführen“ nötig — wenden Sie sich an Ihr Controlling oder eine Administration."
+  },
+  "diagnostics": {
+    "drafts-open": {
+      "title": "Ungebuchte Bewegungen verbleiben",
+      "message": "{count, plural, one {# Entwurf oder ausstehende Transaktion verbleibt in der Periode.} other {# Entwürfe oder ausstehende Transaktionen verbleiben in der Periode.}}"
+    },
+    "posting-period-missing": {
+      "title": "Transaktionen benötigen eine Buchungsperiode",
+      "message": "{count, plural, one {# Transaktion hat keine exakte Buchungsperiodenreferenz. Ordnen Sie sie zu, bevor Sie eine Periode schließen.} other {# Transaktionen haben keine exakte Buchungsperiodenreferenz. Ordnen Sie sie zu, bevor Sie eine Periode schließen.}}"
+    },
+    "bank-unreconciled": {
+      "title": "Zahlungsmittelkonten müssen abgestimmt werden",
+      "message": "{count, plural, one {# abstimmbares Konto ist nicht bis zum Periodenende freigegeben.} other {# abstimmbare Konten sind nicht bis zum Periodenende freigegeben.}}"
+    },
+    "depreciation-unposted": {
+      "title": "Abschreibung bleibt ungebucht",
+      "message": "{count, plural, one {# geplante Abschreibungszeile bleibt ungebucht.} other {# geplante Abschreibungszeilen bleiben ungebucht.}}"
+    },
+    "recognition-unposted": {
+      "title": "Umsatzrealisierung bleibt ungebucht",
+      "message": "{count, plural, one {# geplante Realisierungszeile bleibt ungebucht.} other {# geplante Realisierungszeilen bleiben ungebucht.}}"
+    },
+    "unbilled-revenue-unaccrued": {
+      "title": "Abgrenzung nicht fakturierter Umsätze ist nicht aktuell",
+      "message": "{count, plural, one {# Projektabgrenzung muss gebucht oder in der Konfiguration korrigiert werden.} other {# Projektabgrenzungen müssen gebucht oder in der Konfiguration korrigiert werden.}}"
+    },
+    "fx-missing": {
+      "title": "Wechselkurse fehlen",
+      "message": "{count, plural, one {# Transaktionswährung hat keinen verwendbaren Stichtags-Kassakurs.} other {# Transaktionswährungen haben keinen verwendbaren Stichtags-Kassakurs.}}"
+    },
+    "fx-unrevalued": {
+      "title": "Fremdwährungssalden sind nicht neu bewertet",
+      "message": "{count, plural, one {# monetärer Fremdwährungssaldo wurde nicht zum Periodenendkurs neu bewertet.} other {# monetäre Fremdwährungssalden wurden nicht zum Periodenendkurs neu bewertet.}}"
+    },
+    "fx-reversal-period-missing": {
+      "title": "Keine Folgeperiode für das Neubewertungsstorno",
+      "message": "Fremdwährungssalden müssen neu bewertet werden, aber es existiert keine spätere Buchungsperiode, in die das obligatorische Storno fallen kann. Generieren Sie die nächste Geschäftsjahresperiode und führen Sie dann die Neubewertung durch."
+    },
+    "intercompany-residual": {
+      "title": "Konzerninterne Bewegungen gleichen sich nicht aus",
+      "message": "{count, plural, one {# Eliminierungskonto weist einen von null abweichenden Konzernrestbetrag auf.} other {# Eliminierungskonten weisen einen von null abweichenden Konzernrestbetrag auf.}}"
+    },
+    "consolidated-rates-missing": {
+      "title": "Konsolidierte Wechselkurse fehlen",
+      "message": "{count, plural, one {# Eliminierungskonto führt Fremdgesellschaftsbewegungen ohne konsolidierten Kurs für die Periode. Leiten Sie vor dem Eliminieren konsolidierte Kurse ab.} other {# Eliminierungskonten führen Fremdgesellschaftsbewegungen ohne konsolidierten Kurs für die Periode. Leiten Sie vor dem Eliminieren konsolidierte Kurse ab.}}"
+    },
+    "material-variances": {
+      "title": "Wesentliche Schwankungen erfordern eine Erläuterung",
+      "message": "{count, plural, one {# Konto überschreitet die konfigurierten Wesentlichkeitsschwellen.} other {# Konten überschreiten die konfigurierten Wesentlichkeitsschwellen.}}"
+    },
+    "project-loss-unassessed": {
+      "title": "Verlustaufträge benötigen eine Verlustbewertung",
+      "message": "{count, plural, one {# Projekt erwartet Kosten über dem Auftragswert ohne in dieser Periode angewandte Verlustbewertung. Bewerten Sie den erwarteten Verlust unter Rückstellungen und Eventualverpflichtungen.} other {# Projekte erwarten Kosten über dem Auftragswert ohne in dieser Periode angewandte Verlustbewertung. Bewerten Sie jeden erwarteten Verlust unter Rückstellungen und Eventualverpflichtungen.}}"
+    },
+    "posting-effects-incomplete": {
+      "title": "Unvollständige Buchungsfolgen",
+      "message": "Gebuchte Belege haben unvollständige Bestands- oder Erlösverarbeitung. Fehler beheben, endgültig fehlgeschlagene Verarbeitung am Beleg mit Prüfungsbegründung erneut ausführen und vor dem Hauptbuchabschluss auf den Abschluss warten."
+    },
+    "commerce-orders-incomplete": {
+      "title": "Verkäufe aus dem Shop fehlen in den Büchern",
+      "message": "{count, plural, one {# fehlende oder ungebuchte Kanalbestellung braucht ihre Lösung vor dem Abschluss.} other {# fehlende oder ungebuchte Kanalbestellungen brauchen ihre Lösung vor dem Abschluss.}}"
+    },
+    "commerce-storefront-unreachable": {
+      "title": "Ein Shop war nicht erreichbar",
+      "message": "{count, plural, one {# Kanaltag konnte nicht gegen seinen Shop geprüft werden.} other {# Kanaltage konnten nicht gegen ihre Shops geprüft werden.}}"
+    },
+    "commerce-payouts-unposted": {
+      "title": "Auszahlungen sind ungebucht",
+      "message": "{count, plural, one {# Abrechnungsstapel braucht Buchung oder Verkaufsnachweis vor dem Abschluss.} other {# Abrechnungsstapel brauchen Buchung oder Verkaufsnachweis vor dem Abschluss.}}"
+    },
+    "commerce-clearing-residual": {
+      "title": "Verrechnungskonten haben einen Rest",
+      "message": "{count, plural, one {# Verrechnungskonto entspricht nicht den offenen Posten im Zahlungsverkehr.} other {# Verrechnungskonten entsprechen nicht den offenen Posten im Zahlungsverkehr.}}"
+    },
+    "commerce-stored-value-gap": {
+      "title": "Gutscheinschuld stimmt nicht",
+      "message": "{count, plural, one {# Schuldkonto weicht von seinen offenen Karten und Guthaben ab.} other {# Schuldkonten weichen von ihren offenen Karten und Guthaben ab.}}"
+    },
+    "commerce-deferred-gap": {
+      "title": "Abgegrenzte Erlöse stimmen nicht",
+      "message": "{count, plural, one {# Abgrenzungskonto weicht von seinem offenen Plan ab.} other {# Abgrenzungskonten weichen von ihren offenen Plänen ab.}}"
+    },
+    "commerce-contract-cost-gap": {
+      "title": "Aktivierte Vertragskosten stimmen nicht",
+      "message": "{count, plural, one {# Kostenposition weicht von ihren Buchungen ab.} other {# Kostenpositionen weichen von ihren Buchungen ab.}}"
+    },
+    "commerce-exceptions-open": {
+      "title": "Kanalausnahmen warten",
+      "message": "{count, plural, one {# geparkte Bestellung oder geparktes Ereignis braucht noch eine Lösung.} other {# geparkte Bestellungen oder Ereignisse brauchen noch eine Lösung.}}"
+    },
+    "intercompany-unreconciled": {
+      "title": "Konzerninterne Salden stimmen nicht überein",
+      "message": "{count, plural, one {# konzerninternes Paar hat Salden, die zwischen seinen Gesellschaften nicht übereinstimmen. Prüfen Sie die Konzernabstimmung vor dem Abschluss.} other {# konzerninterne Paare haben Salden, die zwischen ihren Gesellschaften nicht übereinstimmen. Prüfen Sie die Konzernabstimmung vor dem Abschluss.}}"
+    },
+    "period-end-journals-pending": {
+      "title": "Abschlussbuchungen sind nicht aktuell",
+      "message": "{count, plural, one {Für # Gesellschaft oder Richtlinienbedingung müssen die Abschlussbuchungen erzeugt oder berichtigt werden.} other {Für # Gesellschaften oder Richtlinienbedingungen müssen die Abschlussbuchungen erzeugt oder berichtigt werden.}}"
+    },
+    "book-replication-incomplete": {
+      "title": "Vollständigen Büchern fehlen Buchungen",
+      "message": "{count, plural, one {# Buchung wurde nicht in ein vollständiges Buch übernommen. Erfassen Sie unter Buchübernahme eine Aktualisierung.} other {# Buchungen wurden nicht in ein vollständiges Buch übernommen. Erfassen Sie unter Buchübernahme eine Aktualisierung.}}"
+    },
+    "prepaid-amortization-unposted": {
+      "title": "Auflösung der Rechnungsabgrenzung ist nicht gebucht",
+      "message": "{count, plural, one {# fällige Auflösungsperiode ist nicht gebucht.} other {# fällige Auflösungsperioden sind nicht gebucht.}}"
+    },
+    "equity-compensation-unposted": {
+      "title": "Aktienvergütung ist nicht gebucht",
+      "message": "{count, plural, one {# Gesellschaft hat bis zum Periodenende nicht gebuchte Aktienvergütung.} other {# Gesellschaften haben bis zum Periodenende nicht gebuchte Aktienvergütung.}}"
+    },
+    "equity-interest-unaccrued": {
+      "title": "Darlehenszinsen sind nicht abgegrenzt",
+      "message": "{count, plural, one {# Gesellschaft hat bis zum Periodenende nicht abgegrenzte Zinsen auf Wandeldarlehen.} other {# Gesellschaften haben bis zum Periodenende nicht abgegrenzte Zinsen auf Wandeldarlehen.}}"
+    },
+    "balancing-segment-residual": {
+      "title": "Restbeträge ausgleichspflichtiger Segmente",
+      "message": "{count} Segmentwerte weisen einen Restbetrag auf. Prüfen Sie Zuordnungen und Verrechnungsrichtlinien vor dem Abschluss."
+    },
+    "project-loss-owner-unresolved": {"title": "Auftragsprojekte ohne zuständige Gesellschaft", "message": "{count, plural, one {# Auftragsprojekt hat keine Tochtergesellschaft, daher kann sein Verlust weder gemessen noch bewertet werden. Weisen Sie die Tochtergesellschaft im Projekt zu.} other {# Auftragsprojekte haben keine Tochtergesellschaft, daher können ihre Verluste weder gemessen noch bewertet werden. Weisen Sie jedem Projekt seine Tochtergesellschaft zu.}}"}
+  },
+  "severity": {
+    "info": "Info",
+    "warning": "Warnung",
+    "error": "Fehler",
+    "critical": "Kritisch"
+  },
+  "workstreams": {
+    "readiness": "Bereitschaft",
+    "banking": "Bank",
+    "sales": "Vertrieb",
+    "ar": "Forderungen",
+    "ap": "Verbindlichkeiten",
+    "assets": "Anlagevermögen",
+    "tax": "Steuer",
+    "payroll": "Lohnabrechnung",
+    "intercompany": "Konzernintern",
+    "gl": "Hauptbuch",
+    "review": "Prüfung",
+    "publish": "Veröffentlichung"
+  },
+  "gates": {
+    "none": "Kein Gate",
+    "soft": "Weiches Gate",
+    "hard": "Hartes Gate"
+  },
+  "taskStatus": {
+    "blocked": "Blockiert",
+    "ready": "Bereit",
+    "in_progress": "In Bearbeitung",
+    "submitted": "Prüfung ausstehend",
+    "changes_requested": "Änderungen angefordert",
+    "complete": "Abgeschlossen",
+    "waived": "Erlassen",
+    "invalidated": "Erneute Validierung erforderlich"
+  },
+  "tasks": {
+    "dependencies": "Hängt ab von: {dependencies}",
+    "notePlaceholder": "Fügen Sie eine Notiz oder Nachweiszusammenfassung hinzu…",
+    "revalidateReason": "Erneut prüfen: {what, select, ledger {die Buchungen} reconciliations {die Bankabstimmungen} rates {Kurse oder Richtlinien} other {die Bücher}} haben sich geändert."
+  },
+  "lock": {
+    "title": "Kontrollierte Periodensperrung",
+    "description": "Operative Nebenbücher werden vor dem Hauptbuch gesperrt. Die Datenbank weist Buchungen ab, nachdem die Sperre angewendet wurde.",
+    "blockedTitle": "Genehmigung ist blockiert",
+    "blockedDescription": "{count, plural, one {# Aufgabe mit hartem Gate verbleibt} other {# Aufgaben mit hartem Gate verbleiben}}.",
+    "approvalTitle": "Freigabe und Sperre",
+    "approvalDescription": "Die Flows der Organisation legen die erforderlichen Entscheidungen fest. Jede Änderung am Hauptbuch nach der Freigabe öffnet die Prüfung erneut.",
+    "ownerTitle": "Inhaberbestätigung und Sperrung",
+    "ownerDescription": "Prüfen Sie bei einem inhabergeführten Abschluss die Berichte und dokumentieren Sie, warum die Periode bereit ist. Die Bestätigung ist mit genau diesem Hauptbuchstand verknüpft.",
+    "attestationLabel": "Warum sind diese Bücher bereit zum Abschluss?",
+    "attestationPlaceholder": "Beispiel: Summen- und Saldenliste, Bilanz sowie Gewinn- und Verlustrechnung geprüft; Bankbewegungen sind abgestimmt und alle bekannten Periodentransaktionen gebucht.",
+    "confirmLock": "Debitoren, Kreditoren, Bank, Anlagen, Steuer und Hauptbuch für diese Periode sperren? Neue Buchungen werden abgewiesen, bis eine kontrollierte Wiedereröffnung genehmigt ist.",
+    "complete": "Periode gesperrt durch {name}"
+  },
+  "lockStates": {
+    "open": "Offen",
+    "soft_closed": "Weich geschlossen",
+    "closed": "Geschlossen"
+  },
+  "publish": {
+    "package": "Abschluss-Berichtspaket",
+    "description": "Prüfen Sie die konfigurierten Ausgaben, frieren Sie dann den Nachweisordner ein und veröffentlichen Sie das Paket.",
+    "confirm": "Dieses Abschlusspaket mit seinem unveränderlichen Prüfungsordner veröffentlichen und einfrieren?",
+    "complete": "Paket veröffentlicht durch {name}",
+    "lockFirst": "Wenden Sie vor der Veröffentlichung die genehmigten Periodensperren an.",
+    "awaitingApproval": "Schließen Sie Prüfung und Genehmigungsablauf vor der Veröffentlichung ab.",
+    "noteLabel": "Veröffentlichungshinweis",
+    "notePlaceholder": "Fügen Sie einen Hinweis zu dieser Veröffentlichung hinzu…",
+    "noteRequired": "Das erneute Veröffentlichen eines korrigierten Pakets ist eine rückwirkende Anpassung: beschreiben Sie, was sich geändert hat."
+  },
+  "timeline": {
+    "title": "Unveränderliche Abschlusschronik",
+    "description": "Aufgaben, Nachweise, Ungültigmachungen, Genehmigungen, Sperrungen und Veröffentlichung in einem Prüfpfad.",
+    "system": "System"
+  },
+  "events": {
+    "run": {
+      "started": "Abschlusslauf gestartet",
+      "data_changed": "Hauptbuchänderung machte frühere Arbeit ungültig",
+      "approval_requested": "Abschlussgenehmigung angefordert",
+      "approval_withdrawn": "Abschlussfreigabe zurückgezogen",
+      "owner_attested": "Inhaber hat bestätigt, dass die Bücher bereit sind",
+      "approval_rejected": "Abschlussgenehmigung abgelehnt",
+      "approved": "Abschluss hat endgültige Genehmigung erhalten",
+      "closed": "Periodensperren angewendet",
+      "published": "Abschlusspaket veröffentlicht"
+    },
+    "task": {
+      "start": "Aufgabe gestartet",
+      "submit": "Aufgabe eingereicht",
+      "complete": "Aufgabe abgeschlossen",
+      "approve": "Aufgabe genehmigt",
+      "request_changes": "Änderungen angefordert",
+      "waive": "Aufgabe erlassen",
+      "evidence_added": "Nachweis angehängt"
+    },
+    "automation": {
+      "completed": "Automatisierung abgeschlossen",
+      "failed": "Automatisierung fehlgeschlagen"
+    }
+  },
+  "reports": {
+    "balance-sheet": "Bilanz",
+    "pnl": "Gewinn- und Verlustrechnung",
+    "cash-flow": "Kapitalflussrechnung",
+    "trial-balance": "Summen- und Saldenliste",
+    "general-ledger": "Hauptbuch"
+  },
+  "defaultData": {
+    "calendar": {
+      "name": "Standard-Geschäftskalender"
+    },
+    "blueprint": {
+      "name": "Standardabschluss",
+      "description": "Hauptbuchnativer Monats-, Quartals- und Jahresabschluss"
+    },
+    "policies": {
+      "materialVariance": {
+        "name": "Prüfung wesentlicher Abweichungen",
+        "description": "Kennzeichnet Kontobewegungen, die sowohl die absolute als auch die prozentuale Schwelle überschreiten."
+      },
+      "independentApproval": {
+        "name": "Unabhängige endgültige Genehmigung",
+        "description": "Der Initiator des Laufs kann die endgültige Controller-Genehmigung nicht erteilen."
+      },
+      "controlledReopen": {
+        "name": "Kontrollierte Wiedereröffnung",
+        "description": "Wiederöffnungen erfordern eine Begründung, die Weiterleitung über die Flows der Organisation und ein Ablaufdatum."
+      },
+      "sourceReconciliationEvidence": {
+        "name": "Abstimmungsnachweis des Quellsystems",
+        "description": "Die Spiegelung kann Bankkonten bis zum abgestimmten Datum des Quellsystems freigeben. Deaktivieren Sie dies, um importierte Kontoauszüge zu verlangen."
+      }
+    },
+    "package": {
+      "name": "Management-Abschlusspaket",
+      "description": "Zentrale Finanzberichte und Abschlussnachweisordner"
+    }
+  },
+  "defaultSteps": {
+    "drafts-cleared": {
+      "title": "Ungebuchte und ausstehende Transaktionen bereinigen",
+      "description": "Lösen Sie Entwurfsbuchungen und Transaktionen auf, die in diese Periode gehören."
+    },
+    "bank-reconciled": {
+      "title": "Jedes Zahlungsmittelkonto abstimmen",
+      "description": "Alle abstimmbaren Konten müssen bis zum Periodenende freigegeben sein."
+    },
+    "ar-cutoff": {
+      "title": "Forderungsabgrenzung abschließen",
+      "description": "Bestätigen Sie die Vollständigkeit der Fakturierung, nicht zugeordnete Zahlungseingänge, Gutschriften und Fälligkeitsausnahmen."
+    },
+    "ap-cutoff": {
+      "title": "Verbindlichkeitsabgrenzung abschließen",
+      "description": "Bestätigen Sie die Vollständigkeit der Rechnungen, nicht erfasste Verbindlichkeiten, Gutschriften und Zahlungsabgrenzung."
+    },
+    "depreciation-posted": {
+      "title": "Anlagenabschreibung buchen",
+      "description": "Führen Sie die geplante Abschreibung durch und lösen Sie Ausnahmen auf."
+    },
+    "recognition-posted": {
+      "title": "Umsatzrealisierung buchen",
+      "description": "Führen Sie die geplante Umsatzrealisierung durch und lösen Sie Ausnahmen auf."
+    },
+    "unbilled-revenue-accrued": {
+      "title": "Nicht fakturierte Umsätze abgrenzen",
+      "description": "Bis zum Periodenende erbrachte, aber noch nicht fakturierte Leistungen nach Aufwand abgrenzen; die Abgrenzung wird am ersten Tag der Folgeperiode storniert."
+    },
+    "fx-ready": {
+      "title": "Wechselkursabdeckung validieren",
+      "description": "Jede Transaktionswährung muss einen verwendbaren Periodenendkurs haben."
+    },
+    "fx-revalued": {
+      "title": "Fremdwährungssalden neu bewerten",
+      "description": "Bewerten Sie offene Fremdwährungssalden für Bank, Forderungen und Verbindlichkeiten zum Periodenendkurs um."
+    },
+    "intercompany-balanced": {
+      "title": "Konzerninterne Bewegungen abstimmen",
+      "description": "Konzerninterne Konten müssen vor den Eliminierungen ausgeglichen sein."
+    },
+    "consolidation": {
+      "title": "Kurse ableiten und Eliminierungen buchen",
+      "description": "Schließen Sie Konsolidierungsanpassungen für Bücher mit mehreren Gesellschaften ab."
+    },
+    "variance-review": {
+      "title": "Wesentliche Schwankungen erläutern",
+      "description": "Prüfen Sie Kontobewegungen im Vergleich zur Vorperiode und bewahren Sie Erläuterungen auf."
+    },
+    "controller-approval": {
+      "title": "Controller-Freigabe",
+      "description": "Prüfen Sie Abschlussbereitschaft, Ausnahmen, Nachweise und Berichtsausgaben."
+    },
+    "financial-review": {
+      "title": "Finanzberichte prüfen",
+      "description": "Prüfen Sie Saldenliste, Bilanz und Gewinn- und Verlustrechnung auf Vollständigkeit und unerwartete Salden, bevor Sie die Prüfung abschließen."
+    },
+    "lock-subledgers": {
+      "title": "Operative Nebenbücher sperren",
+      "description": "Sperren Sie Forderungen, Verbindlichkeiten, Bank, Anlagen und Steuer vor dem Hauptbuch."
+    },
+    "lock-gl": {
+      "title": "Das Hauptbuch sperren",
+      "description": "Wenden Sie die datenbankseitig durchgesetzte Hauptbuchsperre an, nachdem alle Voraussetzungen erfüllt sind."
+    },
+    "publish-package": {
+      "title": "Das Abschlusspaket veröffentlichen",
+      "description": "Frieren Sie den Abschlussordner ein und veröffentlichen Sie das konfigurierte Berichtspaket."
+    },
+    "commerce-complete": {
+      "title": "Commerce-Vollständigkeit nachweisen",
+      "description": "Jeder Shopverkauf steht im Hauptbuch: Bestellungen stimmen mit dem Shop überein, Auszahlungen sind gebucht, Verrechnungskonten sind null, und Schuldabstimmungen stimmen."
+    },
+    "period-end-journals": {
+      "title": "Abschlussbuchungen zum Periodenende buchen",
+      "description": "Die Ertrags- und Aufwandskonten des Geschäftsjahres mit expliziten Abschlussbuchungen in die Gewinnrücklagen abschließen und das Folgejahr eröffnen, wenn die Richtlinie es verlangt."
+    },
+    "book-replication-complete": {
+      "title": "Vollständigkeit der vollständigen Bücher bestätigen",
+      "description": "Jede Buchung bis zum Periodenende ist in jedes Buch mit vollständiger Übernahme übernommen."
+    },
+    "prepaid-amortized": {
+      "title": "Aktive Rechnungsabgrenzung auflösen",
+      "description": "Jede bis zum Periodenende fällige Auflösungsperiode aktiver Abgrenzungspläne buchen."
+    },
+    "equity-compensation-posted": {
+      "title": "Aktienvergütung buchen",
+      "description": "Den Lauf der Aktienvergütung bis zum Periodenende für jede Gesellschaft mit Zuteilungen buchen: Aufwand aus anteilsbasierter Vergütung und Freigaben gesperrter Anteile."
+    },
+    "equity-interest-accrued": {
+      "title": "Zinsen auf Wandeldarlehen abgrenzen",
+      "description": "Den Zinslauf bis zum Periodenende für jede Gesellschaft mit Wandeldarlehen buchen."
+    },
+    "asset-capitalization-reviewed": {
+      "title": "Aktivierung von Anlagen prüfen",
+      "description": "Offene Anlagenvorschläge entscheiden und Anlagen im Bau mit ihren Hauptbuchkonten abstimmen."
+    }
+  },
+  "setup": {
+    "title": "Perioden & Abschluss",
+    "description": "Entwerfen Sie Geschäftskalender, generieren Sie Perioden, steuern Sie Sperrungen und Wiedereröffnungen, versionieren Sie Abschlussblaupausen und konfigurieren Sie Kontrollen, Automatisierung und Berichtspakete.",
+    "simpleMode": "Kalender, Perioden, Sperren und unveränderliche Veröffentlichungen bleiben verfügbar. Konfigurieren Sie Freigaben in Flows.",
+    "enableAdvanced": "Erweiterten Abschluss prüfen",
+    "tabs": {
+      "calendars": "Kalender",
+      "periods": "Perioden",
+      "blueprints": "Blaupausen",
+      "policies": "Richtlinien",
+      "automation": "Automatisierung",
+      "packages": "Berichtspakete"
+    },
+    "calendars": {
+      "title": "Geschäftskalender",
+      "description": "Legen Sie fest, wie Geschäftsjahre zu Buchungsperioden werden.",
+      "startsMonth": "Beginnt in Monat {month}",
+      "editTitle": "Geschäftskalender bearbeiten",
+      "newTitle": "Neuer Geschäftskalender",
+      "formDescription": "Kalendergrundlagen sind geschützt, sobald Hauptbuchbewegungen vorhanden sind.",
+      "anchorHint": "Startdatum des konfigurierten Anker-Geschäftsjahres.",
+      "configurationHint": "Konfigurieren Sie anchorFiscalYear und leapWeekYears oder benutzerdefinierte Jahre und Periodenzeiträume."
+    },
+    "periods": {
+      "title": "Buchungsperioden und Sperren",
+      "description": "Generieren, suchen, sperren, weich schließen und kontrollierte Wiedereröffnungen nach Buch und Modul anfordern.",
+      "searchPlaceholder": "Buchungsperioden durchsuchen…",
+      "generateTitle": "Buchungsperioden generieren",
+      "generateDescription": "Erstellen Sie die Buchungsperioden für einen Geschäftskalender und ein Jahr.",
+      "moduleSummary": "{closed} von {total} Modulen geschlossen",
+      "lockedOn": "Gesperrt am {date}",
+      "lockTitle": "Periodensperrung bestätigen",
+      "closeAllTitle": "Alle Module schließen",
+      "closeAllDescription": "{period}. Ein Grund schließt AR, AP, Banking, Anlagen, Steuern und Hauptbuch der Reihe nach, das Hauptbuch zuletzt. Ein Fehler stoppt den Lauf und nennt das Modul. Das Hauptbuch verweigert den Abschluss, solange ein darüberliegendes Nebenbuch noch offen ist — schließen Sie zuerst das genannte Nebenbuch oder schließen Sie die Module unten einzeln.",
+      "closeAllOverrideHint": "Optionale Gründe je Modul — leer übernimmt den gemeinsamen Grund.",
+      "reasonRequired": "Ein Grund ist erforderlich — nichts wurde gesendet. Grund eingeben und erneut bestätigen.",
+      "closeUnavailable": "Periode oder Buch ist nicht mehr ausgewählt — nichts wurde gesendet. Periode erneut öffnen und wiederholen.",
+      "requestTimedOut": "Die Anfrage wurde vor der Antwort abgebrochen. Prüfen Sie die Sperren: Der Abschluss wurde möglicherweise übernommen. Nur wiederholen, wenn sich nichts geändert hat.",
+      "unlockTitle": "Weiche Sperre aufheben",
+      "reopenTitle": "Kontrollierte Wiedereröffnung anfordern",
+      "reopenIncludeGl": "Hauptbuch ebenfalls öffnen (erforderlich, solange das Hauptbuch geschlossen ist)",
+      "reopenConflictNotice": "Interessenkonflikt: Sie sind in {count} Datensätzen erfasst, die diese Wiedereröffnung entsperren würde ({examples}). Bitten Sie eine andere Person um die Entscheidung.",
+      "reopenConflictAcknowledgementNotice": "Sie sind in {count} Datensatz/Datensätzen erfasst, die diese Wiedereröffnung freigeben würde ({examples}), und keine andere berechtigte Person ist konfliktfrei. Sie können mit einer protokollierten Konfliktbestätigung genehmigen; sie bleibt im Prüfprotokoll.",
+      "reopenSelfApprovalNotice": "Es kann kein anderer berechtigter Genehmiger über diese Wiedereröffnung entscheiden, daher dürfen Sie Ihre eigene Anfrage mit einer Bestätigung genehmigen. Die Selbstgenehmigung wird im Prüfprotokoll festgehalten.",
+      "reopenSelfAttestationLabel": "Bestätigung der Selbstgenehmigung",
+      "reopenSelfAttestationConfirm": "Ich bestätige, dass kein anderer berechtigter Genehmiger verfügbar ist und diese Wiedereröffnung erforderlich ist.",
+      "reopenSelfAttestationNeeded": "Beschreiben Sie, warum diese Wiedereröffnung nötig ist (mindestens 10 Zeichen), und bestätigen Sie die Erklärung, um zu genehmigen.",
+      "reopenOwnRequestNote": "Sie haben diese Wiedereröffnung angefordert — ein anderer Genehmiger muss darüber entscheiden.",
+      "reopenWithdraw": "Anfrage zurückziehen",
+      "reopenWithdrawTitle": "Wiedereröffnungsanfrage zurückziehen",
+      "reopenRejectTitle": "Wiedereröffnungsanfrage ablehnen",
+      "reopenReasonHint": "Geben Sie einen Grund mit 10 bis 500 Zeichen ein. Er wird im Prüfprotokoll gespeichert.",
+      "reopenOwnRequestNamedNote": "Sie haben diese Wiedereröffnung angefordert — {approvers} kann sie unter „Meine Genehmigungen“ entscheiden.",
+      "closeConfirmTitle": "{module} für {period} schließen?",
+      "closeConfirmBody": "Neue Buchungen auf {module} werden abgelehnt, bis eine kontrollierte Wiedereröffnung genehmigt wurde. Der Grund bleibt in der unveränderlichen Abschlusshistorie erhalten.",
+      "bankingCloseConfirmDetail": "Abstimmungen in Arbeit: {inProgress}. Nicht zugeordnete Kontoauszugspositionen: {unmatched}.",
+      "earlierOpenWarning": "{count, plural, one {Eine frühere Periode} other {# frühere Perioden}} mit Buchungen {count, plural, one {hat} other {haben}} {module} noch offen: {periods}. Ein Abschluss außer der Reihe lässt dort weiterhin Buchungen zu.",
+      "lockDescription": "{module} · {period}. Ein Grund wird in der unveränderlichen Abschlusshistorie aufbewahrt.",
+      "reopenRequests": "Wiedereröffnungsanfragen",
+      "requestedBy": "Angefordert von {name}",
+      "reopenActiveUntil": "Aktiv bis {date}",
+      "activeReopenWindows": "Aktive Wiedereröffnungen",
+      "requestReopenLink": "Kontrollierte Wiedereröffnung anfordern",
+      "reopenEntity": "Entität: {name}",
+      "approvedBy": "Genehmigt von {name}",
+      "selfApprovedNote": "Selbst genehmigt mit Einzelgenehmiger-Bestätigung",
+      "rejectedBy": "Abgelehnt von {name}",
+      "endedBy": "Beendet von {name}",
+      "reopenEndReason": "Grund für die Beendigung: {reason}",
+      "endReopenTitle": "Diese Wiedereröffnung beenden",
+      "endReopenHint": "Das Beenden schließt alle Module, die dieses Fenster geöffnet hat, wieder und gibt die Periode für neue Wiedereröffnungsanfragen frei.",
+      "endReopenReasonRequired": "Zum Beenden der Wiedereröffnung ist eine Begründung mit mindestens 10 Zeichen erforderlich.",
+      "reopenRequestedUntil": "Beantragter Ablauf: {date}",
+      "extendReopenTitle": "Verlängerung oder Erweiterung beantragen",
+      "extendReopenHint": "Stellen Sie einen neuen Antrag, über den eine berechtigte Person entscheidet. Die Genehmigung ersetzt dieses Zeitfenster. Lassen Sie zusätzliche Stunden leer oder geben Sie 0 ein, um den Ablauf beizubehalten.",
+      "extendByApproverOnly": "Um Ihr eigenes Fenster zu erweitern oder zu verlängern, stellen Sie eine Wiedereröffnungsanfrage, die alle Module dieses Fensters und die zusätzlich benötigten enthält. Eine berechtigte genehmigende Person entscheidet darüber, und die Genehmigung ersetzt dieses Fenster.",
+      "extendHoursLabel": "Zusätzliche Stunden",
+      "extendModulesLabel": "Module hinzufügen",
+      "extendReopenReasonRequired": "Zum Verlängern der Wiedereröffnung ist eine Begründung mit mindestens 10 Zeichen erforderlich.",
+      "bankingReconTitle": "Bankabstimmungen bis zu dieser Periode",
+      "bankingReconEmpty": "Für diese Periode müssen keine Bankkonten abgestimmt werden.",
+      "bankingReconUnavailable": "Abstimmungsstatus konnten nicht geladen werden; der Abschluss prüft sie vor dem Sperren trotzdem.",
+      "bankingReconSignedOff": "Abgestimmt",
+      "bankingReconInProgress": "In Bearbeitung",
+      "bankingReconNone": "Keine",
+      "bankingReconThrough": "bis {date}",
+      "bankingReconDifference": "Differenz {difference}",
+      "bankingReconStale": "veraltet seit {date}, nachträglicher Effekt {effect}",
+      "bankingReconAckLabel": "Bestätigung der Abstimmung",
+      "bankingReconAckHint": "Nennen Sie die oben genannten nicht abgestimmten oder veralteten Abstimmungen und warum der Abschluss trotzdem erfolgt."
+    },
+    "blueprints": {
+      "title": "Abschlussblaupausen",
+      "description": "Erstellen Sie wiederverwendbare Abhängigkeitsgraphen mit Verantwortlichen, Nachweisen, Automatisierung sowie harten oder weichen Gates.",
+      "stepCount": "{count, plural, one {# Schritt} other {# Schritte}}",
+      "newTitle": "Neue Abschlussblaupause",
+      "newVersionTitle": "Eine neue Blaupausenversion erstellen",
+      "versionHint": "Veröffentlichte Läufe behalten ihre ursprüngliche Version; Bearbeitungen erstellen eine neue unveränderliche Version.",
+      "steps": "Schritte des Abhängigkeitsgraphen"
+    },
+    "policies": {
+      "title": "Abschlussrichtlinien",
+      "description": "Konfigurieren Sie Kontrollen für Wesentlichkeit, Sperrung, Prüfung, Funktionstrennung und Ausnahmen.",
+      "formTitle": "Richtlinienkonfiguration",
+      "rulesHint": "Legen Sie benutzerdefinierte Wesentlichkeitsschwellen fest und steuern Sie, wo jede Richtlinie gilt – ohne Beteiligung von Entwicklern.",
+      "materialityFormTitle": "Wesentlichkeitsrichtlinie"
+    },
+    "automation": {
+      "title": "Abschlussautomatisierung",
+      "description": "Reagieren Sie auf Abschlussereignisse mit Benachrichtigungen, Zuweisungen, Prüfungen, Aufgaben, Berichten oder Flows.",
+      "formTitle": "Automatisierungsregel"
+    },
+    "packages": {
+      "title": "Berichtspakete",
+      "description": "Definieren Sie die Berichte, Empfänger und Zustellungskonfiguration, die mit einem Abschluss veröffentlicht werden.",
+      "formTitle": "Berichtspaket",
+      "reportCount": "{count, plural, one {# Bericht} other {# Berichte}}",
+      "recipientsHint": "Ein Empfänger pro Zeile.",
+      "addReport": "Bericht hinzufügen…",
+      "noReports": "Noch keine Berichte angehängt.",
+      "sendNowTitle": "Jetzt senden",
+      "sendNowHint": "Liefern Sie das gespeicherte Paket sofort für eine gewählte Periode, ohne auf die Veröffentlichung eines Abschlusses zu warten.",
+      "sendNow": "Jetzt senden",
+      "sending": "Wird gesendet…",
+      "sendQueued": "Versand in Warteschlange — das Paket wird per E-Mail an die Empfänger gesendet.",
+      "sendPeriod": "Periode",
+      "selectPeriod": "Periode auswählen…",
+      "sendNoPeriods": "Generieren Sie Buchungsperioden vor dem Senden."
+    },
+    "actions": {
+      "newCalendar": "Neuer Kalender",
+      "newBlueprint": "Neue Blaupause",
+      "newPolicy": "Neue Richtlinie",
+      "newAutomation": "Neue Automatisierung",
+      "newPackage": "Neues Paket",
+      "save": "Speichern",
+      "saving": "Wird gespeichert…",
+      "saveVersion": "Neue Version speichern",
+      "generate": "Perioden generieren",
+      "addStep": "Schritt hinzufügen",
+      "remove": "Entfernen",
+      "close": "Schließen",
+      "softClose": "Weich schließen",
+      "unlock": "Entsperren",
+      "reopen": "Wiedereröffnen",
+      "requestReopen": "Wiedereröffnung anfordern",
+      "confirmClose": "Schließen bestätigen",
+      "reviewClose": "Abschluss prüfen",
+      "closeAll": "Periode schließen",
+      "approve": "Genehmigen",
+      "reject": "Ablehnen",
+      "back": "Zurück",
+      "cancel": "Abbrechen",
+      "manageBooks": "Bücher verwalten",
+      "managePeriod": "{period} verwalten",
+      "addRow": "Hinzufügen",
+      "removeValue": "{value} entfernen",
+      "endReopen": "Wiedereröffnung beenden",
+      "extendReopen": "Verlängerung beantragen"
+    },
+    "fields": {
+      "name": "Name",
+      "description": "Beschreibung",
+      "cadence": "Rhythmus",
+      "yearStartMonth": "Startmonat des Jahres",
+      "weekStartsOn": "Woche beginnt am",
+      "anchorDate": "Ankerdatum",
+      "timeZone": "Zeitzone",
+      "adjustmentPeriod": "Eine Anpassungsperiode generieren",
+      "defaultCalendar": "Standard-Geschäftskalender",
+      "calendar": "Geschäftskalender",
+      "book": "Rechnungslegungsbuch",
+      "fiscalYear": "Geschäftsjahr",
+      "reason": "Grund",
+      "periodType": "Periodentyp",
+      "stepKey": "Stabiler Schrittschlüssel",
+      "stepTitle": "Schritttitel",
+      "taskType": "Aufgabentyp",
+      "dueOffset": "Fälligkeitsversatz (Arbeitstage)",
+      "ownerRole": "Standard-Rollenschlüssel des Verantwortlichen",
+      "reviewerRole": "Standard-Rollenschlüssel des Prüfers",
+      "applicability": "Anwendbarkeitsregeln",
+      "workstream": "Arbeitsbereich",
+      "gate": "Gate",
+      "completion": "Fertigstellung",
+      "dependencies": "Abhängigkeitsschlüssel",
+      "evidenceRequired": "Nachweis erforderlich",
+      "defaultBlueprint": "Standard-Abschlussblaupause",
+      "code": "Stabiler Code",
+      "policyType": "Richtlinientyp",
+      "rules": "Regeln",
+      "trigger": "Auslöser",
+      "action": "Aktion",
+      "conditions": "Bedingungen",
+      "configuration": "Konfiguration",
+      "reports": "Berichte",
+      "recipients": "Empfänger",
+      "delivery": "Zustellungskonfiguration",
+      "defaultPackage": "Standard-Berichtspaket",
+      "active": "Aktiv"
+    },
+    "labels": {
+      "default": "Standard",
+      "active": "Aktiv",
+      "inactive": "Inaktiv"
+    },
+    "cadences": {
+      "monthly": "Kalendermonate",
+      "four_four_five": "4-4-5-Wochen",
+      "four_five_four": "4-5-4-Wochen",
+      "five_four_four": "5-4-4-Wochen",
+      "thirteen_period": "13 Vierwochenperioden",
+      "custom": "Benutzerdefinierte Perioden"
+    },
+    "weekdays": {
+      "0": "Sonntag",
+      "1": "Montag",
+      "2": "Dienstag",
+      "3": "Mittwoch",
+      "4": "Donnerstag",
+      "5": "Freitag",
+      "6": "Samstag"
+    },
+    "states": {
+      "open": "Offen",
+      "soft_closed": "Weich geschlossen",
+      "partial": "Teilweise geschlossen",
+      "closed": "Geschlossen"
+    },
+    "modules": {
+      "ar": "Debitoren",
+      "ap": "Kreditoren",
+      "banking": "Bank",
+      "assets": "Anlagen",
+      "tax": "Steuer",
+      "gl": "Hauptbuch"
+    },
+    "reopenStates": {
+      "superseded": "Ersetzt",
+      "requested": "Angefordert",
+      "approved": "Genehmigt",
+      "rejected": "Abgelehnt",
+      "withdrawn": "Zurückgezogen",
+      "expired": "Abgelaufen",
+      "reclosed": "Wieder geschlossen"
+    },
+    "periodTypes": {
+      "any": "Jeder Abschluss",
+      "month": "Monatsende",
+      "quarter": "Quartalsende",
+      "year": "Jahresende",
+      "adjustment": "Anpassung"
+    },
+    "workstreams": {
+      "readiness": "Bereitschaft",
+      "banking": "Bank",
+      "sales": "Vertrieb",
+      "ar": "Forderungen",
+      "ap": "Verbindlichkeiten",
+      "assets": "Anlagevermögen",
+      "tax": "Steuer",
+      "payroll": "Lohnabrechnung",
+      "intercompany": "Konzernintern",
+      "gl": "Hauptbuch",
+      "review": "Prüfung",
+      "publish": "Veröffentlichung"
+    },
+    "gates": {
+      "none": "Kein Gate",
+      "soft": "Weiches Gate",
+      "hard": "Hartes Gate"
+    },
+    "completionModes": {
+      "manual": "Manuell",
+      "computed": "Hauptbuchberechnet",
+      "automatic": "Automatisch"
+    },
+    "taskTypes": {
+      "check": "Prüfung",
+      "action": "Aktion",
+      "reconciliation": "Abstimmung",
+      "journal": "Journal",
+      "approval": "Genehmigung",
+      "report": "Bericht",
+      "publish": "Veröffentlichung"
+    },
+    "policyTypes": {
+      "materiality": "Wesentlichkeit",
+      "lock": "Sperrung",
+      "review": "Prüfung",
+      "segregation": "Funktionstrennung",
+      "exception": "Ausnahme",
+      "evidence": "Nachweise"
+    },
+    "automationTriggers": {
+      "run_started": "Lauf gestartet",
+      "task_ready": "Aufgabe wurde bereit",
+      "exception_opened": "Ausnahme eröffnet",
+      "deadline_approaching": "Frist nähert sich",
+      "run_closed": "Lauf geschlossen"
+    },
+    "automationActions": {
+      "notify": "Benachrichtigen",
+      "assign": "Zuweisen",
+      "run_check": "Prüfung ausführen",
+      "complete_task": "Aufgabe abschließen",
+      "create_task": "Aufgabe erstellen",
+      "generate_report": "Bericht generieren",
+      "start_flow": "Flow starten",
+      "run_allocation": "Umlage ausführen"
+    },
+    "reports": {
+      "balance-sheet": "Bilanz",
+      "pnl": "Gewinn- und Verlustrechnung",
+      "cash-flow": "Kapitalflussrechnung",
+      "trial-balance": "Summen- und Saldenliste",
+      "general-ledger": "Hauptbuch"
+    },
+    "table": {
+      "period": "Periode",
+      "range": "Zeitraum",
+      "entries": "Buchungen",
+      "status": "Status"
+    },
+    "empty": {
+      "calendars": "Keine Geschäftskalender entsprechen dieser Suche.",
+      "periods": "Keine Buchungsperioden entsprechen diesen Filtern.",
+      "blueprints": "Keine Abschlussblaupausen entsprechen dieser Suche.",
+      "policies": "Keine Abschlussrichtlinien entsprechen dieser Suche.",
+      "automation": "Keine Automatisierungsregeln entsprechen dieser Suche.",
+      "packages": "Keine Berichtspakete entsprechen dieser Suche."
+    },
+    "messages": {
+      "calendarSaved": "Geschäftskalender gespeichert",
+      "periodsGenerated": "Buchungsperioden generiert",
+      "lockSaved": "Periodensperre gespeichert",
+      "closeAllSaved": "Periode für alle Module geschlossen",
+      "closeAllPartial": "Einige Module wurden nicht geschlossen — bitte jedes Ergebnis unten prüfen.",
+      "unlockSaved": "Weiche Sperre aufgehoben",
+      "reopenRequested": "Wiedereröffnungsanfrage eingereicht",
+      "reopenApproved": "Wiedereröffnungsfenster gemäß der konfigurierten Richtlinie genehmigt",
+      "reopenRejected": "Wiedereröffnungsanfrage abgelehnt",
+      "reopenWithdrawn": "Wiedereröffnungsanfrage zurückgezogen",
+      "blueprintSaved": "Abschlussblaupausenversion gespeichert",
+      "policySaved": "Abschlussrichtlinie gespeichert",
+      "automationSaved": "Automatisierungsregel gespeichert",
+      "packageSaved": "Berichtspaket gespeichert",
+      "reopenEnded": "Wiedereröffnungsfenster beendet.",
+      "reopenExtended": "Änderungsantrag zur Wiederöffnung eingereicht."
+    },
+    "errors": {
+      "actionFailed": "Die Einrichtungsänderung konnte nicht gespeichert werden",
+      "invalidConfiguration": "Die Konfiguration muss gültig und vollständig sein"
+    },
+    "policyRules": {
+      "materialityIntro": "Eine Kontobewegung zwischen Perioden wird nur dann zur Prüfung markiert, wenn sie BEIDE Schwellen überschreitet.",
+      "amount": "Betragsschwelle",
+      "amountHint": "Absolute Veränderung in Basiswährung (z. B. 10.000).",
+      "percent": "Prozentschwelle",
+      "percentHint": "Relative Veränderung gegenüber der Vorperiode.",
+      "defaultHours": "Standard-Wiedereröffnungsfenster (Stunden)",
+      "maxHours": "Maximales Wiedereröffnungsfenster (Stunden)",
+      "advancedIntro": "Dieser Richtlinientyp hat keine integrierten Einstellungen. Fügen Sie bei Bedarf benutzerdefinierte Schlüssel/Wert-Einstellungen hinzu.",
+      "noSettings": "Dieser Richtlinientyp benötigt keine zusätzlichen Einstellungen."
+    },
+    "conditions": {
+      "intro": "Die Regel wird nur ausgeführt, wenn alle folgenden Bedingungen erfüllt sind. Lassen Sie eine Bedingung leer, um sie zu ignorieren.",
+      "runStatus": "Abschlusslaufstatus ist",
+      "workstream": "Arbeitsbereich ist",
+      "taskStatus": "Aufgabenstatus ist",
+      "severity": "Schweregrad der Ausnahme ist",
+      "taskKey": "Aufgabenschlüssel ist einer von",
+      "taskKeyHint": "Kommasgetrennte stabile Aufgabenschlüssel.",
+      "minReadiness": "Bereitschaftswert ist mindestens",
+      "maxReadiness": "Bereitschaftswert ist höchstens",
+      "withinDays": "Verbleibende Tage bis zum Abschlussziel höchstens",
+      "readinessHint": "0–100.",
+      "any": "Alle"
+    },
+    "automationConfig": {
+      "notifyUsers": "Diese Personen benachrichtigen",
+      "notifyRoles": "…und alle in diesen Rollen",
+      "notifyHint": "Wenn niemand ausgewählt ist, wird die Person benachrichtigt, die den Lauf gestartet hat.",
+      "title": "Benachrichtigungstitel",
+      "titlePlaceholder": "Standard: der Regelname",
+      "body": "Nachricht",
+      "bodyPlaceholder": "Standard: Periode und Buch",
+      "owner": "Verantwortlichen zuweisen (Person)",
+      "ownerRole": "…oder erste verfügbare Person in Rolle",
+      "reviewer": "Prüfer zuweisen (Person)",
+      "reviewerRole": "…oder erste verfügbare Person in Rolle",
+      "assignHint": "Zuweisungsautomatisierungen laufen auf Aufgabenereignissen.",
+      "taskKey": "Aufgabenschlüssel",
+      "taskKeyPlaceholder": "klein mit Bindestrichen, z. B. late-accrual-review",
+      "taskTitle": "Aufgabentitel",
+      "taskDescription": "Aufgabenbeschreibung",
+      "gate": "Gate",
+      "evidenceRequired": "Nachweis vor Abschluss verlangen",
+      "report": "Bericht zum Einfrieren",
+      "label": "Nachweisbezeichnung",
+      "subjectKind": "Flow-Subjektart",
+      "subjectId": "Flow ausführen gegen",
+      "buttonId": "Flow-Schaltflächen-ID",
+      "none": "Diese Aktion benötigt keine zusätzliche Konfiguration.",
+      "allocHint": "Vorschau jeder ausgewählten Periodenregel für Periode und Buch dieses Laufs. Das Buchen schreibt auch die berechneten Zeilen.",
+      "allocAllRules": "Alle aktiven Periodenregeln",
+      "allocRuleIds": "Regel-IDs",
+      "allocRuleIdsHint": "Kommasgetrennte Umlageregel-UUIDs. Nur verwendet, wenn „Alle aktiven Periodenregeln“ ausgeschaltet ist.",
+      "allocPost": "Berechnete Läufe buchen (sonst nur Vorschau)",
+      "sectionConditions": "Wenn (Bedingungen)",
+      "sectionConfig": "Dann (Konfiguration)"
+    },
+    "subjectRefs": {
+      "$run": "Der Abschlusslauf",
+      "$task": "Die auslösende Aufgabe"
+    },
+    "reportGroups": {
+      "built_in": "Standardberichte",
+      "custom": "Benutzerdefinierte Berichte"
+    },
+    "reportsEmpty": "Noch keine Berichte definiert.",
+    "delivery": {
+      "title": "Zustellung",
+      "intro": "Wie dieses Paket verpackt und gesendet wird, wenn ein Abschluss veröffentlicht wird.",
+      "format": "Dateiformat",
+      "formats": {
+        "pdf": "PDF",
+        "xlsx": "Excel",
+        "both": "PDF + Excel"
+      },
+      "combine": "Alle Berichte in einem PDF zusammenfassen",
+      "coverPage": "Deckblatt einfügen",
+      "cadence": "Wann zustellen",
+      "cadences": {
+        "on_publish": "Wenn der Abschluss veröffentlicht wird",
+        "manual": "Nur manuell"
+      },
+      "advanced": "Erweiterte Zustellungseinstellungen"
+    },
+    "kv": {
+      "key": "Einstellung",
+      "value": "Wert",
+      "add": "Einstellung hinzufügen",
+      "empty": "Keine benutzerdefinierten Einstellungen."
+    },
+    "reportParams": {
+      "dateRange": "Zeitraum",
+      "closePeriod": "Die Abschlussperiode",
+      "custom": "Benutzerdefinierter Zeitraum",
+      "from": "Von",
+      "to": "Bis",
+      "breakout": "Aufgliedern nach",
+      "breakouts": {
+        "none": "Keine Aufgliederung",
+        "department": "Abteilung",
+        "location": "Standort",
+        "class": "Klasse",
+        "project": "Projekt",
+        "month": "Monat",
+        "quarter": "Quartal"
+      },
+      "filters": "Filter",
+      "department": "Abteilung",
+      "location": "Standort",
+      "class": "Klasse",
+      "project": "Projekt",
+      "subsidiary": "Tochtergesellschaft",
+      "anyValue": "Alle",
+      "definedDate": "Zeitraum",
+      "definedBreakouts": "Aufgliederungen",
+      "definedFilters": "Filter",
+      "definedMeasures": "Kennzahlen",
+      "noDefined": "Dieser Bericht übernimmt Zeitraum und Filter zum Zustellungszeitpunkt."
+    }
+  },
+  "postingPeriods": {
+    "title": "Buchungsperioden zuordnen",
+    "description": "Genehmigte Dokumente ohne Buchungsperiode, abgeleitet aus dem jeweiligen Leistungsdatum. Prüfen Sie die Vorschau und ordnen Sie dann zu.",
+    "backToClose": "Zurück zum Periodenabschluss",
+    "previewTitle": "{count, plural, one {# Dokument} other {# Dokumente}}",
+    "previewDescription": "Nur zuordenbare Dokumente werden übernommen. Blockierte Dokumente behalten ihren Grund und werden niemals zwangsweise zugeordnet.",
+    "loading": "Vorschau wird geladen…",
+    "empty": "Keine genehmigten Dokumente ohne Buchungsperiode.",
+    "document": "Dokument",
+    "kind": "Art",
+    "effectiveDate": "Leistungsdatum",
+    "period": "Periode",
+    "status": "Status",
+    "assignable": "Zuordenbar",
+    "assign": "{count, plural, one {# Periode zuordnen} other {# Perioden zuordnen}}",
+    "assignAdjustment": "{count, plural, one {# Beleg} other {# Belege}} {name} zuordnen",
+    "blockedNote": "{count, plural, one {# Dokument ist} other {# Dokumente sind}} blockiert und wird übersprungen.",
+    "refusedNote": "{count, plural, one {# Dokument wurde} other {# Dokumente wurden}} bei der Übernahme abgelehnt.",
+    "skippedNote": "{count, plural, one {# Dokument wurde} other {# Dokumente wurden}} inzwischen anderweitig zugewiesen und aus dieser Vorschau entfernt.",
+    "previewFailed": "Vorschau konnte nicht geladen werden.",
+    "commitFailed": "Buchungsperioden konnten nicht zugeordnet werden.",
+    "committed": "{count, plural, one {# Buchungsperiode zugeordnet} other {# Buchungsperioden zugeordnet}}.",
+    "needsBook": "Öffnen Sie diese Seite aus einem Abschlusslauf, um ein Buch auszuwählen und Buchungsperioden zuzuordnen."
+  },
+  "problems": {
+    "subsidiaryMissing": "Tochtergesellschaft {subsidiaryId} existiert nicht.",
+    "entityFailed": "{name}: {detail}"
+  },
+  "unbilledAccrual": {
+    "loading": "Nicht fakturierte Leistungen werden berechnet…",
+    "loadFailed": "Die Abgrenzung nicht fakturierter Umsätze konnte nicht berechnet werden.",
+    "retry": "Erneut versuchen",
+    "dates": "{period}: Abgrenzung zum {accrualDate}, Storno am {reversalDate}",
+    "datesNoReversal": "{period}: Abgrenzung zum {accrualDate}",
+    "empty": "Zum Periodenende gibt es keine nicht fakturierten Leistungen nach Aufwand.",
+    "unbilled": "Nicht fakturiert zum Periodenende",
+    "toPost": "Zu buchen",
+    "projectsLabel": "Projekte",
+    "projects": "{count, plural, one {# Projekt} other {# Projekte}}",
+    "blocked": "Vor dem Buchen beheben",
+    "review": "Prüfen",
+    "columns": {
+      "project": "Projekt",
+      "unbilled": "Nicht fakturiert",
+      "accrued": "Abgegrenzt",
+      "toPost": "Zu buchen"
+    },
+    "post": "Abgrenzung buchen",
+    "upToDate": "Aktuell",
+    "posted": "Abgrenzung nicht fakturierter Umsätze gebucht.",
+    "postFailed": "Die Abgrenzung konnte nicht gebucht werden.",
+    "postPermission": "Zum Buchen der Abgrenzung ist die Berechtigung zum Buchen von Journaleinträgen erforderlich."
+  },
+  "periodEndJournals": {
+    "loading": "Abschlussbuchungen werden berechnet…",
+    "loadFailed": "Die Abschlussbuchungen konnten nicht berechnet werden.",
+    "retry": "Erneut versuchen",
+    "scope": "Geschäftsjahr {year} ({from} bis {to}) · {book}",
+    "closingPeriod": "Abschlussbuchungen in {period}",
+    "openingPeriod": "Eröffnungsbuchungen in {period}",
+    "policyRetainedEarnings": "Erträge und Aufwendungen werden in {retained} abgeschlossen",
+    "policyIncomeSummary": "Erträge und Aufwendungen werden über {summary} in {retained} abgeschlossen",
+    "policyBalanceSheet": "mit Schlussbilanz- und Eröffnungsbuchungen",
+    "policyEffective": "Richtlinie gültig ab {date}",
+    "blocked": "Vor dem Erzeugen beheben",
+    "openPolicy": "Richtlinie für Abschlussbuchungen öffnen",
+    "empty": "Keine Gesellschaft hat in diesem Geschäftsjahr abzuschließende Bewegungen.",
+    "status": {
+      "not_generated": "Nicht erzeugt",
+      "current": "Aktuell",
+      "stale": "Neu zu erzeugen",
+      "nothing_to_close": "Nichts abzuschließen",
+      "blocked": "Nicht bereit"
+    },
+    "fiscalYearEarnings": "Ergebnis des Geschäftsjahres",
+    "priorUnclosedEarnings": "Frühere, noch nicht abgeschlossene Ergebnisse",
+    "review": "Buchungen prüfen",
+    "journals": "{count, plural, one {# Buchung} other {# Buchungen}}",
+    "kinds": {
+      "income_statement": "Abschluss der Erfolgsrechnung",
+      "income_summary": "Abschluss des Ergebnissammelkontos",
+      "balance_sheet": "Schlussbilanzbuchung",
+      "opening": "Eröffnungssalden"
+    },
+    "columns": {
+      "account": "Konto",
+      "dimensions": "Dimensionen",
+      "debit": "Soll",
+      "credit": "Haben",
+      "entity": "Gesellschaft",
+      "generation": "Generierung",
+      "status": "Zustand",
+      "generated": "Erzeugt",
+      "reversed": "Storniert",
+      "journals": "Buchungen"
+    },
+    "dimensions": {
+      "department": "Abteilung",
+      "class": "Klasse",
+      "location": "Standort",
+      "project": "Projekt",
+      "segment": "Segmentwert"
+    },
+    "generate": "Abschlussbuchungen erzeugen",
+    "reverse": "Abschlussbuchungen stornieren",
+    "generateReasonTitle": "Die Abschlussbuchungen erzeugen",
+    "reverseReasonTitle": "Die Abschlussbuchungen stornieren",
+    "reasonHint": "Begründen Sie den Schritt. Die Begründung wird mit den Buchungen im Prüfprotokoll gespeichert (10–500 Zeichen).",
+    "reasonLabel": "Begründung",
+    "generated": "{count, plural, one {Abschlussbuchungen für # Gesellschaft gebucht.} other {Abschlussbuchungen für # Gesellschaften gebucht.}}",
+    "unchanged": "Die Abschlussbuchungen sind bereits aktuell; es wurde nichts gebucht.",
+    "partiallyRefused": "{count, plural, one {# Gesellschaft ist nicht bereit.} other {# Gesellschaften sind nicht bereit.}}",
+    "reversed": "{count, plural, one {Abschlussbuchungen für # Gesellschaft storniert.} other {Abschlussbuchungen für # Gesellschaften storniert.}}",
+    "generateFailed": "Die Abschlussbuchungen konnten nicht erzeugt werden.",
+    "reverseFailed": "Die Abschlussbuchungen konnten nicht storniert werden.",
+    "runPermission": "Zum Erzeugen von Abschlussbuchungen ist die Berechtigung zum Ausführen des Abschlusses erforderlich.",
+    "history": "Verlauf",
+    "generations": "{count, plural, one {# Generierung} other {# Generierungen}}",
+    "historyEmpty": "Für dieses Geschäftsjahr wurden noch keine Abschlussbuchungen erzeugt.",
+    "setStatus": {
+      "posted": "Gebucht",
+      "reversed": "Storniert"
+    },
+    "by": "{name} am {at}",
+    "system": "Automatisch"
+  },
+  "revaluationEvidence": {
+      "title": "Erfasste Abschlusskurse",
+      "reload": "Neu laden",
+      "loading": "Wird geladen…",
+      "loadFailed": "Die Wechselkurspositionen konnten nicht geladen werden.",
+      "empty": "Keine offenen Fremdwährungspositionen für diese Auswahl.",
+      "position": "{foreign} · Buchwert {carrying} · Kursdatum {date}",
+      "recordedRate": "Erfasst: {rate} (Version {version})",
+      "organizationRate": "Organisationskurs: {rate}",
+      "rateMissing": "Kein Kurs",
+      "recordRate": "Kurs erfassen",
+      "recordSuccessor": "Folgekurs erfassen",
+      "drawerTitle": "Abschlusskurs erfassen",
+      "cancel": "Abbrechen",
+      "legalEntity": "Gesellschaft",
+      "account": "Konto",
+      "conversion": "Umrechnung",
+      "rateDate": "Kursdatum",
+      "currentQuote": "Aktueller Kurs: {rate} (Version {version}) — Quelle: {source}. Ein Folgekurs ersetzt ihn, ohne ihn zu verändern.",
+      "rate": "Wechselkurs",
+      "source": "Quelle",
+      "reason": "Begründung",
+      "recorded": "Abschlusskurs erfasst.",
+      "recordFailed": "Der Abschlusskurs konnte nicht erfasst werden."
+  }
+}

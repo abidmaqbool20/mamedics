@@ -1,0 +1,345 @@
+{
+  "propertyManagement": {
+    "toasts": {
+      "actionFailed": "A ação falhou",
+      "camPoolCreated": "Grupo de despesas criado",
+      "camPoolReopened": "Grupo de despesas reaberto para correção",
+      "camPoolUpdated": "Grupo de despesas atualizado",
+      "chargeAdded": "Cobrança adicionada",
+      "couldNotLoad": "Não foi possível carregar os imóveis",
+      "depositPosted": "Caução registrada",
+      "depositReversed": "Caução revertida",
+      "escalationApplied": "Reajuste aplicado",
+      "escalationScheduled": "Reajuste agendado",
+      "lateFeesAssessed": "Multas por atraso da carteira aplicadas",
+      "leaseCreated": "Locação criada",
+      "leaseUpdated": "Locação atualizada",
+      "propertyCreated": "Imóvel criado",
+      "propertyDeleted": "Imóvel excluído",
+      "propertyUpdated": "Imóvel atualizado",
+      "rentBilled": "Aluguéis da carteira faturados",
+      "unitAdded": "Unidade adicionada",
+      "unitDeleted": "Unidade excluída",
+      "unitUpdated": "Unidade atualizada"
+    },
+    "workspace": {
+      "title": "Gestão de imóveis",
+      "description": "Opere imóveis, locações, aluguéis, conciliações de despesas comuns e cauções.",
+      "healthAria": "Saúde da carteira",
+      "tabs": {
+        "properties": "Imóveis",
+        "rentRoll": "Mapa de aluguéis",
+        "cam": "Despesas comuns",
+        "depositReconciliation": "Conciliação de cauções"
+      },
+      "metrics": {
+        "occupiedUnits": "Unidades ocupadas",
+        "activeLeasesHint": "{count} locações ativas",
+        "monthlyBaseRent": "Aluguel base mensal",
+        "currentChargesHint": "Cobranças ativas vigentes",
+        "rentPastDue": "Aluguéis faturados em atraso",
+        "agingHint": "Antiguidade do cronograma de faturas",
+        "depositsHeld": "Cauções retidas",
+        "depositLiabilityHint": "Passivo de cauções de inquilinos"
+      },
+      "sectionsAria": "Seções da gestão de imóveis",
+      "newProperty": "Novo imóvel",
+      "newCamPool": "Novo grupo de despesas",
+      "assessLateFees": "Aplicar multas por atraso",
+      "billDueRent": "Faturar aluguéis vencidos",
+      "loading": "Carregando a carteira de imóveis…",
+      "toasts": {
+        "lateFeesAssessed": "Multas por atraso da carteira aplicadas",
+        "rentBilled": "Aluguéis da carteira faturados",
+        "propertyCreated": "Imóvel criado",
+        "propertyUpdated": "Imóvel atualizado",
+        "propertyDeleted": "Imóvel excluído",
+        "unitAdded": "Unidade adicionada",
+        "unitUpdated": "Unidade atualizada",
+        "unitDeleted": "Unidade excluída",
+        "leaseCreated": "Locação criada",
+        "leaseUpdated": "Locação atualizada",
+        "camPoolCreated": "Grupo de despesas criado",
+        "camPoolUpdated": "Grupo de despesas atualizado",
+        "camPoolReopened": "Grupo de despesas reaberto para correção",
+        "couldNotLoad": "Não foi possível carregar os imóveis",
+        "actionFailed": "A ação falhou"
+      }
+    },
+    "list": {
+      "emptyTitle": "Ainda não há imóveis",
+      "emptyDetail": "Crie o primeiro imóvel, conecte suas dimensões contábeis e adicione unidades alugáveis.",
+      "notMapped": "Não associado",
+      "columns": {
+        "property": "Imóvel",
+        "code": "Código",
+        "subsidiary": "Entidade",
+        "location": "Localização",
+        "propertyType": "Tipo",
+        "occupancy": "Ocupação",
+        "currency": "Moeda",
+        "status": "Status"
+      }
+    },
+    "leaseSections": {
+      "charges": {
+        "table": {
+          "charge": "Cobrança",
+          "frequency": "Frequência",
+          "effective": "Vigência",
+          "amount": "Valor",
+          "open": "Em aberto"
+        },
+        "addTitle": "Adicionar cobrança recorrente",
+        "labels": {
+          "type": "Tipo",
+          "description": "Descrição",
+          "amount": "Valor",
+          "frequency": "Frequência",
+          "effectiveFrom": "Vigente desde",
+          "effectiveTo": "Vigente até",
+          "incomeAccount": "Conta de receita",
+          "taxCode": "Código de imposto"
+        },
+        "types": {
+          "cam": "Despesas comuns",
+          "parking": "Estacionamento",
+          "storage": "Armazenamento",
+          "utility": "Serviços públicos",
+          "other": "Outro"
+        },
+        "frequencies": {
+          "monthly": "Mensal",
+          "quarterly": "Trimestral",
+          "annually": "Anual",
+          "one_time": "Única"
+        },
+        "propertyDefault": "Padrão do imóvel",
+        "addCharge": "Adicionar cobrança"
+      },
+      "escalations": {
+        "table": {
+          "effective": "Vigência",
+          "method": "Método",
+          "value": "Valor",
+          "result": "Resultado",
+          "status": "Status"
+        },
+        "apply": "Aplicar",
+        "emptyTitle": "Sem reajustes de aluguel",
+        "emptyDetail": "Programe alterações contratuais percentuais, de valor fixo ou de substituição de aluguel.",
+        "scheduleTitle": "Agendar reajuste",
+        "labels": {
+          "effectiveOn": "Data de vigência",
+          "method": "Método",
+          "value": "Valor"
+        },
+        "methods": {
+          "percent": "Aumento percentual",
+          "fixed": "Aumento fixo",
+          "new_amount": "Novo valor mensal"
+        },
+        "schedule": "Agendar"
+      },
+      "deposits": {
+        "required": "Obrigatório",
+        "held": "Retido",
+        "notice": "As transações de caução são lançadas imediatamente e não podem ser editadas nem excluídas. Reverta uma transação incorreta e lance sua substituição corrigida abaixo.",
+        "emptyTitle": "Sem movimentação de cauções",
+        "emptyDetail": "Registre o recebimento para estabelecer o passivo de cauções de inquilinos.",
+        "reverseTitle": "Reverter transação de caução",
+        "reverseLabels": {
+          "reversalDate": "Data da reversão",
+          "reason": "Motivo"
+        },
+        "cancel": "Cancelar",
+        "postReversal": "Lançar estorno",
+        "recordTitle": "Registrar transação de caução",
+        "labels": {
+          "transaction": "Transação",
+          "date": "Data",
+          "amount": "Valor",
+          "bankAccount": "Conta bancária",
+          "tenantInvoice": "Fatura do inquilino",
+          "offsetAccount": "Conta de contrapartida",
+          "memo": "Memorando"
+        },
+        "kinds": {
+          "received": "Recebido",
+          "interest": "Juros",
+          "applied": "Aplicar na fatura do inquilino",
+          "refunded": "Reembolsado",
+          "adjustment_increase": "Ajuste de aumento",
+          "adjustment_decrease": "Ajuste de redução"
+        },
+        "propertyDefault": "Padrão do imóvel",
+        "selectPostedInvoice": "Selecionar fatura lançada",
+        "selectAccount": "Selecionar conta",
+        "postTransaction": "Lançar transação"
+      },
+      "toasts": {
+        "chargeAdded": "Cobrança de locação adicionada",
+        "escalationApplied": "Reajuste de aluguel aplicado",
+        "escalationScheduled": "Reajuste agendado",
+        "depositReversed": "Transação de caução revertida",
+        "depositPosted": "Transação de caução lançada"
+      }
+    },
+    "detail": {
+      "selectEmpty": "Não associado",
+      "fields": {
+        "name": "Nome",
+        "code": "Código",
+        "propertyType": "Tipo de imóvel",
+        "status": "Status",
+        "subsidiary": "Subsidiária",
+        "location": "Localização",
+        "fixedAsset": "Ativo imobilizado",
+        "currency": "Moeda",
+        "street": "Rua",
+        "city": "Cidade",
+        "region": "Província / estado",
+        "postalCode": "CEP",
+        "rentIncomeAccount": "Conta de receitas de aluguel",
+        "camIncomeAccount": "Conta de receitas de encargos comuns",
+        "depositLiabilityAccount": "Conta de passivo de cauções",
+        "defaultBankAccount": "Conta bancária padrão"
+      },
+      "selectSubsidiary": "Selecionar subsidiária",
+      "tabsLabelMap": {
+        "overview": "Visão geral",
+        "units": "Unidades",
+        "leases": "Locações",
+        "rent": "Aluguéis",
+        "deposits": "Cauções",
+        "cam": "Despesas comuns"
+      },
+      "tabsAria": "Detalhes do imóvel",
+      "description": "{subsidiary} · {location}",
+      "noLocation": "Sem localização",
+      "cancel": "Cancelar",
+      "saving": "Salvando…",
+      "save": "Salvar",
+      "edit": "Editar",
+      "actions": "Ações",
+      "customForm": "Formulário personalizado",
+      "customizeForm": "Personalizar formulário",
+      "deactivate": "Desativar imóvel",
+      "reactivate": "Reativar imóvel",
+      "deleteConfirm": "Excluir {name}? Somente imóveis sem uso podem ser excluídos permanentemente.",
+      "deleteProperty": "Excluir imóvel",
+      "units": {
+        "title": "Unidades alugáveis",
+        "description": "Ocupação, área locável e capacidade de locação por unidade.",
+        "addUnit": "Adicionar unidade",
+        "table": {
+          "unit": "Unidade",
+          "type": "Tipo",
+          "rentableArea": "Área locável",
+          "bedrooms": "Quartos",
+          "status": "Status"
+        },
+        "emptyTitle": "Ainda não há unidades",
+        "emptyDetail": "Adicione a primeira unidade alugável a partir deste registro de imóvel."
+      },
+      "leases": {
+        "title": "Locações do imóvel",
+        "description": "Contratos de inquilinos vigentes e históricos deste imóvel.",
+        "newLease": "Nova locação",
+        "table": {
+          "lease": "Locação",
+          "unit": "Unidade",
+          "tenant": "Inquilino",
+          "term": "Prazo",
+          "status": "Status"
+        },
+        "wholeProperty": "Imóvel inteiro",
+        "openTerm": "Em aberto",
+        "emptyTitle": "Ainda não há locações",
+        "emptyDetail": "Crie uma locação na aba Locações do espaço de trabalho."
+      },
+      "rent": {
+        "title": "Cronograma de aluguéis",
+        "description": "Aluguéis programados e faturados das locações deste imóvel.",
+        "assessLateFees": "Aplicar multas por atraso",
+        "billDueRent": "Faturar aluguéis vencidos"
+      },
+      "depositsTab": {
+        "title": "Cauções",
+        "description": "Movimentação de cauções de inquilinos deste imóvel, somente adição."
+      },
+      "cam": {
+        "title": "Conciliações de despesas comuns",
+        "description": "Grupos de despesas operacionais, rateios e acertos dos inquilinos deste imóvel.",
+        "newPool": "Novo grupo de despesas"
+      },
+      "toasts": {
+        "lateFeesAssessed": "Multas por atraso do imóvel aplicadas",
+        "rentBilled": "Aluguéis do imóvel faturados"
+      }
+    },
+    "propertyDrawer": {
+      "description": "Vincule o imóvel operacional à sua pessoa jurídica, endereço e contas contábeis.",
+      "code": "Código",
+      "legalEntity": "Pessoa jurídica",
+      "propertyLocation": "Localização do imóvel",
+      "fixedAsset": "Ativo imobilizado",
+      "rentIncomeAccount": "Conta de receitas de aluguel",
+      "camIncomeAccount": "Conta de receitas de encargos comuns",
+      "depositLiability": "Passivo de cauções",
+      "defaultDepositBank": "Banco de cauções padrão",
+      "street": "Rua",
+      "city": "Cidade",
+      "region": "Província / estado",
+      "postalCode": "CEP",
+      "selectEntity": "Selecionar entidade",
+      "notMapped": "Não atribuído",
+      "notOwned": "Não próprio / não vinculado",
+      "selectAccount": "Selecionar conta",
+      "selectLiability": "Selecionar passivo",
+      "selectBank": "Selecionar banco"
+    },
+    "propertyTypes": {
+      "residential": "Residencial",
+      "commercial": "Comercial",
+      "mixedUse": "Misto",
+      "industrial": "Uso industrial",
+      "other": "Outro"
+    },
+    "camDrawer": {
+      "vacancyTreatment": "Espaço vago",
+      "vacancyOccupiedArea": "Os contratos ocupados dividem todo o pool",
+      "vacancyTotalRentableArea": "O locador arca com a parcela vaga",
+      "vacancyHint": "Se o locador arcar com a vacância, cada contrato paga a parcela de sua área sobre a área locável total do imóvel; a parcela vaga não é cobrada dos inquilinos.",
+      "vacancyRentableAreaOnly": "Somente um pool por área locável pode deixar a parcela vaga com o locador."
+    }
+  },
+  "roles": {
+    "customers": {
+      "title": "Clientes",
+      "description": "Empresas e pessoas que você fatura.",
+      "newLabel": "Novo cliente",
+      "emptyTitle": "Nenhum cliente ainda",
+      "emptyDescription": "Adicione o primeiro cliente para iniciar o cadastro."
+    },
+    "vendors": {
+      "title": "Fornecedores",
+      "description": "Fornecedores dos quais você compra e paga.",
+      "newLabel": "Novo fornecedor",
+      "emptyTitle": "Nenhum fornecedor ainda",
+      "emptyDescription": "Adicione o primeiro fornecedor para iniciar o cadastro."
+    },
+    "employees": {
+      "title": "Funcionários",
+      "description": "Pessoas na folha de pagamento e em relatórios de despesas.",
+      "newLabel": "Novo funcionário",
+      "emptyTitle": "Nenhum funcionário ainda",
+      "emptyDescription": "Adicione o primeiro funcionário para iniciar o cadastro."
+    }
+  },
+  "list": {
+    "searchPlaceholder": "Buscar nome, código, e-mail…",
+    "shortCode": "Código curto",
+    "phone": "Telefone"
+  }
+}

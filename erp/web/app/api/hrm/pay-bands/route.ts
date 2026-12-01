@@ -1,0 +1,72 @@
+import { defineRoute } from "@/lib/api/route";
+import { NextResponse } from "next/server";
+import { createPayBand, listPayBands } from "@openbooks/engine/hrm/compensation/bands";
+
+import { isUuid } from "../../../../lib/list-params";
+import { compensationErrorResponse } from "../compensation/_lib";
+import { createBandBody } from "../compensation/bodies";
+
+export const runtime = "nodejs";
+
+/**
+ * Pay bands. GET lists live bands (optionally per level) through the
+ * read gate; POST opens a new version through the manage gate — a band
+ * change is a new row, never an overwrite. The client checks res.ok
+ * before parsing.
+ */
+export const GET = defineRoute({
+  permission: "hrm.compensation.read",
+  feature: "hrmCompensation",
+  handler: async ({ request: req, authz: gate }) => {
+    const url = new URL(req.url);
+    const levelId = url.searchParams.get("levelId");
+    if (levelId !== null && !isUuid(levelId)) {
+      return NextResponse.json({ error: "levelId must be a uuid" }, { status: 400 });
+    }
+    const asOf = url.searchParams.get("asOf");
+    if (asOf !== null && !/^\d{4}-\d{2}-\d{2}$/.test(asOf)) {
+      return NextResponse.json({ error: "asOf must be YYYY-MM-DD" }, { status: 400 });
+    }
+    try {
+      const bands = await listPayBands({
+        orgId: gate.user.orgId,
+        actorId: gate.user.id,
+        ...(levelId ? { levelId } : {}),
+        ...(asOf ? { asOf } : {}),
+      });
+      return NextResponse.json({ bands });
+    } catch (e) {
+      return compensationErrorResponse(e);
+    }
+  },
+});
+
+export const POST = defineRoute({
+  permission: "hrm.compensation.manage",
+  feature: "hrmCompensation",
+  body: createBandBody,
+  handler: async ({ authz: gate, body: body }) => {
+    try {
+      const band = await createPayBand({
+        orgId: gate.user.orgId,
+        actorId: gate.user.id,
+        scope: {
+          familyId: body.familyId ?? null,
+          levelId: body.levelId,
+          employerSubsidiaryId: body.employerSubsidiaryId ?? null,
+          locationId: body.locationId ?? null,
+        },
+        currency: body.currency,
+        basis: body.basis,
+        min: body.min,
+        target: body.target,
+        max: body.max,
+        effectiveFrom: body.effectiveFrom,
+        reason: body.reason,
+      });
+      return NextResponse.json({ band }, { status: 201 });
+    } catch (e) {
+      return compensationErrorResponse(e);
+    }
+  },
+});

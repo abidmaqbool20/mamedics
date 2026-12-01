@@ -1,0 +1,24 @@
+import { defineRoute } from "@/lib/api/route";
+import { NextResponse } from "next/server";
+import { getMyProfile } from "@openbooks/engine/hrm/self-service/self-read";
+import { meErrorResponse } from "../_lib";
+/**
+ * The caller's own profile: party contact fields, the profile address, and
+ * one as-of employment summary per own employment. Scoped by the party
+ * behind the login in the engine — there is no id parameter to forge.
+ */
+export const GET = defineRoute({
+  permission: "hrm.self.read",
+  feature: "hrm",
+  handler: async ({ authz: gate }) => {
+    try {
+      const profile = await getMyProfile({
+        orgId: gate.user.orgId,
+        actorId: gate.user.id,
+      });
+      return NextResponse.json({ profile });
+    } catch (e) {
+      return meErrorResponse(e);
+    }
+  },
+});

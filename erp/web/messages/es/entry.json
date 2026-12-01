@@ -1,0 +1,119 @@
+{
+  "moreDetails": "Más detalles",
+  "noPaymentTermsVendor": "No hay condiciones de pago para {name} — defina condiciones en el proveedor o un valor predeterminado de la empresa",
+  "partyDefault": {
+    "configured": "Las líneas nuevas usan {account}, la cuenta predeterminada de {party}.",
+    "history": "Las líneas nuevas usan {account}, utilizada en {count, plural, one {# documento reciente} other {# documentos recientes}} de {party}.",
+    "taxConfigured": "Las líneas nuevas llevan el impuesto {tax}, el código de impuesto predeterminado de {party}.",
+    "taxHistory": "Las líneas nuevas llevan el impuesto {tax}, utilizado en {count, plural, one {# documento reciente} other {# documentos recientes}} de {party}."
+  },
+  "controlTotal": {
+    "label": "Total de control",
+    "help": "Escriba el total impreso en el documento del proveedor. No se podrá guardar hasta que las líneas sumen ese total.",
+    "off": "Diferencia de {difference}",
+    "mismatch": "Las líneas aún no suman el total de control: hay una diferencia de {difference}. Corrija una línea o borre el total de control.",
+    "invalid": "El total de control no es un importe. Escriba un número como 1250.00 o bórrelo."
+  },
+  "postAfterSave": {
+    "posted": "{number} guardado y contabilizado",
+    "pending": "{number} guardado y enviado para aprobación"
+  },
+  "buttons": {
+    "saveDraft": "Guardar borrador",
+    "saveHint": "Guardar como borrador (⌘S / Ctrl+S)",
+    "saveAndNew": "Guardar y nuevo",
+    "saveAndNewHint": "Guardar y empezar el siguiente (⌃⌥S / Ctrl+Alt+S)",
+    "postAndNew": "Contabilizar y nuevo",
+    "postAndNewHint": "Guardar, contabilizar y empezar el siguiente (⌘↵ / Ctrl+Enter)",
+    "post": "Contabilizar",
+    "postHint": "Guardar y contabilizar (⌘⇧↵ / Ctrl+Shift+Enter)"
+  },
+  "createParty": {
+    "vendor": "Crear proveedor «{name}»",
+    "customer": "Crear cliente «{name}»",
+    "failed": "No se pudo crear el tercero."
+  },
+  "duplicate": {
+    "title": "Este proveedor ya tiene una factura con este número de factura",
+    "match": "{number} · {date} · {total} · {status}"
+  },
+  "recall": {
+    "offer": "Último de este tercero: {number} · {date} · {total} · {lines, plural, one {# línea} other {# líneas}}",
+    "use": "Usar sus líneas",
+    "shortcut": "Usar las líneas del último documento",
+    "shortcutHint": "Rellenar las líneas con el último documento de este tercero (⌃⌥L / Ctrl+Alt+L)",
+    "applied": "Líneas copiadas de {number}. Cambie lo que sea distinto.",
+    "undo": "Deshacer"
+  },
+  "preferences": {
+    "saveFailed": "No se pudo guardar la preferencia. Inténtelo de nuevo.",
+    "enterMovesToNextField": {
+      "label": "Enter pasa al campo siguiente",
+      "help": "Enter recorre la línea y pasa a la siguiente, como en los sistemas contables de escritorio. Desactivado: Enter baja por la columna."
+    },
+    "autoDecimal": {
+      "label": "Colocar el separador decimal automáticamente",
+      "help": "Escriba 1785 para introducir 17.85 en los campos de importe, pensado para el teclado numérico. Escribir un separador decimal sigue funcionando como siempre."
+    },
+    "keepDateOnNew": {
+      "label": "Conservar la fecha al usar Guardar y nuevo",
+      "help": "El siguiente documento empieza con la fecha que acaba de usar."
+    },
+    "keepPartyOnNew": {
+      "label": "Conservar el proveedor o cliente al usar Guardar y nuevo",
+      "help": "Para introducir varios documentos del mismo tercero."
+    },
+    "recallLastDocument": {
+      "label": "Al elegir un proveedor o cliente",
+      "help": "Su documento más reciente del mismo tipo puede rellenar las líneas por usted.",
+      "suggest": "Ofrecer sus últimas líneas",
+      "apply": "Rellenar con su último documento",
+      "off": "No recuperar"
+    }
+  },
+  "keys": {
+    "title": "Líneas, listas e importes",
+    "preferencesTitle": "Preferencias de entrada de datos",
+    "gridEnter": "Línea siguiente (o campo siguiente, según la preferencia)",
+    "gridShiftEnter": "Línea anterior",
+    "gridArrows": "Moverse entre líneas",
+    "gridTab": "Campo siguiente; después del último campo, una línea nueva",
+    "gridInsertBelow": "Insertar una línea debajo",
+    "gridInsertAbove": "Insertar una línea encima",
+    "gridCopyAbove": "Copiar el campo de la línea anterior",
+    "gridDuplicate": "Duplicar la línea",
+    "gridRemove": "Quitar la línea",
+    "gridMove": "Mover la línea hacia arriba o hacia abajo",
+    "gridMenu": "Menú de la línea",
+    "gridPaste": "Pegar filas copiadas de una hoja de cálculo",
+    "pickerType": "Escriba para buscar en una lista (nombres y códigos)",
+    "pickerTab": "Aceptar un nombre o código con coincidencia clara y continuar",
+    "pickerOpen": "Abrir la lista",
+    "pickerClose": "Cerrar una lista y conservar el valor",
+    "pickerCreate": "Crear el proveedor o cliente escrito",
+    "pickerClear": "Borrar un campo de lista opcional",
+    "amountMath": "Operaciones en importes (200+47.83)"
+  },
+  "bulk": {
+    "selectAll": "Seleccionar todo en esta página",
+    "selectRow": "Seleccionar {number}",
+    "selected": "{count, plural, one {# seleccionado} other {# seleccionados}}",
+    "post": "Contabilizar {count, plural, one {# documento} other {# documentos}}",
+    "submit": "Enviar {count, plural, one {# borrador} other {# borradores}}",
+    "clear": "Borrar",
+    "dismiss": "Cerrar",
+    "running": "Procesando… {done} de {total}",
+    "summary": "{posted} contabilizados · {pending} enviados para aprobación · {refused} rechazados",
+    "refusedFallback": "No se pudo procesar el documento.",
+    "confirmPostTitle": "¿Contabilizar {count, plural, one {# documento} other {# documentos}}?",
+    "confirmPostBody": "Cada uno se envía cuando es necesario y se contabiliza con sus propias comprobaciones. Un documento al que se aplica un flujo de aprobación se envía para aprobación en su lugar. Lo que se rechace permanece seleccionado con el motivo.",
+    "confirmSubmitTitle": "¿Enviar {count, plural, one {# borrador} other {# borradores}}?",
+    "confirmSubmitBody": "Cada borrador se envía con sus propias comprobaciones. Los borradores a los que no se aplica ningún flujo de aprobación quedan aprobados y listos para contabilizar.",
+    "keys": {
+      "next": "Fila siguiente",
+      "previous": "Fila anterior",
+      "toggle": "Seleccionar o deseleccionar la fila",
+      "extend": "Ampliar la selección"
+    }
+  }
+}

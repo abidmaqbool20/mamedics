@@ -1,0 +1,1164 @@
+{
+  "equity": {
+    "featureOff": {
+      "message": "この組織では資本・資本構成表モジュールが有効になっていません。",
+      "remedy": "会社設定 → 機能で有効にしてください。"
+    },
+    "forbidden": {
+      "message": "このアクションには {permission} 権限が必要です。",
+      "remedy": "管理者に {permission} の付与を依頼して ([会社設定] → [役割])、再試行してください。"
+    },
+    "forbiddenForEntity": {
+      "message": "このアクションには、法人に対する {permission} 権限が必要です。",
+      "remedy": "{permission} と法人へのアクセスを許可するように管理者に依頼して ([会社設定] → [役割])、再試行してください。"
+    },
+    "entityOutsideAccess": {
+      "message": "法人が存在しないか、アクセス範囲外にあります。",
+      "remedy": "アクセスできる法人を選択してください。"
+    },
+    "entityInvalid": {
+      "message": "有効な法人を選択してください。",
+      "remedy": "この組織の法人を選択してください。"
+    },
+    "entityInactive": {
+      "message": "法人が存在しないか、非アクティブです。",
+      "remedy": "この組織のアクティブな法人を選択してください。"
+    },
+    "entityCurrencyMissing": {
+      "message": "法人 {entity} には機能通貨がありません。",
+      "remedy": "[会社設定] → [子会社] で法人の基本通貨を設定します。"
+    },
+    "currencyUnknown": {
+      "message": "通貨 {currency} には、通貨レジストリでサポートされている精度がありません。",
+      "remedy": "通貨レジストリで {currency} を復元します ([会社設定] → [通貨])。"
+    },
+    "currencyPrecisionUnsupported": {
+      "message": "通貨精度はサポートされていません。",
+      "remedy": "[企業設定] → [通貨] で通貨を復元します。"
+    },
+    "currencyCodeInvalid": {
+      "message": "レコードに使用される通貨を選択します。",
+      "remedy": "3 文字の ISO 通貨コードを入力してください。"
+    },
+    "classUnknown": {
+      "message": "この法人には共有クラスが存在しません。",
+      "remedy": "法人の共有クラスを選択してください。"
+    },
+    "classReferenceUnknown": {
+      "message": "証券が存在しない共有クラスを参照しています。",
+      "remedy": "キャップ テーブルをリロードします。"
+    },
+    "planUnknown": {
+      "message": "この法人にはプランが存在しません。",
+      "remedy": "法人のプランを選択してください。"
+    },
+    "roundUnknown": {
+      "message": "この法人には資金調達ラウンドが存在しません。",
+      "remedy": "法人の資金調達ラウンドを選択してください。"
+    },
+    "securityUnknown": {
+      "message": "証券が存在しません。",
+      "remedy": "証券を選択してください。"
+    },
+    "safeUnknown": {
+      "message": "SAFEが存在しません。",
+      "remedy": "SAFEを選択してください。"
+    },
+    "holderInvalid": {
+      "message": "有効なホルダーを選択してください。",
+      "remedy": "ディレクトリから個人または会社を選択します。"
+    },
+    "holderInactive": {
+      "message": "所有者は、この組織の活動的な個人または会社である必要があります。",
+      "remedy": "アクティブな個人または会社を選択するか、ディレクトリ内で再アクティブ化してください。"
+    },
+    "idempotencyConflict": {
+      "message": "{subject, select, round {このリクエスト キーは、別の資金調達ラウンドの変更にすでに使用されています。} reversal {この要求キーは別の取り消しにすでに使用されています。} issuance {この要求キーは別の発行にすでに使用されています。} event {この要求キーは別のイベントですでに使用されています。} action {このリクエスト キーは、別の株式アクションにすでに使用されています。} election {この要求キーはすでに別の選択に使用されています。} other {この要求キーは別の要求ですでに使用されています。}}",
+      "remedy": "新しいリクエストキーを使用して再試行してください。"
+    },
+    "auditUnwritten": {
+      "message": "監査レコードは書き込まれませんでした。変更は保存されませんでした。",
+      "remedy": "変更を再試行してください。"
+    },
+    "reasonRequired": {
+      "message": "「{subject, select, classAmendment {株式種類の変更} split {株式分割} reserveChange {予約枠の変更} mfnElection {MFN選択} mfnReversal {MFN選択の取消} roundAmendment {ラウンドの変更} roundVoid {ラウンドの無効化} accountPolicy {会計方針のバージョン} forfeit {権利喪失} expire {期限切れ} cancel {取消} repurchase {買戻し} void {無効化} reverse {取消仕訳} withdrawal {操作申請の取下げ} other {変更}}」の理由を{min}〜{max}文字で記録してください。",
+      "remedy": "承認した取締役会決議などの理由を記入して、再度送信してください。"
+    },
+    "preMoneyBasisTooShort": {
+      "message": "投資前評価額の算定根拠を{min}～{max}文字で記入してください。",
+      "remedy": "「{field}」に、株式プールの増加や評価額に含めた転換などの算定根拠を記入するか、空欄にしてください。"
+    },
+    "fxRateMissing": {
+      "message": "{date} 以前には、{from} から {to} への為替レートが記録されていません。",
+      "remedy": "{date} の {from}/{to} スポット レートを記録して (セットアップ → 為替レート)、再試行してください。"
+    },
+    "fxRateUnresolved": {
+      "message": "{subject, select, conversion {{from} から {to} への転換レートは転換用に解決されませんでした。} model {モデルの {from} から {to} への交換レートは解決されませんでした。} other {{from} から {to} への為替レートは計算用に解決されませんでした。}}",
+      "remedy": "{date} の {from}/{to} スポット レートを記録して (セットアップ → 為替レート)、再試行してください。"
+    },
+    "decimalInvalid": {
+      "message": "「{label}」は単純な 10 進数でなければなりません。",
+      "remedy": "「{label}」を、{example} のように、オプションの小数点を含む数字として入力します。"
+    },
+    "decimalPrecision": {
+      "message": "{placesCount, plural, other {「{label}」の小数部が{places}桁を超えています。}}",
+      "remedy": "{placesCount, plural, other {「{label}」は小数点以下{places}桁以内で入力してください。}}"
+    },
+    "valueMissing": {
+      "message": "「{label}」が必要です。",
+      "remedy": "続行する前に「{label}」を記録します。"
+    },
+    "sharesInvalid": {
+      "message": "「{label}」は整数のシェア数である必要があります。",
+      "remedy": "シェアの整数として「{label}」を入力します。"
+    },
+    "dateInvalid": {
+      "message": "「{label}」には有効な日付が必要です。",
+      "remedy": "「{label}」に有効な日付を選択してください。"
+    },
+    "textInvalid": {
+      "message": "「{label}」は最大 {max} 文字で必須です。",
+      "remedy": "「{label}」と入力します。"
+    },
+    "accountPolicyIncomplete": {
+      "message": "{date} から適用されている資本勘定ポリシーは、「{account}」をマップしません。",
+      "remedy": "「{account}」をマップする株式口座ポリシーのバージョンを追加します。これは、取引日以前に有効になります ([設定] → [株式口座])。"
+    },
+    "accountPolicyMissing": {
+      "message": "{date}にこの法人へ適用される資本科目方針がありません。",
+      "remedy": "設定 → 資本科目で、この法人の取引日以前から有効な科目方針を追加してください。"
+    },
+    "fxAccountMissing": {
+      "message": "実現された FX 損益勘定が設定されていません。",
+      "remedy": "[設定] → [会社と会計] → [制御口座] で実現した FX 損益口座をマッピングしてから、再試行してください。"
+    },
+    "considerationAccountMissing": {
+      "message": "検討が解決されるアカウントを選択してください。",
+      "remedy": "「{field}」で現金を受け取った、または現金を支払った銀行口座を選択します。"
+    },
+    "considerationAccountInvalid": {
+      "message": "対価口座は、有効な現金口座または銀行転記口座である必要があります。",
+      "remedy": "「{field}」で有効な現金または銀行口座を選択します。売掛金、前払い、在庫、および引当金の口座では、現金の受け取りや支払いができません。"
+    },
+    "postingRefused": {
+      "message": "元帳は、{date} ({reason}) の日付の資本エントリを拒否しました。",
+      "remedy": "元帳の拒否を解決して (たとえば、期間クローズを通じて期間を再度開くか、アカウントを再アクティブ化します)、再試行してください。"
+    },
+    "postingPeriodClosed": {
+      "message": "{date} の日付の株式エントリは {period} に分類され、転記は終了しています。",
+      "remedy": "期間終了を通じて {closing} の制御された再オープンを要求するか、オープン期間内の日付にトランザクションを記録します。"
+    },
+    "bookMissing": {
+      "message": "組織には、総勘定元帳に転記する有効な主要帳簿がありません。",
+      "remedy": "[会社設定] → [会計帳簿] で主会計帳簿を有効にします。"
+    },
+    "periodMissing": {
+      "message": "{date}を含む会計期間がありません。",
+      "remedy": "設定 → 期間締め → 会計期間で、{date}を含む会計年度の期間を生成してから再試行してください。"
+    },
+    "entryUnbalanced": {
+      "message": "{date} の資本エントリーの残高が一致していません。",
+      "remedy": "金額を見直して再試行してください。"
+    },
+    "entryUnknown": {
+      "message": "取り消すエントリは、この組織の株式エントリではありません。",
+      "remedy": "レコードをリロードして、再試行してください。"
+    },
+    "entryNotPosted": {
+      "message": "エントリ {entry} はポストされたエントリではないため、取り消すことはできません。",
+      "remedy": "レコードを再ロードします。すでに逆転している可能性があります。"
+    },
+    "notSaved": {
+      "message": "{record, select, round {資金調達ラウンドは保存されませんでした。} roundAmendment {資金調達ラウンドの修正は保存されませんでした。} roundVoid {ファイナンス ラウンドの無効は保存されませんでした。} shareClass {共有クラスが保存されませんでした。} classAmendment {クラス修正は保存されませんでした。} split {分割は保存されませんでした。} plan {計画は保存されませんでした。} reserveChange {予約変更は保存されませんでした。} security {証券は保存されませんでした。} event {イベントは保存されませんでした。} election {選択は保存されませんでした。} reversal {取消は保存されませんでした。} accountPolicy {ポリシーのバージョンが保存されませんでした。} compensationRun {補正実行は保存されませんでした。} interestRun {関心のある実行は保存されませんでした。} request {資本アクションは保存されませんでした。} other {変更は保存されませんでした。}}",
+      "remedy": "再試行してください。"
+    },
+    "notStoredCompletely": {
+      "message": "{record, select, compensationLines {補正実行行が完全に格納されていませんでした。何も救われなかった。} releaseLines {制限付き在庫リリースは完全には保管されていませんでした。何も救われなかった。} interestLines {対象の実行行が完全には格納されませんでした。何も救われなかった。} positions {キャップ テーブルの位置が完全には保存されていませんでした。何も救われなかった。} vesting {権利確定トランシェが完全に保管されていませんでした。何も救われなかった。} other {レコードは完全には保存されませんでした。何も救われなかった。}}",
+      "remedy": "再試行してください。"
+    },
+    "positionsStale": {
+      "message": "キャップ テーブル位置台帳が最新ではありませんでした。何も救われなかった。",
+      "remedy": "再試行してください。"
+    },
+    "issuanceEntryUnknown": {
+      "message": "{security} の発行エントリはそのプリンシパルを識別しません。",
+      "remedy": "仕訳帳内の金融商品の発行エントリを確認します。 SAFE または転換社債は、その発行額が入金された元本を決済します。"
+    },
+    "interestUnreconciled": {
+      "message": "元帳には、{security} の未収利息として {carried} が含まれていますが、{accrued} は {date} まで発生しています。",
+      "remedy": "仕訳帳内の転換社債の利息エントリを確認します。未払利息は利息の実行と決済によってのみ計上されます。"
+    },
+    "eventKindMissing": {
+      "message": "証券に何が起こったかを選択してください。",
+      "remedy": "イベントの種類を選択してください。"
+    },
+    "eventNotApplicable": {
+      "message": "種類「{kind, select, share {株券} option {オプション} rsu {RSU} warrant {新株予約権} safe {SAFE} note {転換社債} other {証券}}」の証券にはイベント「{event, select, exercise {権利行使} settle {決済} forfeit {権利喪失} expire {期限切れ} cancel {取消} repurchase {買戻し} transfer {譲渡} convert {転換} void {無効化} repay {返済} reverse {取消仕訳} election_83b {83(b)選択} other {イベント}}」を記録できません。",
+      "remedy": "この証券に適用するイベントを選択してください。"
+    },
+    "eventSecurityVoid": {
+      "message": "証券 {security} は無効です。",
+      "remedy": "無効な証券はそれ以上のイベントを受け取りません。立っている証券にイベントを記録します。"
+    },
+    "eventBeforeIssue": {
+      "message": "イベントは発行日 {issueDate} より前に発生することはできません。",
+      "remedy": "{issueDate} 以降のイベントの日付。"
+    },
+    "eventQuantityNotPositive": {
+      "message": "数量は少なくとも 1 株である必要があります。",
+      "remedy": "「{field}」の下に少なくとも 1 つの数量を入力してください。"
+    },
+    "convertibleNotOutstanding": {
+      "message": "{date}時点で証券{security}の状態は「{status, select, outstanding {未決済} exercised {行使済み} settled {決済済み} forfeited {権利喪失} expired {期限切れ} cancelled {取消済み} repurchased {買戻し済み} transferred {譲渡済み} converted {転換済み} void {無効化済み} repaid {返済済み} not_issued {未発行} other {未決済ではない}}」です。",
+      "remedy": "未決済のSAFEまたは転換社債についてのみ決済を記録してください。以前の決済が誤って記録されていた場合は、先に取り消してください。"
+    },
+    "exerciseAfterExpiry": {
+      "message": "証券 {security} は {date} で期限切れになりました。",
+      "remedy": "代わりに有効期限を記録します。"
+    },
+    "nothingVestedUntilNext": {
+      "message": "{event, select, exercise {{date} によって権利が付与された {security} のすべての単位はすでに行使されているか、未払いではなくなっています。次のユニットは {nextVest} に権利を与えられます。} other {{date} によって権利が付与された {security} のすべての単位はすでに決済されているか、未払いではありません。次のユニットは {nextVest} に権利を与えられます。}}",
+      "remedy": "次のユニットの権利確定時に、{nextVest} 以降に「{field}」を設定します。"
+    },
+    "nothingVestedYet": {
+      "message": "{date}時点では{security}の権利はまだ確定していません。最初の権利確定日は{nextVest}です。",
+      "remedy": "「{field}」を、最初の権利が確定する{nextVest}以降に設定してください。"
+    },
+    "nothingVestedEver": {
+      "message": "{event, select, exercise {{security} のユニットは {date} に権利確定しておらず、未行使であり、スケジュールに従ってそれ以上のユニットは権利確定していません。} other {{security} のユニットは {date} に対して権利確定および未決済ではなく、そのスケジュールに従って権利確定するさらなるユニットはありません。}}",
+      "remedy": "特典の履歴を確認してください。すべての権利確定済みユニットはすでに行使、決済、没収、または期限切れになっています。"
+    },
+    "exerciseExceedsOutstanding": {
+      "message": "{date}時点で残っている数量は{ceilingCount, plural, other {{ceiling}単位}}です。",
+      "remedy": "行使する数量を{ceilingCount, plural, other {{ceiling}単位}}以下にしてください。"
+    },
+    "exerciseExceedsVested": {
+      "message": "{date}時点で権利確定済みかつ{event, select, exercise {未行使} other {未決済}}の数量は{ceilingCount, plural, other {{ceiling}単位}}です。",
+      "remedy": "記録する数量を{ceilingCount, plural, other {{ceiling}単位}}以下にしてください。権利未確定の単位は{event, select, exercise {行使} other {決済}}できません。"
+    },
+    "earlyExerciseTermsMissing": {
+      "message": "付与 {security} には、会社が権利確定していない株式を買い戻す価格が記録されていません。",
+      "remedy": "行使する数量を権利確定済みの{ceilingCount, plural, other {{ceiling}単位}}以下にしてください。"
+    },
+    "exerciseBelowPar": {
+      "message": "株式は額面以下で発行されます。",
+      "remedy": "行使価格とクラスの額面金額を確認します。"
+    },
+    "eventExceedsHolding": {
+      "message": "{date}時点で{event, select, forfeit {権利未確定} expire {権利確定済みかつ未行使} other {未決済}}の数量は{ceilingCount, plural, other {{ceiling}単位}}です。",
+      "remedy": "記録する数量を{ceilingCount, plural, other {{ceiling}単位}}以下にしてください。"
+    },
+    "repurchaseExceedsOutstanding": {
+      "message": "{date}時点で残っている株式数は{ceilingCount, plural, other {{ceiling}株}}です。",
+      "remedy": "買い戻す数量を{ceilingCount, plural, other {{ceiling}株}}以下にしてください。"
+    },
+    "restrictedRepurchaseMixed": {
+      "message": "{date}時点で権利未確定の株式は{ceilingCount, plural, other {{ceiling}株}}です。会社は付与条件に基づいてこれらを買い戻します。",
+      "remedy": "まず権利未確定の{ceilingCount, plural, other {{ceiling}株}}を買い戻し、権利確定済み株式の買戻しは別に記録してください。"
+    },
+    "restrictedRepurchaseTermsMissing": {
+      "message": "付与 {grant} には、権利確定していない株式の買戻し価格が記録されていません。",
+      "remedy": "未確定株式を買い戻す前に、付与条件に「{field}」を記録します。"
+    },
+    "repurchaseFairValueMissing": {
+      "message": "補助金は、原価と公正市場価格の低い方で未確定株式を買い戻すため、買い戻し日の公正市場価格が必要です。",
+      "remedy": "再購入日には「{field}」と入力します。"
+    },
+    "repurchaseFairValueNegative": {
+      "message": "「{field}」に負の値を指定することはできません。",
+      "remedy": "「{field}」を0以上入力してください。"
+    },
+    "repurchasePriceFixed": {
+      "message": "補助金の価格は、今回の買い戻し価格は {amount} です。",
+      "remedy": "「{field}」をクリアします。買い戻し価格は補助金の条件に従います。"
+    },
+    "earlyExerciseDepositUnreconciled": {
+      "message": "{security} の早期行使デポジットが元帳にありません。",
+      "remedy": "仕訳帳の権利行使エントリーを確認してください。デポジットは権利行使によって入金され、株式報酬処理によって解放されます。"
+    },
+    "repurchaseAmountNegative": {
+      "message": "「{field}」に負の値を指定することはできません。",
+      "remedy": "「{field}」に株式に対して支払った現金を入力します。"
+    },
+    "transfereeIsHolder": {
+      "message": "譲受人はすでに所有者です。",
+      "remedy": "「{field}」で別のホルダーを選択します。"
+    },
+    "transferExceedsVested": {
+      "message": "{date}時点で権利確定済みかつ譲渡可能な数量は{ceilingCount, plural, other {{ceiling}単位}}です。",
+      "remedy": "譲渡する数量を{ceilingCount, plural, other {{ceiling}単位}}以下にしてください。"
+    },
+    "conversionNotPreferred": {
+      "message": "優先株のみが普通株に転換されます。",
+      "remedy": "優先共有証明書を選択してください。"
+    },
+    "conversionTargetMissing": {
+      "message": "共有が転換される普通株式の種類を選択します。",
+      "remedy": "法人の普通株式の種類を選択してください。"
+    },
+    "conversionClassMismatch": {
+      "message": "クラス {shareClass} は {target} に転換されます。",
+      "remedy": "クラスの転換クラスに転換するか、最初に転換クラスを修正してください。"
+    },
+    "conversionClassMismatchUnnamed": {
+      "message": "クラス {shareClass} は別の普通株式の種類に転換されます。",
+      "remedy": "クラスの転換クラスに転換するか、最初に転換クラスを修正してください。"
+    },
+    "conversionClassNotEffective": {
+      "message": "クラス {shareClass} は、{date} まで有効ではありません。",
+      "remedy": "転換の日付は {date} 以降です。"
+    },
+    "conversionExceedsHolding": {
+      "message": "{date}時点で転換可能な数量は{ceilingCount, plural, other {{ceiling}株}}です。",
+      "remedy": "転換する数量を{ceilingCount, plural, other {{ceiling}株}}以下にしてください。"
+    },
+    "conversionBelowOneCommon": {
+      "message": "転換後の普通株式数が1株未満になります。",
+      "remedy": "転換する株式数を増やしてください。"
+    },
+    "conversionRoundMissing": {
+      "message": "商品が転換される資金調達ラウンドを選択します。",
+      "remedy": "法人の資金調達ラウンドを選択してください。"
+    },
+    "conversionOffClosingDate": {
+      "message": "資金調達ラウンド {round} は {date} で終了しました。金融商品はその決済日に換算されます。",
+      "remedy": "{date} での転換の日付。"
+    },
+    "conversionTermsVoid": {
+      "message": "{security}の{electedOn}付の最恵国条項の選択は{source}の条件を採用していますが、その証券は{voidedOn}付で無効化されています。",
+      "remedy": "証券 → {security} → 最恵国条項 → 選択の取消で、{closedOn}以前の日付を指定して選択を取り消してください。その後、有効な条件で{security}を再度転換してください。"
+    },
+    "conversionBelowOneShare": {
+      "message": "商品は 1 株未満に転換されます。",
+      "remedy": "資金調達ラウンド価格と商品条件を確認してください。"
+    },
+    "convertingAmountUnreconciled": {
+      "message": "{security} の換算金額が元帳の金額と一致しません。",
+      "remedy": "仕訳帳の金融商品の発行と利息のエントリを確認します。"
+    },
+    "conversionBelowPar": {
+      "message": "転換により額面以下の株式が発行されます。",
+      "remedy": "融資ラウンド価格とクラスの額面金額を確認します。"
+    },
+    "repaymentAmountMissing": {
+      "message": "返済額はゼロより大きくなければなりません。",
+      "remedy": "所有者に支払われる現金を「{field}」に入力します。"
+    },
+    "safeRepaymentAmount": {
+      "message": "SAFE は、購入金額 {amount} で返済されます。",
+      "remedy": "購入金額で返済を記録します。決済差額を別の仕訳として記録します。"
+    },
+    "voidMfnSource": {
+      "message": "{safe}は{electedOn}付のMFN選択で{security}の条件を採用しました。{security}を無効化すると、その選択が誤って記録された条件を参照し続けることになります。",
+      "remedy": "先に{safe}のMFN選択を取り消してください（証券 → {safe} → MFN条件 → 選択の取消）。その後、{security}を無効化してください。"
+    },
+    "voidMfnSourceConverted": {
+      "message": "{safe}は{electedOn}付のMFN選択で{security}の条件を採用しました。{security}を無効化すると、その選択が誤って記録された条件を参照し続けることになります。",
+      "remedy": "{safe}の転換で生成された株券{certificate}を、ラウンドのクロージング日である{convertedOn}付で無効化してください。次に{safe}のMFN選択を取り消してください（証券 → {safe} → MFN条件 → 選択の取消）。その後、{security}を無効化し、{safe}を再度転換してください。"
+    },
+    "voidHasActivity": {
+      "message": "証券 {security} はアクティビティを記録しているため、無効にすることはできません。",
+      "remedy": "最初に生成されたイベントの証明書を無効にするか、他のイベントを取り消すか、代わりにキャンセルを記録してください。"
+    },
+    "reversalTargetUnknown": {
+      "message": "この証券には取り消すイベントが存在しません。",
+      "remedy": "証券の履歴からイベントを選択してください。"
+    },
+    "eventFinal": {
+      "message": "訂正「{event, select, void {無効化} other {取消仕訳}}」は確定済みのため取り消せません。",
+      "remedy": "無効化と取消仕訳は取り消せません。引き続き必要な場合は、証券またはイベントを新たに記録してください。"
+    },
+    "eventNotReversible": {
+      "message": "イベント「{event, select, exercise {権利行使} settle {決済} forfeit {権利喪失} expire {期限切れ} cancel {取消} repurchase {買戻し} transfer {譲渡} convert {転換} void {無効化} repay {返済} reverse {取消仕訳} election_83b {83(b)選択} other {イベント}}」は取り消せません。",
+      "remedy": "代わりに、このイベントが生成した株券を無効化してください。これによりイベントの効果が取り消されます。"
+    },
+    "eventAlreadyReversed": {
+      "message": "イベントはすでに取り消されています。",
+      "remedy": "証券の履歴を再ロードします。"
+    },
+    "reversalBeforeEvent": {
+      "message": "反転は、{date} 日付の反転イベントよりも前に行うことはできません。",
+      "remedy": "{date} 以降の取り消しの日付。"
+    },
+    "reversalHasDependents": {
+      "message": "{event, select, forfeit {{countCount, plural, one {{security} に関するその後のアクティビティは、{date} の没収に依存しています: {count} 以降のイベント、{latestOn} に関する最新のイベント。} other {{security} に関するその後のアクティビティは、{date}: {count} 以降のイベント、{latestOn} に関する最新のイベントの没収に依存しています。}}} expire {{countCount, plural, one {{security} のその後のアクティビティは、{date}: {count} 以降のイベント ({latestOn} の最新) の有効期限に依存します。} other {{security} のその後のアクティビティは、{date}: {count} 以降のイベント、{latestOn} の最新のイベントの有効期限に依存します。}}} cancel {{countCount, plural, one {{security} のその後のアクティビティは、{date}: {count} 以降のイベント ({latestOn} の最新) のキャンセルに依存しています。} other {{security} のその後のアクティビティは、{date}: {count} 以降のイベント ({latestOn} の最新) のキャンセルに依存しています。}}} repurchase {{countCount, plural, one {{security} のその後のアクティビティは、{date} の再購入に依存しています: {count} 以降のイベント、{latestOn} の最新。} other {{security} のその後のアクティビティは、{date} の再購入に依存しています: {count} 以降のイベント、{latestOn} の最新。}}} repay {{countCount, plural, one {{security} のその後のアクティビティは、{date} の返済に依存しています: {count} 以降のイベント、{latestOn} の最新。} other {{security} のその後のアクティビティは、{date} の返済に依存しています。{count} 以降のイベント、{latestOn} の最新のイベント。}}} election_83b {{countCount, plural, one {{security} に関するその後のアクティビティは、{date}: {count} 以降のイベント、{latestOn} に関する最新の 83(b) の選択に依存します。} other {{security} に関するその後のアクティビティは、{date}: {count} 以降のイベント、{latestOn} に関する最新の 83(b) の選択に依存します。}}} other {{countCount, plural, one {{security} のその後のアクティビティは、{date} のイベントに依存しています: {count} 以降のイベント、{latestOn} の最新のイベント。} other {{security} のその後のアクティビティは、{date}: {count} 以降のイベント、{latestOn} の最新のイベントに依存しています。}}}}",
+      "remedy": "{latest, select, exercise {{event, select, forfeit {{latestOn} の実行から始めて、後のアクティビティを最初に取り消し、最新のアクティビティを最初に取り消します。それぞれを元に戻すか、生成された証明書を無効にします。その後、この没収を取り消します。} expire {{latestOn} の実行から始めて、後のアクティビティを最初に取り消し、最新のアクティビティを最初に取り消します。それぞれを元に戻すか、生成された証明書を無効にします。その後、この有効期限を取り消します。} cancel {{latestOn} の実行から始めて、後のアクティビティを最初に取り消し、最新のアクティビティを最初に取り消します。それぞれを元に戻すか、生成された証明書を無効にします。その後、このキャンセルを取り消します。} repurchase {{latestOn} の実行から始めて、後のアクティビティを最初に取り消し、最新のアクティビティを最初に取り消します。それぞれを元に戻すか、生成された証明書を無効にします。その後、この買い戻しを取り消します。} repay {{latestOn} の実行から始めて、後のアクティビティを最初に取り消し、最新のアクティビティを最初に取り消します。それぞれを元に戻すか、生成された証明書を無効にします。その後、この返済を取り消します。} election_83b {{latestOn} の実行から始めて、後のアクティビティを最初に取り消し、最新のアクティビティを最初に取り消します。それぞれを元に戻すか、生成された証明書を無効にします。その後、この 83(b) の選択を取り消します。} other {{latestOn} の実行から始めて、後のアクティビティを最初に取り消し、最新のアクティビティを最初に取り消します。それぞれを元に戻すか、生成された証明書を無効にします。その後、このイベントを元に戻します。}}} settle {{event, select, forfeit {{latestOn} の決済から始めて、後のアクティビティを最初に取り消します。それぞれを取り消すか、生成された証明書を無効にします。その後、この没収を取り消します。} expire {{latestOn} の決済から始めて、後のアクティビティを最初に取り消します。それぞれを取り消すか、生成された証明書を無効にします。その後、この有効期限を取り消します。} cancel {{latestOn} の決済から始めて、後のアクティビティを最初に取り消します。それぞれを取り消すか、生成された証明書を無効にします。その後、このキャンセルを取り消します。} repurchase {{latestOn} の決済から始めて、後のアクティビティを最初に取り消します。それぞれを取り消すか、生成された証明書を無効にします。その後、この買い戻しを取り消します。} repay {{latestOn} の決済から始めて、後のアクティビティを最初に取り消します。それぞれを取り消すか、生成された証明書を無効にします。その後、この返済を取り消します。} election_83b {{latestOn} の決済から始めて、後のアクティビティを最初に取り消します。それぞれを取り消すか、生成された証明書を無効にします。その後、この 83(b) の選択を取り消します。} other {{latestOn} の決済から始めて、後のアクティビティを最初に取り消します。それぞれを取り消すか、生成された証明書を無効にします。その後、このイベントを元に戻します。}}} forfeit {{event, select, forfeit {{latestOn} の没収から始めて、後のアクティビティを最初に取り消し、最新のアクティビティを最初に取り消します。それぞれを取り消すか、生成された証明書を無効にします。その後、この没収を取り消します。} expire {{latestOn} の失効から始めて、後のアクティビティを最初に取り消します。それぞれを取り消すか、生成された証明書を無効にします。その後、この有効期限を取り消します。} cancel {{latestOn} の失効から始めて、後のアクティビティを最初に取り消します。それぞれを取り消すか、生成された証明書を無効にします。その後、このキャンセルを取り消します。} repurchase {{latestOn} の失効から始めて、後のアクティビティを最初に取り消します。それぞれを取り消すか、生成された証明書を無効にします。その後、この買い戻しを取り消します。} repay {{latestOn} の失効から始めて、後のアクティビティを最初に取り消します。それぞれを取り消すか、生成された証明書を無効にします。その後、この返済を取り消します。} election_83b {{latestOn} の失効から始めて、後のアクティビティを最初に取り消します。それぞれを取り消すか、生成された証明書を無効にします。その後、この 83(b) の選択を取り消します。} other {{latestOn} の失効から始めて、後のアクティビティを最初に取り消します。それぞれを取り消すか、生成された証明書を無効にします。その後、このイベントを元に戻します。}}} expire {{event, select, forfeit {{latestOn} の期限切れから始めて、後のアクティビティを最初に取り消します。それぞれを元に戻すか、生成された証明書を無効にします。その後、この没収を取り消します。} expire {{latestOn} の期限切れから始めて、後のアクティビティを最初に取り消します。それぞれを元に戻すか、生成された証明書を無効にします。その後、この有効期限を取り消します。} cancel {{latestOn} の期限切れから始めて、後のアクティビティを最初に取り消します。それぞれを元に戻すか、生成された証明書を無効にします。その後、このキャンセルを取り消します。} repurchase {{latestOn} の期限切れから始めて、後のアクティビティを最初に取り消します。それぞれを元に戻すか、生成された証明書を無効にします。その後、この買い戻しを取り消します。} repay {{latestOn} の期限切れから始めて、後のアクティビティを最初に取り消します。それぞれを元に戻すか、生成された証明書を無効にします。その後、この返済を取り消します。} election_83b {{latestOn} の期限切れから始めて、後のアクティビティを最初に取り消します。それぞれを元に戻すか、生成された証明書を無効にします。その後、この 83(b) の選択を取り消します。} other {{latestOn} の期限切れから始めて、後のアクティビティを最初に取り消します。それぞれを元に戻すか、生成された証明書を無効にします。その後、このイベントを元に戻します。}}} cancel {{event, select, forfeit {{latestOn} のキャンセルから始めて、後のアクティビティを最初に取り消します。それぞれを取り消すか、生成された証明書を無効にします。その後、この没収を取り消します。} expire {{latestOn} のキャンセルから始めて、後のアクティビティを最初に取り消し、最新のアクティビティを最初に取り消します。それぞれを取り消すか、生成された証明書を無効にします。その後、この有効期限を取り消します。} cancel {{latestOn} のキャンセルから始めて、後のアクティビティを最初に取り消します。それぞれを取り消すか、生成された証明書を無効にします。その後、このキャンセルを取り消します。} repurchase {{latestOn} のキャンセルから始めて、後のアクティビティを最初に取り消し、最新のアクティビティを最初に取り消します。それぞれを取り消すか、生成された証明書を無効にします。その後、この買い戻しを取り消します。} repay {{latestOn} のキャンセルから始めて、後のアクティビティを最初に取り消し、最新のアクティビティを最初に取り消します。それぞれを取り消すか、生成された証明書を無効にします。その後、この返済を取り消します。} election_83b {{latestOn} のキャンセルから始めて、後のアクティビティを最初に取り消します。それぞれを取り消すか、生成された証明書を無効にします。その後、この 83(b) の選択を取り消します。} other {{latestOn} のキャンセルから始めて、後のアクティビティを最初に取り消し、最新のアクティビティを最初に取り消します。それぞれを取り消すか、生成された証明書を無効にします。その後、このイベントを元に戻します。}}} repurchase {{event, select, forfeit {{latestOn} の再購入から始めて、後のアクティビティを最初に取り消し、最新のアクティビティを最初に取り消します。それぞれを取り消すか、生成された証明書を無効にします。その後、この没収を取り消します。} expire {{latestOn} の再購入から始めて、後のアクティビティを最初に取り消します。それぞれを取り消すか、生成された証明書を無効にします。その後、この有効期限を取り消します。} cancel {{latestOn} の再購入から始めて、後のアクティビティを最初に取り消します。それぞれを取り消すか、生成した証明書を無効にします。その後、このキャンセルを取り消します。} repurchase {{latestOn} の再購入から始めて、後のアクティビティを最初に取り消します。それぞれを取り消すか、生成した証明書を無効にします。その後、この買い戻しを取り消します。} repay {{latestOn} の再購入から始めて、後のアクティビティを最初に取り消します。それぞれを取り消すか、生成した証明書を無効にします。その後、この返済を取り消します。} election_83b {{latestOn} の再購入から始めて、後のアクティビティを最初に取り消します。それぞれを取り消すか、生成された証明書を無効にします。その後、この 83(b) の選択を取り消します。} other {{latestOn} の再購入から始めて、後のアクティビティを最初に取り消します。それぞれを取り消すか、生成した証明書を無効にします。その後、このイベントを元に戻します。}}} transfer {{event, select, forfeit {{latestOn} の譲渡から始めて、後のアクティビティを最初に取り消します。それぞれを元に戻すか、生成された証明書を無効にします。その後、この没収を取り消します。} expire {{latestOn} の譲渡から始めて、後のアクティビティを最初に取り消します。それぞれを元に戻すか、生成された証明書を無効にします。その後、この有効期限を取り消します。} cancel {{latestOn} の譲渡から始めて、後のアクティビティを最初に取り消し、最新のアクティビティを最初に取り消します。それぞれを元に戻すか、生成された証明書を無効にします。その後、このキャンセルを取り消します。} repurchase {{latestOn} の譲渡から始めて、後のアクティビティを最初に取り消します。それぞれを元に戻すか、生成された証明書を無効にします。その後、この買い戻しを取り消します。} repay {{latestOn} の譲渡から始めて、後のアクティビティを最初に取り消します。それぞれを元に戻すか、生成された証明書を無効にします。その後、この返済を取り消します。} election_83b {{latestOn} の譲渡から始めて、後のアクティビティを最初に取り消します。それぞれを元に戻すか、生成された証明書を無効にします。その後、この 83(b) の選択を取り消します。} other {{latestOn} の譲渡から始めて、後のアクティビティを最初に取り消します。それぞれを元に戻すか、生成された証明書を無効にします。その後、このイベントを元に戻します。}}} convert {{event, select, forfeit {{latestOn} の転換から始めて、後のアクティビティを最初に取り消します。それぞれを元に戻すか、生成された証明書を無効にします。その後、この没収を取り消します。} expire {{latestOn} の転換から始めて、後のアクティビティを最初に取り消します。それぞれを元に戻すか、生成された証明書を無効にします。その後、この有効期限を取り消します。} cancel {{latestOn} の転換から始めて、後のアクティビティを最初に取り消します。それぞれを元に戻すか、生成された証明書を無効にします。その後、このキャンセルを取り消します。} repurchase {{latestOn} の転換から始めて、後のアクティビティを最初に取り消します。それぞれを元に戻すか、生成された証明書を無効にします。その後、この買い戻しを取り消します。} repay {{latestOn} の転換から始めて、後のアクティビティを最初に取り消します。それぞれを元に戻すか、生成された証明書を無効にします。その後、この返済を取り消します。} election_83b {{latestOn} の転換から始めて、後のアクティビティを最初に取り消します。それぞれを元に戻すか、生成された証明書を無効にします。その後、この 83(b) の選択を取り消します。} other {{latestOn} の転換から始めて、後のアクティビティを最初に取り消します。それぞれを元に戻すか、生成された証明書を無効にします。その後、このイベントを元に戻します。}}} repay {{event, select, forfeit {{latestOn} の返済から始めて、後のアクティビティを最初に取り消します。それぞれを取り消すか、生成した証明書を無効にします。その後、この没収を取り消します。} expire {{latestOn} の返済から始めて、後のアクティビティを最初に取り消します。それぞれを取り消すか、生成した証明書を無効にします。その後、この有効期限を取り消します。} cancel {{latestOn} の返済から始めて、後のアクティビティを最初に取り消します。それぞれを取り消すか、生成した証明書を無効にします。その後、このキャンセルを取り消します。} repurchase {{latestOn} の返済から始めて、後のアクティビティを最初に取り消します。それぞれを取り消すか、生成した証明書を無効にします。その後、この買い戻しを取り消します。} repay {{latestOn} の返済から始めて、後のアクティビティを最初に取り消します。それぞれを取り消すか、生成した証明書を無効にします。その後、この返済を取り消します。} election_83b {{latestOn} の返済から始めて、後のアクティビティを最初に取り消します。それぞれを取り消すか、生成した証明書を無効にします。その後、この 83(b) の選択を取り消します。} other {{latestOn} の返済から始めて、後のアクティビティを最初に取り消します。それぞれを取り消すか、生成した証明書を無効にします。その後、このイベントを元に戻します。}}} election_83b {{event, select, forfeit {{latestOn} の 83(b) 選択から始めて、後のアクティビティを最初に取り消し、最新のアクティビティを最初に取り消します。それぞれを取り消すか、生成された証明書を無効にします。その後、この没収を取り消します。} expire {{latestOn} の 83(b) 選択から始めて、後のアクティビティを最初に取り消し、最新のアクティビティを最初に取り消します。それぞれを取り消すか、生成された証明書を無効にします。その後、この有効期限を取り消します。} cancel {{latestOn} の 83(b) 選択から始めて、後のアクティビティを最初に取り消し、最新のアクティビティを最初に取り消します。それぞれを元に戻すか、生成された証明書を無効にします。その後、このキャンセルを取り消します。} repurchase {{latestOn} の 83(b) 選択から始めて、後のアクティビティを最初に取り消し、最新のアクティビティを最初に取り消します。それぞれを取り消すか、生成された証明書を無効にします。その後、この買い戻しを取り消します。} repay {{latestOn} の 83(b) 選択から始めて、後のアクティビティを最初に取り消し、最新のアクティビティを最初に取り消します。それぞれを取り消すか、生成された証明書を無効にします。その後、この返済を取り消します。} election_83b {{latestOn} の 83(b) 選択から始めて、後のアクティビティを最初に取り消し、最新のアクティビティを最初に取り消します。それぞれを取り消すか、生成された証明書を無効にします。その後、この 83(b) の選択を取り消します。} other {{latestOn} の 83(b) 選択から始めて、後のアクティビティを最初に取り消し、最新のアクティビティを最初に取り消します。それぞれを元に戻すか、生成された証明書を無効にします。その後、このイベントを元に戻します。}}} other {{event, select, forfeit {{latestOn} のイベントから始めて、後のアクティビティを最初に取り消します。それぞれを元に戻すか、生成された証明書を無効にします。その後、この没収を取り消します。} expire {{latestOn} のイベントから始めて、後のアクティビティを最初に取り消し、最新のアクティビティを最初に取り消します。それぞれを元に戻すか、生成された証明書を無効にします。その後、この有効期限を取り消します。} cancel {{latestOn} のイベントから始めて、後のアクティビティを最初に取り消します。それぞれを元に戻すか、生成された証明書を無効にします。その後、このキャンセルを取り消します。} repurchase {{latestOn} のイベントから始めて、後のアクティビティを最初に取り消し、最新のアクティビティを最初に取り消します。それぞれを元に戻すか、生成された証明書を無効にします。その後、この買い戻しを取り消します。} repay {{latestOn} のイベントから始めて、後のアクティビティを最初に取り消し、最新のアクティビティを最初に取り消します。それぞれを元に戻すか、生成された証明書を無効にします。その後、この返済を取り消します。} election_83b {{latestOn} のイベントから始めて、後のアクティビティを最初に取り消します。それぞれを元に戻すか、生成された証明書を無効にします。その後、この 83(b) の選択を取り消します。} other {{latestOn} のイベントから始めて、後のアクティビティを最初に取り消し、最新のアクティビティを最初に取り消します。それぞれを元に戻すか、生成された証明書を無効にします。その後、このイベントを元に戻します。}}}}"
+    },
+    "election83bNotApplicable": {
+      "message": "証券 {security} には権利確定スケジュールがないため、83(b) の選択は適用されません。",
+      "remedy": "制限付き株式のみに関するレコード 83(b) の選挙。"
+    },
+    "election83bWindowClosed": {
+      "message": "{security} の 83(b) ウィンドウが {deadline} で閉じられました。",
+      "remedy": "選挙は {issueDate} から 30 日以内に提出する必要があります。 {deadline} 以前に提出された選挙のみを記録します。"
+    },
+    "election83bRecorded": {
+      "message": "{date} に提出された 83(b) 選挙はすでに記録されています。",
+      "remedy": "日付が誤って入力された場合は、記録された選択を最初に取り消します。"
+    },
+    "mfnNotApplicable": {
+      "message": "証券{security}には最恵国待遇条項がありません。",
+      "remedy": "MFN選択は、その条項付きで発行されたSAFEについてのみ記録してください。"
+    },
+    "mfnElectionClosed": {
+      "message": "{date}時点で証券{security}の状態は「{status, select, outstanding {未決済} exercised {行使済み} settled {決済済み} forfeited {権利喪失} expired {期限切れ} cancelled {取消済み} repurchased {買戻し済み} transferred {譲渡済み} converted {転換済み} void {無効化済み} repaid {返済済み} not_issued {未発行} other {未決済ではない}}」です。その条件はこれ以上変更できません。",
+      "remedy": "SAFEが未決済である間のみ選択を記録してください。転換を訂正する場合は、先に転換で生成された株券を無効化してください。"
+    },
+    "mfnReversalClosedConverted": {
+      "message": "{date}時点で証券{security}の状態は「{status, select, outstanding {未決済} exercised {行使済み} settled {決済済み} forfeited {権利喪失} expired {期限切れ} cancelled {取消済み} repurchased {買戻し済み} transferred {譲渡済み} converted {転換済み} void {無効化済み} repaid {返済済み} not_issued {未発行} other {未決済ではない}}」です。その条件はこれ以上変更できません。",
+      "remedy": "転換で生成された株券{certificate}を、ラウンドのクロージング日である{date}付で無効化してください。次にMFN選択を取り消し、{security}を再度転換してください。"
+    },
+    "mfnReversalClosed": {
+      "message": "{date}時点で証券{security}の状態は「{status, select, outstanding {未決済} exercised {行使済み} settled {決済済み} forfeited {権利喪失} expired {期限切れ} cancelled {取消済み} repurchased {買戻し済み} transferred {譲渡済み} converted {転換済み} void {無効化済み} repaid {返済済み} not_issued {未発行} other {未決済ではない}}」です。その条件はこれ以上変更できません。",
+      "remedy": "{status, select, repaid {最初に返済を取り消してから、選択を取り消します。} other {最初にキャンセルを取り消してから、選択を取り消します。}}"
+    },
+    "mfnBackdated": {
+      "message": "{security}には{date}以降の最恵国条項の選択または取消が記録されています。",
+      "remedy": "「{field}」で{action, select, election {選択} other {取消}}の日付を{date}以降に設定してください。"
+    },
+    "mfnSourceNotConvertible": {
+      "message": "この商品は、この法人の SAFE または転換可能紙幣ではありません。",
+      "remedy": "SAFE またはこの SAFE 以降に発行された転換社債を選択してください。"
+    },
+    "mfnSourceNotLater": {
+      "message": "{source} は、{safeIssuedOn} で発行された {safe} の後ではなく、{sourceIssuedOn} で発行されました。",
+      "remedy": "この SAFE の後に発行された金融商品を選択してください。 MFN という用語は、それ以降の商品のみを対象としています。"
+    },
+    "mfnSourceNotYetIssued": {
+      "message": "{source} は {date} でまだ発行されていません。",
+      "remedy": "{source} 発行時は、{issuedOn} 以降に「{field}」を設定してください。"
+    },
+    "mfnSourceCurrency": {
+      "message": "{source} は {currency} ではなく、{sourceCurrency} に記載されています。",
+      "remedy": "{currency} に記載されている金融商品を選択してください。"
+    },
+    "mfnSourceVoid": {
+      "message": "{source}は無効化されています。",
+      "remedy": "有効な金融商品を選択してください。無効化された金融商品の条件は誤って記録されたものです。"
+    },
+    "mfnTermsAlreadyAdopted": {
+      "message": "{safe} には、{date} から {source} の条件がすでに引き継がれています。",
+      "remedy": "選択するものはありません。条件はすでに採用されています。"
+    },
+    "mfnSourceNoTerms": {
+      "message": "{source}には評価上限も割引もありません。",
+      "remedy": "SAFEにない、またはSAFEより有利な評価上限や割引を持つ金融商品を選択してください。"
+    },
+    "mfnTermsNotBetter": {
+      "message": "{source} の条件は、{date} で有効な {safe} の条件よりも優れたものはありません。",
+      "remedy": "上限が低く、割引が高く、または SAFE がプレマネーである場合の転換ポストマネーの商品を選択してください。"
+    },
+    "mfnElectionUnknown": {
+      "message": "MFN 選択はこの SAFE に存在しません。",
+      "remedy": "SAFE の MFN 条件から選択を選択してください。"
+    },
+    "mfnElectionAlreadyReversed": {
+      "message": "MFN の選出はすでに取り消されています。",
+      "remedy": "SAFE の MFN 条件を再ロードします。"
+    },
+    "mfnReversalBeforeElection": {
+      "message": "{date} の日付の選択よりも前に逆転を行うことはできません。",
+      "remedy": "{date} 以降の取り消しの日付。"
+    },
+    "mfnReversalHasDependents": {
+      "message": "{security} での後の MFN 選択は {date} から記録されます。",
+      "remedy": "{date} の選択を最新のものから順に反転します。"
+    },
+    "actionRejected": {
+      "message": "このアクションは承認者によって拒否されました。",
+      "remedy": "承認者の理由を確認し、それがまだ適用される場合は、新しい要求キーを使用してアクションを再度記録します。"
+    },
+    "actionWithdrawn": {
+      "message": "このアクションは要求者によって取り消されました。",
+      "remedy": "まだ適用される場合は、新しい要求キーを使用してアクションを再度記録します。"
+    },
+    "actionPending": {
+      "message": "{subject}の「{action, select, void {無効化} reverse {取消仕訳} repurchase {買戻し} repay {返済} cancel_convertible {取消} class_amendment {株式種類の変更} split {株式分割} reserve_change {予約枠の変更} mfn_election {MFN選択} mfn_reversal {MFN選択の取消} compensation_run {株式報酬処理} interest_run {転換社債利息処理} account_policy {会計方針のバージョン} round_amendment {ラウンドの変更} round_void {ラウンドの無効化} other {資本取引}}」はすでに承認待ちです。",
+      "remedy": "承認者の判断を待つか、受信箱 → 自分が送信した申請で承認待ちの申請を取り下げてから、新たに記録してください。"
+    },
+    "actionRoutingFailed": {
+      "message": "株式アクションを承認のためにルーティングできませんでした: {reason}。",
+      "remedy": "フロー内のエクイティ アクション フローを修正して (または無効にして)、アクションを再度記録します。"
+    },
+    "actionChangedWhileApplied": {
+      "message": "エクイティアクションが適用中に変更されました。",
+      "remedy": "リロードして再試行してください。"
+    },
+    "actionChangedWhileWithdrawn": {
+      "message": "株式アクションは、引き出し中に変更されました。",
+      "remedy": "受信ボックスを再ロードして、結果を確認します。"
+    },
+    "actionChangedWhileDecided": {
+      "message": "株式アクションは決定中に変更されました。",
+      "remedy": "受信トレイをリロードし、まだ保留中の場合は再度決定します。"
+    },
+    "withdrawalReasonRequired": {
+      "message": "アクションを取り消す理由を {min} ～ {max} 文字で指定します。",
+      "remedy": "アクションが適用されなくなった理由を説明し、再度アクションを撤回してください。"
+    },
+    "actionUnknown": {
+      "message": "資本アクションが存在しません。",
+      "remedy": "受信トレイをリロードします。"
+    },
+    "withdrawForbidden": {
+      "message": "エクイティアクションを取り下げることができるのは、要求者のみです。",
+      "remedy": "要求者に要求を撤回するか、フローに指定されている承認者の場合は受信トレイから拒否するよう依頼してください。"
+    },
+    "actionDecidedNoWithdrawal": {
+      "message": "{status, select, pending_approval {持分法行為は承認待ちではなく承認待ち状態であるため、取り下げることができません。} applied {持分法訴訟は適用されており、承認を待っていないため、取り下げることができません。} rejected {持分法訴訟は拒否され、承認を待っていないため、取り下げることができません。} withdrawn {持分法訴訟は撤回されており、承認を待っていないため、撤回できません。} other {持分法訴訟は承認を待っていないため決定済みであるため、撤回できません。}}",
+      "remedy": "受信ボックスを再ロードして、結果を確認します。"
+    },
+    "actionDecided": {
+      "message": "{status, select, pending_approval {持分法アクションは承認待ちではなく、承認待ちです。} applied {資本訴訟は適用されており、承認を待っていません。} rejected {資本訴訟は拒否され、承認を待っていません。} withdrawn {持分法訴訟は承認を待っておらず、取り下げられています。} other {持分法訴訟は決定されましたが、承認を待っていません。}}",
+      "remedy": "受信ボックスを再ロードして、結果を確認します。"
+    },
+    "approvalSignInRequired": {
+      "message": "株式の承認は、サインインしているユーザーによって決定される必要があります。",
+      "remedy": "サインインし、受信トレイから承認を決定します。"
+    },
+    "selfApproval": {
+      "message": "持分法訴訟の要求者は、その承認を決定できません。",
+      "remedy": "フローのゲートに指定されている別の承認者に決定を依頼します。"
+    },
+    "rejectionReasonRequired": {
+      "message": "資本訴訟を拒否した理由を記録します。",
+      "remedy": "拒否について説明するコメントを追加し、再度拒否します。"
+    },
+    "accountPolicyEntityMissing": {
+      "message": "ポリシーが適用される法人を選択してください。",
+      "remedy": "法人を選択し、ポリシー バージョンを再度保存します。"
+    },
+    "accountPolicyEffectiveDateInvalid": {
+      "message": "ポリシーが発効する日付を入力します。",
+      "remedy": "「{field}」で有効な日付を選択し、ポリシー バージョンを再度保存します。"
+    },
+    "accountPolicyAccountMissing": {
+      "message": "「{account}」のアカウントを選択します。",
+      "remedy": "「{account}」でアカウントを選択し、ポリシー バージョンを再度保存します。"
+    },
+    "accountPolicyAccountType": {
+      "message": "「{account}」には組織の{kind, select, equity {有効かつ記帳可能な純資産勘定} expense {有効かつ記帳可能な費用勘定} liabilityOrEquity {有効かつ記帳可能な負債または純資産勘定} liability {有効かつ記帳可能なその他流動負債または長期負債の勘定} other {許可された種類の有効かつ記帳可能な勘定}}が必要です。",
+      "remedy": "「{account}」で組織の{kind, select, equity {有効かつ記帳可能な純資産勘定} expense {有効かつ記帳可能な費用勘定} liabilityOrEquity {有効かつ記帳可能な負債または純資産勘定} liability {有効かつ記帳可能なその他流動負債または長期負債の勘定} other {許可された種類の有効かつ記帳可能な勘定}}を選択し、ポリシーのバージョンを再度保存してください。"
+    },
+    "accountPolicyBeforeLatestPosting": {
+      "message": "株式エントリは {date} を通じて転記されます。投稿された履歴がアカウントを保持できるように、新しいポリシー バージョンはその日付以降に発効する必要があります。",
+      "remedy": "{date} 以降に有効となる新しいポリシー バージョンを記録し、現在の台帳を満たすようにします。"
+    },
+    "exitValueInvalid": {
+      "message": "{placesCount, plural, one {「{field}」は、小数点以下第 2 位が最大 {places} の金額である必要があります。} other {「{field}」は、小数点以下最大 {places} 桁の金額である必要があります。}}",
+      "remedy": "{example} など、金額として「{field}」を入力します。"
+    },
+    "transactionFeesInvalid": {
+      "message": "{placesCount, plural, one {「{field}」は、小数点以下第 2 位が最大 {places} の金額である必要があります。} other {「{field}」は、小数点以下最大 {places} 桁の金額である必要があります。}}",
+      "remedy": "「{field}」の下に出口から支払われる料金 ({example} など) を入力するか、空白のままにします。"
+    },
+    "transactionFeesNegative": {
+      "message": "取引手数料をマイナスにすることはできません。",
+      "remedy": "出口から支払われる料金を入力するか、空白のままにしてください。"
+    },
+    "transactionFeesExceedExit": {
+      "message": "取引手数料が終了値を超えています。",
+      "remedy": "終了値を超えない料金を入力してください。"
+    },
+    "exitValueNegative": {
+      "message": "終了値を負にすることはできません。",
+      "remedy": "株式保有者が利用できる収益を入力します。"
+    },
+    "waterfallUnsettled": {
+      "message": "優先クラスの転換選択は、この終了値で確定しません。",
+      "remedy": "クラスの設定、参加上限、年功序列を確認するか、別の終了値をモデル化してください。"
+    },
+    "roundPreMoneyNotPositive": {
+      "message": "事前金額評価はゼロより大きくなければなりません。",
+      "remedy": "事前金額評価を入力してください。"
+    },
+    "roundInvestmentNotPositive": {
+      "message": "投資はゼロより大きくなければなりません。",
+      "remedy": "新たに調達した資金を入力してください。"
+    },
+    "roundTargetPoolOutOfRange": {
+      "message": "ターゲット プールは {min} 以上、{max} 未満である必要があります。",
+      "remedy": "融資後のラウンドプール目標をパーセンテージで入力します。"
+    },
+    "roundNoShares": {
+      "message": "同社には資金調達ラウンドの価格設定に適した株式がありません。",
+      "remedy": "資金調達ラウンドをモデル化する前に、会社の発行済み株式を記録します。"
+    },
+    "roundUnpriceable": {
+      "message": "これらの条件を満たすプラスの価格はありません。転換商品とプールのチャージは、マネー前の評価全体を主張します。",
+      "remedy": "プレマネー評価を引き上げるか、プール目標を引き下げるか、換算商品の上限と割引を見直してください。"
+    },
+    "roundInvestmentBelowOneShare": {
+      "message": "投資は資金調達ラウンド価格で 1 株未満を購入します。",
+      "remedy": "投資額を増やすか、事前評価額を下げてください。"
+    },
+    "runPeriodNotEnded": {
+      "message": "{run, select, compensation {株式報酬} interest {転換社債利息} other {計上}}の{date}までの処理は会計期間{period}に属します。この期間の終了日{endsOn}は、本日（{today}）より後です。",
+      "remedy": "本日（{today}）までに終了した会計期間の末日を選択してください。処理画面では未計上額がある次の期間が提示され、前回処理後に記録された金額もその期間で計上されます。"
+    },
+    "runPeriodClosed": {
+      "message": "{run, select, compensation {株式報酬} interest {転換社債利息} other {計上}}の{date}までの処理は会計期間{period}に属します。この期間は締め済みのため計上できません。",
+      "remedy": "未計上額がある未締め期間の末日を選択するか、期間締め画面から{closing}の管理された再開を申請してください。"
+    },
+    "compensationRunBackdated": {
+      "message": "{last}までの株式報酬処理は計上済みです。",
+      "remedy": "{last}より後の日付を選択してください。それ以前の期間は処理済みです。"
+    },
+    "interestRunBackdated": {
+      "message": "{last} を通じて実行される転換社債の利息はすでに転記されています。",
+      "remedy": "{last} 以降の日付まで実行します。それ以前の期間はすでに発生しています。"
+    },
+    "compensationNothingDue": {
+      "message": "{date}までに計上すべき株式報酬はありません。",
+      "remedy": "この期間には変更がありません。新たな付与または権利確定が発生した後の期間末を選択してください。"
+    },
+    "compensationNothingDueSince": {
+      "message": "{last}までの処理分を超えて、{date}までに計上すべき株式報酬はありません。",
+      "remedy": "この期間には変更がありません。新たな付与または権利確定が発生した後の期間末を選択してください。"
+    },
+    "interestNothingDue": {
+      "message": "{date}までに計上すべき転換社債利息はありません。",
+      "remedy": "この期間には追加利息が発生していません。転換社債が未決済である間は、後の期間末を選択してください。"
+    },
+    "interestNothingDueSince": {
+      "message": "{last}までの処理分を超えて、{date}までに計上すべき転換社債利息はありません。",
+      "remedy": "この期間には追加利息が発生していません。転換社債が未決済である間は、後の期間末を選択してください。"
+    },
+    "interestBelowAccrued": {
+      "message": "{security} ～ {date} の利息は、すでに発生した利息を下回っています。",
+      "remedy": "仕訳帳での転換社債の利息入力と決済を確認します。未収利息は、転換社債が無効になった場合にのみ減額されます。"
+    },
+    "noteDayCountMissing": {
+      "message": "転換社債の日数計算規則がありません。",
+      "remedy": "Actual/365、Actual/360、30/360またはActual/Actualを記録してください。"
+    },
+    "noteInterestBasisMissing": {
+      "message": "転換社債には利息基準がありません。",
+      "remedy": "転換社債の利息がどのように増加するかを記録します (単純、または年、半年、四半期、または月次の複利)。"
+    },
+    "equityIdNotGenerated": {
+      "message": "識別子が生成されませんでした。",
+      "remedy": "再試行してください。"
+    },
+    "issuanceKindRequired": {
+      "message": "発行する証券の種類を選択してください。",
+      "remedy": "「{field}」で株式、オプション、RSU、新株予約権、SAFEまたは転換社債を選択してください。"
+    },
+    "issuanceMemoTooLong": {
+      "message": "「{field}」が{max}{maxCount, plural, other {文字}}を超えています。",
+      "remedy": "「{field}」を{max}{maxCount, plural, other {文字}}以内にしてください。"
+    },
+    "issuanceClassRequired": {
+      "message": "証券が属するこの法人の共有クラスを選択してください。",
+      "remedy": "「{field}」で共有クラスを選択します。"
+    },
+    "issuanceClassNotYetEffective": {
+      "message": "クラス {code} は、{date} まで有効ではありません。",
+      "remedy": "「{field}」には、{date} 以降の発行日が記載されています。"
+    },
+    "issuancePlanKindInvalid": {
+      "message": "プランからはオプションと RSU のみが付与されます。",
+      "remedy": "「{field}」をクリアします。"
+    },
+    "issuancePlanClassMismatch": {
+      "message": "プラン {plan} は、独自のクラスを超える賞を付与します。",
+      "remedy": "「{field}」でプランの共有クラスを選択します。"
+    },
+    "issuancePlanNotYetEffective": {
+      "message": "計画 {plan} は、{date} まで有効になりません。",
+      "remedy": "「{field}」の下に、{date} 以降の付与の日付を付けます。"
+    },
+    "issuanceRoundKindInvalid": {
+      "message": "資金調達ラウンドでは株式と新株予約権のみが発行されます。",
+      "remedy": "「{field}」をクリアします。"
+    },
+    "issuanceRoundClassMismatch": {
+      "message": "資金調達ラウンドではクラス {code} を販売します。",
+      "remedy": "「{field}」で資金調達ラウンドの株式クラスを選択します。"
+    },
+    "issuanceQuantityNotPositive": {
+      "message": "1株以上を発行してください。",
+      "remedy": "「{field}」に1株以上を入力してください。"
+    },
+    "issuanceConvertibleQuantity": {
+      "message": "SAFE および転換社債は株式ではなく金銭で測定されます。",
+      "remedy": "「{quantity}」をクリアし、「{principal}」を入力します。"
+    },
+    "issuanceRoundCurrencyMismatch": {
+      "message": "資金調達ラウンドの価格は {currency} です。",
+      "remedy": "「{field}」で {currency} を選択するか、資金調達ラウンドの通貨を使用する場合は空白のままにします。"
+    },
+    "issuanceCurrencyInvalid": {
+      "message": "証券に記載されている通貨を選択してください。",
+      "remedy": "「{field}」の下で 3 文字の ISO 通貨コードを選択します。"
+    },
+    "issuanceExercisePriceRequired": {
+      "message": "1 株あたりの行使価格を入力します。",
+      "remedy": "「{field}」と入力します。"
+    },
+    "issuancePriceNegative": {
+      "message": "「{field}」に負の値を指定することはできません。",
+      "remedy": "「{field}」に 0 個以上を入力します。"
+    },
+    "issuanceConvertiblePrice": {
+      "message": "SAFE または転換社債には 1 株あたりの価格がありません。",
+      "remedy": "「{field}」をクリアします。"
+    },
+    "issuanceRsuPrice": {
+      "message": "RSU には購入価格または行使価格がありません。",
+      "remedy": "「{field}」をクリアします。"
+    },
+    "issuanceConsiderationNegative": {
+      "message": "「{field}」に負の値を指定することはできません。",
+      "remedy": "「{field}」に受け取った現金を入力します。"
+    },
+    "issuancePrincipalRequired": {
+      "message": "投資家が支払った元本を入力します。",
+      "remedy": "「{field}」に購入金額または転換社債の元本を入力します。"
+    },
+    "issuanceAwardConsideration": {
+      "message": "賞は無考慮で付与されます。行使価格は行使時に支払われます。",
+      "remedy": "「{field}」をクリアします。"
+    },
+    "issuanceVestingKindInvalid": {
+      "message": "株式、オプション、および RSU のみが権利を有します。",
+      "remedy": "権利確定条件をクリアします。"
+    },
+    "issuanceAccelerationRequired": {
+      "message": "加速項を選択します。",
+      "remedy": "「{field}」で、なし、シングル トリガー、またはダブル トリガーを選択します。"
+    },
+    "issuanceAccelerationOutOfRange": {
+      "message": "「{field}」は、{zero} より大きく、最大でも {hundred} でなければなりません。",
+      "remedy": "「{field}」の下に加速する未確定ユニットのシェアを入力します。"
+    },
+    "issuanceAccelerationKindInvalid": {
+      "message": "権利確定証券のみが加速されます。",
+      "remedy": "「{field}」をクリアします。"
+    },
+    "issuanceExpirationNotAfterIssue": {
+      "message": "「{field}」は「{issueDate}」の後に続く必要があります。",
+      "remedy": "「{issueDate}」の後の「{field}」の日付を選択してください。"
+    },
+    "issuanceExpirationKindInvalid": {
+      "message": "オプションと保証のみが期限切れになります。",
+      "remedy": "「{field}」をクリアします。"
+    },
+    "issuanceOptionTypeRequired": {
+      "message": "オプションがインセンティブであるか、非適格オプションであるかを選択します。",
+      "remedy": "「{field}」で ISO または NSO を選択します。"
+    },
+    "issuanceEarlyExerciseKindInvalid": {
+      "message": "早期の実行を許可するのはオプションのみです。",
+      "remedy": "「{field}」をオフにします。"
+    },
+    "issuanceRepurchaseBasisRequired": {
+      "message": "会社が未権利の早期行使株式を買い戻す価格を選択します。",
+      "remedy": "「{field}」で、コスト、またはコストと公正市場価格の低い方を選択します。"
+    },
+    "issuanceRepurchaseBasisUnused": {
+      "message": "早期行使可能なオプションのみが未確定の買戻価格を伴います。",
+      "remedy": "「{field}」をクリアするか、「{earlyExercise}」をオンにしてください。"
+    },
+    "issuanceSafeTypeRequired": {
+      "message": "プレマネー型またはポストマネー型のSAFEを選択してください。",
+      "remedy": "「{field}」でプレマネーまたはポストマネーを選択してください。"
+    },
+    "issuanceMfnKindInvalid": {
+      "message": "最恵国待遇条項を設定できるのはSAFEのみです。",
+      "remedy": "「{field}」をオフにします。"
+    },
+    "issuanceCapDiscountKindInvalid": {
+      "message": "SAFE および転換社債のみに上限または割引が適用されます。",
+      "remedy": "「{cap}」と「{discount}」をクリアします。"
+    },
+    "issuanceValuationCapNotPositive": {
+      "message": "「{field}」はゼロより大きくなければなりません。",
+      "remedy": "「{field}」にゼロより大きい値を入力するか、クリアしてください。"
+    },
+    "issuanceDiscountOutOfRange": {
+      "message": "「{field}」は、{zero} 以上、{hundred} 未満である必要があります。",
+      "remedy": "{zero} から {hundred} までの割引を「{field}」に入力するか、何もしない場合は空白のままにします。"
+    },
+    "issuanceInterestRateRequired": {
+      "message": "転換社債の年利を入力します。",
+      "remedy": "「{field}」の下に年率を入力するか、なしの場合はゼロを入力します。"
+    },
+    "issuanceInterestBasisRequired": {
+      "message": "転換社債の利息の発生方法を選択します。",
+      "remedy": "「{field}」で、単利または複利を年、半年、四半期、または月単位で選択します。"
+    },
+    "issuanceDayCountRequired": {
+      "message": "転換社債の日数カウント規則を選択します。",
+      "remedy": "「{field}」の下で、Actual/365、Actual/360、30/360、または Actual/Actual を選択します。"
+    },
+    "issuanceMaturityNotAfterIssue": {
+      "message": "「{field}」は「{issueDate}」の後に続く必要があります。",
+      "remedy": "「{issueDate}」の後の「{field}」の日付を選択してください。"
+    },
+    "issuanceDayCountKindInvalid": {
+      "message": "日数カウント規則を適用するのは転換社債のみです。",
+      "remedy": "「{field}」をクリアします。"
+    },
+    "issuanceValuationRequired": {
+      "message": "特典には付与日の評価が必要です。",
+      "remedy": "「{field}」と評価の前提を入力します。"
+    },
+    "issuanceAttributionRequired": {
+      "message": "付与の費用配分方法を選択してください。",
+      "remedy": "「{field}」で定額配分またはトランシェ別配分を選択してください。"
+    },
+    "issuanceGrantSharePriceNotPositive": {
+      "message": "「{field}」はゼロより大きくなければなりません。",
+      "remedy": "「{field}」に付与日における株式の公正価値を入力します。"
+    },
+    "issuanceValuationKindInvalid": {
+      "message": "オプションと RSU のみが株式ベースの支払い評価を行います。",
+      "remedy": "評価をクリアします。"
+    },
+    "issuanceNumberTooLong": {
+      "message": "「{field}」が{max}{maxCount, plural, other {文字}}を超えています。",
+      "remedy": "「{field}」を{max}{maxCount, plural, other {文字}}以内にしてください。"
+    },
+    "securityNumberTaken": {
+      "message": "証券番号 {number} は、この法人によってすでに使用されています。",
+      "remedy": "「{field}」の下に別の番号を入力するか、空白のままにして自動的に番号を付けます。"
+    },
+    "issuanceBelowPar": {
+      "message": "対価は株式額面を下回ります。",
+      "remedy": "株式は額面以下で発行できません。 「{field}」に受け取った対価をすべて入力します。"
+    },
+    "issuanceParConsiderationRequired": {
+      "message": "額面のある株式の発行には対価が必要です。",
+      "remedy": "株式の受取金額を「{field}」、受取勘定を「{account}」に入力してください。"
+    },
+    "vestingShapesMixed": {
+      "message": "スケジュールは日付付きトランシェまたは時間ベースのスケジュールのいずれかであり、両方ではありません。",
+      "remedy": "時間ベースの期間またはトランシェを削除します。"
+    },
+    "vestingTrancheDateInvalid": {
+      "message": "すべてのトランシェには有効な YYYY-MM-DD 日付が必要です。",
+      "remedy": "トランシェの日付を修正します。"
+    },
+    "vestingTranchesUnordered": {
+      "message": "トランシュの日付は個別で昇順である必要があります。",
+      "remedy": "各トランシェを古いものから順に 1 回リストします。"
+    },
+    "vestingTrancheEmpty": {
+      "message": "すべてのトランシェは少なくとも 1 株を権利確定する必要があります。",
+      "remedy": "空のトランシェを削除します。"
+    },
+    "vestingTranchesTotalMismatch": {
+      "message": "トランシェの権利確定合計は{totalCount, plural, other {{total}株}}ですが、証券の数量は{quantityCount, plural, other {{quantity}株}}です。",
+      "remedy": "トランシェ数量の合計を証券の数量と一致させます。"
+    },
+    "vestingCliffWithoutTerm": {
+      "message": "権利確定の待機期間または頻度を指定するには、権利確定期間を月数で指定する必要があります。",
+      "remedy": "「{months}」を入力するか、「{cliff}」と「{frequency}」を空にしてください。"
+    },
+    "vestingMonthsOutOfRange": {
+      "message": "「{field}」は、{min} から {max} までの整数の月でなければなりません。",
+      "remedy": "「{field}」に {min} から {max} までの整数の月を入力します。"
+    },
+    "vestingCliffOutOfRange": {
+      "message": "「{field}」は「{term}」内の整数の月でなければなりません。",
+      "remedy": "{min} から「{field}」の下の「{term}」の値までの整数月を入力します。"
+    },
+    "vestingFrequencyRequired": {
+      "message": "時間ベースのスケジュールには権利確定頻度が必要です。",
+      "remedy": "「{field}」で月次、四半期、または年次を選択します。"
+    },
+    "vestingStartRequired": {
+      "message": "時間ベースのスケジュールには権利確定開始日が必要です。",
+      "remedy": "「{field}」の日付を選択してください。"
+    },
+    "vestingStoredTranchesNotList": {
+      "message": "保管された権利確定トランシェはリストではありません。",
+      "remedy": "トランシェを日付付きの全株式数量のリストとして記録します。"
+    },
+    "vestingStoredTrancheInvalid": {
+      "message": "権利確定トランシェには、YYYY-MM-DD の日付と全株式数量が必要です。",
+      "remedy": "トランシェの日付と数量を修正します。"
+    },
+    "valuationLogarithmUndefined": {
+      "message": "対数には正の値が必要です。",
+      "remedy": "「{sharePrice}」と「{exercisePrice}」をチェックしてください。"
+    },
+    "valuationSharePriceNotPositive": {
+      "message": "「{field}」はゼロより大きくなければなりません。",
+      "remedy": "「{field}」に付与日における株式の公正価値を入力します。"
+    },
+    "valuationExercisePriceNegative": {
+      "message": "「{field}」に負の値を指定することはできません。",
+      "remedy": "「{field}」に 0 個以上を入力します。"
+    },
+    "valuationVolatilityNotPositive": {
+      "message": "「{field}」はゼロより大きくなければなりません。",
+      "remedy": "「{field}」の下に、予想されるボラティリティをパーセンテージで入力します。"
+    },
+    "valuationTermNotPositive": {
+      "message": "「{field}」はゼロより大きくなければなりません。",
+      "remedy": "「{field}」の下に予想期間を年単位で入力します。"
+    },
+    "valuationDividendYieldNegative": {
+      "message": "「{field}」に負の値を指定することはできません。",
+      "remedy": "「{field}」の下に予想配当利回りをパーセンテージで入力するか、なしの場合はゼロを入力します。"
+    },
+    "awardFairValueNegative": {
+      "message": "証券 {security} の公正価値はマイナスです。",
+      "remedy": "賞の評価を確認します。"
+    },
+    "securityNotShareBased": {
+      "message": "証券{security}は株式に基づく証券ではありません。",
+      "remedy": "SAFEと転換社債には転換金融商品の画面を使用してください。"
+    },
+    "holdingEventQuantityMissing": {
+      "message": "{security} のイベントには数量がありません。",
+      "remedy": "イベントの数量を記録します。"
+    },
+    "holdingEventExceeded": {
+      "message": "{kind, select, exercise {{quantityCount, plural, one {{date} 上の {quantity} ユニットの行使は、{security} が保持していたものを超えています。} other {{date} 上の {quantity} 単位の行使は、{security} が保持していたものを超えています。}}} settle {{quantityCount, plural, one {{date} 上の {quantity} ユニットの決済は、{security} が保持していたものを超えています。} other {{date} 上の {quantity} ユニットの決済は、{security} が保持していたものを超えています。}}} forfeit {{quantityCount, plural, one {{date} 上の {quantity} ユニットの没収は、{security} が保持していたものを超えています。} other {{date} 上の {quantity} ユニットの没収は、{security} が保持していたものを超えています。}}} expire {{quantityCount, plural, one {{date} 上の {quantity} ユニットの有効期限が、{security} が保持していた有効期限を超えています。} other {{date} 上の {quantity} ユニットの有効期限が、{security} が保持していた有効期限を超えています。}}} cancel {{quantityCount, plural, one {{date} 上の {quantity} ユニットのキャンセルは、{security} が保持した量を超えています。} other {{date} 上の {quantity} ユニットのキャンセルは、{security} が保持していた量を超えています。}}} repurchase {{quantityCount, plural, one {{date} での {quantity} ユニットの再購入は、{security} が保持していた金額を超えています。} other {{date} での {quantity} ユニットの買い戻しは、{security} が保持していたものを超えています。}}} transfer {{quantityCount, plural, one {{date} 上の {quantity} ユニットの譲渡は、{security} が保持していた譲渡量を超えています。} other {{date} 上の {quantity} ユニットの譲渡は、{security} が保持していた譲渡量を超えています。}}} convert {{quantityCount, plural, one {{date} 上の {quantity} ユニットの転換は、{security} が保持していたものを超えています。} other {{date} 上の {quantity} 単位の転換は、{security} が保持していた単位を超えています。}}} other {{quantityCount, plural, one {{date} 上の {quantity} ユニットのイベントは、{security} が保持したイベントを超えています。} other {{date} 上の {quantity} ユニットのイベントは、{security} が保持していたものを超えています。}}}}",
+      "remedy": "証券の履歴を確認します。記録された量を再生することはできません。"
+    },
+    "classConversionTermsMissing": {
+      "message": "クラス {code} には転換項がありません。",
+      "remedy": "クラスの「{issuePrice}」および「{conversionPrice}」を記録します。"
+    },
+    "securityNotConvertible": {
+      "message": "証券{security}は転換金融商品ではありません。",
+      "remedy": "SAFEまたは転換社債を選択してください。"
+    },
+    "postMoneyOverclaim": {
+      "message": "上限付きポストマネー型SAFEの持分が会社全体の{limit}以上となり、転換計算の有効な解が存在しません。",
+      "remedy": "ポストマネー型SAFEの「{principal}」と「{cap}」を確認してください。評価上限の単位の誤りが主な原因です。"
+    },
+    "postMoneyUnsettled": {
+      "message": "ポストマネー型の転換計算が収束しません。",
+      "remedy": "転換するSAFEの「{cap}」を確認してください。"
+    },
+    "conversionPriceZero": {
+      "message": "転換価格融資はゼロに丸められます。",
+      "remedy": "資金調達ラウンド価格と転換商品「{cap}」「{discount}」を確認します。"
+    },
+    "conversionRoundPriceNotPositive": {
+      "message": "資金調達ラウンド価格はゼロより大きくなければなりません。",
+      "remedy": "1 株あたりの資金調達ラウンド価格を入力します。"
+    },
+    "conversionNotOutstanding": {
+      "message": "金融商品 {security} は、資金調達ラウンドの終了日である {date} には未処理です。",
+      "remedy": "金融商品の発行日と履歴を確認してください。"
+    },
+    "authorizedExceeded": {
+      "message": "{date}時点で種類{shareClass}に必要な株式数は{committedCount, plural, other {{committed}株}}ですが、発行可能数は{authorized}です。",
+      "remedy": "{purpose, select, authorized_amendment {種類{shareClass}の発行可能数を少なくとも{committedCount, plural, other {{committed}株}}に増やしてください。{date}時点の発行済み株式、未決済の付与および未割当の制度枠に必要です。} reserve_increase {制度枠の増加を{roomCount, plural, other {{room}株}}以下にするか、先に種類{shareClass}の発行可能数を少なくとも{committedCount, plural, other {{committed}株}}に増やしてください。} plan {予約する数量を{roomCount, plural, other {{room}株}}以下にするか、先に種類{shareClass}の発行可能数を少なくとも{committedCount, plural, other {{committed}株}}に増やしてください。} reversal {イベントを取り消す前に、種類{shareClass}の発行可能数を少なくとも{committedCount, plural, other {{committed}株}}に増やしてください。} other {種類{shareClass}の発行可能数を少なくとも{committedCount, plural, other {{committed}株}}に増やすか、発行数量を{excessCount, plural, other {{excess}株}}減らしてください。}}"
+    },
+    "poolExhausted": {
+      "message": "{date}時点で制度{plan}の利用可能残高は{availableCount, plural, other {{available}株}}になります。",
+      "remedy": "{action, select, reduce {{from}以降、制度{plan}の予約枠から減らす数量を{maximumCount, plural, other {{maximum}株}}以下にしてください。残りは付与済みです。} empty {{from}以降、制度{plan}には減らせる未割当株式がありません。先に付与の権利喪失または取消を記録してください。} other {付与する数量を{shortfallCount, plural, other {{shortfall}単位}}減らすか、先に制度{plan}の予約枠を増やしてください。}}"
+    },
+    "classIdUnknown": {
+      "message": "共有クラスが存在しません。",
+      "remedy": "共有クラスを選択してください。"
+    },
+    "planIdUnknown": {
+      "message": "プランが存在しません。",
+      "remedy": "プランを選択してください。"
+    },
+    "roundIdUnknown": {
+      "message": "資金調達ラウンドが存在しません。",
+      "remedy": "法人の資金調達ラウンドを選択してください。"
+    },
+    "authorizedSharesNotPositive": {
+      "message": "少なくとも 1 つの共有を許可します。",
+      "remedy": "「{field}」の下に少なくとも 1 つの共有を入力します。"
+    },
+    "parValueNegative": {
+      "message": "額面金額を負にすることはできません。",
+      "remedy": "「{field}」の下に 1 株当たりの額面金額を入力します (非額面株の場合はゼロ)。"
+    },
+    "classKindInvalid": {
+      "message": "共有クラスは共通または優先のいずれかです。",
+      "remedy": "「{field}」で共通または優先を選択します。"
+    },
+    "classSeniorityInvalid": {
+      "message": "優先順位は{min}～{max}の整数で指定してください。",
+      "remedy": "「{field}」に {min} から {max} までの整数を入力してください。数値が大きいほど支払いの優先順位が高くなります。"
+    },
+    "preferredPricesNotPositive": {
+      "message": "優先株にはプラスの発行価格と転換価格が必要です。",
+      "remedy": "「{issue}」にクラスの販売価格を入力し、異なる場合は「{conversion}」にゼロを超える換算価格を入力します。"
+    },
+    "liquidationMultipleNegative": {
+      "message": "清算倍率を負にすることはできません。",
+      "remedy": "「{field}」を 0 以上で入力します ({example} など)。"
+    },
+    "participationCapNotAboveMultiple": {
+      "message": "{cap} の参加上限は、{multiple} の清算倍率を超える必要があります。",
+      "remedy": "{multiple} の上に「{field}」と入力します。"
+    },
+    "liquidationPreferenceBasisInvalid": {
+      "message": "清算優先度を測定する対象を選択してください。",
+      "remedy": "各証明書の支払額、または「{field}」のクラスの元の発行価格を選択します。"
+    },
+    "classCodeTaken": {
+      "message": "クラス コード {code} は、この法人によってすでに使用されています。",
+      "remedy": "別のクラス コードを選択してください。"
+    },
+    "conversionClassRequired": {
+      "message": "優先株が転換される普通株式の種類を選択してください。",
+      "remedy": "「{field}」で法人の普通株式の種類を選択し、必要に応じて最初に記録します。"
+    },
+    "conversionClassNotYetEffective": {
+      "message": "クラス {target} は、{date} まで有効ではありません。",
+      "remedy": "{date} 以降のクラスの日付を指定するか、別の転換クラスを選択してください。"
+    },
+    "conversionClassNotEffectiveForAmendment": {
+      "message": "クラス {target} は、{date} まで有効ではありません。",
+      "remedy": "修正の日付は {date} 以降です。"
+    },
+    "conversionClassOnCommon": {
+      "message": "優先クラスのみが別のクラスに転換されます。",
+      "remedy": "「{field}」をクリアします。"
+    },
+    "conversionClassAmendmentOnCommon": {
+      "message": "優先クラスのみが別のクラスに転換されます。",
+      "remedy": "代わりに、認可された共有を修正してください。"
+    },
+    "conversionPriceAmendmentOnCommon": {
+      "message": "優先クラスのみに転換価格があります。",
+      "remedy": "代わりに、認可された共有を修正してください。"
+    },
+    "conversionPriceNotPositive": {
+      "message": "転換価格はゼロより大きくなければなりません。",
+      "remedy": "「{field}」の下に新しい換算価格を入力します。"
+    },
+    "classAmendmentBeforeClass": {
+      "message": "修正は、クラス {shareClass} ({date}) の発効日より前に行うことはできません。",
+      "remedy": "修正の日付は {date} 以降です。"
+    },
+    "conversionClassUnchanged": {
+      "message": "クラス {shareClass} はすでに {target} に転換されています。",
+      "remedy": "別の転換クラスを選択してください。"
+    },
+    "conversionClassSplitRecorded": {
+      "message": "転換先の株式の種類には{date}付の株式分割が記録されています。それ以前に転換先を変更すると、この分割の意味が変わります。",
+      "remedy": "変更日を{date}より後にしてください。"
+    },
+    "classAmendmentKindInvalid": {
+      "message": "修正内容の変更内容を選択してください。",
+      "remedy": "授権株式、転換価格、または転換クラスを修正します。"
+    },
+    "splitRatioInvalid": {
+      "message": "分割比には 2 つの異なる正の整数が必要です。",
+      "remedy": "「{newShares}」および「{oldShares}」の下に分割の新旧の株式数を入力します (1 に対して 2 または 10 に対して 1 など)。"
+    },
+    "splitBackdated": {
+      "message": "クラス {shareClass} には、{date} を通じて記録されたアクティビティがあります。分割の日付はそれ以降である必要があります。",
+      "remedy": "{date} 以降の分割の日付。"
+    },
+    "splitBackdatedByConversion": {
+      "message": "クラス {shareClass} は {splitClass} に転換され、{date} を通じてアクティビティが記録されます。分割では転換価格が調整されるため、それ以降の日付を付ける必要があります。",
+      "remedy": "{date} 以降の分割の日付。"
+    },
+    "splitConversionClassMissing": {
+      "message": "{classesCount, plural, other {優先株式の種類{codes}には転換先の普通株式の種類が記録されていないため、分割による転換価格への影響を計算できません。}}",
+      "remedy": "各優先株式の転換先を記録してから分割を記録してください（株式の種類 → 変更 → 「{field}」）。"
+    },
+    "planReserveNotPositive": {
+      "message": "少なくとも 1 つの共有を予約します。",
+      "remedy": "「{field}」の下にプラン用に予約されたシェアを入力します。"
+    },
+    "planBeforeClass": {
+      "message": "プランはその共有クラス、つまり {date} よりも前に置くことはできません。",
+      "remedy": "{date} 以降の計画の日付を指定します。"
+    },
+    "planCodeTaken": {
+      "message": "プラン コード {code} は、この法人によってすでに使用されています。",
+      "remedy": "別のプラン コードを選択してください。"
+    },
+    "reserveChangeInvalid": {
+      "message": "準備金の変更は、ゼロ以外の整数の株式数である必要があります。",
+      "remedy": "「{field}」の下に追加する共有を入力するか、共有を削除する場合は負の数値を入力します。"
+    },
+    "reserveChangeBeforePlan": {
+      "message": "予約変更は計画 {plan} よりも前に行うことはできません。有効な {date}。",
+      "remedy": "変更の日付は {date} 以降です。"
+    },
+    "preMoneyUnmeasurable": {
+      "message": "投資前評価額{preMoney}とラウンド価格{price}を照合できません。ラウンド前の発行済み株式が存在しません。",
+      "remedy": "「{field}」に評価額の算定基準を記入してください。"
+    },
+    "preMoneyInconsistent": {
+      "message": "投資前評価額{preMoney}は、ラウンド価格{price}にラウンド前の完全希薄化後株式数{fullyDilutedCount, plural, other {{fullyDiluted}株}}を掛けた金額（{implied}）と一致しません。",
+      "remedy": "投資前評価額を{implied}、または1株当たり価格を{impliedPrice}にしてください。制度枠の増加や転換分を含めるなど別の算定基準を使う場合は、「{field}」に記入してください。"
+    },
+    "preMoneyInconsistentPriceLocked": {
+      "message": "投資前評価額{preMoney}は、ラウンド価格{price}にラウンド前の完全希薄化後株式数{fullyDilutedCount, plural, other {{fullyDiluted}株}}を掛けた金額（{implied}）と一致しません。",
+      "remedy": "投資前評価額を{implied}にしてください。存続する証券がこの価格で発行または転換されているため、価格は{price}から変更できません。別の算定基準を使う場合は、「{field}」に記入してください。"
+    },
+    "preMoneyInconsistentValuationOnly": {
+      "message": "投資前評価額{preMoney}は、ラウンド価格{price}にラウンド前の完全希薄化後株式数{fullyDilutedCount, plural, other {{fullyDiluted}株}}を掛けた金額（{implied}）と一致しません。",
+      "remedy": "投資前評価額を{implied}にしてください。制度枠の増加や転換分を含めるなど別の算定基準を使う場合は、「{field}」に記入してください。"
+    },
+    "roundPricePerShareNotPositive": {
+      "message": "1 株あたりの価格はゼロより大きくなければなりません。",
+      "remedy": "「{field}」の下に資金調達ラウンドの 1 株あたりの価格を入力します。"
+    },
+    "roundPreMoneyValuationNotPositive": {
+      "message": "事前金額評価はゼロより大きくなければなりません。",
+      "remedy": "「{field}」の下に事前評価額を入力します。"
+    },
+    "roundBeforeClass": {
+      "message": "資金調達ラウンドは、その株式クラスが {date} で有効になるまで終了できません。",
+      "remedy": "{date} 以降の資金調達ラウンドの日付。"
+    },
+    "roundNameTaken": {
+      "message": "{name} という名前の資金調達ラウンドは、この法人に対してすでに存在するか、名前が変更されるか無効になる前に存在します。",
+      "remedy": "別の資金調達ラウンド名を選択してください。"
+    },
+    "roundNameTooLong": {
+      "message": "資金調達ラウンド名は最大 {max} 文字である必要があります。",
+      "remedy": "「{field}」を最大 {max} 文字に短縮します。"
+    },
+    "roundIsVoid": {
+      "message": "この資金調達ラウンドは無効化されています。",
+      "remedy": "必要であれば新しいラウンドを記録してください。無効化されたラウンドは変更できません。"
+    },
+    "roundTermsUnchanged": {
+      "message": "資金調達ラウンド {round} にはすでにこれらの条件が定められています。",
+      "remedy": "名前、1 株あたりの価格、または事前評価額を変更します。"
+    },
+    "roundAmendmentBeforeClose": {
+      "message": "修正は、{round} ({date}) ラウンドの資金調達の締め日より前に行うことはできません。",
+      "remedy": "修正の日付は {date} 以降です。"
+    },
+    "roundPriceLockedBySecurities": {
+      "message": "資金調達ラウンド {round} は、その価格で {securities} を発行または転換しました。",
+      "remedy": "最初にこれらの証明書を無効にし (無効になるたびにそのエントリが取り消されます)、その後価格を修正して再度記録します。または、正しい資金調達ラウンドを記録し、空になったらこれを無効にします。"
+    },
+    "roundVoidBeforeClose": {
+      "message": "無効は、{round} ({date}) ラウンドの資金調達の締め日より前に設定することはできません。",
+      "remedy": "{date} 以降の無効の日付。"
+    },
+    "roundVoidHasSecurities": {
+      "message": "ラウンド{round}には、発行または転換された次の証券がまだ存在します：{securities}。",
+      "remedy": "先にこれらの株券を無効化してください。無効化すると仕訳が取り消され、転換済みのSAFEまたは転換社債が未決済の状態に戻ります。その後、ラウンドを無効化してください。"
+    },
+    "antiDilutionBaseMissing": {
+      "message": "加重平均調整には、資金調達ラウンド前の発行済み株式が必要です。",
+      "remedy": "資金調達ラウンドをモデル化する前に、会社の発行済み株式を記録します。"
+    },
+    "terms": {
+      "roundPrice": "ラウンド価格",
+      "runDate": "処理日",
+      "eventDate": "イベント日",
+      "trancheDate": "トランシェ日",
+      "trancheQuantity": "トランシェ数量",
+      "exchangeRate": "為替レート",
+      "payout": "支払額",
+      "convertibleTerm": "転換条件",
+      "sharePrice": "株価",
+      "price": "価格"
+    }
+  }
+}

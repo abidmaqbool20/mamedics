@@ -1,0 +1,119 @@
+{
+  "title": "Boite de reception",
+  "description": "Tout ce qui attend votre intervention dans les flux et les politiques, ainsi que l’état de vos propres soumissions.",
+  "tabs": {
+    "mine": "Mes approbations",
+    "submitted": "Soumis par moi",
+    "all": "Toutes les approbations"
+  },
+  "empty": {
+    "title": "Rien n’attend votre intervention",
+    "description": "Les approbations qui vous sont assignées, acheminées ou déléguées apparaîtront ici.",
+    "noApprovalFlows": "Aucun flux d’approbation n’est configuré : rien n’est donc acheminé pour approbation et les documents suivent leurs étapes directes d’approbation et de comptabilisation. Un administrateur peut ajouter un flux d’approbation dans Paramètres → Flux."
+  },
+  "emptySubmitted": {
+    "title": "Aucune soumission en attente",
+    "description": "Tout ce que vous soumettez à approbation apparaît ici pendant son attente."
+  },
+  "submitted": {
+    "withdrawn": "{document} retiré — rien n’a été appliqué"
+  },
+  "emptyAll": {
+    "title": "Rien en attente",
+    "description": "Aucune approbation en attente dans cette organisation."
+  },
+  "table": {
+    "document": "Document",
+    "kind": "Type",
+    "step": "Étape",
+    "decision": "Décision",
+    "approval": "Approbation",
+    "requested": "Demandée le",
+    "assignee": "Responsable",
+    "pendingWith": "En attente chez",
+    "waitingSince": "En attente depuis"
+  },
+  "kinds": {
+    "vendor_bill": "Facture fournisseur",
+    "customer_invoice": "Facture client",
+    "expense_report": "Note de frais",
+    "journal": "Écriture de journal",
+    "purchase_order": "Bon de commande",
+    "sales_order": "Commande client",
+    "quote": "Soumission",
+    "field_ticket": "Fiche de travail",
+    "close_run": "Clôture de période",
+    "budget_scenario": "Budget",
+    "hrm_employment_change_request": "Modification d'emploi",
+    "prebill": "Préfacture",
+    "equity_action": "Opération sur capital"
+  },
+  "decide": {
+    "rejectionReason": "Motif du rejet :",
+    "decisionFailed": "Échec de la décision"
+  },
+  "aging": {
+    "days": "{days}j"
+  },
+  "bulk": {
+    "selectRow": "Sélectionner {document}",
+    "selectedOnPage": "{count} sélectionné(s) sur cette page",
+    "selectAllOnPage": "Tout sélectionner sur cette page",
+    "tooMany": "Trop d'éléments sélectionnés pour une requête (max {count})",
+    "approveSelected": "Approuver la sélection",
+    "rejectSelected": "Rejeter la sélection",
+    "rejectTitle": "Rejeter {count} approbations ?",
+    "reasonLabel": "Motif du rejet (appliqué à chaque élément sélectionné)",
+    "approvedCount": "{count} approuvée(s)",
+    "rejectedCount": "{count} rejetée(s)",
+    "failedCount": "{count} en échec ({error})",
+    "signatureBlocked": "Certaines approbations sélectionnées exigent une signature — approuvez-les une par une."
+  },
+  "ooo": {
+    "button": "Absence du bureau",
+    "title": "Absence du bureau",
+    "description": "Acheminez vos approbations entrantes vers un délégué pendant votre absence.",
+    "delegateTo": "Déléguer à",
+    "delegatePlaceholder": "Choisir un délégué…",
+    "from": "Du",
+    "until": "Jusqu’au",
+    "invalid": "Choisissez un délégué et une plage de dates valide",
+    "saved": "Délégation planifiée",
+    "unavailable": "Le service de délégation n’est pas encore disponible",
+    "banner": "Vos approbations sont déléguées à {name} jusqu’au {date}",
+    "endNow": "Mettre fin maintenant",
+    "ended": "Délégation terminée"
+  },
+  "gates": {
+    "rejectTitle": "Rejeter cette approbation ?",
+    "waitingOthers": "Enregistré — en attente des autres approbateurs",
+    "delegate": "Déléguer",
+    "delegatePlaceholder": "Déléguer à…",
+    "delegated": "Approbation déléguée",
+    "badges": {
+      "quorumAll": "Tous les approbateurs",
+      "reminder": "Rappel {date}",
+      "escalates": "Escalade {date}",
+      "signature": "Signature requise"
+    },
+    "signTitle": "Signer pour approuver",
+    "signLabel": "Saisissez votre nom complet pour signer cette approbation"
+  },
+  "awaitingOthersSummary": "{count} en attente d'un autre approbateur",
+  "statuses": {
+    "draft": "Brouillon",
+    "pending_approval": "En attente d’approbation",
+    "approved": "Approuvé",
+    "posted": "Comptabilisé",
+    "voided": "Annulé",
+    "in_progress": "En cours",
+    "review": "En révision",
+    "closed": "Clôturé",
+    "published": "Publié",
+    "cancelled": "Abandonné"
+  },
+  "quantity": {
+    "shares": "{count, plural, one {{quantity} action} other {{quantity} actions}}"
+  },
+  "weekOf": "Semaine du {date}"
+}

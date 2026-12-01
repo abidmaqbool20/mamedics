@@ -1,0 +1,595 @@
+{
+  "title": "Einsatzplanung",
+  "description": "Planen Sie Personen und Ressourcen tag- oder stundenweise auf konfigurierbaren Boards. Projektpläne befinden sich in den Projektdatensätzen.",
+  "views": {
+    "grid": "Raster",
+    "targets": "Nach Ziel",
+    "timeline": "Zeitachse",
+    "calendar": "Monat",
+    "gantt": "Gantt-Diagramm",
+    "progress": "Fortschritt",
+    "dispatch": "Disposition"
+  },
+  "kinds": {
+    "customer": "Kunde",
+    "project": "Projekt",
+    "location": "Standort",
+    "code": "Plancode"
+  },
+  "groupBy": {
+    "none": "Keine Gruppierung",
+    "department": "Nach Abteilung",
+    "trade": "Nach Gewerk",
+    "jobTitle": "Nach Stellenbezeichnung"
+  },
+  "toolbar": {
+    "board": "Plantafel",
+    "peopleBoards": "Personalplantafeln",
+    "taskBoards": "Aufgabenplantafeln",
+    "views": "Ansichten",
+    "previous": "Zurück",
+    "next": "Weiter",
+    "today": "Heute",
+    "range": "Angezeigte Tage",
+    "days": "{count, plural, one {# Tag} other {# Tage}}",
+    "search": "Personen, Ressourcen oder Aufträge suchen",
+    "groupBy": "Zeilen gruppieren",
+    "density": "Kompakte Zeilen umschalten",
+    "undo": "Rückgängig",
+    "undoWhat": "{what} rückgängig machen",
+    "redo": "Wiederholen",
+    "settings": "Einstellungen der Plantafel",
+    "newBoard": "Neue Plantafel",
+    "more": "Mehr",
+    "details": "Details",
+    "date": "Zum Datum",
+    "resourceBoards": "Ressourcen",
+    "manageBoards": "Boards verwalten",
+    "display": "Anzeigeoptionen",
+    "showHoursColumn": "Spalte mit gebuchten Stunden anzeigen",
+    "email": "Einsatzplan per E-Mail senden",
+    "openBoard": "Board öffnen",
+    "returnProject": "Zurück zum Projekt",
+    "retry": "Laden des Einsatzplans erneut versuchen"
+  },
+  "empty": {
+    "title": "Richten Sie Ihre erste Plantafel ein",
+    "description": "Eine Plantafel ist ein Plan für einen Teil Ihres Unternehmens: eine tageweise eingeplante Kolonne, ein Team im Schichtbetrieb oder Ihre Projektterminpläne.",
+    "create": "Plantafel erstellen",
+    "askAdmin": "Bitten Sie einen Administrator, in der Einrichtung eine Plantafel anzulegen."
+  },
+  "grid": {
+    "label": "Planungsraster",
+    "people": "{count, plural, one {# Person} other {# Personen}}",
+    "hours": "Stunden",
+    "onSite": "Eingeplant",
+    "holiday": "Feiertag",
+    "ungrouped": "Nicht zugeordnet",
+    "borrowed": "Ausgeliehen",
+    "fromElsewhere": "Hier eingeplant aus {department}",
+    "fillHandle": "Ziehen, um die Auswahl zu wiederholen",
+    "noPeople": "Keine Personen oder Ressourcen im Bereich dieser Tafel.",
+    "noMatch": "Keine Zeilen entsprechen der Suche.",
+    "selected": "{count} Zellen ausgewählt – tippen, um alle einzuplanen, Entf zum Leeren, Ctrl+D oder Ctrl+R zum Ausfüllen",
+    "hint": "Klicken Sie auf eine Zelle und geben Sie einen Code ein, um einzuplanen. Ziehen Sie über mehrere Zellen, um viele auf einmal einzuplanen; fügen Sie Daten direkt aus einer Tabellenkalkulation ein.",
+    "readOnly": "Sie können diese Plantafel ansehen. Zum Einplanen benötigen Sie die Berechtigung zur Verwaltung von Plänen.",
+    "saving": "Wird gespeichert…",
+    "clearSpotlight": "Alle Aufträge anzeigen",
+    "resources": "{count, plural, one {# Ressource} other {# Ressourcen}}",
+    "noPeopleEditScope": "Festlegen, wen diese Tafel umfasst",
+    "noPeopleAsk": "Wer auf einer Tafel erscheint, legt die Person, die Planungstafeln verwaltet, im Bereich der Tafel fest. Bitten Sie Ihren Administrator, Sie oder Ihr Team hinzuzufügen."
+  },
+  "chip": {
+    "unassigned": "Kein Ziel",
+    "draft": "Noch nicht veröffentlicht",
+    "elsewhere": "Eingeplant auf {board}",
+    "leave": "{type}: {hours} Stunden Abwesenheit",
+    "removal": "Entfernung wartet auf Veröffentlichung",
+    "closed": "Abgeschlossen"
+  },
+  "picker": {
+    "placeholder": "Code, Kunde, Projekt oder Standort eingeben",
+    "results": "Passende Ziele",
+    "cells": "{count} Zellen",
+    "detail": "Zusatzangabe: {detail}",
+    "unavailable": "Nicht im Dienst",
+    "searching": "Suche läuft…",
+    "none": "Keine Treffer. Prüfen Sie den Code oder legen Sie zuerst den Kunden, das Projekt oder den Plancode an.",
+    "hint": "Fügen Sie /detail oder einen Zeitraum wie 6-14:30 hinzu",
+    "keys": "↑↓ auswählen · Enter einplanen · Esc abbrechen"
+  },
+  "menu": {
+    "book": "Einplanen…",
+    "details": "Angaben bearbeiten",
+    "split": "In zwei halbe Tage teilen",
+    "copy": "Kopieren",
+    "cut": "Ausschneiden",
+    "paste": "Einfügen",
+    "fillDown": "Nach unten ausfüllen",
+    "fillRight": "Nach rechts ausfüllen",
+    "clear": "Einplanungen löschen"
+  },
+  "history": {
+    "book": "Einplanung für {target}",
+    "clear": "{count, plural, one {Entfernen einer Einplanung} other {Entfernen von # Einplanungen}}",
+    "paste": "{count, plural, one {Einfügen einer Zelle} other {Einfügen von # Zellen}}",
+    "fill": "Ausfüllen",
+    "copy": "Kopieren einer Einplanung",
+    "move": "Verschieben zu {name}",
+    "split": "Teilen des Tages",
+    "edit": "Bearbeiten einer Einplanung",
+    "reschedule": "Umplanen",
+    "discard": "{count, plural, one {Verwerfen einer Änderung} other {Verwerfen von # Änderungen}}"
+  },
+  "notices": {
+    "someRefused": "{count} von {total} Änderungen wurden nicht gespeichert: {reason}",
+    "skippedLeave": "{count, plural, one {Ein Tag mit erfasster Abwesenheit wurde übersprungen.} other {# Tage mit erfasster Abwesenheit wurden übersprungen.}}",
+    "skippedLeaveRemedy": "Ändern Sie die Abwesenheit über den zugehörigen Antrag, falls die Person arbeitet.",
+    "copied": "{count, plural, one {Eine Zelle kopiert.} other {# Zellen kopiert.}}",
+    "unknownCodes": "{count, plural, one {Dieser Code wurde nicht erkannt: {codes}.} other {# Codes wurden nicht erkannt: {codes}.}}",
+    "unknownCodesRemedy": "Legen Sie sie als Plancodes, Kunden oder Projekte an und fügen Sie dann erneut ein.",
+    "published": "{count, plural, one {Eine Änderung veröffentlicht.} other {# Änderungen veröffentlicht.}}",
+    "dismiss": "Schließen"
+  },
+  "publish": {
+    "pending": "{count, plural, one {# unveröffentlichte Änderung} other {# unveröffentlichte Änderungen}} für {people, plural, one {# Zeile} other {# Zeilen}}",
+    "explain": "Veröffentlichte Buchungen sind für das Team sichtbar.",
+    "action": "Veröffentlichen",
+    "discard": "Änderungen verwerfen",
+    "submit": "Zur Veröffentlichung einreichen",
+    "submitted": "{count, plural, one {Eine Änderung zur Veröffentlichung eingereicht.} other {# Änderungen zur Veröffentlichung eingereicht.}}",
+    "flowExplain": "Die Veröffentlichung übermittelt diese Änderungen an die Flows Ihrer Organisation. Ohne Freigabeschritte werden sie sofort veröffentlicht.",
+    "awaiting": "{count, plural, one {# Änderung wartet} other {# Änderungen warten}} auf die Entscheidung über die Veröffentlichung.",
+    "awaitingFlow": "Ein Freigabe-Flow entscheidet diese Veröffentlichung unter Freigaben. Bis dahin bleiben die eingereichten Änderungen gesperrt.",
+    "openApprovals": "Freigaben öffnen"
+  },
+  "drawer": {
+    "title": "Einplanung",
+    "save": "Speichern",
+    "remove": "Einplanung entfernen",
+    "updatedBy": "Zuletzt geändert von {name}",
+    "otherBoard": "Diese Einplanung gehört zu {board}. Öffnen Sie diese Plantafel, um sie zu ändern.",
+    "readOnly": "Sie können diese Einplanung ansehen. Zum Ändern benötigen Sie die Berechtigung zur Verwaltung von Plänen.",
+    "draft": "Diese Änderung ist noch nicht veröffentlicht.",
+    "where": "Wo",
+    "pickTarget": "Buchungsziel wählen",
+    "change": "Ändern",
+    "task": "Aufgabe",
+    "noTask": "Gesamtes Projekt",
+    "detail": "Zusatzangabe",
+    "detailPlaceholder": "Bereich, Einheit oder Anweisung",
+    "when": "Wann",
+    "wholeDay": "Ganzer Tag ({hours})",
+    "customHours": "Zeiten festlegen",
+    "starts": "Beginn",
+    "ends": "Ende",
+    "break": "Pause (Minuten)",
+    "overnight": "Endet am Folgetag.",
+    "booked": "{hours} nach Abzug der Pause eingeplant.",
+    "repeat": "Auch einplanen am",
+    "notes": "Notizen",
+    "notesPlaceholder": "Was die Kolonne wissen muss",
+    "removalDraft": "Dieser Entwurf entfernt die veröffentlichte Einplanung, sobald seine Veröffentlichung übernommen ist.",
+    "awaitingApproval": "Diese Änderung gehört zu einer Veröffentlichung, die auf ihre Entscheidung wartet, und kann nicht bearbeitet werden.",
+    "governed": "Unter gesteuerter Veröffentlichung veröffentlicht. Änderungen erzeugen eine neue Revision, die mit der nächsten Veröffentlichung erscheint.",
+    "closedOn": "Am {date} abgeschlossen. Eine abgeschlossene Schicht kann sich nicht mehr ändern.",
+    "openRequest": {
+      "awaiting_counterpart": "Eine Anfrage ({kind}) wartet auf die Antwort der Kollegin oder des Kollegen.",
+      "pending": "Eine Anfrage ({kind}) wartet auf Freigabe."
+    },
+    "attendance": "Anwesenheit",
+    "noAttendance": "Die Anwesenheit dieser Schicht wurde noch nicht ausgewertet.",
+    "close": "Schicht abschließen",
+    "closeTitle": "Diese Schicht abschließen",
+    "closeExplain": "Der Abschluss hält die Anwesenheit der Schicht als geprüft fest. Eine abgeschlossene Schicht kann sich danach nicht mehr ändern.",
+    "closed": "Die Schicht wurde abgeschlossen."
+  },
+  "targets": {
+    "where": "Ziel",
+    "count": "{count} gebuchte Zeilen",
+    "add": "Ziel hinzufügen",
+    "empty": "In diesem Zeitraum ist noch nichts eingeplant.",
+    "available": "Verfügbar",
+    "allBooked": "Alle Zeilen sind an diesem Tag gebucht oder nicht verfügbar."
+  },
+  "timeline": {
+    "zoomIn": "Vergrößern",
+    "zoomOut": "Verkleinern"
+  },
+  "calendar": {
+    "person": "Person oder Ressource",
+    "everyone": "Alle",
+    "onLeave": "{count} abwesend",
+    "more": "{count} weitere"
+  },
+  "tasks": {
+    "searchProjects": "Projekt suchen",
+    "noCustomer": "Kein Kunde",
+    "noProjects": "Im Bereich dieser Plantafel gibt es keine aktiven Projekte.",
+    "pickProject": "Wählen Sie ein Projekt.",
+    "openInScheduling": "In der Einsatzplanung öffnen",
+    "addTask": "Aufgabe hinzufügen",
+    "taskName": "Aufgabenname",
+    "addMilestone": "Meilenstein hinzufügen"
+  },
+  "progress": {
+    "task": "Aufgabe",
+    "budget": "Budgetstunden",
+    "actual": "Ist-Stunden",
+    "complete": "Fertigstellung",
+    "completeFor": "Fertigstellungsgrad für {task}",
+    "earned": "Verdiente Stunden",
+    "factor": "Produktivität",
+    "toComplete": "Reststunden",
+    "estimate": "Bei Fertigstellung",
+    "variance": "Abweichung",
+    "pending": "+{hours} ausstehend",
+    "used": "{percent} % der Budgetstunden verbraucht",
+    "noTasks": "Dieses Projekt hat noch keine Aufgaben. Legen Sie sie im Gantt-Diagramm oder im Projektstrukturplan an.",
+    "explain": "Verdiente Stunden sind Fertigstellungsgrad × Budgetstunden. Produktivität ist verdiente ÷ Ist-Stunden: Über 1,00 liegt die Arbeit vor dem Budget. Reststunden setzen voraus, dass das bisherige Tempo anhält. Ist-Stunden zählen genehmigte Zeit."
+  },
+  "newBoard": {
+    "title": "Neue Plantafel",
+    "description": "Wählen Sie, wie dieser Unternehmensbereich plant. Alles bleibt in den Einstellungen der Plantafel anpassbar.",
+    "presets": {
+      "dispatch": {
+        "title": "Tagesdisposition",
+        "description": "Personen tageweise zu einem Kunden, einer Baustelle oder einem Auftrag schicken. Ein Zwei-Wochen-Raster zum direkten Eintippen; Änderungen gelten sofort."
+      },
+      "shifts": {
+        "title": "Schichtplan",
+        "description": "Stundenweise Teilschichten für Filialen, Küchen und Empfangstheken. Stellen Sie die Woche zusammen und veröffentlichen Sie sie dann."
+      },
+      "continuous": {
+        "title": "Rund-um-die-Uhr-Betrieb",
+        "description": "Tag- und Nachtschichten über Mitternacht hinweg, jeweils für vier Wochen geplant – für Werke und Teams im Dauerbetrieb."
+      },
+      "projects": {
+        "title": "Projektterminplan",
+        "description": "Projektaufgaben in einem Gantt-Diagramm mit Abhängigkeiten und kritischem Pfad sowie Produktionsfortschritt."
+      },
+      "resources": {
+        "title": "Geräte und Standorte",
+        "description": "Gemeinsame Geräte oder Standorte projektübergreifend tage- oder stundenweise reservieren."
+      },
+      "roster": {
+        "title": "Verwalteter Schichtplan",
+        "description": "Wiederkehrende Schichtmuster, Schichtanfragen der Mitarbeitenden, optionale Freigabe der Veröffentlichung und Stempeluhr-Anwesenheit mit Hinweisen auf Verspätung, frühes Gehen und Abwesenheit."
+      },
+      "service": {
+        "title": "Service-Disposition",
+        "description": "Techniker-Spalten auf einer Zeitachse mit der Warteschlange einzuplanender Einsätze; Zuweisungen werden sofort veröffentlicht."
+      }
+    },
+    "name": "Bezeichnung",
+    "namePlaceholder": "Baukolonnen",
+    "code": "Kürzel",
+    "subsidiary": "Rechtsträger",
+    "allSubsidiaries": "Alle Rechtsträger",
+    "department": "Abteilung",
+    "allDepartments": "Alle Abteilungen",
+    "location": "Standort",
+    "allLocations": "Alle Standorte",
+    "project": "Projekt",
+    "allProjects": "Alle aktiven Projekte",
+    "afterwards": "Einplanungszeiten, Veröffentlichung und Vorbelegung der Stundenzettel lassen sich jederzeit in den Einstellungen der Plantafel ändern.",
+    "cancel": "Abbrechen",
+    "create": "Plantafel erstellen",
+    "resourceKind": "Ressourcenart",
+    "equipment": "Geräteeinheiten",
+    "locations": "Standorte"
+  },
+  "errors": {
+    "load": "Der Plan konnte nicht geladen werden.",
+    "save": "Die Änderung konnte nicht gespeichert werden.",
+    "publish": "Die Plantafel konnte nicht veröffentlicht werden.",
+    "search": "Die Suche konnte nicht abgeschlossen werden."
+  },
+  "prefill": {
+    "fill": "Aus dem Plan übernehmen",
+    "timesheetHint": "Übernimmt die Stunden aus Ihren veröffentlichten Einplanungen in leere Tage. Prüfen Sie sie und speichern Sie dann.",
+    "crewHint": "Fügt die Personen hinzu, die an diesem Tag für dieses Projekt eingeplant sind. Prüfen Sie die Stunden und speichern Sie dann die Zeilen.",
+    "ticketHint": "Fügt die Kolonne hinzu, die im Berichtszeitraum für dieses Projekt eingeplant ist. Prüfen Sie die Stunden und speichern Sie dann.",
+    "nothing": "Jeder geplante Tag hat bereits Stunden.",
+    "filled": "{count, plural, one {# Tag aus dem Plan übernommen.} other {# Tage aus dem Plan übernommen.}} {skipped, plural, =0 {} one {# Tag hatte bereits Stunden.} other {# Tage hatten bereits Stunden.}} Prüfen und speichern.",
+    "crewFilled": "{count, plural, one {# Person aus dem Plan hinzugefügt.} other {# Personen aus dem Plan hinzugefügt.}} Prüfen Sie die Stunden und speichern Sie die Zeilen.",
+    "crewNothing": "Alle heute für dieses Projekt eingeplanten Personen stehen bereits auf dem Bogen.",
+    "timeType": "Reguläre Zeitart auswählen",
+    "reload": "Geplante Personen, Aufgaben oder Zeitarten haben sich geändert. Schließen und öffnen Sie diesen Beleg erneut, um die aktuellen Optionen zu laden, und füllen Sie ihn dann erneut aus."
+  },
+  "notify": {
+    "subject": "Ihr Plan hat sich geändert – {board}",
+    "intro": "Hallo {name}, {count, plural, one {ein Tag in Ihrem Plan hat sich geändert.} other {# Tage in Ihrem Plan haben sich geändert.}}",
+    "booked": "{date}: eingeplant bei {target} {hours}",
+    "changed": "{date}: jetzt {target} {hours}",
+    "removed": "{date}: entfernt von {target}",
+    "link": "Ihren Plan ansehen",
+    "footer": "Sie erhalten diese Nachricht, weil {board} Personen benachrichtigt, wenn sich ihr Plan ändert.",
+    "noTransport": "E-Mail ist nicht eingerichtet, daher wurden die Personen nur in OpenBooks benachrichtigt. Richten Sie E-Mail unter Administration → E-Mail ein.",
+    "nativeDistribution": "Einsatzpläne über einen geprüften Planversand-Flow per E-Mail senden."
+  },
+  "mine": {
+    "tab": "Einsatzplan",
+    "title": "Mein Einsatzplan",
+    "description": "Wo und wann Sie eingeplant sind, wie von Ihren Disponenten veröffentlicht.",
+    "summary": "{days, plural, one {# Tag eingeplant} other {# Tage eingeplant}} · {hours}",
+    "empty": "Vom {from} bis {through} ist für Sie nichts eingeplant.",
+    "request": {
+      "open": "Änderung beantragen",
+      "title": "Schichtänderung beantragen",
+      "submit": "Anfrage senden",
+      "explain": "Ist ein Freigabe-Flow eingerichtet, entscheidet er über die Anfrage; sonst gilt sie, sobald Sie sie senden.",
+      "kind": "Anfrage",
+      "changeExplain": "Andere Zeiten am selben Tag beantragen.",
+      "swapExplain": "Einen Tausch mit der Schicht einer Kollegin oder eines Kollegen anbieten. Diese Person stimmt zuerst zu.",
+      "releaseExplain": "Beantragen, von dieser Schicht genommen zu werden.",
+      "noCandidates": "Innerhalb von zwei Wochen hat niemand eine veröffentlichte Schicht auf dieser Plantafel, die getauscht werden könnte.",
+      "swapWith": "Schicht der Kollegin oder des Kollegen",
+      "pickShift": "Schicht auswählen",
+      "applied": "Ihre Anfrage wurde in den Plan übernommen.",
+      "offered": "Ihr Tauschangebot wurde an {name} gesendet.",
+      "submitted": "Ihre Anfrage wartet auf Freigabe."
+    },
+    "requests": {
+      "title": "Schichtanfragen",
+      "empty": "Sie haben keine Schichtanfragen.",
+      "offer": "{name} bietet einen Tausch an",
+      "offers": "{count, plural, one {Eine Kollegin oder ein Kollege möchte Schichten mit Ihnen tauschen.} other {# Kolleginnen und Kollegen möchten Schichten mit Ihnen tauschen.}}",
+      "review": "Prüfen",
+      "accept": "Annehmen",
+      "decline": "Ablehnen",
+      "withdraw": "Zurückziehen",
+      "acceptTitle": "Tausch annehmen",
+      "declineTitle": "Tausch ablehnen"
+    }
+  },
+  "source": {
+    "explanation": "Importierte Planungsdaten sind schreibgeschützt. Datum und Anweisungen bleiben erhalten, ohne Arbeitszeit, Mitarbeiterstatus oder neue Verfügbarkeit zu ändern.",
+    "unknownHours": "Die Quelle enthält keine Stundenangaben.",
+    "hidden": "Diese Zeile war im ursprünglichen Board ausgeblendet; sie bleibt erhalten.",
+    "multiple": "Die Quelle enthält {count} Datensätze für diese Person und dieses Datum. Keiner wird als Ersatz eines anderen angenommen.",
+    "select": "Quelldatensatz auswählen",
+    "label": "Quellbezeichnung",
+    "result": "Quellbeschreibung",
+    "hours": "Stunden",
+    "origin": "Quelle"
+  },
+  "boards": {
+    "description": "Planungsboards anzeigen, konfigurieren und archivieren.",
+    "return": "Zurück zum Zeitplan"
+  },
+  "recipients": {
+    "title": "Empfänger für Board-Ressourcen"
+  },
+  "distribution": {
+    "title": "Einsatzplan per E-Mail senden",
+    "close": "Schließen",
+    "preview": "Berichtsvorschau",
+    "send": "Geprüften Einsatzplan senden",
+    "working": "Wird vorbereitet…",
+    "refused": "Der Versand des Einsatzplans konnte nicht abgeschlossen werden.",
+    "explanation": "Wählen Sie für jeden ausgewählten Empfänger persönliche Berichte oder einen Bericht für das gesamte Board. Veröffentlichte Buchungen und wörtliche Beobachtungen aus Quelldaten werden getrennt angezeigt. Der Versand erfolgt über Ihren aktivierten Planversand-Flow und den konfigurierten E-Mail-Anbieter.",
+    "everyone": "Alle im ausgewählten Empfängerkreis",
+    "reason": "Grund für den Versand",
+    "queued": "Der geprüfte Einsatzplan wurde zur E-Mail-Zustellung eingereiht.",
+    "deliveryStatus": "Eingereiht bedeutet nicht zugestellt. Die tatsächlichen Ergebnisse des Anbieters finden Sie im Lauf des nativen Flows, im E-Mail-Protokoll und im Zustellungsaudit.",
+    "version": "Geprüfte Version",
+    "recipients": "Genaue Empfänger und zugehörige Einsatzpläne",
+    "missingEmail": "E-Mail fehlt",
+    "report": "Vorschau des Einsatzplanberichts für Empfänger",
+    "flows": "Native Flows konfigurieren",
+    "contacts": "Versandkontakte für Ressourcen",
+    "sharing": "Berichtsfreigabe",
+    "personal": "Eigener Einsatzplan bzw. eigene Ressourcen jedes Empfängers",
+    "wholeBoard": "Der gesamte sichtbare Board-Plan für jeden Empfänger",
+    "wholeBoardReview": "Jeder ausgewählte Empfänger erhält den gesamten geprüften Board-Bericht, einschließlich anderer Personen und Ressourcen. Die Board-Einstellungen müssen diese Freigabe innerhalb der juristischen Einheit des Boards ausdrücklich erlauben.",
+    "cohort": "Mitarbeiterkreis",
+    "cohorts": {
+      "scope": "Aktuelle Mitarbeitende im Board und ausgeliehene Mitarbeitende",
+      "scheduled": "Aktuelle Mitarbeitende mit Einträgen in diesem Zeitraum",
+      "supervisors": "Vorgesetzte relevanter Mitarbeitender",
+      "self": "Mein eigener Plan"
+    },
+    "includePdf": "PDF im Querformat anhängen",
+    "message": "E-Mail-Nachricht",
+    "additionalContacts": "Zusätzliche native Kontakte",
+    "additionalHelp": "Optionale Kontakte erhalten das gesamte geprüfte Board, auch ohne eigene Einträge. Wählen Sie sichtbare native Kontakte und prüfen Sie die Freigabe vor dem Senden.",
+    "contactSearch": "Native Kontakte suchen",
+    "chooseContact": "Zusätzlichen Kontakt wählen",
+    "refineSearch": "Weitere Kontakte passen. Grenzen Sie die Suche ein.",
+    "downloadPdf": "Geprüftes PDF herunterladen",
+    "excludedHistory": "{count} historische Personen bleiben im Bericht, gehören aber nicht zu den aktuellen Mitarbeiterempfängern.",
+    "additionalRoles": "Empfänger aus nativen Rollen/Gruppen",
+    "roleHelp": "Optionale Anwendungsrollen werden bei jeder Sendung zu aktuellen aktiven Mitgliedern mit sichtbaren Personenkontakten aufgelöst. Prüfen Sie die gesamte Board-Freigabe vor dem Hinzufügen.",
+    "chooseRole": "Native Rolle wählen",
+    "recipientMode": "Empfängerauswahl",
+    "modes": {
+      "selected": "Nur ausgewählte native Empfänger",
+      "automatic": "Nur automatischer Board-Empfängerkreis",
+      "combined": "Automatischer Kreis und ausgewählte Empfänger"
+    },
+    "nativeContacts": "Native Kontaktempfänger",
+    "pdfLayout": "PDF-Seitenlayout",
+    "pdfFields": {
+      "paperSize": "Papierformat",
+      "orientation": "Ausrichtung",
+      "marginMm": "Ränder (mm)",
+      "density": "Abstände",
+      "daysPerSection": "Datumsspalten pro Abschnitt (7 oder 14)",
+      "detail": "Zellendetails",
+      "style": "Darstellung",
+      "accentColor": "Akzentfarbe",
+      "showLegend": "Farblegende anzeigen",
+      "shadeWeekends": "Konfigurierte Wochenendtage schattieren",
+      "colorTreatment": "Farbdarstellung",
+      "colorIntensity": "Farbtönung (%)"
+    },
+    "pdfOptions": {
+      "paperSize": {
+        "letter": "US-Letter",
+        "a4": "A4",
+        "legal": "US-Legal",
+        "tabloid": "Tabloid (US)"
+      },
+      "orientation": {
+        "portrait": "Hochformat",
+        "landscape": "Querformat"
+      },
+      "density": {
+        "standard": "Standard",
+        "compact": "Kompakt"
+      },
+      "detail": {
+        "assignments": "Zuordnungen",
+        "hours": "Zuordnungen und Stunden",
+        "full": "Vollständige Nachweise"
+      },
+      "style": {
+        "modern": "Modern",
+        "classic": "Klassisch"
+      },
+      "colorTreatment": {
+        "subtle": "Dezente Akzente",
+        "strong": "Kräftige Flächen"
+      }
+    },
+    "editor": {
+      "bold": "Fett",
+      "italic": "Kursiv",
+      "underline": "Unterstrichen",
+      "bullets": "Aufzählung",
+      "numbered": "Nummerierte Liste",
+      "link": "Link",
+      "linkAddress": "Linkadresse",
+      "apply": "Link anwenden",
+      "invalid": "Verwenden Sie höchstens 4000 Zeichen und sichere Links."
+    }
+  },
+  "roster": {
+    "title": "Schichtplan",
+    "reason": "Begründung",
+    "tabs": {
+      "recurring": "Wiederkehrende Schichten",
+      "requests": "Schichtanfragen",
+      "attendance": "Anwesenheit"
+    },
+    "recurring": {
+      "explain": "Weisen Sie einer Person ein Schichtmuster zu, um ihre Schichten automatisch einzuplanen. Von Hand geänderte Einplanungen bleiben erhalten; begonnene Schichten werden nie verändert.",
+      "assign": "Muster zuweisen",
+      "noPatterns": "Für diese Plantafel gilt kein aktives Schichtmuster.",
+      "noPatternsRemedy": "Legen Sie eines unter Einrichtung → Schichtmuster an, für die Gesellschaft dieser Plantafel oder für alle Gesellschaften.",
+      "person": "Mitarbeitende",
+      "pickPerson": "Person auswählen",
+      "pattern": "Muster",
+      "pickPattern": "Muster auswählen",
+      "from": "Ab",
+      "to": "Bis (optional)",
+      "empty": "Auf dieser Plantafel hat noch niemand ein wiederkehrendes Schichtmuster.",
+      "window": "{from} bis {to}",
+      "openWindow": "Ab {from}",
+      "status": {
+        "active": "Aktiv",
+        "ended": "Beendet",
+        "cancelled": "Storniert"
+      },
+      "generatedThrough": "Eingeplant bis {date}",
+      "generated": "Erzeugt bis {through}: {created} hinzugefügt, {revised} aktualisiert, {removed} entfernt, {kept} als Handänderung beibehalten.",
+      "generate": "Erzeugen",
+      "omit": "Tag auslassen",
+      "end": "Beenden",
+      "cancel": "Stornieren",
+      "endTitle": "Muster von {name} beenden",
+      "endExplain": "Wählen Sie das erste Datum, an dem das Muster nicht mehr einplant. Künftige Einplanungen ab diesem Datum werden entfernt.",
+      "cancelTitle": "Muster von {name} stornieren",
+      "cancelExplain": "Die Zuweisung endet und ihre künftigen Einplanungen werden entfernt. Begonnene und vergangene Schichten bleiben unverändert.",
+      "omitTitle": "Termin auslassen",
+      "omitExplain": "Wählen Sie das Datum, an dem das Muster nicht einplanen soll.",
+      "slot": "Schicht",
+      "slotLabel": "Zyklustag {day}: {starts}–{ends}",
+      "chooseTitle": "Diese Zeiten verwenden",
+      "starts": "Beginnzeit",
+      "ends": "Endzeit",
+      "useTimes": "Diese Zeiten verwenden",
+      "omitted": "{date} ausgelassen",
+      "selected": "{date}: {starts} bis {ends}",
+      "revoke": "Wiederherstellen",
+      "revokeTitle": "Termin wiederherstellen"
+    },
+    "requests": {
+      "explain": "Mitarbeitende beantragen unter Mein Einsatzplan, veröffentlichte Schichten abzugeben, zu ändern oder zu tauschen. Ein eingerichteter Freigabe-Flow entscheidet sie unter Freigaben; ohne Flow gelten sie beim Absenden.",
+      "show": "Anzeigen",
+      "open": "Offen",
+      "all": "Neueste",
+      "empty": "Keine Schichtanfragen vorhanden.",
+      "kinds": {
+        "release": "Abgeben",
+        "change": "Ändern",
+        "swap": "Tauschen"
+      },
+      "status": {
+        "awaiting_counterpart": "Wartet auf Kollegin oder Kollegen",
+        "pending": "Wartet auf Freigabe",
+        "approved": "Übernommen",
+        "declined": "Abgelehnt",
+        "withdrawn": "Zurückgezogen"
+      },
+      "proposed": "Beantragt: {span}",
+      "swapWith": "Tausch mit {name}: {span}",
+      "noApproval": "Kein Freigabe-Flow angewendet; beim Absenden übernommen.",
+      "decidedBy": "Entschieden von {name}",
+      "openApprovals": "Unter Freigaben öffnen"
+    },
+    "attendance": {
+      "observeTitle": "Anwesenheit auswerten",
+      "observeExplain": "Vergleicht veröffentlichte Schichten vom {from} bis {through} mit den bisher eingegangenen Gerätestempelungen.",
+      "observe": "Anwesenheit auswerten",
+      "report": "Anwesenheitsabweichungen",
+      "summary": "{present} anwesend, {absent} abwesend, {waiting} warten auf ein Gerät, {refused} nicht ausgewertet.",
+      "importTitle": "Stempelungen importieren",
+      "importExplain": "Laden Sie einen Geräteexport als CSV mit den Spalten source_event_id, source_worker_id, kind (clock_in, clock_out, break_start, break_end oder void), occurred_at mit UTC-Versatz und optional source_version hoch. Jede Spalte bleibt als Nachweis erhalten.",
+      "noDevices": "Für Ihre Gesellschaften ist kein aktives Anwesenheitsgerät registriert.",
+      "noDevicesRemedy": "Registrieren Sie eines unter Einrichtung → Anwesenheitsgeräte und ordnen Sie seine Mitarbeiterkennungen zu.",
+      "device": "Gerät",
+      "file": "CSV-Datei",
+      "completeThrough": "Vollständig bis (optional)",
+      "completeThroughHelp": "Der Zeitpunkt mit Versatz, bis zu dem das Gerät alle Stempelungen gesendet hat; die Geräteuhr läuft in {zone}. Leer lassen, wenn der Export unvollständig sein kann.",
+      "badWatermark": "Der Vollständigkeitszeitpunkt braucht Datum, Uhrzeit und UTC-Versatz.",
+      "parsed": "{count} Stempelungen gelesen, {problems} Zeilen abgelehnt.",
+      "admit": "Stempelungen importieren",
+      "admitted": "{count} Stempelungen importiert; {replayed} waren bereits erfasst.",
+      "csv": {
+        "empty": "Die Datei enthält keine Stempelzeilen.",
+        "missingColumn": "Der Kopfzeile fehlt die Spalte {column}.",
+        "duplicate": "Zeile {line} wiederholt Ereignis und Version aus Zeile {first}.",
+        "kind": "Zeile {line} hat eine andere Art als clock_in, clock_out, break_start, break_end oder void.",
+        "time": "Zeile {line} braucht occurred_at als Datum und Uhrzeit mit UTC-Versatz.",
+        "version": "Zeile {line} braucht source_version als ganze Zahl ab 1.",
+        "blank": "Zeile {line} hat keine source_event_id oder source_worker_id.",
+        "columns": "Zeile {line} hat eine andere Spaltenzahl als die Kopfzeile.",
+        "remedy": "Korrigieren Sie den Export und wählen Sie die Datei erneut; nichts wurde importiert."
+      }
+    }
+  },
+  "attendance": {
+    "status": {
+      "waiting_for_sync": "Wartet auf Gerät",
+      "absent": "Abwesend",
+      "present": "Anwesend",
+      "voided": "Aufgehoben"
+    },
+    "flags": {
+      "absent": "Abwesend",
+      "late": "Verspätet gekommen",
+      "leftEarly": "Früher gegangen",
+      "overBreak": "Pause länger als geplant",
+      "waiting": "Wartet auf Gerätestempelungen"
+    },
+    "short": {
+      "absent": "Fehlt",
+      "late": "Spät",
+      "leftEarly": "Früh",
+      "overBreak": "Pause",
+      "waiting": "Abgl."
+    }
+  }
+}

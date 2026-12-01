@@ -1,0 +1,80 @@
+<!--
+title: Ultrasound Machine Price Quote in Pakistan
+description: Request a price quote for new or refurbished human and veterinary ultrasound machines, color Doppler systems, probes and wireless scanners.
+nav:
+-->
+<section class="page-hero">
+  <div class="container">
+    <ol class="crumbs"><li><a href="{{root}}index.html">Home</a></li><li aria-current="page">Request a Quote</li></ol>
+    <h1>Request an ultrasound price quote</h1>
+    <p class="lead">Tell us what you need, for human healthcare or veterinary use, and we will respond with suitable options, current availability and a clear written quotation.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container split split-wide top">
+    <div class="form-card reveal">
+      <h2>Your requirement</h2>
+      <form data-enquiry data-subject="Quotation request from website" class="mt-24">
+        <div class="form-grid">
+          <div class="field"><label for="q-sector">Sector</label>
+            <select id="q-sector" name="sector" data-label="Sector">
+              <option value="">Select a sector</option>
+              <option>Human healthcare</option>
+              <option>Veterinary</option>
+            </select>
+          </div>
+          <div class="field"><label for="q-name">Full name <span class="req">*</span></label><input id="q-name" name="name" data-label="Name" autocomplete="name" required></div>
+          <div class="field"><label for="q-org">Hospital, clinic, practice or farm</label><input id="q-org" name="facility" data-label="Facility" autocomplete="organization"></div>
+          <div class="field"><label for="q-phone">Phone or WhatsApp <span class="req">*</span></label><input id="q-phone" name="phone" data-label="Phone" type="tel" autocomplete="tel" required></div>
+          <div class="field"><label for="q-city">City <span class="req">*</span></label><input id="q-city" name="city" data-label="City" autocomplete="address-level2" required></div>
+          <div class="field full"><label for="q-email">Email</label><input id="q-email" name="email" data-label="Email" type="email" autocomplete="email"></div>
+          <div class="field"><label for="q-cat">Product category <span class="req">*</span></label>
+            <select id="q-cat" name="category" data-label="Category" required>
+              <option value="">Select a category</option>
+              <option>Ultrasound Machine</option>
+              <option>Veterinary Ultrasound Machine</option>
+              <option>Probe</option>
+              <option>Wireless Doppler</option>
+              <option>Multiple items</option>
+            </select>
+          </div>
+          <div class="field"><label for="q-cond">Preferred condition</label>
+            <select id="q-cond" name="condition" data-label="Condition">
+              <option value="">No preference</option>
+              <option>Brand New</option>
+              <option>Refurbished</option>
+            </select>
+          </div>
+          <div class="field full"><label for="q-product">Brand, model or series</label><input id="q-product" name="product" data-label="Product" placeholder="For example: GE Voluson, Mindray DC series, convex probe"></div>
+          <div class="field full"><label for="q-app">Main clinical applications</label><input id="q-app" name="applications" data-label="Applications" placeholder="For example: OB/GYN, abdominal, cardiac, or bovine reproduction, small animal, equine"></div>
+          <div class="field"><label for="q-probes">Probes required</label><input id="q-probes" name="probes" data-label="Probes" placeholder="Convex, linear, TVS, phased array, rectal linear"></div>
+          <div class="field"><label for="q-budget">Budget range (PKR)</label><input id="q-budget" name="budget" data-label="Budget" placeholder="Optional"></div>
+          <div class="field full"><label for="q-msg">Additional details</label><textarea id="q-msg" name="message" data-label="Details" placeholder="Existing system details, timeline or any other requirement"></textarea></div>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-primary btn-lg" type="submit">{{icon:chat}} Send via WhatsApp</button>
+          <button class="btn btn-outline btn-lg" type="button" data-send-email>{{icon:mail}} Send via Email</button>
+        </div>
+        <div class="notice form-status" role="status">{{icon:check}}<p>Your request has been prepared. Please complete sending it in WhatsApp or your email application.</p></div>
+        <p class="form-note">Your details are used only to respond to your enquiry. See our <a href="{{root}}privacy-policy.html">Privacy Policy</a>.</p>
+      </form>
+    </div>
+    <div class="reveal">
+      <div class="panel">
+        <h3>What happens next</h3>
+        <ol class="steps vertical mt-24">
+          <li class="step"><h4>We review your requirement</h4><p>Our team checks suitable systems and current stock.</p></li>
+          <li class="step"><h4>We contact you</h4><p>We may ask a few questions to confirm applications and configuration, including species and working environment for veterinary systems.</p></li>
+          <li class="step"><h4>You receive a quotation</h4><p>A written quotation states condition, inclusions, warranty and delivery.</p></li>
+        </ol>
+      </div>
+      <div class="contact-cards mt-24">
+        <div class="contact-card"><span class="card-icon">{{icon:phone}}</span><div><h3>Prefer to call?</h3><a href="tel:{{site.phoneHref}}">{{site.phone}}</a></div></div>
+        <div class="contact-card"><span class="card-icon">{{icon:wrench}}</span><div><h3>Need a repair instead?</h3><a href="{{root}}book-service.html">Book a service</a></div></div>
+        <div class="contact-card"><span class="card-icon">{{icon:paw}}</span><div><h3>Veterinary systems</h3><a href="{{root}}veterinary-ultrasound.html">Veterinary ultrasound machines and probes</a></div></div>
+        <div class="contact-card"><span class="card-icon">{{icon:stethoscope}}</span><div><h3>For doctors and clinics</h3><a href="{{root}}for-doctors.html">Solutions for doctors</a></div></div>
+      </div>
+    </div>
+  </div>
+</section>

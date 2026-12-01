@@ -1,0 +1,130 @@
+{
+  "title": "ドキュメント",
+  "searchPlaceholder": "ドキュメントを検索…",
+  "noResults": "一致する記事がありません。",
+  "browseMenu": "ドキュメントを見る",
+  "expandAll": "すべて展開",
+  "collapseAll": "すべて折りたたむ",
+  "expandSection": "{title} を展開",
+  "collapseSection": "{title} を折りたたむ",
+  "lastUpdated": "最終更新 {date}",
+  "related": "関連記事",
+  "breadcrumb": "ドキュメントのパンくずリスト",
+  "articleNavigation": "記事のナビゲーション",
+  "previous": "前へ",
+  "next": "次へ",
+  "home": {
+    "title": "ドキュメント",
+    "subtitle": "会計モデルを理解し、組織を構成し、日々のワークフローを実行し、別のシステムから安全に移行します。",
+    "eyebrow": "OpenBooks ヘルプセンター",
+    "startHere": "ここから始める",
+    "step": "ステップ {number}",
+    "switchingTitle": "別のシステムから移行しますか？",
+    "switchingSubtitle": "使い慣れた概念とワークフローを対応付ける入門ガイドから始めてください。",
+    "browseTitle": "すべてのドキュメントを見る",
+    "browseSubtitle": "トピック別にガイド全体を参照するか、サイドバーから検索できます。",
+    "articleCount": "{count} 件の記事"
+  },
+  "categories": {
+    "getting-started": {
+      "title": "はじめに",
+      "description": "OpenBooks の方向付けと中心概念。"
+    },
+    "switching": {
+      "title": "OpenBooks への切り替え",
+      "description": "他の会計システムから移行するチーム向けの案内ガイド。"
+    },
+    "accounting": {
+      "title": "会計の基礎",
+      "description": "総勘定元帳モデル、取引ライフサイクル、勘定科目、ディメンション、マスタデータ。"
+    },
+    "transactions": {
+      "title": "販売と購買",
+      "description": "顧客・仕入先の取引フロー、支払、クレジット、消込。"
+    },
+    "banking-close": {
+      "title": "銀行と締め",
+      "description": "明細照合、消込、証憑、管理された期間締め。"
+    },
+    "projects": {
+      "title": "プロジェクトと請求",
+      "description": "プロジェクト種別、収益性、請求書発行と請求証憑。"
+    },
+    "manufacturing": {
+      "title": "製造",
+      "description": "製造の基本概念、生産マスタ、原材料から仕掛品を経て完成品に至る原価の流れ。"
+    },
+    "reporting": {
+      "title": "レポートと分析",
+      "description": "財務諸表、元帳明細、ダッシュボード、分析、再利用可能なビュー。"
+    },
+    "integrations": {
+      "title": "連携と移行",
+      "description": "切り替えを計画し、移行した帳簿を検証し、エンティティ単位でソース接続を運用。"
+    },
+    "apps": {
+      "title": "アプリと拡張",
+      "description": "組織拡張機能のインストール、使用、更新、管理。"
+    },
+    "administration": {
+      "title": "管理",
+      "description": "設定、権限、インポート、ファイル、セキュリティ、不変の証跡。"
+    }
+  },
+  "sections": {
+    "getting-started-first-steps": {
+      "title": "最初のステップ"
+    },
+    "getting-started-using-openbooks": {
+      "title": "OpenBooks の使い方"
+    },
+    "switching-small-business": {
+      "title": "中小企業システム"
+    },
+    "switching-erp": {
+      "title": "ERP システム"
+    },
+    "accounting-ledger": {
+      "title": "元帳の基礎"
+    },
+    "accounting-master-data": {
+      "title": "マスタデータ"
+    },
+    "accounting-advanced": {
+      "title": "高度な会計"
+    },
+    "transactions-daily": {
+      "title": "日次ワークフロー"
+    },
+    "reporting-guides": {
+      "title": "レポートとインサイト"
+    },
+    "integrations-migration": {
+      "title": "移行と切り替え"
+    },
+    "integrations-connections": {
+      "title": "ソース接続"
+    },
+    "apps-build": {
+      "title": "アプリとスクリプト"
+    },
+    "apps-automation": {
+      "title": "自動化と連携"
+    },
+    "administration-organization": {
+      "title": "組織とアクセス"
+    },
+    "administration-company-setup": {
+      "title": "会社設定"
+    },
+    "administration-customize": {
+      "title": "カスタマイズ"
+    },
+    "administration-taxes": {
+      "title": "税金"
+    },
+    "administration-data": {
+      "title": "データと証跡"
+    }
+  }
+}

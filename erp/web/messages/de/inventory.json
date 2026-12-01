@@ -1,0 +1,379 @@
+{
+  "list": {
+    "title": "Lagerbestand",
+    "description": "Bewertung des vorhandenen Bestands und Lagerbewegungen — bewertet nach FIFO, gleitendem Durchschnitt oder Standard.",
+    "searchPlaceholder": "Artikel oder Standorte durchsuchen…",
+    "emptyTitle": "Noch kein Lagerbestand",
+    "emptyDescription": "Konfigurieren Sie das Bewertungsprofil eines Artikels im Setup und buchen Sie dann Wareneingänge.",
+    "newButton": "Neue Bewegung",
+    "view": "Ansicht"
+  },
+  "receive": {
+    "action": "Wareneingang zu Bestellung",
+    "title": "Wareneingang zu einer Bestellung",
+    "empty": "Keine Bestellungen warten auf Wareneingang.",
+    "openLines": "{count} offene Positionen"
+  },
+  "view": {
+    "onhand": "Bestand",
+    "movements": "Bewegungen",
+    "locations": "Lagerorte",
+    "bom": "Stückliste",
+    "counts": "Zählungen",
+    "planning": "Planung"
+  },
+  "bom": {
+    "columns": {
+      "effectiveFrom": "Gültig ab",
+      "effectiveTo": "Gültig bis",
+      "operationSeq": "Arbeitsgangfolge",
+      "scrapPct": "Ausschuss %",
+      "isByproduct": "Positionstyp",
+      "outputCostWeight": "Relatives Kostengewicht",
+      "effectiveRequirement": "Wirksam je Einheit"
+    },
+    "values": {
+      "component": "Komponente",
+      "byproduct": "Nebenprodukt",
+      "jointOutput": "Kuppelprodukt"
+    },
+    "refusals": {
+      "effectivityOverlap": "Komponente {component} hat sich überschneidende Gültigkeitszeiträume {windows}. Passen Sie die Daten an oder verwenden Sie bei Bedarf einen anderen Arbeitsgang oder Positionstyp.",
+      "invalidDate": "Geben Sie ein gültiges Kalenderdatum im Format JJJJ-MM-TT ein.",
+      "invalidRange": "Das Enddatum muss nach dem Startdatum liegen.",
+      "invalidScrap": "Der Ausschussprozentsatz muss eine exakte Dezimalzahl von 0 bis unter 100 sein.",
+      "invalidOperation": "Die Arbeitsgangfolge muss eine positive ganze Zahl sein.",
+      "manufacturingDisabled": "Aktivieren Sie Fertigung unter Unternehmenseinstellungen → Funktionen, um Arbeitsgang- und Nebenprodukteinstellungen zu bearbeiten."
+    },
+    "jointOutputNote": "Kuppelprodukte teilen die Produktionskosten nach Menge und relativem Gewicht je Basiseinheit. Das Hauptprodukt hat Gewicht 1. Nebenprodukte behalten ihre gesonderte Bewertung zum Nettoveräußerungswert.",
+    "help": {
+      "scrapPct": "Addiert diesen Prozentsatz auf die Menge je Einheit. Auf 0 lassen, wenn die Menge bereits Verluste enthält.",
+      "effectiveRequirement": "Der Bedarf für eine Einheit des Elternartikels: Menge × (1 + Ausschuss %). Fertigungsaufträge verwenden dieselbe Berechnung."
+    }
+  },
+  "labels": {
+    "item": "Artikel",
+    "location": "Standort",
+    "quantity": "Menge",
+    "avgCost": "Durchschnittskosten",
+    "value": "Wert",
+    "date": "Datum",
+    "kind": "Typ",
+    "unitCost": "Stückkosten"
+  },
+  "kind": {
+    "receipt": "Wareneingang",
+    "issue": "Warenausgang",
+    "transfer_out": "Umlagerung aus",
+    "transfer_in": "Umlagerung ein",
+    "adjustment": "Anpassung",
+    "count": "Zählung",
+    "assembly_build": "Baugruppenfertigung",
+    "assembly_consume": "Baugruppenverbrauch",
+    "return": "Rückgabe",
+    "assembly_disassembly": "Demontage einer Baugruppe",
+    "assembly_recovery": "Zurückgewonnene Komponente"
+  },
+  "drawer": {
+    "postingDate": "Buchungsdatum",
+    "title": "Lagerbewegung",
+    "post": "Buchen",
+    "action": "Aktion",
+    "actions": {
+      "receive": "Vereinnahmen",
+      "issue": "Ausgeben",
+      "adjust": "Anpassen",
+      "transfer": "Umlagern",
+      "build": "Baugruppe fertigen",
+      "landed": "Einstandskosten",
+      "disassemble": "Bestand demontieren",
+      "reverse": "Bewegung stornieren"
+    },
+    "hint": {
+      "receive": "Bestand zu Kosten zubuchen (Soll Lager / Haben Gegenkonto).",
+      "issue": "Bestand in die Herstellungskosten ausbuchen (Soll HK / Haben Lager).",
+      "adjust": "Vorhandene Menge gegen das Anpassungskonto korrigieren.",
+      "transfer": "Bestand zwischen zwei Standorten zum fortgeführten Wert umlagern.",
+      "build": "Komponenten gemäß Stückliste verbrauchen und das Fertigerzeugnis zu Kosten produzieren.",
+      "landed": "Fracht/Zoll auf die vorhandenen Bestandsschichten eines Artikels aktivieren.",
+      "disassemble": "Gewinnen Sie Komponenten einer erfassten Fertigung zurück. Die Rückgewinnung verwendet die ursprüngliche Stückliste und Kostennachweise; Ausschuss und weitere Kostendifferenzen werden auf das konfigurierte Anpassungs- oder Abweichungskonto gebucht.",
+      "reverse": "Fügen Sie eine kontrollierte Gegenbuchung hinzu. Alle Bewegungen eines Montagevorgangs werden gemeinsam storniert; stornieren Sie zuerst nachgelagerte Vorgänge."
+    },
+    "selectItem": "Artikel auswählen",
+    "selectLocation": "Standort auswählen",
+    "selectAccount": "Konto auswählen",
+    "quantityDelta": "Menge (+/-)",
+    "offsetAccount": "Gegenkonto",
+    "offsetHint": "Das für den Wareneingang im Haben gebuchte Konto (Verrechnung, Wareneingang-nicht-berechnet oder Eröffnungsbilanz).",
+    "memoPlaceholder": "Optionale Notiz",
+    "missingFields": "Artikel, Standort und Menge sind erforderlich",
+    "failed": "Bewegung fehlgeschlagen",
+    "posted": "Bewegung gebucht ({value})",
+    "fromLocation": "Von Standort",
+    "toLocation": "Zu Standort",
+    "assemblyItem": "Baugruppenartikel",
+    "amount": "Betrag",
+    "freightAccount": "Fracht-/Zollkonto",
+    "freightHint": "Das Konto, auf dem die Fracht derzeit liegt; sie wird in den Lagerbestand überführt.",
+    "basis": "Umlagebasis",
+    "bases": {
+      "value": "Nach Wert",
+      "quantity": "Nach Menge"
+    },
+    "sourceMovement": "Quellbewegung",
+    "selectSourceMovement": "Nach Artikel, Lagerort, Datum oder Bewegungskennung suchen",
+    "loadMovementsFailed": "Quellbewegungen konnten nicht geladen werden",
+    "moreMovements": "Weitere Quellbewegungen laden",
+    "movementReason": "Grund für diesen Vorgang",
+    "reversed": "Bestandsvorgang storniert"
+  },
+  "advanced": {
+    "errors": {
+      "failed": "Fehlgeschlagen"
+    },
+    "toasts": {
+      "saved": "Gespeichert"
+    },
+    "transfers": {
+      "newOrder": "Neue Umlagerung",
+      "from": "Von",
+      "to": "Nach",
+      "item": "Artikel",
+      "qty": "Menge",
+      "inTransitAccount": "Transitkonto (optionale Überschreibung)",
+      "useControlAccount": "Kontrollkonto verwenden",
+      "createDraft": "Entwurf erstellen",
+      "help": "Versand bucht Soll Transit / Haben Bestand. Empfang löst den Transit am Ziel auf. Pflegen Sie controlAccounts.inventoryInTransit, wenn Sie nicht überschreiben.",
+      "table": {
+        "number": "Nummer",
+        "fromTo": "Von → Nach",
+        "status": "Status",
+        "ordered": "Beauftragt"
+      },
+      "ship": "Versenden",
+      "receive": "Empfangen",
+      "noneYet": "Noch keine Umlagerungen."
+    },
+    "landed": {
+      "newVoucher": "Bezugskostenbeleg über mehrere Eingänge",
+      "amount": "Betrag",
+      "basis": "Basis",
+      "basisValue": "Nach Wert",
+      "basisQuantity": "Nach Menge",
+      "basisWeight": "Nach Gewicht",
+      "freightAccount": "Frachtkonto",
+      "targetItem": "Zielartikel",
+      "location": "Standort",
+      "addTarget": "Ziel hinzufügen",
+      "remove": "entfernen",
+      "postVoucher": "Beleg verbuchen",
+      "table": {
+        "number": "Nummer",
+        "date": "Datum",
+        "basis": "Basis",
+        "amount": "Betrag",
+        "status": "Status"
+      },
+      "noneYet": "Noch keine Bezugskostenbelege.",
+      "reverse": {
+        "openButton": "Bezugskostenbeleg stornieren",
+        "title": "Bezugskostenbeleg stornieren",
+        "description": "Der ursprüngliche Beleg, die Umlagen und das Journal bleiben unverändert. Ein Stornojournal bucht das Hauptbuch zurück, und negative Umlagennachweise buchen die Schichten zurück.",
+        "voucher": "Beleg",
+        "selectVoucher": "Verbuchten Beleg auswählen",
+        "nonePosted": "Keine verbuchten Bezugskostenbelege.",
+        "voucherRequired": "Ein verbuchter Beleg ist erforderlich",
+        "reversalDate": "Stornodatum",
+        "reason": "Grund",
+        "reasonPlaceholder": "Warum dieser Beleg aufzulösen ist (5–500 Zeichen)",
+        "reasonLength": "Die Stornobegründung muss zwischen 5 und 500 Zeichen lang sein",
+        "reverse": "Beleg stornieren",
+        "reversed": "Bezugskostenbeleg storniert",
+        "alreadyReversed": "Dieser Beleg wurde bereits storniert",
+        "reverseFailed": "Stornierung des Belegs fehlgeschlagen",
+        "loadFailed": "Bezugskostenbelege konnten nicht geladen werden"
+      }
+    },
+    "lots": {
+      "lotNumber": "Chargennummer",
+      "openRecallReport": "Rückrufbericht öffnen",
+      "table": {
+        "lot": "Charge",
+        "item": "Artikel",
+        "expiry": "Verfallsdatum"
+      },
+      "noneYet": "Noch keine Chargen — lagern Sie Bestand mit Chargennummer ein."
+    }
+  },
+  "counts": {
+    "title": "Inventurzählungen",
+    "description": "Körperliche Inventur über Zähllisten — Bestand erfassen, zählen, prüfen und Differenzen als Lageranpassungen verbuchen.",
+    "newButton": "Neue Zählung",
+    "empty": "Noch keine Zählungen. Eröffne eine, um den Bestand zu erfassen und mit dem Zählen zu beginnen.",
+    "emptyViewer": "Noch keine Zählungen. Zählungen werden von jemandem mit Inventurbuchungszugriff eröffnet — bitten Sie diese Person, die erste Zählung zu eröffnen.",
+    "failed": "Bestandszählung fehlgeschlagen",
+    "created": "Zählung eröffnet",
+    "creating": "Wird eröffnet…",
+    "updated": "Zählung aktualisiert",
+    "columns": {
+      "date": "Zähldatum",
+      "location": "Standort",
+      "status": "Stand",
+      "progress": "Gezählt",
+      "variance": "Abweichungen",
+      "memo": "Notiz",
+      "item": "Artikel",
+      "stockLocation": "Lagerort",
+      "lot": "Charge",
+      "expected": "Sollmenge",
+      "counted": "Zählmenge",
+      "movement": "Anpassung",
+      "foundUnitCost": "Stückkosten Mehrbestand"
+    },
+    "statusNames": {
+      "draft": "Entwurf",
+      "counting": "Zählung läuft",
+      "review": "In Prüfung",
+      "posted": "Verbucht",
+      "cancelled": "Abgebrochen"
+    },
+    "actions": {
+      "start": "Zählung starten",
+      "submit": "Zur Prüfung einreichen",
+      "post": "Anpassungen verbuchen",
+      "return": "Zurück zur Zählung",
+      "cancel": "Zählung abbrechen",
+      "record": "Zählung erfassen",
+      "save": "Speichern",
+      "recount": "Neu erfassen",
+      "recountHint": "Sollmenge aus dem Live-Bestand neu übernehmen und den Zählwert löschen",
+      "setDate": "Datum setzen",
+      "close": "Schließen"
+    },
+    "create": {
+      "title": "Neue Zykluszählung",
+      "submit": "Zählung eröffnen",
+      "location": "Geschäftsstandort",
+      "subsidiary": "Zuständige Tochtergesellschaft",
+      "selectLocation": "Standort wählen…",
+      "selectSubsidiary": "Gesellschaft wählen…",
+      "selectItem": "Artikel wählen…",
+      "selectStockLocation": "Lagerort wählen…",
+      "selectLot": "Charge (falls geführt)…",
+      "missingFields": "Wähle Standort, Gesellschaft, Datum und mindestens eine Zeile.",
+      "lineMissingItem": "Zeile {line}: Artikel wählen.",
+      "lineMissingStockLocation": "Zeile {line}: Lagerort wählen.",
+      "noStockLocations": "Dieser Standort hat noch keine Lagerorte.",
+      "manageStockLocations": "Lagerorte einrichten",
+      "needsCosting": "{count, plural, one {# aktiver Artikel hat} other {# aktive Artikel haben}} noch kein Bestandsbewertungsprofil und kann noch nicht gezählt werden. Fügen Sie das Profil im Artikeldatensatz hinzu.",
+      "openItems": "Artikel öffnen",
+      "needsCostingNoGrant": "Sie benötigen Zugriff auf die Artikelverwaltung, um Bewertungsprofile hinzuzufügen.",
+      "lines": "Zu zählende Zeilen",
+      "addLine": "Zeile hinzufügen",
+      "removeLine": "Entfernen"
+    },
+    "detail": {
+      "title": "Bestandszählung",
+      "loading": "Zählung wird geladen…",
+      "noLines": "Keine Zeilen in dieser Zählung.",
+      "postedBadge": "Verbucht",
+      "unpostedBadge": "Nicht verbucht"
+    },
+    "list": {
+      "showMore": "Mehr anzeigen ({loaded} von {total})",
+      "loadingMore": "Wird geladen…"
+    },
+    "secondCount": "Zweite Zählung speichern",
+    "recordedQuantity": "Erfasst: {quantity}",
+    "observationContext": "Beobachtungskontext für {item} (optional)",
+    "observationContextHint": "Quelle oder Methode dieser Beobachtung",
+    "secondReason": "Zweite Zählbeobachtung",
+    "secondReasonHint": "Die zweite Zählung weicht von der ersten ab. Erklären Sie die Abweichung (mindestens 5 Zeichen), damit sie mit dieser Zählung erfasst wird.",
+    "secondNotRecorded": "Nicht erfasst. Eine zweite Zählung, die von der ersten abweicht, benötigt ihre Begründung (mindestens {minLength} Zeichen), bevor sie gespeichert wird."
+  },
+  "create": {
+    "subsidiary": "Zuständige Tochtergesellschaft",
+    "selectSubsidiary": "Gesellschaft wählen…"
+  },
+  "controls": {
+    "holds": "Bestandssperren",
+    "cycles": "Inventurplan",
+    "consignment": "Konsignationsbestand",
+    "layers": "Kostenschichten",
+    "consumptions": "Schichtentnahmen",
+    "action": "Aktion",
+    "hold": "Sperren",
+    "release": "Freigeben",
+    "reasonRequired": "Grund für die Bestandssperre oder Freigabe eingeben (5–500 Zeichen).",
+    "identifier": "Kennung",
+    "lot": "Charge",
+    "serial": "Seriennummer",
+    "held": "Gesperrt",
+    "newLot": "Neue Charge",
+    "newSerial": "Neue Seriennummer",
+    "expiry": "Verfallsdatum",
+    "expiryOptional": "Optional: JJJJ-MM-TT eingeben oder abbrechen, um kein Verfallsdatum festzulegen.",
+    "loadFailed": "Bestandsinformationen konnten nicht geladen werden.",
+    "saveFailed": "Der Bestandsvorgang konnte nicht gespeichert werden.",
+    "retry": "Erneut versuchen",
+    "empty": "Keine passenden Bestandsdatensätze.",
+    "search": "Bestand suchen",
+    "records": "{count} Datensätze",
+    "previous": "Zurück",
+    "next": "Weiter",
+    "includeClosed": "Verbrauchte Schichten einbeziehen",
+    "configurePolicies": "Inventurrichtlinien konfigurieren",
+    "newReceipt": "Neuer Konsignationseingang",
+    "custodyOperation": "Konsignationsvorgang",
+    "take_ownership": "Eigentum übernehmen",
+    "transfer": "Verwahrbestand umlagern",
+    "return": "An Eigentümer zurückgeben",
+    "entity": "Rechtseinheit",
+    "destination": "Ziellagerplatz",
+    "custodyLocation": "Konsignationslagerplatz",
+    "offset": "Gegenkonto für Eigentumsübernahme",
+    "save": "Speichern",
+    "columns": {
+      "item": "Artikel",
+      "kind": "Art",
+      "identifier": "Kennung",
+      "expiry": "Verfall",
+      "reason": "Grund",
+      "location": "Lagerplatz",
+      "ownership": "Eigentumsart",
+      "owner": "Eigentümer",
+      "quantity": "Menge",
+      "lot": "Charge",
+      "serial": "Seriennummer",
+      "date": "Vorgangsdatum",
+      "class": "ABC-Klasse",
+      "interval": "Intervall (Tage)",
+      "tolerance": "Abweichungstoleranz",
+      "last_count": "Letzte Zählung",
+      "due_on": "Fälligkeitsdatum",
+      "status": "Bestandsstatus",
+      "received": "Eingegangen",
+      "remaining": "Verbleibend",
+      "unit_cost": "Stückkosten",
+      "value": "Buchwert",
+      "source_kind": "Ursprung",
+      "document": "Eingang oder Entnahme",
+      "journal_entry_id": "Buchungssatz",
+      "original_cost": "Ursprüngliche Kosten",
+      "entity": "Rechtseinheit",
+      "source_movement_id": "Ursprungsbewegung",
+      "source_memo": "Ursprungsreferenz",
+      "movement_id": "Entnahmebewegung"
+    },
+    "statuses": {
+      "configuration_required": "Richtlinie erforderlich",
+      "due": "Zählung fällig",
+      "scheduled": "Zählung geplant"
+    },
+    "ownership": {
+      "owned": "Unternehmenseigentum",
+      "vendor": "Lieferanteneigentum",
+      "customer": "Kundeneigentum"
+    }
+  }
+}

@@ -1,0 +1,468 @@
+{
+  "cockpit": {
+    "title": "Recursos",
+    "description": "Dotación, capacidad y plan frente a real.",
+    "vitals": {
+      "capacity": "Capacidad neta · 4 semanas",
+      "capacityUnknown": "Excluye {count} con capacidad desconocida",
+      "capacityResolved": "Toda la capacidad resuelta",
+      "bench": "Disponibles",
+      "rolloffs": "Finalizan asignación",
+      "overallocated": "Semanas sobreasignadas",
+      "utilization": "Utilización",
+      "utilizationUndefined": "Sin capacidad registrada",
+      "utilizationSub": "{from} – {to}"
+    },
+    "tieout": {
+      "title": "Plan frente a real",
+      "hint": "Horas planificadas frente a tiempo aprobado y capacidad neta.",
+      "empty": "Sin horas planificadas ni aprobadas en estas semanas.",
+      "person": "Persona",
+      "week": "Semana",
+      "planned": "Planificadas",
+      "approved": "Aprobadas",
+      "variance": "Desviación",
+      "capacity": "Capacidad",
+      "evidence": "Evidencia",
+      "noCapacity": "Sin capacidad",
+      "overallocated": "Exceso",
+      "assignments": "Reserva",
+      "absences": "Ausencias",
+      "leaveRequest": "Solicitud de permiso",
+      "holidays": "Festivos",
+      "scheduleTier": "Horario"
+    },
+    "tabs": {
+      "overview": "Resumen",
+      "board": "Planificación de personal",
+      "assignments": "Asignaciones",
+      "requests": "Solicitudes de recursos",
+      "demand": "Demanda de personal",
+      "retainers": "Anticipos",
+      "reports": "Previsión de utilización"
+    }
+  },
+  "busySeason": {
+    "title": "Temporada alta {year}",
+    "hint": "Periodos estacionales: {spans}.",
+    "empty": "Ningún departamento supera la capacidad en los periodos estacionales.",
+    "noMarkers": "Sin marcadores de plan estacionales este año: sin líneas de plan genéricas no hay curva de temporada alta.",
+    "featureRemedy": "Para crear solicitudes, active Solicitudes de recursos en Configuración de la empresa → Funcionalidades.",
+    "weekOf": "semana del",
+    "gap": "Brecha",
+    "demand": "Demanda",
+    "capacity": "Capacidad",
+    "plan": "Planificado",
+    "evidence": "Evidencia",
+    "staff": "Personal",
+    "opportunities": "Oportunidades",
+    "requestAction": "Nueva solicitud borrador",
+    "noProjects": "Ningún proyecto activo en su ámbito: cree o active uno para solicitar personal.",
+    "confirmTitle": "Solicitar personal para {department}, {week}",
+    "projectLabel": "Proyecto",
+    "confirm": "Crear borrador",
+    "created": "Solicitud borrador creada:",
+    "requestFailed": "No se pudo crear la solicitud borrador.",
+    "reason": "Brecha de temporada alta en {department} para {week}: {gap} h sobre la capacidad."
+  },
+  "prefill": { "badge": "Planificadas: {hours} h" },
+  "requests": {
+    "title": "Solicitudes de recursos",
+    "description": "Solicite personal para proyectos y envíe cada propuesta a aprobación.",
+    "newRequest": "Nueva solicitud",
+    "drawer": {
+      "title": "Solicitud de recursos",
+      "newTitle": "Nueva solicitud de recursos",
+      "description": "Propuesta de personal para el proyecto e historial de aprobación.",
+      "unsaved": "Hay cambios sin guardar",
+      "requestFailed": "No se pudo guardar la solicitud. Revise los datos e inténtelo de nuevo.",
+      "decisionComment": "Comentario de la decisión",
+      "tabs": { "label": "Secciones de la solicitud de recursos", "details": "Detalles", "weeks": "Semanas", "approval": "Aprobación" },
+      "status": { "draft": "Borrador", "submitted": "Enviada", "approved": "Aprobada", "rejected": "Rechazada", "cancelled": "Cancelada" },
+      "fields": {
+        "project": "Proyecto", "person": "Persona", "jobTitle": "Puesto", "requestFor": "Solicitar para",
+        "firstWeek": "Primera semana", "lastWeek": "Última semana", "hoursPerWeek": "Horas por semana",
+        "billable": "Facturable", "billItem": "Concepto facturable", "reason": "Motivo", "choose": "Elija una opción",
+        "yes": "Sí", "no": "No", "noBillItem": "Sin concepto facturable"
+      },
+      "weeks": {
+        "week": "Semana que comienza", "requested": "Horas solicitadas", "netCapacity": "Capacidad neta",
+        "bookedHard": "Horas confirmadas", "overallocation": "Sobreasignación", "unknown": "Sin determinar",
+        "over": "Supera la capacidad", "within": "Dentro de la capacidad", "empty": "No hay semanas solicitadas.",
+        "saveFirst": "Guarde el borrador para consultar la capacidad semanal."
+      },
+      "approval": { "saveFirst": "Guarde el borrador antes de abrir su historial de aprobación." },
+      "actions": { "save": "Guardar", "saving": "Guardando…", "submit": "Enviar a aprobación", "cancelRequest": "Cancelar solicitud" },
+      "cancelReasonTitle": "Cancelar solicitud de recursos",
+      "cancelReasonLabel": "Motivo de la cancelación",
+      "cancelConfirmTitle": "Confirmar cancelación",
+      "cancelConfirmMessage": "La solicitud se cancelará y el motivo quedará registrado.",
+      "continue": "Continuar"
+    }
+  },
+  "demand": {
+    "basis": {
+      "manual": "Ingreso manual",
+      "pipeline": "Cartera de ventas",
+      "excluded": "Excluido"
+    },
+    "exclusion": {
+      "won": "Oportunidad ganada: asígnela mediante una solicitud de recursos",
+      "closed": "Oportunidad cerrada",
+      "omitted": "Omitida de la previsión",
+      "inactive": "Oportunidad inactiva",
+      "out_of_scope": "Oportunidad fuera de sus filiales"
+    },
+    "weightedHours": "Horas ponderadas",
+    "probability": "Probabilidad"
+  },
+  "board": {
+    "title": "Planificación de personal",
+    "description": "Reservas firmes y provisionales por semana, capacidad disponible y evidencia de demanda.",
+    "noPeople": "Ninguna persona disponible coincide con estos filtros.",
+    "noCapacity": "Sin capacidad",
+    "capacityRemedy": "Asigne a esta persona un horario cíclico (Configuración → Nómina → Horarios de trabajo).",
+    "hard": "Firme",
+    "soft": "Provisional",
+    "available": "Disponible",
+    "week": "Semana",
+    "person": "Persona",
+    "project": "Proyecto",
+    "departments": "Departamento",
+    "jobTitles": "Puesto",
+    "skills": "Cualificación",
+    "projects": "Proyecto",
+    "all": "Todos",
+    "demandTitle": "Demanda por semana",
+    "generic": "Reserva genérica",
+    "excluded": "Excluida",
+    "manual": "Manual",
+    "pipeline": "Cartera de ventas",
+    "release": "Liberar reserva",
+    "addAssignment": "Nueva asignación",
+    "page": "Página {page}; {total} personas",
+    "backToPeople": "Volver a las personas",
+    "noAssignments": "Sin asignaciones",
+    "dragToAssign": "Arrastre a una celda de persona y semana para preparar una asignación",
+    "weeks": "Semanas",
+    "startDate": "Desde",
+    "view": "Vista",
+    "excludedReasons": "Demanda excluida",
+    "previousPage": "Página anterior de personas",
+    "nextPage": "Página siguiente de personas",
+    "excludedGenericAssignments": "El filtro de departamento excluye {count} asignaciones genéricas.",
+    "noDemand": "No hay reservas genéricas ni líneas de demanda en este período."
+  },
+  "assignments": {
+    "title": "Asignaciones",
+    "description": "Reservas de proyectos planificadas por persona o puesto y semana.",
+    "new": "Nueva asignación",
+    "notFound": "No se encontró la asignación",
+    "notFoundDescription": "La asignación no está disponible o queda fuera del alcance de sus filiales.",
+    "saveFailed": "No se pudo guardar la asignación.",
+    "actionFailed": "No se pudo completar la acción de asignación.",
+    "deleteConfirm": "¿Eliminar esta asignación? Se conservarán las horas registradas y pueden impedir la eliminación.",
+    "delete": "Eliminar",
+    "tabs": "Detalles de la asignación",
+    "details": "Detalles",
+    "capacityEvidence": "Evidencia de capacidad",
+    "actuals": "Horas reales",
+    "project": "Proyecto",
+    "chooseProject": "Elegir un proyecto",
+    "subjectType": "Tipo de asignación",
+    "person": "Persona",
+    "jobTitle": "Puesto",
+    "chooseJobTitle": "Elegir un puesto",
+    "choosePerson": "Elegir una persona",
+    "week": "Semana que comienza el domingo",
+    "hours": "Horas planificadas",
+    "billItem": "Artículo facturable",
+    "noBillItem": "Sin artículo facturable",
+    "task": "Tarea del proyecto",
+    "noTask": "Sin tarea",
+    "booking": "Reserva",
+    "hard": "Firme",
+    "soft": "Provisional",
+    "billable": "Facturable",
+    "source": "Origen",
+    "request": "Solicitud de recursos",
+    "noRequest": "Sin solicitud vinculada",
+    "customFields": "Campos personalizados",
+    "capacityTier": "Origen de capacidad",
+    "capacitySchedule": "Horario de trabajo",
+    "capacityStandard": "Estándar de coste laboral",
+    "capacityMixed": "Horario y estándar combinados",
+    "capacityUnavailable": "Capacidad no disponible",
+    "holidays": "Festivos",
+    "noHolidays": "No hay festivos aplicables esta semana.",
+    "absences": "Registros de ausencias",
+    "noAbsences": "No hay ausencias aplicables esta semana.",
+    "netCapacity": "Capacidad neta",
+    "capacityOverage": "Las ausencias y los festivos superan la capacidad",
+    "approvedActualHours": "Horas reales aprobadas",
+    "noActuals": "No hay partes aprobados para esta persona, proyecto y semana.",
+    "close": "Cerrar",
+    "release": "Liberar",
+    "saving": "Guardando…",
+    "save": "Guardar"
+  },
+  "demandLines": {
+    "title": "Demanda de personal",
+    "description": "Planifique las necesidades por departamento, puesto y semana; la ponderación de oportunidades se mantiene actualizada.",
+    "actions": { "new": "Nueva línea de demanda" },
+    "tabs": { "aria": "Secciones de la línea de demanda", "details": "Detalles", "weighting": "Ponderación" },
+    "fields": {
+      "department": "Departamento",
+      "jobTitle": "Puesto de trabajo",
+      "firstWeek": "Primera semana (domingo)",
+      "lastWeek": "Última semana (domingo)",
+      "hoursPerWeek": "Horas por semana",
+      "note": "Nota",
+      "opportunity": "Oportunidad",
+      "manual": "Demanda manual"
+    },
+    "departmentInactive": "inactivo",
+    "drawer": {
+      "newTitle": "Nueva demanda de personal",
+      "deleteConfirm": "¿Eliminar esta línea de demanda? Se conservará su historial de auditoría.",
+      "unsavedChanges": "Cambios de demanda de personal sin guardar"
+    },
+    "weighting": {
+      "week": "Semana",
+      "storedHours": "Horas guardadas",
+      "basis": "Base",
+      "exclusion": "Motivo de exclusión",
+      "liveDescription": "La probabilidad y la inclusión en la previsión de la oportunidad se consultan en tiempo real. Esta vista no modifica la demanda guardada.",
+      "empty": "No hay filas de demanda semanal disponibles."
+    },
+    "errors": {
+      "saveFailed": "No se pudo guardar la línea de demanda. Inténtelo de nuevo.",
+      "deleteFailed": "No se pudo eliminar la línea de demanda. Inténtelo de nuevo.",
+      "customFields": "Corrija los campos personalizados marcados."
+    }
+  },
+  "reports": {
+    "utilization": {
+      "title": "Previsión de utilización",
+      "description": "Utilización facturable prevista frente a la capacidad neta semanal.",
+      "periodPhrase": "Semanas desde {from} hasta {to}",
+      "jobTitleSearch": "Buscar puestos",
+      "breakout": "Desglose",
+      "breakouts": {
+        "person": "Persona",
+        "department": "Departamento",
+        "job_title": "Puesto"
+      },
+      "measures": {
+        "utilization": "Utilización",
+        "booked": "Reservado",
+        "gap": "Brecha de demanda",
+        "fill": "Cobertura de capacidad",
+        "margin": "Margen",
+        "marginPercent": "Porcentaje de margen",
+        "personCount": "Personas",
+        "unknownCapacity": "Semanas con capacidad desconocida",
+        "unpricedCount": "Asignaciones sin precio",
+        "uncostedCount": "Asignaciones sin coste",
+        "pricedCount": "Asignaciones con precio",
+        "costedCount": "Asignaciones con coste calculado"
+      },
+      "guards": {
+        "noCapacity": "No hay capacidad registrada",
+        "noRevenue": "No hay ingresos registrados",
+        "undefined": "No está definido para este grupo.",
+        "noCost": "No se han registrado costes laborales"
+      }
+    },
+    "bench": {
+      "title": "Capacidad disponible",
+      "description": "Capacidad semanal sin reservas firmes.",
+      "periodPhrase": "Semanas desde {from} hasta {to}",
+      "jobTitleSearch": "Buscar puestos",
+      "breakout": "Desglose",
+      "breakouts": {
+        "department": "Departamento",
+        "job_title": "Puesto"
+      },
+      "measures": {
+        "utilization": "Utilización",
+        "booked": "Reservado",
+        "gap": "Brecha de demanda",
+        "fill": "Cobertura de capacidad",
+        "margin": "Margen",
+        "marginPercent": "Porcentaje de margen",
+        "personCount": "Personas",
+        "unknownCapacity": "Semanas con capacidad desconocida",
+        "unpricedCount": "Asignaciones sin precio",
+        "uncostedCount": "Asignaciones sin coste",
+        "pricedCount": "Asignaciones con precio",
+        "costedCount": "Asignaciones con coste calculado"
+      },
+      "guards": {
+        "noCapacity": "No hay capacidad registrada",
+        "noRevenue": "No hay ingresos registrados",
+        "undefined": "No está definido para este grupo.",
+        "noCost": "No se han registrado costes laborales"
+      }
+    },
+    "capacity-demand": {
+      "title": "Capacidad y demanda",
+      "description": "Compara la capacidad neta con la demanda asignada, genérica y ponderada del embudo.",
+      "periodPhrase": "Semanas desde {from} hasta {to}",
+      "jobTitleSearch": "Buscar puestos",
+      "breakout": "Desglose",
+      "breakouts": {
+        "department": "Departamento",
+        "job_title": "Puesto"
+      },
+      "measures": {
+        "utilization": "Utilización",
+        "booked": "Reservado",
+        "gap": "Brecha de demanda",
+        "fill": "Cobertura de capacidad",
+        "margin": "Margen",
+        "marginPercent": "Porcentaje de margen",
+        "personCount": "Personas",
+        "unknownCapacity": "Semanas con capacidad desconocida",
+        "unpricedCount": "Asignaciones sin precio",
+        "uncostedCount": "Asignaciones sin coste",
+        "pricedCount": "Asignaciones con precio",
+        "costedCount": "Asignaciones con coste calculado"
+      },
+      "guards": {
+        "noCapacity": "No hay capacidad registrada",
+        "noRevenue": "No hay ingresos registrados",
+        "undefined": "No está definido para este grupo.",
+        "noCost": "No se han registrado costes laborales"
+      }
+    },
+    "engagement": {
+      "title": "Previsión de proyectos",
+      "description": "Horas, ingresos, costes laborales y margen previstos por mes y moneda.",
+      "periodPhrase": "Meses que contienen semanas desde {from} hasta {to}",
+      "jobTitleSearch": "Buscar puestos",
+      "breakout": "Desglose",
+      "breakouts": {
+        "customer": "Cliente",
+        "project": "Proyecto"
+      },
+      "measures": {
+        "utilization": "Utilización",
+        "booked": "Reservado",
+        "gap": "Brecha de demanda",
+        "fill": "Cobertura de capacidad",
+        "margin": "Margen",
+        "marginPercent": "Porcentaje de margen",
+        "personCount": "Personas",
+        "unknownCapacity": "Semanas con capacidad desconocida",
+        "unpricedCount": "Asignaciones sin precio",
+        "uncostedCount": "Asignaciones sin coste",
+        "pricedCount": "Asignaciones con precio",
+        "costedCount": "Asignaciones con coste calculado"
+      },
+      "guards": {
+        "noCapacity": "No hay capacidad registrada",
+        "noRevenue": "No hay ingresos registrados",
+        "undefined": "No está definido para este grupo.",
+        "noCost": "No se han registrado costes laborales"
+      }
+    }
+  },
+  "retainers": {
+    "title": "Anticipos",
+    "description": "Horas u honorarios prepagados aplicados al trabajo del proyecto.",
+    "newRetainer": "Nuevo anticipo",
+    "kpi": {
+      "balance": "Saldo ({currency})",
+      "drawn": "Consumido ({currency})",
+      "expiring": "Por vencer",
+      "expiringSub": "Activo, vence en 30 días"
+    },
+    "drawer": {
+      "title": "Anticipo",
+      "newTitle": "Nuevo anticipo",
+      "description": "Condiciones, consumos, evidencia y reconocimiento.",
+      "saveFailed": "No se pudo guardar el anticipo. Revise los datos e inténtelo de nuevo.",
+      "unsaved": "Cambios sin guardar",
+      "balance": "Saldo restante",
+      "noInvoiceHint": "Aún no hay factura de anticipo. Cree una para empezar a facturar.",
+      "activatesOnPost": "Se activa cuando esta factura se contabilice:",
+      "activatesHint": "Un anticipo en borrador. Los consumos se habilitan cuando su factura se contabilice.",
+      "noEligibleItem": "Ningún artículo de servicio tiene una regla de reconocimiento compatible. Asigne al artículo una regla de uso (horas) o de hito (honorarios).",
+      "extendTitle": "Prorrogar anticipo",
+      "extendLabel": "Nueva fecha de fin",
+      "closeConfirm": "¿Cerrar este anticipo? Su saldo restante debe ser cero.",
+      "tabs": {
+        "label": "Secciones del anticipo",
+        "terms": "Condiciones",
+        "drawdowns": "Consumos",
+        "evidence": "Evidencia",
+        "recognition": "Reconocimiento"
+      },
+      "status": {
+        "draft": "Borrador",
+        "active": "Activo",
+        "exhausted": "Agotado",
+        "expired": "Vencido",
+        "closed": "Cerrado"
+      },
+      "fields": {
+        "project": "Proyecto",
+        "customer": "Cliente",
+        "kind": "Tipo",
+        "totalAmount": "Importe total",
+        "totalHours": "Horas totales",
+        "unitRate": "Tarifa por hora",
+        "startsOn": "Inicio",
+        "endsOn": "Fin",
+        "retainerItem": "Artículo del anticipo",
+        "choose": "Elija una opción"
+      },
+      "kind": {
+        "hours": "Horas",
+        "fees": "Honorarios"
+      },
+      "actions": {
+        "save": "Guardar",
+        "saving": "Guardando…",
+        "createInvoice": "Crear factura de anticipo",
+        "draftDrawdown": "Consumo semanal…",
+        "post": "Contabilizar",
+        "extend": "Prorrogar",
+        "close": "Cerrar"
+      },
+      "drawdowns": {
+        "week": "Semana del",
+        "hours": "Horas",
+        "amount": "Importe",
+        "state": "Estado",
+        "empty": "Aún no hay consumos.",
+        "weekTitle": "Semana del consumo",
+        "weekLabel": "Domingo de inicio",
+        "amountTitle": "Importe del consumo",
+        "amountLabel": "Importe a consumir"
+      },
+      "drawdownState": {
+        "draft": "Borrador",
+        "posted": "Contabilizado"
+      },
+      "evidence": {
+        "date": "Fecha de trabajo",
+        "person": "Persona",
+        "hours": "Horas",
+        "empty": "Aún no hay partes de horas consumidos."
+      },
+      "recognition": {
+        "month": "Mes",
+        "amount": "Importe",
+        "posted": "Contabilizado",
+        "hint": "Eventos de reconocimiento del proceso de ingresos para esta obligación.",
+        "runLink": "Abrir reconocimiento de ingresos",
+        "empty": "Aún no hay eventos.",
+        "isPosted": "Contabilizado",
+        "pending": "Pendiente",
+        "reversed": "Revertido"
+      }
+    }
+  }
+}

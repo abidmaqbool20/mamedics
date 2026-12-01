@@ -1,0 +1,303 @@
+{
+  "withholdingLine": {
+    "treatment": "Traitement de retenue",
+    "fromItem": "Selon l’article",
+    "labour": "Main-d’œuvre",
+    "materials": "Matériaux",
+    "excluded": "Exclu",
+    "directCost": "Coût direct des matériaux",
+    "directCostHelp": "Saisissez le coût direct des matériaux du sous-traitant dans la devise de la facture, justifié par des reçus ou une estimation. Excluez la marge. Saisissez zéro si aucun coût direct n’est admissible ; la classification de l’article ne fournit pas ce coût.",
+    "splitRefusal": "Corrigez les coûts directs des matériaux avant de scinder ou regrouper les lignes."
+  },
+  "list": {
+    "metaTitle": "Documents",
+    "title": "Gestionnaire de documents",
+    "description": "Parcourir, téléverser et gérer les documents de votre organisation.",
+    "searchPlaceholder": "Rechercher des fichiers et des dossiers…",
+    "allFiles": "Tous les fichiers",
+    "rootFolder": "Gestionnaire de documents",
+    "systemAttachments": "Pièces jointes",
+    "empty": {
+      "title": "Aucun fichier dans ce dossier",
+      "description": "Téléversez des fichiers ou créez un dossier pour commencer.",
+      "allTitle": "Aucun fichier",
+      "allDescription": "Téléversez votre premier fichier pour remplir le gestionnaire de documents."
+    },
+    "folderRow": "Dossier",
+    "linkNotFound": "Le fichier ou le dossier demandé n’a pas pu être ouvert. Le lien est peut-être obsolète ou a été partagé sans accès."
+  },
+  "systemFolders": {
+    "apCapture": "Capture fournisseurs"
+  },
+  "columns": {
+    "name": "Nom",
+    "size": "Taille",
+    "modified": "Modifié",
+    "createdBy": "Créé par",
+    "type": "Type",
+    "location": "Emplacement"
+  },
+  "folderTree": {
+    "expand": "Déplier",
+    "collapse": "Replier",
+    "label": "Liste des dossiers"
+  },
+  "actions": {
+    "newFolder": "Nouveau dossier",
+    "upload": "Téléverser",
+    "download": "Télécharger",
+    "rename": "Renommer",
+    "move": "Déplacer",
+    "replace": "Remplacer",
+    "delete": "Supprimer",
+    "attachExisting": "Joindre un fichier existant",
+    "detach": "Détacher"
+  },
+  "folder": {
+    "create": {
+      "title": "Nouveau dossier",
+      "description": "Créez un dossier pour organiser vos fichiers.",
+      "nameLabel": "Nom du dossier",
+      "namePlaceholder": "Nom du dossier",
+      "parentLabel": "Dossier parent",
+      "submit": "Créer le dossier"
+    },
+    "tabs": {
+      "details": "Détails",
+      "sharing": "Partage",
+      "activity": "Activité"
+    },
+    "edit": {
+      "title": "Modifier le dossier",
+      "nameLabel": "Nom du dossier",
+      "parentLabel": "Dossier parent",
+      "private": "Dossier privé",
+      "privateHint": "Seuls vous et les administrateurs pouvez voir ce dossier.",
+      "inactive": "Inactif",
+      "inactiveHint": "Masquer ce dossier des listes.",
+      "save": "Enregistrer"
+    },
+    "delete": {
+      "title": "Supprimer ce dossier?",
+      "body": "Tous les fichiers de ce dossier seront définitivement supprimés. Cette action est irréversible."
+    },
+    "downloadZip": "Télécharger en ZIP",
+    "systemNoDelete": "Les dossiers système ne peuvent pas être supprimés ou renommés.",
+    "subfolderCount": "{count, plural, one {# dossier} other {# dossiers}}",
+    "fileCount": "{count, plural, one {# fichier} other {# fichiers}}",
+    "deleteBlocked": "Ce dossier contient des fichiers joints à des enregistrements et ne peut pas être supprimé."
+  },
+  "file": {
+    "drawer": {
+      "title": "Détails du fichier",
+      "tabs": {
+        "preview": "Aperçu",
+        "details": "Détails",
+        "sharing": "Partage",
+        "activity": "Activité"
+      },
+      "name": "Nom",
+      "folder": "Dossier",
+      "type": "Type",
+      "size": "Taille",
+      "created": "Créé",
+      "createdBy": "Créé par",
+      "modified": "Modifié",
+      "modifiedBy": "Modifié par",
+      "versions": "Versions",
+      "version": "Version {number}",
+      "current": "actuelle",
+      "noVersions": "Aucune version précédente.",
+      "moveTo": "Déplacer vers le dossier",
+      "replaceTitle": "Remplacer le fichier",
+      "replaceBody": "Téléversez une nouvelle version de ce fichier. La version précédente sera conservée dans l'historique des versions.",
+      "attachedTo": "Joint à des enregistrements",
+      "notAttached": "Non joint à un enregistrement.",
+      "delete": {
+        "title": "Supprimer ce fichier?",
+        "body": "Le fichier sera définitivement supprimé du gestionnaire de documents et détaché de tous les enregistrements. Cette action est irréversible."
+      }
+    },
+    "preview": {
+      "title": "Aperçu",
+      "loading": "Chargement du fichier…",
+      "loadFailed": "Impossible de charger le contenu de ce fichier.",
+      "tooLarge": "Ce fichier est trop volumineux pour être prévisualisé ici.",
+      "unsupported": "Ce type de fichier ne peut pas être prévisualisé. Téléchargez-le pour l'ouvrir."
+    }
+  },
+  "upload": {
+    "dropFiles": "Déposez des fichiers ici ou <browse>parcourez</browse>",
+    "acceptHint": "PDF, images, CSV, XLSX, DOCX, TXT · jusqu'à 25 Mo",
+    "tooLarge": "{name} dépasse la limite de 25 Mo",
+    "uploading": "{count, plural, one {Téléversement de # fichier…} other {Téléversement de # fichiers…}}",
+    "selectFolder": "Sélectionnez un dossier de destination…",
+    "noFolderHint": "Les téléversements nécessitent une destination : choisissez d’abord un dossier dans la liste.",
+    "selectFolderAction": "Choisir un dossier"
+  },
+  "attach": {
+    "title": "Joindre un fichier",
+    "description": "Joindre un fichier du gestionnaire de documents à cet enregistrement.",
+    "searchPlaceholder": "Rechercher des fichiers…",
+    "empty": "Aucun fichier trouvé.",
+    "attachExisting": "Joindre un fichier existant",
+    "uploadNew": "Téléverser un nouveau fichier"
+  },
+  "share": {
+    "title": "Partage",
+    "subtitle": "Tout le monde dans votre organisation peut voir ce {kind} par défaut. Accordez ici aux personnes ou aux rôles un accès supplémentaire (modification ou gestion) ; rendez un dossier privé dans Détails pour restreindre qui peut le voir.",
+    "kindFolder": "dossier",
+    "kindFile": "fichier",
+    "noGrants": "Visible par tout le monde dans votre organisation. Ajoutez des personnes ou des rôles ci-dessous pour accorder un accès Éditeur ou Gestionnaire.",
+    "addPrincipal": "Ajouter une personne ou un rôle",
+    "selectPrincipal": "Choisir une personne ou un rôle…",
+    "usersGroup": "Personnes",
+    "rolesGroup": "Rôles",
+    "add": "Ajouter",
+    "remove": "Retirer",
+    "you": "vous",
+    "inheritedHint": "L'accès au dossier est hérité par les fichiers et les sous-dossiers qu'il contient.",
+    "tiers": {
+      "viewer": "Lecteur",
+      "editor": "Éditeur",
+      "manager": "Gestionnaire",
+      "viewerHint": "Voir et télécharger",
+      "editorHint": "Téléverser, renommer, déplacer, remplacer",
+      "managerHint": "Contrôle total, y compris la suppression et le partage"
+    }
+  },
+  "bulk": {
+    "selected": "{count, plural, one {# sélectionné} other {# sélectionnés}}",
+    "download": "Télécharger",
+    "delete": "Supprimer",
+    "clear": "Effacer",
+    "selectAll": "Tout sélectionner",
+    "deleteConfirm": {
+      "title": "Déplacer les éléments sélectionnés dans la Corbeille ?",
+      "body": "Les fichiers et dossiers sélectionnés seront déplacés dans la Corbeille. Vous pourrez les restaurer ultérieurement."
+    },
+    "deleted": "{count} déplacés dans la Corbeille",
+    "partialDeleted": "{done} déplacés dans la Corbeille — {skipped} ignorés ({reasons})",
+    "deleteFailed": "Impossible de supprimer la sélection",
+    "downloadFailed": "Impossible de télécharger la sélection",
+    "nothingDownloadable": "Sélectionnez des fichiers à télécharger",
+    "tooManyFiles": "Le téléchargement accepte au maximum {count} fichiers. Réduisez votre sélection.",
+    "selectionTooLarge": "Les fichiers sélectionnés dépassent la limite non compressée de 250 Mo. Réduisez votre sélection.",
+    "nothingAvailable": "Aucun des fichiers sélectionnés ne peut être téléchargé. Vérifiez les accès ou choisissez d’autres fichiers.",
+    "downloadForbidden": "Vous n’avez pas l’autorisation de télécharger ces fichiers. Demandez l’accès à une personne administratrice."
+  },
+  "trash": {
+    "title": "Corbeille",
+    "link": "Corbeille",
+    "description": "Fichiers et dossiers supprimés. Restaurez-les ou supprimez-les définitivement.",
+    "empty": "La Corbeille est vide.",
+    "back": "Retour au gestionnaire de documents",
+    "restore": "Restaurer",
+    "deleteForever": "Supprimer définitivement",
+    "purgeConfirm": {
+      "title": "Supprimer définitivement ?",
+      "body": "Cet élément et son contenu seront définitivement supprimés. Cette action est irréversible."
+    },
+    "folderLabel": "Dossier",
+    "inLocation": "dans {location}",
+    "restored": "Restauré",
+    "restoreFailed": "Impossible de restaurer",
+    "purged": "Supprimé définitivement",
+    "purgeFailed": "Impossible de supprimer",
+    "purgeRetained": "Ce fichier est conservé comme preuve d'une écriture comptabilisée et ne peut pas être supprimé définitivement.",
+    "purgeAttached": "Ce dossier contient des fichiers joints à des enregistrements et ne peut pas être supprimé définitivement.",
+    "purgeSystem": "Les dossiers système ne peuvent pas être supprimés définitivement.",
+    "alreadyGone": "Cet élément n'existe plus."
+  },
+  "activity": {
+    "title": "Activité",
+    "empty": "Aucune activité enregistrée pour le moment.",
+    "loadFailed": "Impossible de charger l’activité.",
+    "events": {
+      "create": "créé",
+      "upload": "téléversé",
+      "rename": "renommé",
+      "move": "déplacé",
+      "replace": "a téléversé une nouvelle version",
+      "delete": "supprimé",
+      "restore": "restauré",
+      "share": "partagé",
+      "unshare": "partage retiré"
+    }
+  },
+  "toasts": {
+    "shareUpdated": "Partage mis à jour",
+    "shareFailed": "Impossible de mettre à jour le partage",
+    "shareRemoved": "Accès retiré",
+    "folderCreated": "Dossier créé",
+    "folderCreateFailed": "Impossible de créer le dossier",
+    "folderRenamed": "Dossier renommé",
+    "folderRenameFailed": "Impossible de renommer le dossier",
+    "folderMoved": "Dossier déplacé",
+    "folderMoveFailed": "Impossible de déplacer le dossier",
+    "folderDeleted": "Dossier supprimé",
+    "folderDeleteFailed": "Impossible de supprimer le dossier",
+    "fileRenamed": "Fichier renommé",
+    "fileRenameFailed": "Impossible de renommer le fichier",
+    "fileMoved": "Fichier déplacé",
+    "fileMoveFailed": "Impossible de déplacer le fichier",
+    "fileDeleted": "Fichier supprimé",
+    "fileDeleteFailed": "Impossible de supprimer le fichier",
+    "fileReplaced": "Nouvelle version téléversée",
+    "fileReplaceFailed": "Impossible de téléverser la nouvelle version",
+    "uploaded": "{name} téléversé",
+    "uploadFailed": "Impossible de téléverser {name}",
+    "attached": "Fichier joint",
+    "attachFailed": "Impossible de joindre le fichier",
+    "detached": "Fichier détaché",
+    "detachFailed": "Impossible de détacher le fichier",
+    "linkCopied": "Lien copié",
+    "linkCopyFailed": "Impossible de copier le lien"
+  },
+  "fileTypes": {
+    "pdf": "PDF",
+    "image": "Image",
+    "csv": "CSV",
+    "spreadsheet": "Tableur",
+    "document": "Document",
+    "text": "Texte",
+    "other": "Fichier"
+  },
+  "rowMenu": {
+    "open": "Ouvrir",
+    "openFolder": "Ouvrir le dossier",
+    "properties": "Propriétés",
+    "manageAccess": "Gérer l'accès",
+    "copyLink": "Copier le lien"
+  },
+  "rename": {
+    "fileTitle": "Renommer le fichier",
+    "folderTitle": "Renommer le dossier"
+  },
+  "explicitFx": {
+    "label": "Taux de change",
+    "conversion": "1 {from} = {rate} {to} le {date}",
+    "unsaved": "Non enregistré",
+    "sourceLine": "Source : {source}",
+    "clearedUnsaved": "Taux de change de l'organisation (non enregistré)",
+    "marketRates": "Taux de change de l'organisation à la comptabilisation ({from} vers {to})",
+    "staleStored": "Ce taux a été enregistré pour une autre date de comptabilisation ou une autre entité juridique. Enregistrez un taux pour le {date}, ou utilisez les taux de change de l'organisation, avant d'enregistrer.",
+    "stalePending": "Ce taux concerne une autre date de comptabilisation ou une autre entité juridique que celles du document. Saisissez-le de nouveau pour le {date}.",
+    "record": "Saisir un taux",
+    "change": "Modifier le taux",
+    "useMarketRates": "Utiliser les taux de change",
+    "keepRecorded": "Conserver le taux saisi",
+    "entityChanged": "Enregistrez le changement d'entité juridique avant de saisir un taux pour celle-ci.",
+    "currencyChanged": "Enregistrez le changement de devise avant de saisir un taux pour celle-ci.",
+    "editorTitle": "Taux de change explicite",
+    "editorDescription": "Convertit {from} en {to}, la monnaie fonctionnelle de l'entité juridique du document, pour le {date}.",
+    "rate": "Taux (1 {from} en {to})",
+    "source": "Source",
+    "sourcePlaceholder": "Par exemple, la confirmation de la banque",
+    "reason": "Motif",
+    "reasonPlaceholder": "Pourquoi ce document utilise ce taux",
+    "appliedOnSave": "Le taux est enregistré lorsque vous enregistrez le document.",
+    "cancel": "Annuler",
+    "apply": "Appliquer"
+  }
+}

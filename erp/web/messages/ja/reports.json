@@ -1,0 +1,4308 @@
+{
+  "hub": {
+    "title": "レポート",
+    "description": "財務諸表は総勘定元帳からライブで計算されます。キャッシュされたスナップショットは使用しません。",
+    "savedViews": "保存済みビュー",
+    "cards": {
+      "pnlTitle": "損益計算書",
+      "pnlDescription": "期間の損益を比較・内訳付きで表示",
+      "balanceSheetTitle": "貸借対照表",
+      "balanceSheetDescription": "任意の日付時点の財政状態、利益剰余金を自動計算",
+      "trialBalanceTitle": "試算表",
+      "trialBalanceDescription": "借方、貸方、純残高を含む全勘定",
+      "payablesTitle": "仕入先別買掛金",
+      "payablesDescription": "取引先ごとの未払買掛金残高",
+      "receivablesTitle": "得意先別売掛金",
+      "receivablesDescription": "取引先ごとの未収売掛金残高",
+      "agingTitle": "売掛金／買掛金の年齢分析",
+      "agingDescription": "取引先ごとの未消込残高を、期日超過の経過期間別に区分",
+      "cashFlowTitle": "キャッシュフロー計算書",
+      "cashFlowDescription": "直接法 — 営業、投資、財務活動を銀行の入出金に紐付け",
+      "generalLedgerTitle": "総勘定元帳",
+      "generalLedgerDescription": "勘定別の記帳済み活動と累計残高",
+      "journalTitle": "仕訳帳",
+      "journalDescription": "各明細を含むすべての記帳済み仕訳 — 原始記入の時系列帳簿",
+      "registersTitle": "売掛金／買掛金補助簿",
+      "registersDescription": "得意先別・仕入先別の取引補助簿と累計残高",
+      "budgetTitle": "予算実績比較",
+      "budgetDescription": "予算シナリオに対する実績を勘定別に、差異の金額と％で表示",
+      "projectProfitabilityTitle": "プロジェクト収益性",
+      "projectProfitabilityDescription": "プロジェクト別の収益・原価・利益（承認済み作業時間付き）",
+      "ordersTitle": "受注パイプライン",
+      "ordersDescription": "未処理の見積、受注、発注書 — 件数、金額、転換率",
+      "cashFlowIndirectTitle": "キャッシュ・フロー（間接法）",
+      "cashFlowIndirectDescription": "間接法 — 当期純利益を営業キャッシュ・フローに調整（運転資本明細付き）",
+      "payrollDescription": "給与明細を対象とする組込み給与レポート — 賃金データには給与権限が必要です。",
+      "hrmDescription": "雇用記録に基づく組み込みの人員レポート。HRM の雇用権限が必要です。",
+      "builtInDescription": "統合レポートカタログの組み込み業務レポートです。",
+      "resourcingUtilizationTitle": "稼働率予測",
+      "resourcingUtilizationDescription": "週次の正味稼働可能時間に対する請求対象稼働率の予測です。",
+      "resourcingBenchTitle": "待機稼働能力",
+      "resourcingBenchDescription": "確定予約のない週次稼働可能時間です。",
+      "resourcingCapacityDemandTitle": "稼働能力と需要",
+      "resourcingCapacityDemandDescription": "正味稼働能力を担当者指定、一般、加重パイプラインの需要と比較します。",
+      "resourcingEngagementTitle": "案件予測",
+      "resourcingEngagementDescription": "月および通貨別に、予定時間、売上、労務費、利益を予測します。",
+      "projectBudgetVsActualTitle": "プロジェクト予算と実績",
+      "projectBudgetVsActualDescription": "タスク別の当初予算・現行予算と実績時間・原価の比較。",
+      "necPreparationTitle": "1099-NEC 準備",
+      "necPreparationDescription": "申告年ごとの現金主義ベンダー支払額（ボックス別）。",
+      "statementsTitle": "得意先別明細",
+      "statementsDescription": "得意先を選んで明細を開く。期間内の未決済項目、入金、滞留残高を表示します。",
+      "statementBatchesTitle": "明細一括送信",
+      "statementBatchesDescription": "残高のあるすべての得意先に明細を送信し、各送信の完了まで追跡します。",
+      "intercompanyReconciliationTitle": "法人間残高照合",
+      "intercompanyReconciliationDescription": "各法人の帳簿における法人間残高を通貨別に表示し、照合が必要な差額を確認します。",
+      "bookDifferencesTitle": "帳簿間差異",
+      "bookDifferencesDescription": "主帳簿の各勘定科目を副帳簿と並べ、差異を表示",
+      "statisticalJournalTitle": "統計仕訳",
+      "statisticalJournalDescription": "この期間の記録はありません。",
+      "glAuditNumbersTitle": "総勘定元帳監査番号",
+      "glAuditNumbersDescription": "法人の総勘定元帳期間を締める必要があります。既存の番号と転記済み仕訳は保持されます。"
+    },
+    "groups": {
+      "financial": "財務諸表",
+      "ledger": "総勘定元帳",
+      "receivablesPayables": "売掛金・買掛金",
+      "budgeting": "予算管理",
+      "custom": "カスタム・保存済み",
+      "projects": "プロジェクト",
+      "orders": "販売・受注",
+      "payroll": "給与",
+      "hrm": "人事",
+      "crm": "顧客関係管理",
+      "inventory": "在庫",
+      "allocations": "配賦",
+      "aiGovernance": "AI ガバナンス",
+      "other": "その他のレポート",
+      "resourcing": "リソース計画",
+      "fixedAssets": "固定資産",
+      "service": "フィールドサービス"
+    },
+    "customStudio": {
+      "title": "カスタムレポートビルダー",
+      "description": "総勘定元帳をもとに独自のレポートを作成、保存、スケジュール設定します"
+    },
+    "searchPlaceholder": "レポートを検索…",
+    "noMatches": "検索に一致するレポートはありません。",
+    "all": "すべてのレポート",
+    "browseGroups": "レポートグループ",
+    "reportCount": "{count, plural, one {# 件のレポート} other {# 件のレポート}}"
+  },
+  "baseCurrency": {
+    "title": "基準通貨が設定されていません",
+    "description": "金額レポートはすべての行を会社の基準通貨に換算します。先に会社設定で設定してください — 既存のデータは保持されます。",
+    "action": "会社設定を開く"
+  },
+  "statement": {
+    "sectionTotal": "{section}合計",
+    "other": "その他",
+    "otherTotal": "その他合計",
+    "accumulatedEarnings": "累積利益（計算値）",
+    "retainedEarningsPrior": "利益剰余金（過年度）",
+    "currentYearEarnings": "当期純利益",
+    "translationAdjustment": "累積換算調整額",
+    "historicalEvidenceBlockedTitle": "過去の資本拠出の証拠が必要です",
+    "historicalEvidenceBlockedAction": "仕訳の証憑を確認",
+    "ratesBlockedTitle": "連結為替レートはまだ導出されていません",
+    "ratesBlockedAction": "決算でレートを導出する",
+    "currencyBasisBlockedTitle": "このビューには複数の通貨が含まれています"
+  },
+  "saveView": {
+    "namePrompt": "このビューに名前を付けてください：",
+    "save": "ビューを保存",
+    "savedToast": "「{name}」を保存しました",
+    "saveFailed": "このビューを保存できませんでした"
+  },
+  "dimensionFilter": {
+    "departmentAria": "部門フィルター",
+    "allDepartments": "すべての部門",
+    "projectAria": "プロジェクトフィルター",
+    "allProjects": "すべてのプロジェクト"
+  },
+  "filterBar": {
+    "period": "期間",
+    "subsidiary": "子会社",
+    "asOf": "基準日",
+    "from": "開始",
+    "to": "終了",
+    "apply": "適用",
+    "customer": "顧客",
+    "allCustomers": "すべての顧客",
+    "breakout": "内訳",
+    "breakoutNone": "合計",
+    "breakoutOpts": {
+      "department": "部門",
+      "project": "プロジェクト",
+      "location": "拠点",
+      "class": "クラス",
+      "month": "月",
+      "quarter": "四半期"
+    },
+    "compare": "比較",
+    "compareNone": "なし",
+    "comparePriorPeriod": "前期",
+    "comparePriorYear": "前年",
+    "basis": "会計基準",
+    "basisAccrual": "発生主義",
+    "basisCash": "現金主義",
+    "department": "部門フィルター",
+    "project": "プロジェクトフィルター",
+    "location": "拠点フィルター",
+    "class": "クラスフィルター",
+    "allDepartments": "すべての部門",
+    "allProjects": "すべてのプロジェクト",
+    "allLocations": "すべての拠点",
+    "allClasses": "すべてのクラス",
+    "allSegment": "すべての{name}",
+    "scale": "単位",
+    "scaleActual": "実数",
+    "scaleThousands": "千単位",
+    "scaleMillions": "百万単位",
+    "showZeros": "ゼロを表示",
+    "truncated": "レポートを読みやすく保つため、一部の内訳列を非表示にしました。",
+    "options": "オプション",
+    "expandAll": "すべて展開",
+    "collapseAll": "すべて折りたたむ",
+    "expandSection": "{section}を展開",
+    "collapseSection": "{section}を折りたたむ",
+    "payPeriods": "給与期間",
+    "fiscalPeriods": "会計期間"
+  },
+  "balanceSheet": {
+    "title": "貸借対照表",
+    "asOf": "{date}時点",
+    "assets": "資産",
+    "liabilities": "負債",
+    "equity": "純資産",
+    "equation": "資産 = 負債 + 純資産",
+    "balanced": "均衡",
+    "offBy": "{amount}の差異",
+    "liabilitiesAndEquity": "負債・純資産合計"
+  },
+  "pnl": {
+    "title": "損益計算書",
+    "dateRange": "{from} → {to}",
+    "vsPriorYear": "前年比",
+    "revenue": "収益",
+    "grossProfit": "売上総利益",
+    "netIncome": "純利益",
+    "costOfGoodsSold": "売上原価",
+    "expenses": "費用",
+    "totalRevenue": "収益合計",
+    "columns": {
+      "current": "当期",
+      "priorYear": "前年",
+      "delta": "Δ",
+      "deltaPct": "Δ%"
+    }
+  },
+  "trialBalance": {
+    "title": "試算表",
+    "description": "{date}時点 · 活動のある{count, plural, one {# 勘定} other {# 勘定}}",
+    "columns": {
+      "debits": "借方",
+      "credits": "貸方"
+    },
+    "totals": "合計"
+  },
+  "partners": {
+    "payablesTitle": "仕入先別買掛金",
+    "receivablesTitle": "得意先別売掛金",
+    "description": "未消込元帳明細に基づく取引先ごとの純残高。",
+    "payables": "買掛金",
+    "receivables": "売掛金",
+    "searchPlaceholder": "取引先を検索…",
+    "totalOutstanding": "未払・未収合計",
+    "partiesWithBalance": "残高のある取引先",
+    "columns": {
+      "outstanding": "未払・未収残高",
+      "glLines": "元帳明細"
+    },
+    "noPartyOnLines": "（明細に取引先なし）",
+    "noPartyDrillLabel": "相手先のない統制勘定の明細"
+  },
+  "statementsPicker": {
+    "title": "得意先別明細",
+    "searchPlaceholder": "得意先を検索…",
+    "columnCustomer": "得意先",
+    "columnBalance": "未収残高",
+    "periodRange": "{from} → {to}",
+    "periodDefault": "現在の期間",
+    "emptyTitle": "残高のある得意先がありません",
+    "emptyHint": "売掛請求書を計上するとここに表示されます。",
+    "sendAction": "明細を送信"
+  },
+  "statementBatch": {
+    "title": "明細を送信",
+    "sendsTitle": "明細一括送信",
+    "periodRange": "{from} → {to}",
+    "periodDefault": "本日時点の残高",
+    "overdueAll": "すべての残高",
+    "overdueOnly": "延滞のみ",
+    "currencyLabel": "通貨",
+    "currencyAll": "すべての通貨",
+    "columnCustomer": "得意先",
+    "columnBalance": "残高",
+    "columnOverdue": "延滞額",
+    "columnEmail": "送信用メール",
+    "columnCreated": "作成日時",
+    "columnPeriod": "期間",
+    "columnRecipients": "送信先",
+    "columnSent": "送信済み",
+    "columnFailed": "失敗",
+    "columnSkipped": "除外",
+    "columnStatus": "状態",
+    "columnError": "エラー",
+    "summaryReady": "送信可能 {count} 件 · メール未登録 {skipped} 件",
+    "sendButton": "明細を送信",
+    "sending": "送信中…",
+    "viewBatches": "送信履歴を見る",
+    "emptyTitle": "残高のある得意先がありません",
+    "emptyHint": "売掛請求書を計上するとここに表示されます。",
+    "sendsEmptyTitle": "送信履歴はまだありません",
+    "sendsEmptyHint": "明細レポートから送信すると、履歴がここに表示されます。",
+    "exclusionsTitle": "メール未登録",
+    "exclusionFix": "メールを追加",
+    "notAllowed": "送信には売掛の送信権限が必要です。管理者にロールの追加を依頼してください。",
+    "periodInputError": "明細書の期間が無効です。日付を修正してください。「開始」は「終了」以前で、両方とも YYYY-MM-DD 形式にしてください。",
+    "statusQueued": "待機中",
+    "statusSending": "送信中",
+    "statusDone": "完了",
+    "statusSent": "送信済み",
+    "statusFailed": "失敗",
+    "statusSkipped": "除外",
+    "retryButton": "失敗を再試行",
+    "retrying": "再試行中…"
+  },
+  "necPreparation": {
+    "cashBasisNotice": "現金主義：請求額ではなく{year}年に実際に支払われた金額。カード払いは除外されます。",
+    "searchPlaceholder": "ベンダーを検索",
+    "columnThreshold": "しきい値",
+    "columnPayments": "支払い",
+    "columnNotes": "備考",
+    "columnCardPaid": "カード払い（除外）",
+    "columnDate": "日付",
+    "columnNumber": "番号",
+    "columnCash": "支払額",
+    "totalLabel": "NEC 申告対象合計",
+    "cardTotalLabel": "除外されたカード払い",
+    "thresholdReportable": "申告対象",
+    "thresholdBelow": "しきい値未満",
+    "cardExcluded": "カード払い{amount} — 除外",
+    "paymentsTitle": "{vendor}への支払い",
+    "allVendors": "すべてのベンダー",
+    "emptyTitle": "申告対象ベンダーなし",
+    "emptyDescription": "{year}年の1099-NECボックスに計上されたベンダー支払いはありません。",
+    "refusalTitle": "準備を利用できません",
+    "emptyVendorsDescription": "{year}について報告対象の詳細が不足している支払済み仕入先: {vendors}。仕入先レコードを開いてフラグ付けするか、不足情報を補完してください。",
+    "emptyVendorAction": "仕入先レコードを開く",
+    "emptyUnpostedDescription": "{year}の仕入先支払い{count}件（{total}）が未転記です。転記するとここに表示されます。",
+    "emptyPaymentsAction": "支払いを開く"
+  },
+  "aging": {
+    "receivablesTitle": "売掛金年齢分析",
+    "payablesTitle": "買掛金年齢分析",
+    "asOf": "{date}時点の未消込項目",
+    "receivables": "売掛金",
+    "payables": "買掛金",
+    "noParty": "（取引先なし）",
+    "noPartyNote": "相手先が記録されていません — 例: 開始残高の仕訳。",
+    "empty": "この日付時点で未消込項目はありません。",
+    "columns": {
+      "total": "合計",
+      "due": "期日",
+      "age": "経過日数",
+      "bucket": "区分",
+      "currency": "通貨",
+      "txnOpen": "未消込（取引通貨）",
+      "ageBasisDate": "滞留期間の基準日",
+      "ageBasisSource": "滞留期間の基準"
+    },
+    "buckets": {
+      "current": "期日内",
+      "b1": "1〜30",
+      "b2": "31〜60",
+      "b3": "61〜90",
+      "b4": "91以上"
+    },
+    "summary": "サマリー",
+    "detail": "明細",
+    "fromBase": "基準通貨から",
+    "fromTransaction": "取引通貨から",
+    "inCurrency": "{currency}建て",
+    "currency": "通貨",
+    "convertFrom": "換算元",
+    "baseOption": "基準通貨",
+    "transactionOption": "取引通貨",
+    "controlEntries": {
+      "label": "未消込の統制勘定仕訳",
+      "hint": "対応する請求書・支払請求書・クレジットメモがないまま統制勘定に計上された仕訳",
+      "more": "他 {count} 件"
+    },
+    "dateSources": {
+      "due_date": "支払期日",
+      "posting_date": "転記日",
+      "document_date": "伝票日"
+    }
+  },
+  "cashFlow": {
+    "title": "キャッシュフロー計算書",
+    "dateRange": "{from} → {to}",
+    "openingCash": "期首現金",
+    "closingCash": "期末現金",
+    "netChange": "現金の純増減",
+    "fxEffect": "為替変動による現金への影響",
+    "empty": "この期間に現金の増減はありません。",
+    "sections": {
+      "operating": "営業活動",
+      "investing": "投資活動",
+      "financing": "財務活動"
+    },
+    "subtotal": "{section}による純キャッシュ",
+    "reconciliation": "期首 + 純増減 = 期末",
+    "reconciled": "照合済み",
+    "offBy": "{amount}の差異"
+  },
+  "cashFlowIndirect": {
+    "title": "キャッシュ・フロー計算書（間接法）",
+    "dateRange": "{from} → {to}",
+    "openingCash": "期首現金",
+    "closingCash": "期末現金",
+    "netChange": "現金の純増減",
+    "empty": "この期間に現金の増減はありません。",
+    "netIncome": "当期純利益",
+    "adjustmentsHeader": "当期純利益をネットキャッシュに調整する項目",
+    "wcHeader": "営業運転資本の増減",
+    "sections": {
+      "operating": "営業活動",
+      "investing": "投資活動",
+      "financing": "財務活動"
+    },
+    "adjustments": {
+      "depreciation": "減価償却費および償却費",
+      "disposal": "資産売却（益）損",
+      "unrealizedFx": "未実現為替（益）損"
+    },
+    "subtotals": {
+      "operating": "営業活動によるキャッシュ・フロー",
+      "investing": "投資活動によるキャッシュ・フロー",
+      "financing": "財務活動によるキャッシュ・フロー"
+    },
+    "fxEffect": "為替変動による現金への影響",
+    "reconciliation": "期首 + 純増減 = 期末",
+    "reconciled": "照合済み",
+    "offBy": "{amount}の差異"
+  },
+  "custom": {
+    "kind": {
+      "builtIn": "組み込み",
+      "custom": "カスタム"
+    },
+    "running": "実行中…",
+    "list": {
+      "title": "カスタムレポート",
+      "description": "総勘定元帳をもとにレポートを作成、保存、実行、スケジュール設定します — 明細行またはグループ別サマリーを、フィルター、内訳、測定値とともに。",
+      "searchPlaceholder": "レポートを検索…",
+      "kindFilterLabel": "種類",
+      "emptyTitle": "まだレポートがありません",
+      "emptyDescription": "最初のカスタムレポートを作成して始めましょう。",
+      "columns": {
+        "report": "レポート",
+        "kind": "種類"
+      },
+      "summarySummarize": "{source}のサマリー · {groups, plural, one {# グループ} other {# グループ}}、{measures, plural, one {# 測定値} other {# 測定値}}",
+      "summaryRows": "{source}の明細 · {columns, plural, one {# 列} other {# 列}}"
+    },
+    "actions": {
+      "run": "実行",
+      "clone": "複製",
+      "loadFailed": "レポートを読み込めませんでした",
+      "cloneFailed": "レポートを複製できませんでした",
+      "cloned": "レポートを複製しました",
+      "copyName": "{name}（コピー）",
+      "deleteConfirm": "このレポートを削除しますか？ スケジュールと実行履歴も削除されます。",
+      "deleteFailed": "レポートを削除できませんでした",
+      "deleted": "レポートを削除しました"
+    },
+    "newButton": {
+      "label": "新規レポート",
+      "untitledName": "無題のレポート",
+      "createFailed": "レポートを作成できませんでした"
+    },
+    "filterTree": {
+      "match": "一致条件",
+      "allOfFollowing": "以下のすべて",
+      "anyOfFollowing": "以下のいずれか",
+      "noConditions": "条件なし — レポートはすべての行を返します。",
+      "addCondition": "条件",
+      "addGroup": "グループ",
+      "noValue": "（値なし）",
+      "valuePlaceholder": "値",
+      "listPlaceholder": "カンマ区切りの値",
+      "moneyValue": "金額 {index}",
+      "addMoneyValue": "金額を追加",
+      "removeMoneyValue": "金額 {index} を削除",
+      "removeConditionAria": "条件を削除"
+    },
+    "resultView": {
+      "noRows": "このレポートに一致する行はありません。"
+    },
+    "builder": {
+      "namePlaceholder": "レポート名",
+      "nameRequired": "保存するにはレポート名を入力してください。",
+      "descriptionPlaceholder": "説明（任意）",
+      "allChangesSaved": "すべての変更を保存しました",
+      "unsavedChanges": "未保存の変更…",
+      "runAndSchedule": "実行とスケジュール",
+      "source": "データソース",
+      "sourceSearchPlaceholder": "レポートのデータソースを検索…",
+      "mode": "モード",
+      "detailRows": "明細行",
+      "summarize": "集計",
+      "sortBy": "並べ替え基準",
+      "sortDefault": "デフォルト",
+      "direction": "方向",
+      "descending": "降順",
+      "ascending": "昇順",
+      "rowLimit": "行数上限",
+      "rowLimitHint": "完全実行ではこの行数を使用します。ライブプレビューは最初の{previewRows}行を表示します。",
+      "pageSetup": {
+        "title": "PDFページ設定",
+        "hint": "このレポートのPDF印刷方法を制御します（用紙、向き、密度、余白）。",
+        "paper": "用紙サイズ",
+        "paperLetter": "レター",
+        "paperA4": "A4",
+        "paperLegal": "リーガル",
+        "orientation": "向き",
+        "landscape": "横",
+        "portrait": "縦",
+        "density": "密度",
+        "densityStandard": "標準",
+        "densityCompact": "コンパクト（ページあたりの行数を増やす）",
+        "marginMm": "余白（mm）",
+        "showSummary": "サマリーバンドを表示"
+      },
+      "livePreview": "ライブプレビュー",
+      "previewFailed": "プレビューに失敗しました",
+      "runningPreview": "プレビューを実行中…",
+      "previewEmptyHint": "レポートを調整するとライブプレビューが表示されます。",
+      "columns": "列",
+      "sectionBy": "セクション区分（任意）",
+      "noSections": "セクションなし",
+      "sectionByHint": "この列で明細行をタイトル付きセクションに区分します。",
+      "groupBy": "グループ化",
+      "noGroupsHint": "グループなし — 測定値は単一の総合計に集約されます。",
+      "measures": "測定値",
+      "noBin": "区分なし",
+      "removeGroupAria": "グループを削除",
+      "removeMeasureAria": "測定値を削除",
+      "addMeasure": "測定値を追加",
+      "addFormula": "数式を追加",
+      "measureLabel": "測定値のラベル",
+      "filterThisMeasure": "この測定値をフィルター",
+      "formulaExpression": "数式",
+      "formulaOperandKind": "オペランドの種類",
+      "formulaOperandMeasure": "測定値",
+      "formulaOperandConstant": "定数",
+      "formulaOperandOperation": "演算",
+      "formulaOperator": "演算子",
+      "formulaAdd": "加算",
+      "formulaSubtract": "減算",
+      "formulaMultiply": "乗算",
+      "formulaDivide": "除算",
+      "formulaFormat": "形式",
+      "formulaUndefinedLabel": "未定義結果のラベル",
+      "formulaGuards": "未定義条件",
+      "addFormulaGuard": "条件を追加",
+      "formulaGuardMeasure": "条件の測定値",
+      "formulaGuardWhen": "値が次の場合",
+      "formulaGuardZero": "ゼロ",
+      "formulaGuardNull": "null",
+      "formulaGuardLabel": "説明",
+      "removeFormulaGuardAria": "条件を削除",
+      "bin": {
+        "day": "日別",
+        "week": "週別",
+        "month": "月別",
+        "quarter": "四半期別",
+        "year": "年別",
+        "fiscal_period": "会計期間別",
+        "fiscal_quarter": "会計四半期別",
+        "fiscal_year": "会計年度別"
+      },
+      "agg": {
+        "count": "行数",
+        "countDistinct": "個別件数",
+        "sum": "合計",
+        "avg": "平均",
+        "min": "最小",
+        "max": "最大"
+      },
+      "running": "実行中…",
+      "selectedColumns": "選択済みの列",
+      "columnPickerHint": "関連レコードや安定した識別子を含め、このデータソースで利用できるすべてのフィールドを検索できます。",
+      "columnSearchPlaceholder": "列を検索…",
+      "useDefaults": "既定値",
+      "selectAll": "すべて選択",
+      "clearAll": "クリア",
+      "noColumnsMatch": "この検索に一致する利用可能な列はありません。",
+      "fieldGroups": {
+        "record": "レコードのフィールド",
+        "related": "関連・結合フィールド",
+        "identifiers": "識別子"
+      },
+      "addColumn": "列を追加",
+      "labelOverridePlaceholder": "名前を変更…",
+      "moveUpAria": "上へ移動",
+      "moveDownAria": "下へ移動",
+      "removeColumnAria": "列を削除",
+      "thenBy": "次の基準",
+      "addSortLevel": "並べ替えレベルを追加",
+      "removeSortAria": "並べ替えレベルを削除",
+      "noColumnsSelected": "列が選択されていません — 少なくとも1つ追加してください。",
+      "tabs": {
+        "source": "ソース",
+        "columns": "列",
+        "grouping": "グループ",
+        "sorting": "並べ替え",
+        "filter": "フィルター",
+        "format": "書式"
+      }
+    },
+    "runner": {
+      "downloadCsv": "CSVをダウンロード",
+      "downloadPdf": "PDFをダウンロード",
+      "downloadXlsx": "Excelをダウンロード",
+      "runNow": "今すぐ実行",
+      "runFailed": "レポートの実行に失敗しました",
+      "runFailedHelp": "レポートを実行できませんでした。再試行し、問題が続く場合は管理者に連絡してください。",
+      "runComplete": "レポートの実行が完了しました",
+      "emptyHint": "レポートを実行するとここに結果が表示されます。実行結果は保存され、CSVとしてダウンロードできます。",
+      "scheduledDelivery": "定期配信",
+      "recentRuns": "最近の実行",
+      "columns": {
+        "trigger": "トリガー",
+        "rows": "行数",
+        "finished": "完了",
+        "delivery": "配信"
+      },
+      "status": {
+        "succeeded": "成功",
+        "running": "実行中",
+        "queued": "キュー待ち",
+        "failed": "失敗"
+      },
+      "trigger": {
+        "manual": "手動",
+        "scheduled": "スケジュール"
+      },
+      "deliveryEvidence": "{sent}/{total} 送信済み · {failed} 失敗 · {suppressed} 抑止",
+      "pdf": "PDF証跡",
+      "csv": "CSV"
+    },
+    "nl": {
+      "title": "レポートに質問",
+      "description": "日常の言葉で質問 — アシスタントが検証済み定義を起草し、ビルダーでプレビューしてビュー保存します。",
+      "placeholder": "例：第3四半期の部門別人員",
+      "ask": "質問",
+      "draftsTitle": "あなたの下書き",
+      "empty": "下書きはまだありません — 上で質問し、アシスタントの下書きを保存してください。",
+      "question": "質問",
+      "entity": "エンティティ",
+      "status": "状態",
+      "created": "作成",
+      "saveAsView": "ビューとして保存",
+      "discard": "破棄",
+      "failed": "下書きを読み込めませんでした。",
+      "statuses": {
+        "drafted": "下書き",
+        "saved": "保存済み",
+        "discarded": "破棄済み"
+      }
+    }
+  },
+  "schedule": {
+    "updateFailed": "更新に失敗しました",
+    "paused": "スケジュールを一時停止しました",
+    "resumed": "スケジュールを再開しました",
+    "deleteConfirm": "このスケジュールを削除しますか？",
+    "deleted": "スケジュールを削除しました",
+    "noScheduleYet": "配信スケジュールはまだありません。",
+    "addOneHint": "追加すると、このレポートを定期的にメール送信できます。",
+    "pausedBadge": "一時停止中",
+    "pause": "一時停止",
+    "resume": "再開",
+    "deleteAria": "スケジュールを削除",
+    "recipientsTo": "宛先 {emails}",
+    "noRecipients": "宛先が設定されていません",
+    "nextRun": "次回実行 {time}",
+    "addSchedule": "スケジュールを追加",
+    "cadence": "頻度",
+    "cadences": {
+      "daily": "毎日",
+      "weekly": "毎週",
+      "monthly": "毎月"
+    },
+    "dayOfWeek": "曜日",
+    "weekdays": {
+      "sunday": "日曜日",
+      "monday": "月曜日",
+      "tuesday": "火曜日",
+      "wednesday": "水曜日",
+      "thursday": "木曜日",
+      "friday": "金曜日",
+      "saturday": "土曜日"
+    },
+    "dayOfMonth": "日付",
+    "time": "時刻",
+    "timezone": "タイムゾーン",
+    "recipients": "宛先",
+    "recipientsPlaceholder": "finance@example.com, cfo@example.com",
+    "recipientsHint": "カンマ区切りのメールアドレス。配信はワーカーのキューに登録されます（下記参照）。",
+    "saveSchedule": "スケジュールを保存",
+    "saved": "スケジュールを保存しました",
+    "saveFailed": "スケジュールを保存できませんでした",
+    "describe": {
+      "daily": "毎日 {time}（{zone}）",
+      "weekly": "毎週 {day} {time}（{zone}）",
+      "monthly": "毎月 {dayOfMonth}日 {time}（{zone}）",
+      "weekdays": {
+        "sun": "日曜日",
+        "mon": "月曜日",
+        "tue": "火曜日",
+        "wed": "水曜日",
+        "thu": "木曜日",
+        "fri": "金曜日",
+        "sat": "土曜日"
+      }
+    },
+    "drawerDescription": "このレポートを定期的にメール送信します。スケジュールは作成時に保存されたフィルターで実行されます。",
+    "loading": "スケジュールを読み込んでいます…"
+  },
+  "catalog": {
+    "entities": {
+      "equity_compensation_run_lines": {
+        "label": "株式報酬計算明細",
+        "description": "計上済みの株式報酬明細：累計認識額と各計上の変動額。"
+      },
+      "equity_securities_register": {
+        "label": "株式等証券台帳",
+        "description": "基準日までに発行された各証券と、その条件、基準日時点のステータスと数量。"
+      },
+      "equity_cap_table_positions": {
+        "label": "資本政策表ポジションの異動",
+        "description": "株券、付与、プラン枠の各ポジションの変動（株式分割修正後・普通株式換算）。"
+      },
+      "ledger_lines": {
+        "label": "元帳明細",
+        "description": "仕訳、勘定、取引先、ディメンションを含むすべての仕訳明細 — 記帳済みまたは下書きの総勘定元帳の全明細。"
+      },
+      "documents": {
+        "label": "取引",
+        "description": "すべての取引 — 仕入請求書、請求書、クレジット、支払、経費精算、小切手、カード請求、仕訳、受発注、見積。種類で絞り込んで1つ以上の種別に焦点を当てられます。"
+      },
+      "parties": {
+        "label": "取引先",
+        "description": "得意先、仕入先、従業員 — 取引先ごとに1行、役割フラグと従業員詳細付き。"
+      },
+      "accounts": {
+        "label": "勘定",
+        "description": "会計科目表 — 番号、名称、種類、記帳フラグ。"
+      },
+      "transaction_lines": {
+        "label": "取引明細",
+        "description": "すべての種別にわたる明細レベルの取引詳細 — 品目、勘定、数量、金額、請求状態、ディメンション。"
+      },
+      "promotion_performance": {
+        "label": "プロモーション実績",
+        "description": "プロモーションによる割引明細。割引額と関連する売上総額・純額を期間別・プロモーション別に表示します。"
+      },
+      "journal_entries": {
+        "label": "仕訳",
+        "description": "仕訳ヘッダー — 番号、記帳日、ステータス、発生元、摘要。"
+      },
+      "items": {
+        "label": "品目",
+        "description": "品目・サービスカタログ — サービス、在庫、労務、課金、値引きを、レートと勘定付きで。"
+      },
+      "inventory_lot_movements": {
+        "label": "ロット別在庫変動",
+        "description": "ロットに紐づくすべての在庫変動 — リコールとトレーサビリティに必要な品目、有効期限、数量、拠点、元書類、取引先。"
+      },
+      "projects": {
+        "label": "プロジェクト",
+        "description": "プロジェクト／ジョブ — ステータス、得意先、請求方法、スケジュール、発注番号。"
+      },
+      "timesheets": {
+        "label": "作業時間入力",
+        "description": "タイムシート入力 — 従業員、日付、時間、請求可否、プロジェクト、承認ステータス。"
+      },
+      "timesheet_weeks": {
+        "label": "タイムシート週",
+        "description": "週次タイムシート、提出日と承認日、および合計時間。"
+      },
+      "field_clock_events": {
+        "label": "フィールド打刻",
+        "description": "モバイルとキオスクの打刻操作 — 誰が、いつ、ジオフェンス判定付きで、ペアがどう単価付けされたか。判定フラグのみ。生の座標には人事雇用権限が必要。"
+      },
+      "field_clock_coordinates": {
+        "label": "打刻座標",
+        "description": "打刻ごとの生座標 — 作業者の位置情報。人事雇用権限でのみ表示。その他の判定フラグはフィールド打刻にある。"
+      },
+      "crew_time_batches": {
+        "label": "クルーバッチ",
+        "description": "職長が作るプロジェクト・日ごとのクルーバッチ — 承認段階ごとのステータス、時間と人数。"
+      },
+      "fixed_assets": {
+        "label": "固定資産",
+        "description": "固定資産台帳 — ステータス、取得、原価、管理者、ディメンション。"
+      },
+      "tax_codes": {
+        "label": "税コード",
+        "description": "税コード — 管轄、適用範囲、控除可否。"
+      },
+      "pay_stubs": {
+        "label": "給与明細",
+        "description": "従業員×給与実行ごとに1行 — 支給総額、法定控除、差引支給額、事業主負担。給与権限が必要です。"
+      },
+      "pay_stub_lines": {
+        "label": "給与明細行",
+        "description": "明細ごとの給与構成内訳 — 支給・控除・事業主負担の各項目を行として、時間、レート、金額、年間累計とともに表示。給与権限が必要です。"
+      },
+      "payroll_parallel_findings": {
+        "label": "並行実行の検証結果",
+        "description": "移行元ベンダーとの並行実行をセル単位で比較：従業員と項目ごとに、旧給与システムの支払額、本システムの計算値、差異を表示。給与権限が必要です。"
+      },
+      "equipment": {
+        "label": "設備",
+        "description": "所有・リースの設備ユニット — 識別情報、能力、請求に使う課金品目と単価表、そして各ユニットのコストと回収額。"
+      },
+      "entitlement_balances": {
+        "label": "付与残高",
+        "description": "従業員×休暇バンクごとに1行 — 有給休暇、積立時間、福利厚生精算を残高、適用中の上限、残り余裕とともに表示。給与権限が必要です。"
+      },
+      "entitlement_service_milestones": {
+        "label": "勤続マイルストーン",
+        "description": "各従業員が勤続に基づく付与段階に到達する時期と、今日適用される段階。給与権限が必要です。"
+      },
+      "allocation_runs": {
+        "label": "配賦実行",
+        "description": "期間配賦の計算・転記ごとに1行 — ルール、バージョン、期間、帳簿、配賦元合計、配賦合計、残差、ステータス。配賦権限が必要です。"
+      },
+      "allocation_lineage": {
+        "label": "配賦系統",
+        "description": "配賦された各行をルールバージョン、配賦元期間、勘定、分析軸にひも付け、ドライバー按分率と金額を示します。配賦権限が必要です。"
+      },
+      "crm_opportunities": {
+        "label": "商談",
+        "description": "ステージ、完了予定日、金額、確度、担当者別の商談パイプライン。"
+      },
+      "crm_opportunity_lines": {
+        "label": "商談明細",
+        "description": "商談に含まれる商品・サービス品目の数量、単価、金額、原価情報。"
+      },
+      "crm_account_profiles": {
+        "label": "CRM取引先＆リード",
+        "description": "ライフサイクルステージ、評価スコア、業種、テリトリー別の顧客プロファイル。"
+      },
+      "crm_activities": {
+        "label": "CRMアクティビティ",
+        "description": "タスク、通話、商談イベント、メール、メモ等の顧客対応履歴。"
+      },
+      "hrm_headcount": {
+        "label": "人員数",
+        "description": "雇用主の子会社と部門ごとに1行：レポート基準日時点で在籍中の雇用と、有効な主配属から集計したFTE換算の合計。HRM雇用権限が必要です。"
+      },
+      "hrm_employment_history": {
+        "label": "雇用履歴",
+        "description": "雇用バージョンごとに1行：人物、雇用主、ステータス、有効・記録のスタンプ、およびクローズ証跡の理由。HRM雇用権限が必要です。"
+      },
+      "hrm_change_requests": {
+        "label": "変更申請",
+        "description": "雇用変更申請ごとに1行：ステータス、種類、雇用、申請者、提出・決定のスタンプ、バインドされた承認ラン、リビジョンのバインディング。HRM雇用権限が必要です。"
+      },
+      "hrm_positions": {
+        "label": "ポジション",
+        "description": "レポート日時点で設定済みのポジションごとに1行：コード、タイトル、ステータス、部門、雇用主、計画FTE・財源付きFTE・充足済みFTE。HRMポジション権限が必要です。"
+      },
+      "hrm_processes": {
+        "label": "プロセスチェックリスト",
+        "description": "プロセスチェックリストの手順ごと1行 — プロセス種別とステータス、従業員、テンプレート、手順担当者、期限、証跡種別、手順ステータスとその証跡。HRMプロセス権限が必要です。"
+      },
+      "hrm_leave_absences": {
+        "label": "休暇欠勤",
+        "description": "欠勤日ごとに1行 — 氏名、雇用主、当時の部門、休暇種別、時間。取消は別行のため、合計は相殺されます。休暇権限が必要です。"
+      },
+      "hrm_requisitions": {
+        "label": "求人",
+        "description": "欠員1件につき1行: 番号、タイトル、ステータス、雇用主、部門、ポジション、計画数と充足数。採用権限が必要です。"
+      },
+      "hrm_applications": {
+        "label": "応募",
+        "description": "候補者1件につき1行: ファネルステージと充足日数。連絡先は表示されません(氏名のみ)。採用権限が必要です。"
+      },
+      "hrm_reviews": {
+        "label": "レビュー",
+        "description": "パフォーマンスレビューごとに1行 — サイクルと期間、従業員、種類、ステータス、作成者評価と調整後評価を併記。HRのみ: 実行者はパフォーマンス権限を持つため、未共有レビューがHR範囲外に出ることはありません。"
+      },
+      "hrm_goals": {
+        "label": "目標",
+        "description": "パフォーマンス目標ごとに1行 — 従業員、タイトル、ステータス、進捗、期限。"
+      },
+      "hrm_turnover": {
+        "label": "離職",
+        "description": "退職者ごとに1行 — 氏名、終了日、勤続日数、退職理由、退職記録の自己都合・惜別フラグ。終了月と部門で集計して期間×部門の退職表に; 率は定着パネルから。"
+      },
+      "hrm_benefit_enrollments": {
+        "label": "福利厚生加入",
+        "description": "加入ごと1行 — 加入者、雇用者、加入時の部門、プランと保障区分、状態、期間ごとの保存金額。福利厚生権限が必要。"
+      },
+      "automations": {
+        "label": "自動化",
+        "description": "自動化レシピごとに1行 — トリガー種別、ステータス、バージョン、最終実行。自動化権限が必要です。"
+      },
+      "automation_runs": {
+        "label": "自動化実行",
+        "description": "自動化の実行ごとに1行 — 実行バージョン、サブジェクト、ステータス、ステップ、エラー。自動化権限が必要です。"
+      },
+      "hrm_action_reasons": {
+        "label": "アクション理由",
+        "description": "HRアクションごとの理由コードに1行 — 変更申請の語彙。HR雇用権限が必要です。"
+      },
+      "hrm_rate_schedule_lines": {
+        "label": "賃金表",
+        "description": "賃金表・分類・適用日ごとの1行：解決可能な基本給、現金フリンジ、控除可能分、残業倍率。"
+      },
+      "hrm_per_diem_entries": {
+        "label": "日当エントリ",
+        "description": "雇用・プロジェクト・日ごとの1行：計算済み日当・旅費とステータス。"
+      },
+      "hrm_comp_class_split": {
+        "label": "クラス分割",
+        "description": "優先度ルールとプレミアムクラス：各時間をどのクラスが単価付けするかと100あたり料率。"
+      },
+      "hrm_certified_runs": {
+        "label": "認証実行",
+        "description": "プロジェクト・週ごとの認証給与実行：確定データとパック形式・ファイル。"
+      },
+      "hrm_compliance_findings": {
+        "label": "指摘事項",
+        "description": "種類別の追加専用事前フラグ：比率違反、賃金未設定、未解決クラス。"
+      },
+      "hrm_pay_bands": {
+        "label": "バンド",
+        "description": "職務レベル、法人、通貨、適用日ごとに最低・目標・最高給与を確認します。"
+      },
+      "hrm_comp_cycle_lines": {
+        "label": "昇給明細",
+        "description": "決定ごとに1行：本人、雇用主、確定レート、提案、状態。"
+      },
+      "hrm_headcount_plan_lines": {
+        "label": "プラン明細",
+        "description": "移動ごとに1行：プラン、種別、件名、FTE、積算コスト、状態。"
+      },
+      "hrm_pay_gap_snapshots": {
+        "label": "格差スナップショット",
+        "description": "スナップショット×カテゴリーごとに1行：レベル、人数、格差、フラグ。"
+      },
+      "hrm_qualifications": {
+        "label": "資格",
+        "description": "保有する認定・免許ごとに1行 — 保有者、雇用主、種類とカテゴリ、発行と有効期限、検証付きの保存済みステータス。"
+      },
+      "hrm_qualification_alerts": {
+        "label": "資格アラート",
+        "description": "認定更新アラートごとに1行 — 保有者、種類、有効期限、発火したリード日数スケジュール、送信済みかどうか。"
+      },
+      "hrm_one_on_ones": {
+        "label": "1on1ミーティング",
+        "description": "1on1ミーティングごとに1行 — マネージャー、メンバー、予定日と実施日、ステータス。HRの評価権限が必要です。"
+      },
+      "hrm_feedback": {
+        "label": "フィードバック",
+        "description": "称賛・フィードバック・依頼ごとに1行 — 対象者、種別、公開範囲、記録日。HRの評価権限が必要です。"
+      },
+      "hrm_calibration_entries": {
+        "label": "キャリブレーション記録",
+        "description": "キャリブレーション済み評価ごとに1行 — セッション、従業員、提案評価と確定評価、ポテンシャル、決定者。HRの評価権限が必要です。"
+      },
+      "hrm_talent_reviews": {
+        "label": "タレントレビュー",
+        "description": "タレントレビューごとに1行 — 従業員、パフォーマンスとポテンシャル、離職時の影響とリスク、昇進準備度。HRの評価権限が必要です。"
+      },
+      "hrm_documents": {
+        "label": "HR文書",
+        "description": "HR文書ごとに1行 — 件名、宣言カテゴリ、ライフサイクル状態、送信/完了/期限、リーガルホールド。"
+      },
+      "hrm_document_signers": {
+        "label": "文書署名者",
+        "description": "順序付き署名者ごとに1行 — 文書、順序、役割、状態。"
+      },
+      "hrm_retention_actions": {
+        "label": "保持アクション",
+        "description": "保持アクションごとに1行 — 文書、カテゴリ、期限、最終アクション、実行、リーガルホールドによる停止。"
+      },
+      "hrm_survey_results": {
+        "label": "調査結果",
+        "description": "調査ごとに1行 — 種類、匿名度、状態、招待数と回答数、締切日。"
+      },
+      "hrm_org_chart": {
+        "label": "組織図",
+        "description": "基準日時点で在籍中の雇用ごとに1行 — 氏名、役職、部門、上司。"
+      },
+      "hrm_interview_slots": {
+        "description": "提案・予約・辞退の面接枠を1行ずつ。連絡先や予約トークンは外部に出ない。",
+        "label": "面接枠"
+      },
+      "hrm_offers": {
+        "description": "オファーを1行ずつ。業務状態・署名状態・版を持つ。金額・文面・署名証跡は出ない。",
+        "label": "オファー"
+      },
+      "hrm_pool_members": {
+        "description": "タレントプールの所属を1行ずつ。氏名のみ、連絡先は出ない。",
+        "label": "プール所属"
+      },
+      "hrm_postings": {
+        "description": "求人媒体の掲載を1行ずつ。応募数と結果通知数で媒体効果を測る。",
+        "label": "掲載"
+      },
+      "hrm_retention_runs": {
+        "description": "保持ルールの実行を1行ずつ。匿名化・削除・延長数を記録。",
+        "label": "保持実行"
+      },
+      "hrm_scorecards": {
+        "description": "面接を1行ずつ。提出数・人数と総合分布の集計のみ。評価者ごとの明細は出ない。",
+        "label": "評価集計"
+      },
+      "payroll_anomaly_flags": {
+        "label": "給与異常フラグ",
+        "description": "確定的実行前チェック1件につき1行：種類・重要度・状態・期間・雇用・説明。"
+      },
+      "ai_decisions": {
+        "label": "AIの判断",
+        "description": "AI支援の回答1件につき1行：能力・対象・引用記録・PIIなし概要・結果。ダイジェストとプロンプトは出力しません。"
+      },
+      "ai_capabilities": {
+        "label": "AI能力",
+        "description": "能力1件につき1行：自律性上限・レビュー担当・通知・有効状態・最終レビュー。"
+      },
+      "backorders": {
+        "label": "受注残",
+        "description": "承認済み受注の在庫明細のうち、まだ顧客へ未出荷のもの。明細ごとの受注・出荷済み・取消・未出荷数量と、顧客・品目・在庫拠点。"
+      },
+      "saas_metrics_subscriptions": {
+        "label": "SaaSサブスクリプション指標",
+        "description": "顧客名とプラン名を含む、サブスクリプションの月次変動です。"
+      },
+      "saas_metrics_facts": {
+        "label": "SaaS月次ファクト",
+        "description": "収益基準を含む、法的事業体別の月次加算データです。"
+      },
+      "saas_metrics_cohorts": {
+        "label": "SaaSコホート",
+        "description": "サブスクリプションコホート別の顧客数とMRRの月次推移です。"
+      },
+      "deferred_revenue_runoff": {
+        "label": "繰延収益の将来認識",
+        "description": "未転記の将来認識額を、月・繰延勘定・帳簿・通貨別に表示します。"
+      },
+      "fund_ledger_lines": {
+        "label": "基金元帳明細",
+        "description": "基金コード、基金名、制限クラスを含む転記済み仕訳明細。"
+      },
+      "functional_ledger_lines": {
+        "label": "機能別元帳明細",
+        "description": "部門とプロジェクトの有効な機能を含む転記済み費用明細。"
+      },
+      "grant_pipeline": {
+        "label": "助成金パイプライン",
+        "description": "助成金、スポンサー、期間、状態、関連基金の分類。"
+      },
+      "usage_billing_lines": {
+        "label": "従量課金明細",
+        "description": "評価済みの従量課金請求明細を、評価実行・プラン版・メーター・元レコードのハッシュ・対象期間・コミット期間の追跡情報とともに表示します。"
+      },
+      "resourcing_utilization": {
+        "label": "稼働率予測",
+        "description": "週次の正味稼働可能時間に対する請求対象稼働率の予測です。"
+      },
+      "resourcing_bench": {
+        "label": "待機稼働能力",
+        "description": "確定予約のない週次稼働可能時間です。"
+      },
+      "resourcing_capacity_demand": {
+        "label": "稼働能力と需要",
+        "description": "正味稼働能力を担当者指定、一般、加重パイプラインの需要と比較します。"
+      },
+      "resourcing_engagement": {
+        "label": "案件予測",
+        "description": "月および通貨別に、予定時間、売上、労務費、利益を予測します。"
+      },
+      "sales_evidence": {
+        "label": "販売エビデンス",
+        "description": "帰属済み売上クレジットと戻し（不変）、過去の帰属ギャップを含む。"
+      },
+      "sales_quota_attainment": {
+        "label": "販売ノルマ達成度",
+        "description": "ノルマのバージョン、ライフサイクル、従業員またはチーム目標、および対象通貨での不変の販売エビデンスに基づく実績。"
+      },
+      "cash_tenders": {
+        "label": "現金販売の支払手段",
+        "description": "代金引換販売の決済内訳 — 支払手段ごと1行に方法・決済口座またはストアドバリューカード・金額を記載 — 期間別・方法別・口座別。"
+      },
+      "hrm_benefit_payroll_inputs": {
+        "label": "福利厚生の給与入力",
+        "description": "月次保障額、従業員控除、雇用主拠出および関連する給与計算。"
+      },
+      "hrm_benefit_awards": {
+        "label": "福利厚生の報奨と支払い",
+        "description": "従業員の報奨、承認証跡、交付参照および給与入力の追跡。"
+      },
+      "contract_balances": {
+        "label": "契約残高",
+        "description": "元帳（主簿）における契約ごとの請求済み・認識済み・ネットポジション——契約資産と契約負債。"
+      },
+      "remaining_performance_obligations": {
+        "label": "残りの履行義務",
+        "description": "元帳（主簿）における義務・月ごとの未認識取引価格と予想時期 (ASC 606-10-50-13)。"
+      },
+      "contract_cost_rollforward": {
+        "label": "契約コストロールフォワード",
+        "description": "契約コスト資産ごとの資産化・償却・減損・期末残高。"
+      },
+      "contract_cost_postings": {
+        "label": "契約コスト記帳",
+        "description": "タグ付き総勘定元帳からの期間別資産化・償却・減損明細。"
+      },
+      "billing_import_reconciliation": {
+        "label": "請求インポート照合",
+        "description": "インポートごとの照合:月次MRRのソース対OpenBooks、顧客別売掛残高、切り替えを保留する差異。"
+      },
+      "shipment_labels": {
+        "label": "配送ラベル",
+        "description": "購入済み運送会社ラベル。リアルタイム原価、追跡状態、原価仕訳付き。"
+      },
+      "shipping_adjustments": {
+        "label": "運送会社調整",
+        "description": "購入後に適用された請求補正。理由と計上状態付き。"
+      },
+      "stored_value_movements": {
+        "label": "ストアドバリューの異動",
+        "description": "発行・利用・調整・期限切れ・失効益の台帳を1行ずつ表示します。プログラム、コード下4桁、顧客、口座残高付き。プログラム別・月別に集計して負債の増減内訳にします。"
+      },
+      "stored_value_balances": {
+        "label": "ストアドバリュー残高",
+        "description": "口座ごとに未利用残高、顧客地域、最終利用日を1行ずつ表示します。ステータスで絞り込み、地域別・最終利用月別に集計して休眠残高を確認します。"
+      },
+      "pos_sessions": {
+        "label": "レジシフト",
+        "description": "レジのドロワーシフトごとに 1 行。販売、返金、釣銭準備金、予定現金、実際の現金、過不足を表示します。締め済みシフトで絞り込むと Z レポートの履歴になります。"
+      },
+      "pos_transactions": {
+        "label": "レジの販売と返金",
+        "description": "レジの販売または返金ごとに 1 行。レシート、レジ、シフト、レジ担当者、顧客を表示します。レジ別またはレジ担当者別に集計すると、レジ別・担当者別の売上になります。"
+      },
+      "demand_forecast_accuracy": {
+        "label": "予測精度",
+        "description": "品目クラス別の実績に対する過去の需要予測の評価: 評価週数、MAPE、バイアス。"
+      },
+      "channel_sales": {
+        "label": "チャネル売上",
+        "description": "チャネル・日・品目・ロケーション・入金方法別のストアフロント注文 — 注文明細ごとに転記ステータスと伝票を表示する1行。"
+      },
+      "order_economics": {
+        "label": "受注の采算",
+        "description": "チャネル受注明細ごとの貢献利益ファクトを保存し、マージンを数式メジャーで表示します。"
+      },
+      "collection_recovery": {
+        "label": "回収実績",
+        "description": "自動回収エンジンが請求した請求書ごとに1行 — 試行回数、最初の拒否クラス、後のポジションで回収できたかとその経路、回収までの日数。拒否クラス別・プロバイダー別に集計して回収率を確認できます。"
+      },
+      "payout_reconciliation": {
+        "label": "ペイアウト照合",
+        "description": "各ペイアウトを精算明細に分解し、紐付け証憑・銀行入金・仕掛引当とともに、ペイアウトの状態と差額付きで1明細1行で表示します。"
+      },
+      "manufacturing_work_orders": {
+        "label": "製造指図",
+        "description": "子会社別の製造指図ライフサイクル。件数は指図の数を表し、異なる単位の数量を合算したものではありません。"
+      },
+      "managed_property_portfolio": {
+        "label": "管理物件",
+        "description": "ユーザーが閲覧を許可された法人に限定した、現在の物件ポートフォリオのライフサイクル。"
+      },
+      "prepaid_amortization_plan": {
+        "label": "前払費用の配分計画",
+        "description": "前払費用の予定期間と配分済み期間を月・勘定・スケジュール別に一覧します。"
+      },
+      "prepaid_amortization_reconciliation": {
+        "label": "前払費用の照合",
+        "description": "総勘定元帳の繰延勘定の動きをスケジュールと並べ、日付時点の差額を示します。"
+      },
+      "fixed_asset_register": {
+        "label": "帳簿別固定資産台帳",
+        "description": "すべての有効な帳簿におけるすべての固定資産（建設仮勘定と構成資産を含む）と、そのステータス、親資産、取得原価、減価償却累計額、および現在の帳簿価額です。"
+      },
+      "fixed_asset_rollforward": {
+        "label": "固定資産増減表",
+        "description": "資産・帳簿ごとの月末の取得原価と減価償却累計額：期首、増加、振替、除却、建設仮勘定からの資産計上、減価償却、再測定、期末。帳簿とカテゴリで集計すると増減表になります。"
+      },
+      "fixed_asset_depreciation_forecast": {
+        "label": "減価償却予測",
+        "description": "各資産の現在のスケジュールに基づく、資産・帳簿・期間ごとの未転記の予定減価償却費です。"
+      },
+      "asset_proposals": {
+        "label": "資産計上候補",
+        "description": "資産計上の候補となった転記済み購買明細と、そのソース、仕入先、勘定、ルール、金額、判断です。"
+      },
+      "asset_maintenance_due": {
+        "label": "資産保守の期日",
+        "description": "有効な保守スケジュールと、その次回期日とメーター値、最新の測定値、およびレポート日時点で予定・期日到来・期日超過のいずれであるかです。"
+      },
+      "asset_insured_values": {
+        "label": "保険価額と正味帳簿価額の比較",
+        "description": "レポート日に有効な保険契約の対象となるすべての資産について、保険価額と再調達価額を主帳簿の帳簿価額と比較し、その差額を示します。"
+      },
+      "asset_cip_costs": {
+        "label": "建設仮勘定の原価",
+        "description": "建設仮勘定レコードに紐付けられたすべての総勘定元帳明細（請求書、仕訳、プロジェクト原価）と、そのレコード、勘定、プロジェクト、金額です。補助元帳と建設仮勘定の照合に使用します。"
+      },
+      "customer_rebate_accruals": {
+        "label": "顧客リベート計上",
+        "description": "獲得済みリベート、遡及的な段階調整、および元仕訳を追記のみで保持します。"
+      },
+      "customer_rebate_claims": {
+        "label": "顧客リベート請求",
+        "description": "獲得済み請求、テナントの Flows による承認、標準の決済手段。"
+      },
+      "vendor_rebate_accruals": {
+        "label": "仕入先リベート計上",
+        "description": "獲得済みリベート、遡及的な段階調整、および元仕訳を追記のみで保持します。"
+      },
+      "vendor_rebate_claims": {
+        "label": "仕入先リベート請求",
+        "description": "獲得済み請求、テナントの Flows による承認、標準の決済手段。"
+      },
+      "service_jobs_by_status": {
+        "label": "ステータス別サービス作業指示",
+        "description": "サービス作業指示ごとに1行で、ステータス、優先度、請求方法、顧客を表示します。未完了の作業指示はレポート日までの経過日数と経過日数区分を、完了した作業指示は要した日数を示します。"
+      },
+      "service_technician_utilization": {
+        "label": "技術者稼働率",
+        "description": "技術者と日付ごとに1行：有効な配車予約によるサービス訪問の予約時間と、サービス訪問に記録された作業時間を比較します。"
+      },
+      "service_first_time_fix": {
+        "label": "初回解決",
+        "description": "定期契約以外の完了したサービス作業指示ごとに1行：完了した訪問と完了できなかった訪問の数、および初回訪問で解決したかどうか（完了訪問がちょうど1回で、完了できなかった訪問がない）を示します。"
+      },
+      "service_quote_win_rate": {
+        "label": "サービス見積",
+        "description": "送付したサービス見積ごとに1行で、回答、見積金額、承諾金額（選択されたオプションと税を含む）を見積の通貨で表示します。"
+      },
+      "service_revenue_per_job": {
+        "label": "作業指示別サービス収益",
+        "description": "完了したサービス作業指示ごとに1行で、その作業指示を請求する計上済み請求書の収益（税抜）と金額を作業指示の通貨で表示します。"
+      }
+    },
+    "columns": {
+      "equity_compensation_run_lines": {
+        "through_date": "計算基準日",
+        "security_number": "証券",
+        "security_kind": "種類",
+        "holder": "保有者",
+        "share_class": "株式の種類",
+        "plan": "プラン",
+        "subsidiary": "子会社",
+        "currency": "通貨",
+        "cumulative": "累計認識額",
+        "previous": "前回までの転記額",
+        "period": "今回の転記額",
+        "run_id": "計算 (ID)",
+        "security_id": "証券 (ID)",
+        "journal_entry_id": "仕訳 (ID)"
+      },
+      "equity_securities_register": {
+        "issue_date": "発行日",
+        "security_number": "証券",
+        "security_kind": "種類",
+        "holder": "保有者",
+        "share_class": "株式の種類",
+        "plan": "プラン",
+        "round": "ラウンド",
+        "subsidiary": "子会社",
+        "status": "ステータス",
+        "quantity_issued": "発行数量",
+        "quantity_outstanding": "残高数量",
+        "price_per_share": "1株当たり価格",
+        "currency": "通貨",
+        "consideration": "対価",
+        "fair_value_per_unit": "1単位当たり公正価値",
+        "voided": "取消済み",
+        "security_id": "証券 (ID)",
+        "journal_entry_id": "発行仕訳 (ID)"
+      },
+      "equity_cap_table_positions": {
+        "effective_on": "発効日",
+        "share_class": "株式の種類",
+        "class_kind": "種類区分",
+        "position_kind": "ポジション種別",
+        "holder": "保有者",
+        "security_number": "証券",
+        "security_kind": "証券の種類",
+        "plan_pool": "プラン枠",
+        "subsidiary": "子会社",
+        "outstanding": "発行済株式数",
+        "as_converted_outstanding": "発行済（換算後）",
+        "awards_outstanding": "付与残高",
+        "pool_available": "利用可能なプラン枠（換算後）",
+        "fully_diluted": "完全希薄化後",
+        "shares_delta": "株式数の変動",
+        "as_converted_delta": "換算後の変動",
+        "security_id": "証券 (ID)",
+        "plan_id": "プラン (ID)",
+        "holder_party_id": "保有者 (ID)",
+        "movement_id": "異動 (ID)"
+      },
+      "ledger_lines": {
+        "posting_date": "記帳日",
+        "entry_number": "仕訳番号",
+        "entry_status": "仕訳ステータス",
+        "origin": "発生元",
+        "account_number": "勘定番号",
+        "account_name": "勘定",
+        "account_type": "勘定種類",
+        "party_name": "取引先",
+        "department": "部門",
+        "project": "プロジェクト",
+        "location": "拠点",
+        "class": "クラス",
+        "memo": "摘要",
+        "amount": "金額（基軸通貨）",
+        "debit": "借方",
+        "credit": "貸方",
+        "currency": "通貨",
+        "txn_amount": "金額（取引通貨）",
+        "quantity": "数量",
+        "unit": "単位",
+        "due_date": "期日",
+        "is_open_item": "未消込項目",
+        "open_amount": "未消込金額（基軸通貨）",
+        "has_open_balance": "未消込残高あり",
+        "reconciled_at": "消込日時",
+        "entry_id": "仕訳（ID）",
+        "account_id": "勘定（ID）",
+        "party_id": "取引先（ID）",
+        "equipment": "設備",
+        "base_currency": "機能通貨",
+        "book": "会計帳簿",
+        "book_code": "帳簿コード",
+        "book_id": "帳簿ID"
+      },
+      "documents": {
+        "kind": "種類",
+        "document_number": "書類番号",
+        "party_name": "取引先",
+        "document_date": "書類日付",
+        "posting_date": "記帳日",
+        "due_date": "期日",
+        "status": "ステータス",
+        "currency": "通貨",
+        "subtotal": "小計",
+        "tax_total": "税",
+        "total": "合計",
+        "reference_number": "参照番号",
+        "billing_method": "請求方法",
+        "payment_hold_reason": "支払保留",
+        "expected_pay_date": "支払予定日",
+        "department": "部門",
+        "project": "プロジェクト",
+        "memo": "摘要",
+        "created_at": "作成日時",
+        "id": "取引（ID）",
+        "party_id": "取引先（ID）",
+        "is_final_invoice": "最終請求書",
+        "location": "拠点",
+        "class": "クラス"
+      },
+      "parties": {
+        "display_name": "名称",
+        "legal_name": "正式名称",
+        "kind": "種別",
+        "short_code": "略称コード",
+        "email": "メール",
+        "phone": "電話",
+        "is_active": "有効",
+        "is_customer": "得意先",
+        "is_vendor": "仕入先",
+        "is_employee": "従業員",
+        "employee_number": "従業員番号",
+        "hired_on": "入社日",
+        "terminated_on": "退職日",
+        "created_at": "作成日時",
+        "id": "取引先（ID）"
+      },
+      "accounts": {
+        "number": "勘定番号",
+        "name": "名称",
+        "type": "種類",
+        "description": "説明",
+        "is_summary": "集計",
+        "is_active": "有効",
+        "reconcilable": "消込可能",
+        "currency_restriction": "通貨制限",
+        "created_at": "作成日時",
+        "id": "勘定（ID）",
+        "parent_id": "親（ID）"
+      },
+      "transaction_lines": {
+        "kind": "種類",
+        "document_number": "書類番号",
+        "document_date": "書類日付",
+        "status": "ステータス",
+        "party_name": "取引先",
+        "party_id": "取引先（ID）",
+        "line_number": "明細番号",
+        "item_name": "品目",
+        "family_code": "ファミリーコード",
+        "family_name": "ファミリー",
+        "account_number": "勘定番号",
+        "account_name": "勘定",
+        "description": "説明",
+        "quantity": "数量",
+        "unit": "単位",
+        "unit_price": "単価",
+        "amount": "金額",
+        "tax_amount": "税額",
+        "is_billable": "請求可能",
+        "quantity_fulfilled": "履行数量",
+        "quantity_billed": "請求済み数量",
+        "employee_name": "従業員",
+        "department": "部門",
+        "project": "プロジェクト",
+        "location": "拠点",
+        "class": "クラス",
+        "created_at": "作成日時",
+        "id": "明細（ID）",
+        "document_id": "取引（ID）",
+        "equipment": "設備",
+        "cost_rate": "原価レート",
+        "bill_rate": "請求レート",
+        "cost_amount": "原価金額",
+        "bill_amount": "請求金額",
+        "currency": "通貨"
+      },
+      "promotion_performance": {
+        "promotion_code": "プロモーションコード",
+        "promotion_name": "プロモーション",
+        "promotion_kind": "プロモーション種別",
+        "document_date": "伝票日付",
+        "document_number": "伝票",
+        "document_kind": "伝票種別",
+        "customer": "顧客",
+        "currency": "通貨",
+        "discount_given": "割引額",
+        "attached_gross": "関連売上総額",
+        "attached_net": "関連売上純額"
+      },
+      "journal_entries": {
+        "entry_number": "仕訳番号",
+        "posting_date": "記帳日",
+        "status": "ステータス",
+        "origin": "発生元",
+        "memo": "摘要",
+        "created_at": "作成日時",
+        "id": "仕訳（ID）",
+        "source_document_id": "元取引（ID）",
+        "book": "会計帳簿",
+        "book_code": "帳簿コード",
+        "book_id": "帳簿ID"
+      },
+      "items": {
+        "code": "コード",
+        "name": "名称",
+        "kind": "種類",
+        "category": "カテゴリ",
+        "default_rate": "デフォルトレート",
+        "unit": "単位",
+        "family_code": "ファミリーコード",
+        "family_name": "ファミリー",
+        "option_values": "オプション値",
+        "income_account": "収益勘定",
+        "expense_account": "費用勘定",
+        "show_on_timesheet": "タイムシートに表示",
+        "is_active": "有効",
+        "created_at": "作成日時",
+        "id": "品目（ID）",
+        "default_cost": "デフォルト原価",
+        "description": "説明",
+        "recovery_account": "原価回収勘定"
+      },
+      "inventory_lot_movements": {
+        "lot_number": "ロット番号",
+        "expires_on": "有効期限",
+        "item": "品目",
+        "item_code": "品目コード",
+        "item_name": "品目名",
+        "family_code": "ファミリーコード",
+        "family_name": "ファミリー",
+        "movement_kind": "変動種別",
+        "kind": "変動種別",
+        "moved_at": "変動日",
+        "quantity": "数量",
+        "unit_cost": "単位原価",
+        "total_value": "合計金額",
+        "location": "拠点",
+        "location_code": "在庫拠点",
+        "status": "記帳ステータス",
+        "document_number": "書類番号",
+        "party_name": "取引先",
+        "document_party_id": "取引先（ID）",
+        "document_date": "取引日",
+        "memo": "摘要",
+        "reversal_reason": "取消理由",
+        "movement_id": "変動（ID）",
+        "lot_id": "ロット（ID）",
+        "item_id": "品目（ID）",
+        "document_id": "取引（ID）",
+        "document_kind": "書類種別",
+        "stock_location_id": "在庫拠点（ID）",
+        "document_line_id": "取引明細（ID）",
+        "journal_entry_id": "仕訳（ID）",
+        "transaction_entry_id": "取引仕訳（ID）",
+        "paired_movement_id": "対になる変動（ID）",
+        "reverses_movement_id": "取消対象変動（ID）"
+      },
+      "projects": {
+        "code": "コード",
+        "name": "名称",
+        "status": "ステータス",
+        "customer_name": "得意先",
+        "manager_name": "管理者",
+        "billing_method": "請求方法",
+        "customer_po_number": "得意先発注番号",
+        "starts_on": "開始日",
+        "ends_on": "終了日",
+        "is_active": "有効",
+        "created_at": "作成日時",
+        "id": "プロジェクト（ID）",
+        "project_type": "プロジェクトタイプ"
+      },
+      "timesheets": {
+        "employee_name": "従業員",
+        "worked_on": "作業日",
+        "hours": "時間",
+        "status": "ステータス",
+        "is_billable": "請求可能",
+        "project": "プロジェクト",
+        "item_name": "サービス品目",
+        "department": "部門",
+        "memo": "摘要",
+        "created_at": "作成日時",
+        "equipment_unit": "設備ユニット",
+        "equipment_hours": "設備時間",
+        "cost_code_ref": "コストコード",
+        "id": "作業時間入力（ID）"
+      },
+      "timesheet_weeks": {
+        "employee_name": "従業員",
+        "week_start": "週の開始",
+        "week_end": "週の終了",
+        "status": "ステータス",
+        "total_hours": "合計時間",
+        "billable_hours": "請求可能時間",
+        "submitted_by": "提出者",
+        "submitted_at": "提出日時",
+        "approved_by": "承認者",
+        "approved_at": "承認日時",
+        "rejection_reason": "却下理由",
+        "id": "週 (id)"
+      },
+      "field_clock_events": {
+        "employee_name": "従業員",
+        "kind": "操作",
+        "occurred_at": "端末時刻",
+        "project": "プロジェクト",
+        "cost_code_ref": "コストコード",
+        "geo_check": "ジオフェンス",
+        "accuracy_m": "測位精度（m）",
+        "source": "取得元",
+        "status": "ステータス",
+        "auto_closed": "自動クローズ",
+        "has_photo": "写真添付",
+        "id": "打刻（ID）"
+      },
+      "field_clock_coordinates": {
+        "employee_name": "従業員",
+        "occurred_at": "端末時刻",
+        "latitude": "緯度",
+        "longitude": "経度",
+        "accuracy_m": "測位精度（m）",
+        "id": "打刻（ID）"
+      },
+      "crew_time_batches": {
+        "foreman_name": "職長",
+        "project": "プロジェクト",
+        "worked_on": "作業日",
+        "status": "ステータス",
+        "total_hours": "合計時間",
+        "worker_count": "作業員",
+        "line_count": "明細行",
+        "submitted_at": "提出日時",
+        "id": "クルーバッチ（ID）"
+      },
+      "fixed_assets": {
+        "asset_number": "資産番号",
+        "name": "名称",
+        "status": "ステータス",
+        "category": "カテゴリ",
+        "acquired_on": "取得日",
+        "in_service_on": "使用開始日",
+        "acquisition_cost": "取得原価",
+        "remaining_cost": "残存取得原価（主帳簿）",
+        "carrying_value": "帳簿価額（主帳簿）",
+        "accumulated_depreciation": "減価償却累計額（主帳簿）",
+        "salvage_value": "残存価額",
+        "serial_number": "シリアル番号",
+        "custodian_name": "管理者",
+        "project": "プロジェクト",
+        "department": "部門",
+        "created_at": "作成日時",
+        "id": "資産（ID）"
+      },
+      "tax_codes": {
+        "code": "コード",
+        "name": "名称",
+        "country": "国",
+        "region": "地域",
+        "applies_to": "適用対象",
+        "recoverable_percent": "控除可能％",
+        "is_active": "有効",
+        "id": "税コード（ID）"
+      },
+      "pay_stubs": {
+        "employee": "従業員",
+        "run_number": "給与実行番号",
+        "schedule": "スケジュール",
+        "pay_date": "支払日",
+        "period_start": "期間開始日",
+        "period_end": "期間終了日",
+        "tax_year": "課税年度",
+        "province": "州 / 省",
+        "run_status": "実行ステータス",
+        "paid": "支払済み",
+        "gross": "総支給額",
+        "cpp_fica": "CPP / FICA（従業員負担）",
+        "ei": "EI（従業員負担）",
+        "income_tax": "所得税",
+        "net_pay": "差引支給額",
+        "employer_cost": "事業主負担額",
+        "vacation_accrued": "付与済み有給休暇",
+        "pensionable": "年金対象報酬",
+        "insurable": "保険対象報酬",
+        "currency": "給与通貨"
+      },
+      "pay_stub_lines": {
+        "employee": "従業員",
+        "run_number": "給与実行番号",
+        "schedule": "スケジュール",
+        "pay_date": "支払日",
+        "period_start": "期間開始日",
+        "period_end": "期間終了日",
+        "run_status": "実行ステータス",
+        "component": "項目",
+        "component_code": "項目コード",
+        "line_description": "明細説明",
+        "line_kind": "種類",
+        "hours": "時間",
+        "rate": "レート",
+        "amount": "金額",
+        "ytd_amount": "年累計金額",
+        "project": "プロジェクト",
+        "department": "部門",
+        "tax_year": "課税年度",
+        "province": "州 / 省",
+        "stub_id": "給与明細（ID）",
+        "component_id": "項目（ID）"
+      },
+      "payroll_parallel_findings": {
+        "employee": "従業員",
+        "register": "移行元レジスター",
+        "provider": "移行元ベンダー",
+        "run_number": "給与実行番号",
+        "pay_date": "支払日",
+        "period_start": "期間開始日",
+        "period_end": "期間終了日",
+        "component": "項目",
+        "slot": "項目キー",
+        "line_kind": "種類",
+        "classification": "結果",
+        "prior_amount": "移行元システム",
+        "our_amount": "本システム",
+        "difference": "差異",
+        "tolerance_applied": "許容誤差",
+        "source_column": "移行元列",
+        "comparison_status": "比較結果",
+        "employees_compared": "比較対象従業員数",
+        "employees_prior": "移行元レジスターの従業員数",
+        "employees_ours": "本システムの従業員数",
+        "unmapped_column_count": "未対応の移行元列数",
+        "blocked_reason": "比較されなかった理由",
+        "compared_at": "比較日時",
+        "run_status": "実行ステータス",
+        "comparison_id": "比較（ID）",
+        "employee_id": "従業員（ID）"
+      },
+      "entitlement_balances": {
+        "employee": "従業員",
+        "employee_id": "従業員（ID）",
+        "employer": "法定雇用主",
+        "employment_id": "雇用（ID）",
+        "plan": "プラン",
+        "plan_code": "プランコード",
+        "plan_id": "プラン（ID）",
+        "unit": "単位",
+        "direction": "方向",
+        "balance": "残高",
+        "owed_to_employer": "雇用主への返済額",
+        "max_balance": "最大残高",
+        "notify_balance": "通知残高",
+        "headroom": "上限までの余裕",
+        "limit_scope": "上限設定レベル",
+        "limit_state": "上限状態",
+        "liability_account": "負債勘定",
+        "last_movement_date": "最終変動",
+        "movement_count": "変動回数",
+        "job_title": "役職",
+        "trade": "工種",
+        "department": "部門"
+      },
+      "entitlement_service_milestones": {
+        "employee": "従業員",
+        "employee_id": "従業員（ID）",
+        "plan_id": "プラン（ID）",
+        "component_id": "項目（ID）",
+        "milestone": "マイルストーン",
+        "milestone_kind": "マイルストーン種別",
+        "milestone_date": "到達日",
+        "after_months": "勤続月数経過後",
+        "after_years": "勤続年数経過後",
+        "accrual_value": "付与値",
+        "tier_active": "適用中の段階",
+        "eligible": "対象",
+        "hired_on": "入社日",
+        "terminated_on": "退職日",
+        "job_title": "役職",
+        "department": "部門"
+      },
+      "equipment": {
+        "id": "設備（ID）",
+        "name": "名称",
+        "description": "説明",
+        "unit_number": "ユニット番号",
+        "serial_number": "シリアル番号",
+        "fixed_asset_number": "固定資産番号",
+        "status": "ステータス",
+        "subsidiary": "法人",
+        "capacity_quantity": "容量",
+        "capacity_unit": "容量単位",
+        "charge_item": "課金品目",
+        "rate_book": "単価表",
+        "acquired_on": "取得日",
+        "in_service_on": "運用開始日",
+        "purchase_price": "購入価格",
+        "depreciation": "減価償却",
+        "usage": "使用量",
+        "cost_recovery": "原価回収",
+        "billable_value": "請求可能額",
+        "billed_revenue": "請求済み収益",
+        "created_at": "作成日時"
+      },
+      "allocation_runs": {
+        "rule_name": "ルール",
+        "rule_key": "ルールキー",
+        "rule_mode": "ルールモード",
+        "version_no": "バージョン番号",
+        "period": "期間",
+        "period_start": "期間開始",
+        "period_end": "期間終了",
+        "book": "会計帳簿",
+        "book_id": "会計帳簿（ID）",
+        "subsidiary": "法人",
+        "status": "ステータス",
+        "trigger_kind": "実行契機",
+        "source_total": "配賦元合計",
+        "allocated_total": "配賦合計",
+        "residual": "残差",
+        "started_at": "開始日時",
+        "run_id": "実行（ID）"
+      },
+      "allocation_lineage": {
+        "rule_name": "ルール",
+        "mode": "モード",
+        "period": "期間",
+        "book": "会計帳簿",
+        "account_number": "勘定番号",
+        "account_name": "勘定",
+        "department": "部門",
+        "location": "拠点",
+        "class": "クラス",
+        "project": "プロジェクト",
+        "share": "按分率",
+        "driver_value": "ドライバー値",
+        "amount": "金額",
+        "residual": "残差",
+        "created_at": "作成日時"
+      },
+      "crm_opportunities": {
+        "opportunity_number": "商談番号",
+        "title": "件名",
+        "party_name": "取引先名",
+        "contact_name": "主担当者",
+        "owner_name": "所有者",
+        "sales_team_name": "営業チーム",
+        "lead_source_name": "リード獲得元",
+        "status_name": "ステージ",
+        "status_key": "ステージキー",
+        "is_closed": "完了",
+        "is_won": "成約",
+        "forecast_category": "予測カテゴリ",
+        "probability": "確度 (%)",
+        "currency": "通貨",
+        "projected_amount": "予測金額",
+        "weighted_amount": "加重金額",
+        "range_low": "想定下限",
+        "range_high": "想定上限",
+        "expected_close_date": "完了予定日",
+        "next_step": "次のアクション",
+        "win_loss_reason": "成約/失注理由",
+        "description": "説明",
+        "subsidiary": "子会社",
+        "department": "部門",
+        "location": "拠点",
+        "class": "クラス",
+        "created_at": "作成日時",
+        "id": "ID",
+        "party_id": "取引先 (ID)"
+      },
+      "crm_opportunity_lines": {
+        "opportunity_number": "商談番号",
+        "opportunity_title": "商談名",
+        "line_number": "行番号",
+        "item_name": "品目名",
+        "item_code": "品目コード",
+        "description": "説明",
+        "quantity": "数量",
+        "unit": "単位",
+        "unit_price": "単価",
+        "amount": "金額",
+        "unit_cost": "単位原価",
+        "cost_amount": "原価額",
+        "gross_profit": "粗利益",
+        "probability": "確度 (%)",
+        "expected_amount": "期待金額",
+        "party_name": "取引先名",
+        "owner_name": "所有者",
+        "status_name": "ステージ",
+        "expected_close_date": "完了予定日",
+        "currency": "通貨",
+        "created_at": "作成日時",
+        "id": "ID",
+        "opportunity_id": "商談 (ID)"
+      },
+      "crm_account_profiles": {
+        "party_name": "取引先名",
+        "lifecycle_stage": "ライフサイクルステージ",
+        "status_name": "ステージ",
+        "is_qualified": "認定済み",
+        "is_closed": "完了",
+        "owner_name": "所有者",
+        "territory_name": "テリトリー",
+        "lead_source_name": "リード獲得元",
+        "industry": "業種",
+        "category": "カテゴリ",
+        "annual_revenue": "年間売上高",
+        "employee_count": "従業員数",
+        "qualification_score": "評価スコア",
+        "email": "メールアドレス",
+        "phone": "電話番号",
+        "website": "ウェブサイト",
+        "subsidiary": "子会社",
+        "next_action_at": "次回アクション予定",
+        "last_activity_at": "最終アクティビティ",
+        "qualified_at": "認定日時",
+        "converted_at": "転換日時",
+        "acquired_on": "獲得日",
+        "is_active": "有効",
+        "created_at": "作成日時",
+        "id": "ID",
+        "party_id": "取引先 (ID)"
+      },
+      "crm_activities": {
+        "kind": "種別",
+        "status": "ステータス",
+        "subject": "件名",
+        "priority": "優先度",
+        "owner_name": "所有者",
+        "assigned_name": "割当先",
+        "starts_at": "開始日時",
+        "ends_at": "終了日時",
+        "due_at": "期限",
+        "completed_at": "完了日時",
+        "duration_minutes": "所要時間(分)",
+        "is_private": "非公開",
+        "created_at": "作成日時",
+        "id": "ID"
+      },
+      "hrm_headcount": {
+        "subsidiary": "子会社",
+        "department": "部門",
+        "headcount": "人員数",
+        "fte_total": "FTE換算合計",
+        "subsidiary_id": "子会社（ID）",
+        "department_id": "部門（ID）"
+      },
+      "hrm_employment_history": {
+        "person": "人物",
+        "employer": "雇用主",
+        "status": "ステータス",
+        "effective_from": "有効開始日",
+        "effective_to": "有効終了日",
+        "recorded_at": "記録日時",
+        "recorded_until": "記録終了日時",
+        "version_no": "バージョン",
+        "change_reason": "変更理由",
+        "employment_id": "雇用（ID）",
+        "worker_id": "人物（ID）"
+      },
+      "hrm_change_requests": {
+        "status": "ステータス",
+        "kind": "種類",
+        "employment": "雇用",
+        "employer": "雇用主",
+        "requested_by": "申請者",
+        "submitted_at": "提出日時",
+        "decided_at": "決定日時",
+        "flow_run_id": "承認ラン（ID）",
+        "request_revision": "申請リビジョン",
+        "expected_employment_revision": "想定雇用リビジョン",
+        "applied_at": "適用日時",
+        "reason": "理由",
+        "created_at": "作成日時",
+        "id": "申請（ID）",
+        "employment_id": "雇用（ID）",
+        "action": "アクション",
+        "reason_code": "理由コード"
+      },
+      "hrm_positions": {
+        "code": "コード",
+        "title": "タイトル",
+        "status": "ステータス",
+        "employer": "雇用主",
+        "department": "部門",
+        "planned_fte": "計画FTE",
+        "funded_fte": "財源付きFTE",
+        "filled_fte": "充足済みFTE",
+        "vacant_fte": "欠員FTE",
+        "position_id": "ポジション（ID）"
+      },
+      "hrm_processes": {
+        "process_kind": "プロセス種別",
+        "process_status": "プロセスステータス",
+        "effective_date": "発効日",
+        "employee": "従業員",
+        "employer": "雇用主",
+        "template": "テンプレート",
+        "step": "手順",
+        "step_status": "手順ステータス",
+        "owner": "担当",
+        "due_on": "期限",
+        "evidence": "証跡",
+        "done_at": "完了日時",
+        "skip_reason": "スキップ理由",
+        "process_id": "プロセス（ID）",
+        "employment_id": "雇用（ID）"
+      },
+      "hrm_leave_absences": {
+        "on_date": "日付",
+        "person": "氏名",
+        "employer": "雇用主",
+        "department": "部門",
+        "leave_type": "休暇種別",
+        "hours": "時間",
+        "source": "出所",
+        "employment_id": "雇用 (ID)",
+        "id": "欠勤 (ID)"
+      },
+      "hrm_requisitions": {
+        "number": "番号",
+        "title": "タイトル",
+        "status": "ステータス",
+        "employer": "雇用主",
+        "department": "部門",
+        "position": "ポジション",
+        "headcount": "人数",
+        "filled_count": "充足数",
+        "opened_on": "開始",
+        "closed_on": "終了",
+        "requisition_id": "求人 (ID)"
+      },
+      "hrm_applications": {
+        "requisition_number": "求人",
+        "candidate": "候補者",
+        "stage": "ステージ",
+        "status": "ステータス",
+        "applied_on": "応募日",
+        "opened_on": "求人開始",
+        "hired_on": "採用日",
+        "days_to_fill": "充足日数",
+        "application_id": "応募 (ID)"
+      },
+      "hrm_reviews": {
+        "cycle": "サイクル",
+        "period_end_on": "期間終了",
+        "employee": "従業員",
+        "employer": "雇用主",
+        "kind": "種類",
+        "status": "ステータス",
+        "overall_rating": "評価",
+        "calibrated_rating": "調整後評価",
+        "employment_id": "雇用 (ID)",
+        "id": "レビュー (ID)"
+      },
+      "hrm_goals": {
+        "employee": "従業員",
+        "employer": "雇用主",
+        "title": "タイトル",
+        "status": "ステータス",
+        "progress": "進捗",
+        "due_on": "期限",
+        "employment_id": "雇用 (ID)",
+        "id": "目標 (ID)"
+      },
+      "hrm_turnover": {
+        "person": "氏名",
+        "employer": "雇用主",
+        "department": "部門",
+        "terminated_on": "終了日",
+        "tenure_days": "勤続（日）",
+        "reason": "理由",
+        "voluntary": "自己都合",
+        "regrettable": "惜別",
+        "employment_id": "雇用 (ID)"
+      },
+      "hrm_benefit_enrollments": {
+        "effective_from": "開始日",
+        "person": "加入者",
+        "employer": "雇用者",
+        "department": "部門",
+        "plan": "プラン",
+        "plan_name": "プラン名",
+        "coverage": "保障区分",
+        "status": "状態",
+        "employee_amount": "本人金額",
+        "employer_amount": "会社金額",
+        "currency": "通貨",
+        "effective_to": "終了日",
+        "employment_id": "雇用（id）",
+        "id": "加入（id）"
+      },
+      "hrm_rate_schedule_lines": {
+        "schedule": "賃金表",
+        "classification": "分類",
+        "base_rate": "基本給",
+        "fringe_rate": "現金フリンジ",
+        "currency": "通貨",
+        "effective_from": "適用日"
+      },
+      "hrm_per_diem_entries": {
+        "worked_on": "日",
+        "amount": "金額",
+        "currency": "通貨",
+        "status": "状態",
+        "employment_id": "雇用 (ID)"
+      },
+      "hrm_comp_class_split": {
+        "class": "クラス",
+        "priority": "優先度",
+        "rate": "率 / 100"
+      },
+      "hrm_certified_runs": {
+        "week_ending": "週末日",
+        "format_key": "形式",
+        "status": "状態",
+        "project_id": "プロジェクト (ID)"
+      },
+      "hrm_compliance_findings": {
+        "kind": "種類",
+        "worked_on": "日",
+        "status": "状態",
+        "project_id": "プロジェクト (ID)"
+      },
+      "hrm_pay_bands": {
+        "level": "レベル",
+        "family": "ファミリー",
+        "employer": "雇用主",
+        "currency": "通貨",
+        "basis": "基準",
+        "min": "最小",
+        "target": "目標",
+        "max": "最大",
+        "effective_from": "適用開始",
+        "effective_to": "適用終了",
+        "id": "バンド (id)"
+      },
+      "hrm_comp_cycle_lines": {
+        "cycle": "サイクル",
+        "person": "本人",
+        "employer": "雇用主",
+        "current_rate": "現行レート",
+        "currency": "通貨",
+        "compa_ratio": "コンパレシオ",
+        "proposed_pct": "提案 %",
+        "proposed_rate": "提案レート",
+        "status": "状態",
+        "effective_on": "適用日",
+        "employment_id": "雇用 (id)",
+        "id": "明細 (id)"
+      },
+      "hrm_headcount_plan_lines": {
+        "plan": "プラン",
+        "kind": "種別",
+        "title": "件名",
+        "employer": "雇用主",
+        "planned_fte": "計画FTE",
+        "start_on": "開始",
+        "est_annual_cost": "推定年額",
+        "currency": "通貨",
+        "status": "状態",
+        "id": "明細 (id)"
+      },
+      "hrm_pay_gap_snapshots": {
+        "as_of": "基準日",
+        "employer": "雇用主",
+        "level": "レベル",
+        "count_a": "人数 A",
+        "count_b": "人数 B",
+        "mean_gap_pct": "平均格差 %",
+        "median_gap_pct": "中央値格差 %",
+        "unexplained_gap_pct": "未説明格差 %",
+        "method": "手法",
+        "joint_assessment_due": "共同評価",
+        "id": "スナップショット (id)"
+      },
+      "hrm_qualifications": {
+        "employee": "従業員",
+        "employer": "雇用主",
+        "type_code": "種類コード",
+        "type_name": "種類",
+        "category": "カテゴリ",
+        "identifier": "免許番号",
+        "issued_on": "発行日",
+        "expires_on": "有効期限",
+        "status": "ステータス",
+        "verified_at": "確認日時",
+        "qualification_id": "資格（ID）",
+        "employment_id": "雇用（ID）"
+      },
+      "hrm_qualification_alerts": {
+        "employee": "従業員",
+        "type_code": "種類コード",
+        "type_name": "種類",
+        "expires_on": "有効期限",
+        "due_on": "期限",
+        "lead_days": "リード日数",
+        "sent_at": "送信日時",
+        "channel": "チャネル",
+        "alert_id": "アラート（ID）",
+        "qualification_id": "資格（ID）"
+      },
+      "automations": {
+        "name": "名前",
+        "status": "ステータス",
+        "trigger_kind": "トリガー",
+        "version": "バージョン",
+        "priority": "優先度",
+        "last_run_at": "最終実行日時",
+        "error_message": "エラー",
+        "created_at": "作成日時",
+        "id": "自動化 (ID)"
+      },
+      "automation_runs": {
+        "automation": "自動化",
+        "status": "ステータス",
+        "version": "バージョン",
+        "subject_kind": "対象の種類",
+        "subject_id": "対象 (ID)",
+        "started_at": "開始日時",
+        "finished_at": "終了日時",
+        "error": "エラー",
+        "created_at": "作成日時",
+        "id": "実行 (ID)"
+      },
+      "hrm_action_reasons": {
+        "action": "アクション",
+        "reason_code": "コード",
+        "label": "ラベル",
+        "requires_comment": "コメント必須",
+        "is_active": "有効",
+        "created_at": "作成日時",
+        "id": "理由 (ID)"
+      },
+      "hrm_one_on_ones": {
+        "scheduled_at": "予定日",
+        "held_at": "実施日",
+        "manager": "マネージャー",
+        "report": "メンバー",
+        "employer": "雇用主",
+        "status": "ステータス",
+        "id": "ミーティング (ID)"
+      },
+      "hrm_feedback": {
+        "recorded_at": "記録日",
+        "employee": "従業員",
+        "employer": "雇用主",
+        "kind": "種別",
+        "visibility": "公開範囲",
+        "id": "フィードバック (ID)"
+      },
+      "hrm_calibration_entries": {
+        "session": "セッション",
+        "employee": "従業員",
+        "employer": "雇用主",
+        "proposed_rating": "提案評価",
+        "calibrated_rating": "確定評価",
+        "potential_key": "ポテンシャル",
+        "decided_at": "決定日",
+        "id": "記録 (ID)"
+      },
+      "hrm_talent_reviews": {
+        "reviewed_at": "評価日",
+        "employee": "従業員",
+        "employer": "雇用主",
+        "performance_key": "パフォーマンス",
+        "potential_key": "ポテンシャル",
+        "impact_of_loss": "離職時の影響",
+        "risk_of_loss": "離職リスク",
+        "id": "レビュー (ID)"
+      },
+      "hrm_documents": {
+        "title": "件名",
+        "person": "対象者",
+        "category": "カテゴリ",
+        "status": "ステータス",
+        "sent_at": "送信日時",
+        "completed_at": "完了日時",
+        "expires_at": "期限",
+        "legal_hold": "リーガルホールド",
+        "document_id": "文書 (ID)"
+      },
+      "hrm_document_signers": {
+        "document": "文書",
+        "ord": "順序",
+        "role": "役割",
+        "status": "ステータス",
+        "signed_at": "署名日時",
+        "document_id": "文書 (ID)"
+      },
+      "hrm_retention_actions": {
+        "document": "文書",
+        "category": "カテゴリ",
+        "due_on": "期限",
+        "action": "アクション",
+        "executed_at": "実行日時",
+        "blocked_reason": "停止理由",
+        "document_id": "文書 (ID)"
+      },
+      "hrm_survey_results": {
+        "name": "名称",
+        "kind": "種類",
+        "anonymity": "匿名度",
+        "status": "ステータス",
+        "invitations": "招待数",
+        "responded": "回答数",
+        "closes_at": "締切",
+        "survey_id": "調査 (ID)"
+      },
+      "hrm_org_chart": {
+        "employee": "従業員",
+        "title": "役職",
+        "department": "部門",
+        "manager": "上司",
+        "employment_id": "雇用 (ID)"
+      },
+      "hrm_interview_slots": {
+        "booked_on": "予約日",
+        "candidate": "候補者",
+        "ends_at": "終了",
+        "kind": "形式",
+        "requisition": "求人",
+        "slot_id": "枠 (ID)",
+        "starts_at": "開始",
+        "timezone": "タイムゾーン"
+      },
+      "hrm_offers": {
+        "candidate": "候補者",
+        "expires_on": "期限",
+        "job_title": "職種",
+        "offer_id": "オファー (ID)",
+        "requisition": "求人",
+        "sent_on": "送付日",
+        "signature_status": "署名",
+        "signed_on": "署名日",
+        "status": "状態",
+        "version": "版"
+      },
+      "hrm_pool_members": {
+        "added_on": "登録日",
+        "candidate": "候補者",
+        "note": "備考",
+        "pool": "プール"
+      },
+      "hrm_postings": {
+        "applies": "応募数",
+        "board": "媒体",
+        "closed_on": "終了日",
+        "dispositions": "結果通知数",
+        "posting_id": "掲載 (ID)",
+        "published_on": "公開日",
+        "requisition": "求人",
+        "status": "状態"
+      },
+      "hrm_retention_runs": {
+        "anonymized": "匿名化数",
+        "deleted": "削除数",
+        "extensions": "延長数",
+        "ran_at": "実行日時",
+        "rule": "ルール",
+        "run_id": "実行 (ID)"
+      },
+      "hrm_scorecards": {
+        "candidate": "候補者",
+        "interview_id": "面接 (ID)",
+        "kind": "形式",
+        "no": "不採用",
+        "panel": "面接官数",
+        "requisition": "求人",
+        "scheduled_on": "予定日",
+        "strong_no": "強い不採用",
+        "strong_yes": "強い採用",
+        "submitted": "提出数",
+        "yes": "採用"
+      },
+      "payroll_anomaly_flags": {
+        "kind": "種類",
+        "severity": "重要度",
+        "status": "状態",
+        "pay_period_from": "期間自",
+        "pay_period_to": "期間至",
+        "employee": "従業員",
+        "explanation": "説明",
+        "reason": "遷移理由",
+        "resolved_at": "解決日時",
+        "flag_id": "フラグ（ID）",
+        "employment_id": "雇用（ID）"
+      },
+      "ai_decisions": {
+        "recorded_at": "記録日時",
+        "capability": "能力",
+        "subject_kind": "対象種別",
+        "subject_id": "対象（ID）",
+        "summary": "概要",
+        "outcome": "結果",
+        "reviewer_id": "レビュー担当（ID）",
+        "reviewed_at": "レビュー日時",
+        "model": "モデル",
+        "decision_id": "判断（ID）"
+      },
+      "ai_capabilities": {
+        "capability": "能力",
+        "name": "名称",
+        "purpose": "目的",
+        "autonomy": "自律性",
+        "reviewer": "レビュー担当",
+        "notice_required": "通知が必要",
+        "enabled": "有効",
+        "last_reviewed_at": "最終レビュー",
+        "reviewed_by": "レビュー者"
+      },
+      "backorders": {
+        "document_number": "受注番号",
+        "document_date": "受注日",
+        "party_name": "顧客",
+        "line_number": "明細番号",
+        "item_code": "品目コード",
+        "item_name": "品目",
+        "family_code": "ファミリーコード",
+        "family_name": "ファミリー",
+        "location_code": "在庫拠点",
+        "quantity": "受注数量",
+        "quantity_fulfilled": "出荷済み",
+        "quantity_cancelled": "取消済み",
+        "open_quantity": "未出荷",
+        "document_kind": "取引種別",
+        "line_id": "受注明細（ID）",
+        "document_id": "受注（ID）",
+        "item_id": "品目（ID）",
+        "transaction_entry_id": "取引仕訳（ID）"
+      },
+      "saas_metrics_subscriptions": {
+        "month": "月",
+        "subsidiary": "子会社",
+        "reporting_currency": "報告通貨",
+        "customer": "顧客",
+        "plan": "プラン",
+        "subscription_id": "サブスクリプション（ID）",
+        "cohort_month": "コホート月",
+        "movement": "変動",
+        "mrr_start": "期首MRR",
+        "mrr_end": "期末MRR",
+        "new_mrr": "新規MRR",
+        "expansion_mrr": "拡大MRR",
+        "contraction_mrr": "縮小MRR",
+        "churned_mrr": "解約MRR",
+        "reactivation_mrr": "再開MRR",
+        "recognized_revenue": "認識済み収益",
+        "deferred_delta": "繰延収益の変動"
+      },
+      "saas_metrics_facts": {
+        "month": "月",
+        "subsidiary": "子会社",
+        "reporting_currency": "報告通貨",
+        "basis": "収益基準",
+        "mrr_start": "期首MRR",
+        "mrr_end": "期末MRR",
+        "new_mrr": "新規MRR",
+        "expansion_mrr": "拡大MRR",
+        "contraction_mrr": "縮小MRR",
+        "churned_mrr": "解約MRR",
+        "reactivation_mrr": "再開MRR",
+        "recognized_revenue": "認識済み収益",
+        "deferred_delta": "繰延収益の変動",
+        "mrr_at_risk": "リスクのあるMRR",
+        "customers_start": "期首顧客数",
+        "customers_end": "期末顧客数",
+        "customers_new": "新規顧客数",
+        "customers_churned": "解約顧客数",
+        "customers_reactivated": "再開顧客数",
+        "gl_revenue": "総勘定元帳の収益",
+        "gl_cogs": "総勘定元帳の売上原価",
+        "bookings": "受注額",
+        "billings": "請求額",
+        "deferred_balance": "繰延残高"
+      },
+      "saas_metrics_cohorts": {
+        "cohort_month": "コホート月",
+        "month": "月",
+        "months_since_start": "開始からの月数",
+        "subsidiary": "子会社",
+        "reporting_currency": "報告通貨",
+        "start_mrr": "開始時MRR",
+        "mrr": "コホートMRR",
+        "start_customers": "開始時顧客数",
+        "customers": "コホート顧客数"
+      },
+      "deferred_revenue_runoff": {
+        "month": "月",
+        "future_month": "将来月",
+        "deferred_account": "繰延勘定",
+        "deferred_account_id": "繰延勘定（ID）",
+        "contract_number": "契約",
+        "book_id": "帳簿（ID）",
+        "currency": "通貨",
+        "amount": "予定認識額",
+        "schedule_status": "スケジュール状態",
+        "obligation_status": "履行義務の状態",
+        "journal_entry_id": "仕訳（ID）"
+      },
+      "fund_ledger_lines": {
+        "posting_date": "記帳日",
+        "entry_number": "仕訳番号",
+        "entry_status": "仕訳ステータス",
+        "origin": "発生元",
+        "account_number": "勘定番号",
+        "account_name": "勘定",
+        "account_type": "勘定種類",
+        "party_name": "取引先",
+        "department": "部門",
+        "project": "プロジェクト",
+        "location": "拠点",
+        "class": "クラス",
+        "memo": "摘要",
+        "amount": "金額（基軸通貨）",
+        "debit": "借方",
+        "credit": "貸方",
+        "currency": "通貨",
+        "txn_amount": "金額（取引通貨）",
+        "quantity": "数量",
+        "unit": "単位",
+        "due_date": "期日",
+        "is_open_item": "未消込項目",
+        "open_amount": "未消込金額（基軸通貨）",
+        "has_open_balance": "未消込残高あり",
+        "reconciled_at": "消込日時",
+        "entry_id": "仕訳（ID）",
+        "account_id": "勘定（ID）",
+        "party_id": "取引先（ID）",
+        "equipment": "設備",
+        "base_currency": "機能通貨",
+        "book": "会計帳簿",
+        "book_code": "帳簿コード",
+        "book_id": "帳簿ID",
+        "fund_id": "基金 (ID)",
+        "fund_code": "基金コード",
+        "fund_name": "基金",
+        "restriction_class": "制限クラス"
+      },
+      "functional_ledger_lines": {
+        "posting_date": "記帳日",
+        "entry_number": "仕訳番号",
+        "entry_status": "仕訳ステータス",
+        "origin": "発生元",
+        "account_number": "勘定番号",
+        "account_name": "勘定",
+        "account_type": "勘定種類",
+        "party_name": "取引先",
+        "department": "部門",
+        "project": "プロジェクト",
+        "location": "拠点",
+        "class": "クラス",
+        "memo": "摘要",
+        "amount": "金額（基軸通貨）",
+        "debit": "借方",
+        "credit": "貸方",
+        "currency": "通貨",
+        "txn_amount": "金額（取引通貨）",
+        "quantity": "数量",
+        "unit": "単位",
+        "due_date": "期日",
+        "is_open_item": "未消込項目",
+        "open_amount": "未消込金額（基軸通貨）",
+        "has_open_balance": "未消込残高あり",
+        "reconciled_at": "消込日時",
+        "entry_id": "仕訳（ID）",
+        "account_id": "勘定（ID）",
+        "party_id": "取引先（ID）",
+        "equipment": "設備",
+        "base_currency": "機能通貨",
+        "book": "会計帳簿",
+        "book_code": "帳簿コード",
+        "book_id": "帳簿ID",
+        "functional_category": "機能",
+        "program_key": "プログラム",
+        "mapping_status": "割当状態"
+      },
+      "grant_pipeline": {
+        "grant_code": "助成コード",
+        "grant_name": "助成金",
+        "sponsor_name": "スポンサー",
+        "sponsor_kind": "スポンサー種別",
+        "determination": "判定",
+        "award_amount": "助成額",
+        "period_from": "期間開始",
+        "period_to": "期間終了",
+        "status": "状態",
+        "fund_code": "基金コード",
+        "fund_name": "基金",
+        "restriction_class": "制限クラス",
+        "base_currency": "基準通貨"
+      },
+      "usage_billing_lines": {
+        "document_number": "請求書番号",
+        "document_date": "請求日",
+        "status": "請求書ステータス",
+        "party_name": "顧客",
+        "line_number": "明細番号",
+        "currency": "通貨",
+        "amount": "金額",
+        "run_id": "評価実行（ID）",
+        "plan_version_id": "プラン版（ID）",
+        "meter_id": "メーター（ID）",
+        "meter_key": "メーターキー",
+        "kind": "評価方式",
+        "band_seq": "階層番号",
+        "quantity": "評価数量",
+        "unit_price": "評価単価",
+        "records_hash": "レコードハッシュ",
+        "period_start": "利用期間開始",
+        "period_end": "利用期間終了",
+        "commit_window_start": "コミット期間開始",
+        "commit_window_end": "コミット期間終了",
+        "rated_total": "コミット前の評価合計"
+      },
+      "resourcing_utilization": {
+        "week_start": "週の開始日",
+        "person": "担当者",
+        "person_id": "担当者キー",
+        "department": "部門",
+        "job_title": "職種",
+        "capacity": "稼働能力",
+        "net_capacity": "正味稼働能力",
+        "hard_billable": "確定請求時間",
+        "hard_non_billable": "確定非請求時間",
+        "soft_hours": "仮予約時間",
+        "unknown_capacity": "不明な稼働能力"
+      },
+      "resourcing_bench": {
+        "week_start": "週の開始日",
+        "department": "部門",
+        "job_title": "職種",
+        "person_id": "担当者キー",
+        "idle_net_capacity": "未使用正味稼働能力"
+      },
+      "resourcing_capacity_demand": {
+        "week_start": "週の開始日",
+        "department": "部門",
+        "job_title": "職種",
+        "person_id": "担当者キー",
+        "capacity": "稼働能力",
+        "named_hard": "担当者指定の確定時間",
+        "named_soft": "担当者指定の仮予約時間",
+        "generic_hard": "一般の確定時間",
+        "generic_soft": "一般の仮予約時間",
+        "pipeline_demand": "加重パイプライン時間",
+        "unknown_capacity": "不明な稼働能力"
+      },
+      "resourcing_engagement": {
+        "week_start": "週の開始日",
+        "project": "案件",
+        "customer": "顧客",
+        "currency": "通貨",
+        "department": "部門",
+        "job_title": "職種",
+        "hours": "時間",
+        "revenue": "予測売上",
+        "cost": "予測コスト",
+        "unpriced_hours": "未価格設定の請求時間",
+        "unpriced_count": "未価格設定の割当",
+        "uncosted_count": "未原価計算の割当",
+        "month": "月",
+        "bill_status": "請求価格の状態",
+        "cost_status": "労務費の状態"
+      },
+      "sales_evidence": {
+        "id": "エビデンスキー",
+        "source_id": "ソースレコード",
+        "source_kind": "ソース種別",
+        "source_number": "ソース番号",
+        "employee": "従業員",
+        "employee_id": "従業員（ID）",
+        "team": "チーム",
+        "effective_date": "有効日",
+        "metric": "測定値",
+        "event_kind": "イベント種別",
+        "currency": "通貨",
+        "amount": "金額"
+      },
+      "sales_quota_attainment": {
+        "id": "ノルマ（ID）",
+        "name": "ノルマ",
+        "target": "目標",
+        "employee_id": "従業員（ID）",
+        "sales_team_id": "チーム（ID）",
+        "parent_quota_id": "親ノルマ",
+        "supersedes_id": "置換対象ノルマ",
+        "period_start": "期間開始",
+        "period_end": "期間終了",
+        "lifecycle": "ライフサイクル",
+        "metric": "測定値",
+        "currency": "通貨",
+        "amount": "目標金額",
+        "actual": "実績",
+        "attainment": "達成率"
+      },
+      "cash_tenders": {
+        "document_date": "書類日付",
+        "document_number": "書類番号",
+        "document_kind": "書類種別",
+        "document_status": "書類ステータス",
+        "customer": "顧客",
+        "method": "方法",
+        "method_label": "方法名",
+        "account": "口座",
+        "account_number": "勘定番号",
+        "stored_value_last4": "カード下4桁",
+        "currency": "通貨",
+        "amount": "金額",
+        "reference": "参照番号",
+        "external_ref": "プロバイダー参照"
+      },
+      "hrm_benefit_payroll_inputs": {
+        "coverage_from": "保障開始日",
+        "coverage_to": "保障終了日",
+        "person": "従業員",
+        "employer": "法人",
+        "plan": "福利厚生プラン",
+        "kind": "入力種別",
+        "component": "給与項目",
+        "amount": "保障額",
+        "currency": "通貨",
+        "status": "入力状況",
+        "payroll_run_id": "関連給与計算",
+        "id": "入力ID"
+      },
+      "hrm_benefit_awards": {
+        "period_from": "獲得開始日",
+        "period_to": "獲得終了日",
+        "person": "従業員",
+        "employer": "法人",
+        "program": "プログラム",
+        "family": "プログラム種別",
+        "value": "報奨額",
+        "currency": "通貨",
+        "status": "報奨状況",
+        "approved_at": "承認日時",
+        "external_reference": "外部交付参照",
+        "source_key": "出典参照",
+        "id": "報奨ID",
+        "pay_run_document_id": "給与計算実行",
+        "pay_run_adjustment_id": "給与調整"
+      },
+      "contract_balances": {
+        "contract_number": "契約",
+        "customer": "顧客",
+        "scope": "対象範囲",
+        "status": "ステータス",
+        "currency": "通貨",
+        "billed": "請求済み",
+        "recognized": "認識済み",
+        "remaining": "残額",
+        "net": "ネットポジション",
+        "position": "ポジション",
+        "starts_on": "開始日",
+        "ends_on": "終了日"
+      },
+      "remaining_performance_obligations": {
+        "contract_number": "契約",
+        "obligation": "履行義務",
+        "scope": "対象範囲",
+        "month": "月",
+        "timing_band": "時期",
+        "remaining": "残額",
+        "currency": "通貨",
+        "schedule_status": "スケジュールステータス",
+        "obligation_status": "義務ステータス",
+        "journal_entry_id": "仕訳 (ID)"
+      },
+      "contract_cost_rollforward": {
+        "id": "資産キー",
+        "contract_number": "契約",
+        "customer": "顧客",
+        "sales_rep": "営業担当",
+        "cost_type": "コスト種別",
+        "status": "ステータス",
+        "capitalized_on": "資産化日",
+        "amort_start_on": "償却開始",
+        "amort_end_on": "償却終了",
+        "currency": "通貨",
+        "capitalized": "資産化額",
+        "amortized": "償却額",
+        "impaired": "減損額",
+        "closing": "期末残高"
+      },
+      "contract_cost_postings": {
+        "id": "資産キー",
+        "period": "会計期間",
+        "posting_date": "記帳日",
+        "event": "事象",
+        "account": "科目",
+        "contract_number": "契約",
+        "currency": "通貨",
+        "amount": "金額",
+        "entry_id": "仕訳",
+        "asset_id": "資産キー",
+        "book_id": "帳簿ID"
+      },
+      "billing_import_reconciliation": {
+        "run_id": "インポート実行 (ID)",
+        "provider": "プロバイダー",
+        "section": "区分",
+        "ref": "月 / 顧客 / レコード",
+        "source_major": "ソース金額",
+        "openbooks_major": "OpenBooks金額",
+        "diff_major": "差異",
+        "explanation": "説明"
+      },
+      "shipment_labels": {
+        "id": "ラベル (ID)",
+        "shipment_number": "出荷番号",
+        "order_number": "注文番号",
+        "shipment_id": "出荷 (ID)",
+        "account": "運送会社アカウント",
+        "provider": "プロバイダー",
+        "carrier": "運送会社",
+        "service": "サービス",
+        "tracking_number": "追跡番号",
+        "tracking_status": "追跡状態",
+        "status": "ラベル状態",
+        "amount": "ラベル原価",
+        "currency": "通貨",
+        "purchased_at": "購入日時",
+        "purchased_date": "購入日",
+        "voided_at": "無効化日時",
+        "cost_entry_id": "原価仕訳 (ID)"
+      },
+      "shipping_adjustments": {
+        "id": "調整 (ID)",
+        "shipment_number": "出荷番号",
+        "carrier": "運送会社",
+        "service": "サービス",
+        "kind": "理由",
+        "amount": "調整額",
+        "currency": "通貨",
+        "reason": "詳細",
+        "status": "計上状態",
+        "occurred_at": "発生日時",
+        "entry_id": "調整仕訳 (ID)"
+      },
+      "stored_value_movements": {
+        "id": "エントリキー",
+        "program": "プログラム",
+        "program_kind": "プログラム種別",
+        "account_code": "口座",
+        "customer": "顧客",
+        "kind": "異動種別",
+        "amount": "金額",
+        "balance_after": "異動後残高",
+        "currency": "通貨",
+        "entered_on": "登録日",
+        "reason": "理由",
+        "document_id": "伝票キー",
+        "functional_amount": "金額（機能通貨）",
+        "fx_rate": "為替レート",
+        "base_currency": "機能通貨",
+        "subsidiary": "子会社"
+      },
+      "stored_value_balances": {
+        "account_code": "口座",
+        "customer": "顧客",
+        "customer_region": "顧客地域",
+        "program": "プログラム",
+        "program_kind": "プログラム種別",
+        "status": "ステータス",
+        "balance": "未利用残高",
+        "currency": "通貨",
+        "last_activity_on": "最終利用日",
+        "expires_on": "有効期限",
+        "inactivity_months": "休眠判定月数",
+        "functional_balance": "未利用残高（機能通貨）",
+        "base_currency": "機能通貨",
+        "subsidiary": "子会社"
+      },
+      "pos_sessions": {
+        "id": "シフトキー",
+        "register_code": "レジコード",
+        "register": "レジ",
+        "session_number": "シフト",
+        "status": "ステータス",
+        "business_date": "営業日",
+        "opened_by": "開始者",
+        "closed_by": "締め担当者",
+        "opening_float": "釣銭準備金",
+        "sale_count": "販売件数",
+        "sales_total": "販売合計",
+        "refund_count": "返金件数",
+        "refunds_total": "返金合計",
+        "expected_cash": "予定現金",
+        "counted_cash": "実際の現金",
+        "over_short": "過不足",
+        "currency": "通貨",
+        "subsidiary": "子会社",
+        "close_note": "締めのメモ"
+      },
+      "pos_transactions": {
+        "id": "取引キー",
+        "receipt_number": "レシート",
+        "kind": "種類",
+        "document_status": "伝票ステータス",
+        "business_date": "営業日",
+        "register_code": "レジコード",
+        "register": "レジ",
+        "session_number": "シフト",
+        "cashier": "レジ担当者",
+        "customer": "顧客",
+        "total": "合計",
+        "net_sales": "純売上",
+        "cash_applied": "充当現金",
+        "change_given": "お釣り",
+        "currency": "通貨",
+        "subsidiary": "子会社",
+        "document_id": "伝票キー"
+      },
+      "demand_forecast_accuracy": {
+        "item_class": "品目クラス",
+        "scored_weeks": "評価週数",
+        "mape": "MAPE",
+        "bias": "バイアス"
+      },
+      "channel_sales": {
+        "channel": "チャネル",
+        "ordered_day": "注文日",
+        "order_number": "注文",
+        "customer": "顧客",
+        "currency": "通貨",
+        "item": "品目",
+        "sku": "商品コード",
+        "quantity": "数量",
+        "unit_price": "単価",
+        "discount": "値引き",
+        "line_total": "行合計",
+        "tenders": "入金方法",
+        "location": "ロケーション",
+        "posting_status": "転記ステータス",
+        "document_number": "伝票"
+      },
+      "order_economics": {
+        "channel": "チャネル",
+        "ordered_day": "受注日",
+        "order_number": "受注",
+        "customer": "顧客",
+        "customer_cohort": "顧客コホート",
+        "region": "地域",
+        "country": "国",
+        "sku": "商品コード",
+        "promotion": "プロモーション",
+        "line": "受注明細",
+        "component": "コスト内訳",
+        "source": "コスト取得元",
+        "costing": "コスト状態",
+        "currency": "通貨",
+        "amount": "金額"
+      },
+      "collection_recovery": {
+        "invoice": "請求書",
+        "customer": "顧客",
+        "invoice_day": "請求日",
+        "due_day": "支払期限",
+        "currency": "通貨",
+        "invoice_total": "請求合計",
+        "attempts": "試行回数",
+        "failed_attempts": "失敗した試行",
+        "first_decline_class": "最初の拒否クラス",
+        "provider": "プロバイダー",
+        "recovered": "回収済み",
+        "recovered_via": "回収経路",
+        "recovered_amount": "回収額",
+        "recovered_day": "回収日",
+        "days_to_recover": "回収までの日数",
+        "first_attempt_day": "初回試行日"
+      },
+      "payout_reconciliation": {
+        "provider": "プロバイダー",
+        "payout_ref": "ペイアウト",
+        "settlement_day": "精算日",
+        "batch_status": "バッチ状態",
+        "currency": "通貨",
+        "line_number": "明細番号",
+        "line_kind": "種類",
+        "line_amount": "金額",
+        "match_status": "紐付け",
+        "document_number": "証憑番号",
+        "deposit_status": "入金状態",
+        "deposit_total": "入金合計",
+        "gap": "差額",
+        "accrued_amount": "引当額"
+      },
+      "manufacturing_work_orders": {
+        "number": "指図番号",
+        "status": "状態",
+        "planned_start": "開始予定日",
+        "planned_end": "終了予定日"
+      },
+      "managed_property_portfolio": {
+        "code": "物件コード",
+        "name": "物件",
+        "status": "状態"
+      },
+      "prepaid_amortization_plan": {
+        "month": "月",
+        "schedule_number": "スケジュール",
+        "schedule_status": "スケジュールの状態",
+        "line_status": "期間の状態",
+        "deferral_account": "繰延勘定",
+        "destination_account": "費用勘定",
+        "subsidiary": "子会社",
+        "currency": "通貨",
+        "amortized": "配分済み",
+        "scheduled": "予定",
+        "schedule_id": "スケジュール（ID）",
+        "journal_entry_id": "仕訳（ID）",
+        "book_id": "帳簿ID"
+      },
+      "prepaid_amortization_reconciliation": {
+        "moved_on": "日付",
+        "deferral_account": "繰延勘定",
+        "subsidiary": "子会社",
+        "book": "帳簿",
+        "currency": "通貨",
+        "source": "出所",
+        "ledger": "総勘定元帳",
+        "subledger": "スケジュール",
+        "difference": "差額",
+        "account_id": "勘定科目ID",
+        "book_id": "帳簿ID"
+      },
+      "fixed_asset_register": {
+        "book_id": "帳簿キー",
+        "book": "帳簿",
+        "asset_number": "資産番号",
+        "name": "名前",
+        "status": "ステータス",
+        "category": "カテゴリ",
+        "parent_asset": "親資産",
+        "subsidiary": "法人",
+        "base_currency": "基準通貨",
+        "acquired_on": "取得日",
+        "in_service_on": "使用開始日",
+        "cost": "取得原価",
+        "accumulated_depreciation": "減価償却累計額",
+        "carrying_value": "帳簿価額",
+        "id": "資産キー"
+      },
+      "fixed_asset_rollforward": {
+        "book_id": "帳簿キー",
+        "book": "帳簿",
+        "month": "月",
+        "asset_number": "資産番号",
+        "name": "名前",
+        "status": "ステータス",
+        "category": "カテゴリ",
+        "subsidiary": "法人",
+        "base_currency": "基準通貨",
+        "cost_opening": "期首取得原価",
+        "additions": "増加",
+        "transfers": "振替および一部除却",
+        "disposals": "除却",
+        "capitalized": "建設仮勘定からの資産計上",
+        "cost_closing": "期末取得原価",
+        "accumulated_opening": "期首減価償却累計額",
+        "depreciation": "減価償却",
+        "remeasurement": "減損および再評価",
+        "accumulated_other": "増加・振替・除却に係る減価償却累計額",
+        "accumulated_closing": "期末減価償却累計額",
+        "asset_id": "資産キー"
+      },
+      "fixed_asset_depreciation_forecast": {
+        "book_id": "帳簿キー",
+        "book": "帳簿",
+        "period": "期間",
+        "period_ends_on": "期間終了日",
+        "asset_number": "資産番号",
+        "name": "名前",
+        "category": "カテゴリ",
+        "subsidiary": "法人",
+        "base_currency": "基準通貨",
+        "posted": "転記済み",
+        "planned": "予定減価償却費",
+        "asset_id": "資産キー"
+      },
+      "asset_proposals": {
+        "posting_date": "転記日",
+        "source": "ソース",
+        "description": "説明",
+        "vendor": "仕入先",
+        "account": "勘定",
+        "rule": "ルール",
+        "status": "ステータス",
+        "subsidiary": "法人",
+        "base_currency": "基準通貨",
+        "amount": "金額",
+        "resolution_reason": "判断メモ",
+        "id": "候補キー"
+      },
+      "asset_maintenance_due": {
+        "asset_number": "資産番号",
+        "asset": "資産",
+        "task": "作業",
+        "vendor": "仕入先",
+        "next_due_on": "次回期日",
+        "next_due_usage": "次回期日のメーター値",
+        "current_usage": "最新のメーター測定値",
+        "usage_unit": "メーター単位",
+        "standing": "状況",
+        "is_active": "有効",
+        "subsidiary": "法人",
+        "base_currency": "基準通貨",
+        "estimated_cost": "見積原価",
+        "id": "スケジュールキー"
+      },
+      "asset_insured_values": {
+        "policy_number": "保険契約",
+        "insurer": "保険会社",
+        "coverage_ends_on": "補償終了日",
+        "asset_number": "資産番号",
+        "asset": "資産",
+        "subsidiary": "法人",
+        "base_currency": "基準通貨",
+        "insured_value": "保険価額",
+        "replacement_value": "再調達価額",
+        "net_book_value": "正味帳簿価額",
+        "gap": "保険価額と正味帳簿価額の差額",
+        "asset_id": "資産キー"
+      },
+      "asset_cip_costs": {
+        "cip_number": "建設仮勘定レコード",
+        "cip_name": "建設仮勘定名",
+        "cip_status": "レコードのステータス",
+        "account": "勘定",
+        "entry_number": "仕訳",
+        "posting_date": "転記日",
+        "project": "プロジェクト",
+        "memo": "メモ",
+        "link_status": "紐付け状況",
+        "subsidiary": "法人",
+        "base_currency": "基準通貨",
+        "amount": "金額",
+        "id": "原価キー"
+      },
+      "customer_rebate_accruals": {
+        "id": "計上",
+        "agreement": "契約",
+        "counterparty": "取引相手",
+        "source_document": "元取引",
+        "accrued_on": "計上日",
+        "currency": "通貨",
+        "earned": "獲得済み調整額",
+        "revision": "評価版",
+        "journal_entry_id": "仕訳"
+      },
+      "customer_rebate_claims": {
+        "id": "請求",
+        "agreement": "契約",
+        "counterparty": "取引相手",
+        "cutoff_on": "獲得済み基準日",
+        "status": "状態",
+        "currency": "通貨",
+        "amount": "請求額",
+        "settlement_on": "決済日",
+        "document_id": "決済書類"
+      },
+      "vendor_rebate_accruals": {
+        "id": "計上",
+        "agreement": "契約",
+        "counterparty": "取引相手",
+        "source_document": "元取引",
+        "accrued_on": "計上日",
+        "currency": "通貨",
+        "earned": "獲得済み調整額",
+        "revision": "評価版",
+        "journal_entry_id": "仕訳"
+      },
+      "vendor_rebate_claims": {
+        "id": "請求",
+        "agreement": "契約",
+        "counterparty": "取引相手",
+        "cutoff_on": "獲得済み基準日",
+        "status": "状態",
+        "currency": "通貨",
+        "amount": "請求額",
+        "settlement_on": "決済日",
+        "document_id": "決済書類"
+      },
+      "service_jobs_by_status": {
+        "id": "作業指示キー",
+        "job_number": "作業指示",
+        "title": "件名",
+        "status": "ステータス",
+        "priority": "優先度",
+        "billing_mode": "請求方法",
+        "customer": "顧客",
+        "customer_id": "顧客キー",
+        "subsidiary": "子会社",
+        "recurring": "定期契約",
+        "created_on": "受付日",
+        "completed_on": "完了日",
+        "age_days": "経過日数",
+        "age_bucket": "経過日数区分",
+        "days_to_complete": "完了までの日数"
+      },
+      "service_technician_utilization": {
+        "work_date": "作業日",
+        "technician": "技術者",
+        "technician_id": "技術者キー",
+        "subsidiary": "子会社",
+        "booked_hours": "予約時間",
+        "worked_hours": "記録時間",
+        "booked_visits": "予約訪問数",
+        "worked_visits": "作業時間記録のある訪問数"
+      },
+      "service_first_time_fix": {
+        "id": "作業指示キー",
+        "job_number": "作業指示",
+        "title": "件名",
+        "status": "ステータス",
+        "priority": "優先度",
+        "billing_mode": "請求方法",
+        "customer": "顧客",
+        "customer_id": "顧客キー",
+        "subsidiary": "子会社",
+        "recurring": "定期契約",
+        "created_on": "受付日",
+        "completed_on": "完了日",
+        "completed_visits": "完了訪問数",
+        "unable_visits": "完了できなかった訪問数",
+        "first_time_fix": "初回訪問で解決"
+      },
+      "service_quote_win_rate": {
+        "id": "見積キー",
+        "quote_number": "見積書",
+        "status": "回答",
+        "sent_on": "送付日",
+        "decided_on": "回答日",
+        "customer": "顧客",
+        "subsidiary": "子会社",
+        "request_number": "サービス依頼",
+        "job_number": "作業指示",
+        "currency": "通貨",
+        "quoted_total": "見積金額",
+        "accepted_total": "承諾金額",
+        "document_id": "見積伝票キー"
+      },
+      "service_revenue_per_job": {
+        "id": "作業指示キー",
+        "job_number": "作業指示",
+        "title": "件名",
+        "status": "ステータス",
+        "priority": "優先度",
+        "billing_mode": "請求方法",
+        "customer": "顧客",
+        "customer_id": "顧客キー",
+        "subsidiary": "子会社",
+        "recurring": "定期契約",
+        "created_on": "受付日",
+        "completed_on": "完了日",
+        "currency": "通貨",
+        "invoiced_revenue": "請求済み収益",
+        "invoiced_total": "請求済み金額",
+        "invoice_count": "計上済み請求書",
+        "other_currency_invoices": "他通貨の請求書"
+      }
+    },
+    "enumValues": {
+      "vendor_bill": "仕入請求書",
+      "vendor_credit": "仕入先クレジット",
+      "vendor_payment": "支払",
+      "customer_invoice": "請求書",
+      "customer_credit": "クレジットメモ",
+      "customer_payment": "得意先支払",
+      "expense_report": "経費精算",
+      "check": "小切手",
+      "card_charge": "カード請求",
+      "card_refund": "カード返金",
+      "transfer": "振替",
+      "journal": "仕訳",
+      "purchase_order": "発注書",
+      "sales_order": "受注",
+      "quote": "見積",
+      "draft": "下書き",
+      "pending_approval": "承認待ち",
+      "approved": "承認済み",
+      "posted": "記帳済み",
+      "voided": "取消済み",
+      "reversed": "逆仕訳済み",
+      "submitted": "提出済み",
+      "rejected": "却下",
+      "time_and_materials": "実費精算",
+      "fixed_price": "固定価格",
+      "cost_plus": "コストプラス",
+      "service": "サービス",
+      "non_inventory": "非在庫",
+      "inventory": "在庫",
+      "assembly": "アセンブリ",
+      "kit": "キット",
+      "other_charge": "その他課金",
+      "labor": "労務",
+      "absence": "欠勤",
+      "discount": "値引き",
+      "quoted": "見積済み",
+      "awarded": "受注済み",
+      "active": "進行中",
+      "substantially_complete": "実質完了",
+      "closed": "終了",
+      "cancelled": "キャンセル",
+      "in_service": "使用中",
+      "fully_depreciated": "償却完了",
+      "disposed": "処分済み",
+      "written_off": "償却済み",
+      "sales": "売上",
+      "purchases": "仕入",
+      "both": "両方",
+      "true": "はい",
+      "false": "いいえ",
+      "earning": "支給",
+      "deduction": "控除",
+      "employer_contribution": "事業主負担分",
+      "match": "完全一致",
+      "within_tolerance": "許容範囲内",
+      "difference": "差異",
+      "prior_only": "旧システムのみ",
+      "our_only": "こちらのみ",
+      "employee_prior_only": "自社計算に従業員がいません",
+      "employee_our_only": "台帳に従業員がいません",
+      "unattributed": "いずれの項目でも説明できません",
+      "clean": "完全照合済み",
+      "clean_within_tolerance": "許容範囲内で照合済み",
+      "differences": "要解消の差異",
+      "no_comparable_data": "比較対象がありません",
+      "offered": "内定",
+      "on_leave": "休職中",
+      "suspended": "停職中",
+      "terminated": "退職",
+      "withdrawn": "取り下げ",
+      "applied": "適用済み",
+      "hire": "採用",
+      "status_change": "ステータス変更",
+      "assignment_change": "配属変更",
+      "termination": "退職手続き",
+      "frozen": "凍結済み",
+      "filled": "充足済み",
+      "open": "募集中",
+      "planned": "計画中",
+      "position_assignment": "ポジション割当",
+      "valid": "有効",
+      "revoked": "取消済み",
+      "pending_verification": "確認待ち",
+      "inbox": "受信トレイ",
+      "email": "メール",
+      "priced": "価格設定済み",
+      "non_billable": "請求対象外",
+      "no_bill_item": "請求品目未設定",
+      "no_bill_rate": "請求単価なし",
+      "no_employee": "担当者未割当",
+      "no_cost_rate": "労務費単価なし",
+      "no_cost_fx": "労務費換算の為替レートなし",
+      "pending": "保留中",
+      "summarized": "日次サマリーに含む",
+      "exception": "要対応",
+      "excluded": "除外",
+      "new": "新規",
+      "returning": "リピーター",
+      "unidentified": "不明",
+      "net_revenue": "純売上",
+      "cogs": "売上原価",
+      "processor_fee": "決済手数料",
+      "shipping_label": "配送ラベル",
+      "marketplace_fee": "マーケットプレイス手数料",
+      "stored_value_funding": "保有価値充当",
+      "returns": "返品",
+      "restocking_fee": "再入庫収益",
+      "ad_spend": "広告費",
+      "posting": "記帳",
+      "fulfilment": "発送",
+      "label": "ラベル",
+      "payout": "支払い",
+      "refund": "返金",
+      "sale": "販売",
+      "estimate": "見積もり",
+      "import": "インポート",
+      "manual": "手動",
+      "settled": "確定済み",
+      "estimated": "見積もり",
+      "hard": "ハードな拒否",
+      "soft": "ソフトな拒否",
+      "insufficient_funds": "残高不足",
+      "needs_authentication": "認証が必要",
+      "primary": "プライマリ方法",
+      "backup": "バックアップ方法",
+      "construction": "建設仮勘定",
+      "capitalized": "資産計上済み",
+      "accepted": "承認済み",
+      "scheduled": "予定",
+      "due": "期日到来",
+      "overdue": "期日超過",
+      "linked": "紐付け済み",
+      "unlinked": "未紐付け",
+      "completed": "完了",
+      "low": "低",
+      "normal": "通常",
+      "high": "高",
+      "urgent": "緊急",
+      "per_job": "作業指示ごとに請求",
+      "per_visit": "訪問ごとに請求",
+      "not_billable": "請求対象外",
+      "sent": "送付済み",
+      "declined": "辞退",
+      "age_00_07": "0～7日",
+      "age_08_30": "8～30日",
+      "age_31_90": "31～90日",
+      "age_91_plus": "90日超"
+    },
+    "columnValues": {
+      "equity_compensation_run_lines": {
+        "security_kind": {
+          "option": "オプション",
+          "rsu": "RSU"
+        }
+      },
+      "equity_securities_register": {
+        "security_kind": {
+          "share": "株券",
+          "option": "オプション",
+          "rsu": "RSU",
+          "warrant": "ワラント",
+          "safe": "SAFE",
+          "note": "コンバーティブルノート"
+        },
+        "status": {
+          "outstanding": "発行済",
+          "exercised": "行使済",
+          "settled": "交付済",
+          "converted": "転換済",
+          "transferred": "譲渡済",
+          "forfeited": "失効",
+          "expired": "期限切れ",
+          "cancelled": "取消済",
+          "repurchased": "買戻済",
+          "repaid": "返済済",
+          "void": "無効"
+        }
+      },
+      "equity_cap_table_positions": {
+        "class_kind": {
+          "common": "普通株式",
+          "preferred": "優先株式"
+        },
+        "position_kind": {
+          "share": "株式",
+          "award": "アワード",
+          "pool": "未割当プール"
+        },
+        "security_kind": {
+          "share": "株券",
+          "option": "オプション",
+          "rsu": "RSU",
+          "warrant": "ワラント"
+        }
+      }
+    }
+  },
+  "operators": {
+    "eq": "が次と等しい",
+    "neq": "が次と等しくない",
+    "in": "が次のいずれか",
+    "not_in": "が次のいずれでもない",
+    "gte": "以降 / ≥",
+    "lte": "以前 / ≤",
+    "is_null": "が空である",
+    "is_not_null": "が設定されている",
+    "is_true": "がはい",
+    "is_false": "がいいえ",
+    "contains": "を含む",
+    "between_days_ago": "過去N日以内",
+    "due_within_days": "今後N日以内に期日",
+    "since_today": "が今日",
+    "this_week": "が今週",
+    "this_month": "が今月",
+    "this_year": "が今年",
+    "before_now": "が過去（期日超過）",
+    "period_preset": "が会計期間内"
+  },
+  "aggs": {
+    "count": "件数",
+    "count_distinct": "個別件数",
+    "sum": "合計",
+    "avg": "平均",
+    "min": "最小",
+    "max": "最大",
+    "latest": "最新",
+    "opening": "期首",
+    "closing": "期末",
+    "formula": "数式"
+  },
+  "formats": {
+    "ratio": "比率",
+    "percent": "パーセント",
+    "money": "金額",
+    "number": "数値"
+  },
+  "run": {
+    "results": "結果",
+    "summary": "サマリー",
+    "section": "{label}：{value}",
+    "rowCount": "{count, plural, one {# 行} other {# 行}}",
+    "groupCount": "{count, plural, one {# グループ} other {# グループ}}",
+    "summaryRows": "行数",
+    "summaryGroups": "グループ",
+    "summarySource": "データソース",
+    "summaryTotal": "{measure}合計",
+    "undefinedFormula": "未定義 — ゼロ除算",
+    "notTotalled": "合計対象外",
+    "none": "（なし）",
+    "yes": "はい",
+    "no": "いいえ",
+    "measureOf": "{column}の{fn}",
+    "breakoutBy": "{column}（{bin}別）",
+    "bins": {
+      "day": "日",
+      "week": "週",
+      "month": "月",
+      "quarter": "四半期",
+      "year": "年",
+      "fiscal_period": "会計期間",
+      "fiscal_quarter": "会計四半期",
+      "fiscal_year": "会計年度"
+    },
+    "csvSection": "セクション",
+    "exportTruncated": "全{total}行のうち最初の{shown}行を表示しています — すべてを見るには期間を絞り込むかフィルターを追加してください。",
+    "subtotal": "{level} — 小計",
+    "grandTotals": "総合計"
+  },
+  "export": {
+    "pdf": "PDF",
+    "xlsx": "Excel",
+    "csv": "CSV",
+    "columns": {
+      "accountNumber": "勘定番号",
+      "accountName": "勘定",
+      "amount": "金額",
+      "balance": "残高",
+      "type": "種類",
+      "party": "取引先",
+      "latestDue": "最終期日"
+    },
+    "print": "印刷",
+    "printFailed": "印刷ダイアログを開けませんでした",
+    "exported": "{filename} をエクスポートしました。",
+    "exportFailed": "{format} をエクスポートできませんでした。",
+    "exporting": "{format} をエクスポート中…",
+    "export": "エクスポート",
+    "pageOf": "{page} / {total} ページ"
+  },
+  "builtIns": {
+    "equity-stock-compensation-schedule": {
+      "name": "株式報酬費用スケジュール",
+      "description": "転記済みの計算に基づく、期間別・通貨別の株式報酬費用です。"
+    },
+    "equity-cap-table": {
+      "name": "基準日時点の資本政策表",
+      "description": "選択した日付時点の、種類別・保有者別の発行済株式数と完全希薄化後株式数。"
+    },
+    "ap-aging-by-vendor": {
+      "name": "仕入先別買掛金年齢分析",
+      "description": "仕入先別・期日月別の未払残高。"
+    },
+    "open-ar-by-customer": {
+      "name": "得意先別未収売掛金",
+      "description": "得意先別の未収売掛金残高。"
+    },
+    "gl-activity-by-account-fy": {
+      "name": "勘定別GL活動",
+      "description": "今年度の勘定別純増減と明細数。"
+    },
+    "expense-detail-by-department-fy": {
+      "name": "部門別費用明細",
+      "description": "今年度の費用・売上原価明細を部門別に表示。"
+    },
+    "lot-recall": {
+      "name": "ロットリコール",
+      "description": "ロットの全変動 — 品目・拠点・数量・有効期限。"
+    },
+    "payroll-journal": {
+      "name": "給与仕訳帳",
+      "description": "従業員別の監査明細 — 支給・控除・金額・年累計。"
+    },
+    "payroll-deductions-register": {
+      "name": "控除・負担金台帳",
+      "description": "項目別の源泉徴収・事業主負担分（年累計付き）。"
+    },
+    "payroll-cost-by-department": {
+      "name": "部門別給与コスト",
+      "description": "部門別・項目種類別の給与金額。"
+    },
+    "payroll-employee-totals": {
+      "name": "従業員別合計（年累計）",
+      "description": "従業員別の総支給・税・手取り額・事業主コストと件数。"
+    },
+    "payroll-parallel-run": {
+      "name": "並行計算の照合",
+      "description": "1給与期間を旧ベンダーと比較し結果別に表示。"
+    },
+    "payroll-parallel-run-totals": {
+      "name": "並行計算の項目別合計",
+      "description": "項目別の旧ベンダー額と計算額の比較（差異付き）。"
+    },
+    "crm-pipeline-summary": {
+      "name": "ステージ別パイプライン概要",
+      "description": "ステージ別の商談金額・件数・加重予測額。"
+    },
+    "crm-forecast-by-owner": {
+      "name": "担当者別パイプライン予測",
+      "description": "担当者別・カテゴリ別の予測額と加重額。"
+    },
+    "crm-win-loss-analysis": {
+      "name": "成約・失注分析",
+      "description": "結果・理由別の完了商談と合計。"
+    },
+    "crm-lead-conversion-funnel": {
+      "name": "リード獲得元＆ステージ概要",
+      "description": "ライフサイクル・ステータス・獲得経路別の顧客数。"
+    },
+    "headcount-statement": {
+      "name": "人員数計算書",
+      "description": "子会社・部門別の人員数とFTE（合計付き）。"
+    },
+    "mrr-movements": {
+      "name": "MRRの変動",
+      "description": "月次MRRの増減、期首・期末残高、クイックレシオを表示します。"
+    },
+    "arr-summary": {
+      "name": "ARRの概要",
+      "description": "月次ARRは期末MRRの12倍です。"
+    },
+    "revenue-churn": {
+      "name": "売上と顧客の解約率",
+      "description": "月ごとの失われたMRRと請求アカウント数を期首残高と比較します。"
+    },
+    "nrr-grr": {
+      "name": "純売上維持率と総売上維持率",
+      "description": "月ごとの純売上維持率と総売上維持率を期首MRRと比較します。"
+    },
+    "cohort-retention": {
+      "name": "コホート維持率",
+      "description": "コホートと経過月ごとの維持MRRと請求アカウント数を表示します。"
+    },
+    "arpa-ltv": {
+      "name": "ARPAと顧客生涯価値",
+      "description": "請求アカウント当たりの直近12か月平均売上、月次解約率、粗利益率、顧客生涯価値を表示します。"
+    },
+    "gross-margin": {
+      "name": "粗利益率",
+      "description": "月次の売上と売上原価から粗利益率を示します。"
+    },
+    "deferred-waterfall": {
+      "name": "繰延収益の推移",
+      "description": "有効な繰延収益の将来認識予定を月・勘定・通貨別に表示します。"
+    },
+    "bookings-billings-revenue": {
+      "name": "契約額・請求額・収益",
+      "description": "月ごとの受注、請求、売上を表示します。"
+    },
+    "backorders": {
+      "name": "受注残",
+      "description": "受注残の在庫数量：受注済み、出荷済み、取消済み、未出荷。"
+    },
+    "statement-of-financial-position": {
+      "name": "財政状態計算書",
+      "description": "勘定、基金、基準通貨、制限クラス別の転記済み残高。"
+    },
+    "statement-of-activities": {
+      "name": "活動計算書",
+      "description": "クラス別の転記済み収益、費用、総額の制限解除。"
+    },
+    "functional-expense-matrix": {
+      "name": "機能別費用マトリクス",
+      "description": "自然勘定と機能別の転記済み費用。"
+    },
+    "cash-flow-reconciliation": {
+      "name": "キャッシュフロー調整表",
+      "description": "純資産調整を伴う転記済み現金移動。"
+    },
+    "grant-pipeline": {
+      "name": "助成金パイプライン",
+      "description": "助成金、スポンサー、期間、状態、基金分類。"
+    },
+    "usage-billing-detail": {
+      "name": "従量課金明細",
+      "description": "メーター、評価実行、プラン版、元レコードの追跡情報とともに、評価済みの従量課金請求明細をすべて表示します。"
+    },
+    "analytics-project-portfolio": {
+      "name": "プロジェクトポートフォリオ",
+      "description": "現在のプロジェクトライフサイクル：進行中の業務、見積、受注済み、完了済みのプロジェクト。"
+    },
+    "analytics-asset-lifecycle": {
+      "name": "固定資産ライフサイクル",
+      "description": "現在の固定資産台帳：使用中、償却済み、除却・売却済み、稼働開始待ちの資産。"
+    },
+    "analytics-production": {
+      "name": "生産概要",
+      "description": "現在の製造指図：リリース済み、進行中、保留中、完了済み。"
+    },
+    "analytics-property-portfolio": {
+      "name": "物件ポートフォリオ",
+      "description": "現在の管理物件ポートフォリオ：有効、無効、売却済みの物件と物件総数。"
+    },
+    "analytics-grant-portfolio": {
+      "name": "助成金ポートフォリオ",
+      "description": "現在の助成金ライフサイクル：交付決定済み、有効、終了済み、下書き。非営利団体レポートの閲覧権限が必要です。"
+    },
+    "analytics-allocation-controls": {
+      "name": "配賦統制",
+      "description": "現在の配賦処理の統制状況：転記済みの処理、承認待ち、計算失敗、処理総数。"
+    },
+    "analytics-payroll-reconciliation": {
+      "name": "給与照合",
+      "description": "保存済みの給与比較結果：差異、完全一致、許容範囲内の差異、未帰属金額。件数は比較セルの数を表します。"
+    },
+    "analytics-workforce-capacity": {
+      "name": "要員キャパシティ",
+      "description": "現在の要員配置計画：計画済み、予算確保済み、充足済み、未充足のフルタイム換算人員。"
+    },
+    "prepaid-expense-waterfall": {
+      "name": "前払費用ウォーターフォール",
+      "description": "月・繰延勘定・通貨別の配分済みおよび予定の前払費用。"
+    },
+    "prepaid-expense-reconciliation": {
+      "name": "前払費用の照合",
+      "description": "総勘定元帳の繰延残高とスケジュールの未配分残高を勘定・帳簿別に比較します。"
+    },
+    "register-z-report-history": {
+      "name": "レジ Z レポート履歴",
+      "description": "締め済みのレジシフトの販売、返金、予定現金、実際の現金、過不足。"
+    },
+    "register-sales-by-register-and-cashier": {
+      "name": "レジ別・担当者別の売上",
+      "description": "転記済みのレジ販売、返金、純売上をレジ別・レジ担当者別に表示します。"
+    },
+    "service-jobs-by-status": {
+      "name": "ステータス・経過日数別サービス作業指示",
+      "description": "ステータス、未完了作業指示の経過日数、優先度別のサービス作業指示と、平均および最長の経過日数を表示します。"
+    },
+    "service-technician-utilization": {
+      "name": "技術者稼働率",
+      "description": "技術者と週ごとに、サービス訪問の予約時間と記録された作業時間を比較します。"
+    },
+    "service-first-time-fix": {
+      "name": "初回解決率",
+      "description": "初回訪問で解決した完了済みサービス作業指示を完了月別に表示します。"
+    },
+    "service-quote-win-rate": {
+      "name": "サービス見積の成約率",
+      "description": "月別に送付・承諾・辞退された見積と、承諾金額および成約率を表示します。"
+    },
+    "service-revenue-per-job": {
+      "name": "作業指示別サービス収益",
+      "description": "完了した請求対象の作業指示について、請求済み収益と作業指示あたりの平均収益を月と通貨別に表示します。"
+    },
+    "fixed-asset-register": {
+      "name": "帳簿別固定資産台帳",
+      "description": "ステータス・帳簿・カテゴリー別の資産（建設仮勘定を含む）。"
+    },
+    "fixed-asset-roll-forward": {
+      "name": "固定資産増減表",
+      "description": "帳簿別の資産取得原価の期首残高、増加、振替、除却・売却、期末残高。"
+    },
+    "depreciation-roll-forward": {
+      "name": "減価償却累計額増減表",
+      "description": "帳簿別の減価償却累計額の期首残高、償却費、再測定、除却・売却、期末残高。"
+    },
+    "depreciation-forecast": {
+      "name": "減価償却予測",
+      "description": "未転記の計画上の減価償却を帳簿別・月別に表示。"
+    },
+    "asset-proposals-pending": {
+      "name": "資産計上待ちの候補",
+      "description": "資産計上の判断を待っている購買明細。"
+    },
+    "asset-maintenance-due": {
+      "name": "資産保守の期日",
+      "description": "レポート日時点で期日が到来または超過している保守スケジュール。"
+    },
+    "insured-value-vs-net-book-value": {
+      "name": "保険価額と正味帳簿価額の比較",
+      "description": "付保資産の保険価額、正味帳簿価額、およびその差額。"
+    },
+    "construction-in-progress-costs": {
+      "name": "建設仮勘定の原価",
+      "description": "建設仮勘定に紐づく総勘定元帳明細を、レコード・勘定別に表示。"
+    },
+    "sales-evidence": {
+      "name": "販売エビデンス",
+      "description": "変更不可の帰属済み売上クレジットと取消（過去の帰属欠落を含む）。"
+    },
+    "sales-quota-attainment": {
+      "name": "販売ノルマ達成度",
+      "description": "変更不可の販売エビデンスに基づくノルマの版と実績（対象通貨）。"
+    },
+    "promotion-performance": {
+      "name": "プロモーション実績",
+      "description": "プロモーション割引と売上総額・純額を、期間別・プロモーション別に表示。"
+    },
+    "cash-tenders": {
+      "name": "現金販売の支払手段",
+      "description": "販売時払いの決済方法を支払手段ごとに1行で、期間・方法・勘定別に表示。"
+    },
+    "channel-sales": {
+      "name": "チャネル売上",
+      "description": "ストアフロントの注文明細を、チャネル・日・品目・拠点・支払手段別に記帳ステータス付きで表示。"
+    },
+    "order-economics": {
+      "name": "受注の採算",
+      "description": "チャネル受注明細ごとに保存された貢献利益データと、数式メジャーによるマージン。"
+    },
+    "payout-reconciliation": {
+      "name": "ペイアウト照合",
+      "description": "決済明細としてのプロバイダーのペイアウトを、書類および銀行入金と突合し、差異を表示。"
+    },
+    "customer-rebate-accruals": {
+      "name": "顧客リベート計上",
+      "description": "追記専用の獲得リベート、遡及的な階層調整、仕訳の出所。"
+    },
+    "customer-rebate-claims": {
+      "name": "顧客リベート請求",
+      "description": "獲得済み請求、テナントの Flows による承認、標準の決済手段。"
+    },
+    "vendor-rebate-accruals": {
+      "name": "仕入先リベート計上",
+      "description": "追記専用の獲得リベート、遡及的な階層調整、仕訳の出所。"
+    },
+    "vendor-rebate-claims": {
+      "name": "仕入先リベート請求",
+      "description": "獲得済み請求、テナントの Flows による承認、標準の決済手段。"
+    },
+    "contract-cost-rollforward": {
+      "name": "契約コストロールフォワード",
+      "description": "資産計上した契約コストの資産別の償却額、減損額、期末帳簿価額。"
+    },
+    "contract-cost-postings": {
+      "name": "契約コスト記帳",
+      "description": "タグ付き元帳明細に基づく、期間別の資産計上・償却・減損の明細。"
+    },
+    "prepaid-amortization-plan": {
+      "name": "前払費用の配分計画",
+      "description": "予定および償却済みの前払費用の期間を、月・勘定・スケジュール別に表示。"
+    },
+    "prepaid-amortization-reconciliation": {
+      "name": "前払費用の照合",
+      "description": "繰延勘定の元帳変動とスケジュールを並べ、ある日付時点の差異を表示。"
+    },
+    "equity-compensation-run-lines": {
+      "name": "株式報酬計算明細",
+      "description": "計上済みの株式報酬明細：累計認識額と各計上の変動額。"
+    },
+    "equity-cap-table-positions": {
+      "name": "資本政策表ポジションの異動",
+      "description": "株券、付与、プラン枠の各ポジションの変動（株式分割修正後・普通株式換算）。"
+    },
+    "equity-securities-register": {
+      "name": "株式等証券台帳",
+      "description": "基準日までに発行された各証券と、その条件、基準日時点のステータスと数量。"
+    },
+    "billing-import-reconciliation": {
+      "name": "請求インポート照合",
+      "description": "インポート実行：月別MRRのOpenBooksとの比較、得意先別の未収売掛金、切替の阻害要因。"
+    },
+    "collection-recovery": {
+      "name": "回収実績",
+      "description": "自動課金した請求書ごとに1行：試行回数、初回の拒否、回収経路。"
+    },
+    "collection-recovery-rate": {
+      "name": "回収率",
+      "description": "回収した請求書と売上、および拒否分類・プロバイダー・月別の回収率。"
+    },
+    "stored-value-liability-roll-forward": {
+      "name": "ストアドバリュー負債増減表",
+      "description": "ギフトカードとストアクレジットの発行・利用・失効・調整と期末負債。"
+    },
+    "stored-value-unclaimed-property": {
+      "name": "ストアドバリューの未請求財産",
+      "description": "ギフトカードとストアクレジットの未使用残高を顧客地域別に表示（未請求財産の確認用）。"
+    },
+    "order-margin-by-channel": {
+      "name": "チャネル別受注マージン",
+      "description": "チャネル・月別の貢献利益：CM1、CM2、CM3とマージン率。"
+    },
+    "order-margin-by-sku": {
+      "name": "品目別受注マージン",
+      "description": "品目・チャネル別の貢献利益（CM1、CM2、CM3の同じ段階構成）。"
+    },
+    "demand-forecast-accuracy": {
+      "name": "予測精度",
+      "description": "品目クラス別の予測誤差：評価対象週数、MAPE、バイアス（正の値は過大予測）。"
+    },
+    "payroll-register": {
+      "name": "給与台帳",
+      "description": "今年度の給与明細：総支給、控除、手取り、事業主コスト。"
+    },
+    "payroll-cost-by-month": {
+      "name": "月別給与コスト",
+      "description": "月次の給与合計：総支給、手取り、税、事業主コスト。"
+    },
+    "entitlement-balances": {
+      "name": "付与残高",
+      "description": "従業員別の休暇・福利厚生の残高とプラン上限。"
+    },
+    "allocation-summary": {
+      "name": "配賦サマリー",
+      "description": "ルール・期間別のプール元、配賦合計、残額。"
+    },
+    "allocation-lineage": {
+      "name": "配賦系統",
+      "description": "配賦明細をルール、元、勘定、配賦割合まで遡って表示。"
+    },
+    "entitlement-service-milestones": {
+      "name": "到達した勤続マイルストーン",
+      "description": "今年度に付与内容が変わる勤続記念日。"
+    },
+    "workforce-employment-history": {
+      "name": "雇用履歴",
+      "description": "雇用バージョン：本人、ステータス、日付、理由。"
+    },
+    "workforce-change-requests": {
+      "name": "変更申請",
+      "description": "変更申請：ステータス、種類、申請者、決定。"
+    },
+    "workforce-positions": {
+      "name": "ポジション",
+      "description": "設定済みのポジション：コード、名称、ステータス、FTE。"
+    },
+    "workforce-processes": {
+      "name": "プロセスチェックリスト",
+      "description": "プロセスチェックリストのステップ：担当者、期限、証跡。"
+    },
+    "workforce-leave-absences": {
+      "name": "休暇欠勤",
+      "description": "欠勤日：本人、休暇の種類、時間数。"
+    },
+    "workforce-requisitions": {
+      "name": "求人要求",
+      "description": "欠員募集：名称、ステータス、充足数。"
+    },
+    "workforce-applications": {
+      "name": "応募",
+      "description": "選考段階と充足所要期間付きの応募。"
+    },
+    "workforce-reviews": {
+      "name": "レビュー",
+      "description": "人事評価：評価とキャリブレーションの並列表示。"
+    },
+    "workforce-goals": {
+      "name": "目標",
+      "description": "業績目標：ステータス、進捗、期限。"
+    },
+    "workforce-turnover": {
+      "name": "離職",
+      "description": "退職者：勤続期間、退職理由、フラグ。"
+    },
+    "workforce-benefit-enrollments": {
+      "name": "福利厚生加入",
+      "description": "福利厚生の選択：プラン、区分、金額。"
+    },
+    "workforce-pay-bands": {
+      "name": "給与バンド",
+      "description": "有効な給与バンド：等級、適用範囲、最小・目標・最大。"
+    },
+    "workforce-comp-cycle-lines": {
+      "name": "昇給サイクル明細",
+      "description": "昇給の判断：提案、ガイドライン、ステータス。"
+    },
+    "workforce-headcount-plan-lines": {
+      "name": "要員計画明細",
+      "description": "計画上の増減：FTE、コスト、ステータス。"
+    },
+    "workforce-pay-gap-snapshots": {
+      "name": "賃金格差スナップショット",
+      "description": "カテゴリー別に固定した賃金格差のスナップショット（集計値のみ）。"
+    },
+    "workforce-automations": {
+      "name": "自動化",
+      "description": "自動化レシピ：トリガー、ステータス、最終実行。"
+    },
+    "workforce-automation-runs": {
+      "name": "自動化実行",
+      "description": "自動化の起動：対象、ステータス、エラー。"
+    },
+    "workforce-action-reasons": {
+      "name": "アクション理由",
+      "description": "各人事アクションを記録する理由コード。"
+    },
+    "workforce-rate-schedule-lines": {
+      "name": "賃金表明細",
+      "description": "賃金表の明細：基本給、付加給付、乗数。"
+    },
+    "workforce-per-diem-entries": {
+      "name": "日当エントリ",
+      "description": "日別の日当・出張金額とステータス。"
+    },
+    "workforce-comp-class-split": {
+      "name": "労災クラス別按分",
+      "description": "労災クラスごとに単価付けしたプロジェクト時間（日別）。"
+    },
+    "workforce-certified-runs": {
+      "name": "認証給与実行",
+      "description": "プロジェクト・週別の認証済み給与実行。"
+    },
+    "workforce-compliance-findings": {
+      "name": "コンプライアンス指摘",
+      "description": "実行前フラグの種類別一覧とライフサイクルステータス。"
+    },
+    "workforce-qualifications": {
+      "name": "資格",
+      "description": "保有する認定資格：保有者、種類、有効期限。"
+    },
+    "workforce-qualification-alerts": {
+      "name": "資格アラート",
+      "description": "認定資格の更新アラート：送信済みまたは保留中。"
+    },
+    "workforce-documents": {
+      "name": "HR文書",
+      "description": "HR文書：カテゴリー、ステータス、リーガルホールド。"
+    },
+    "workforce-document-signers": {
+      "name": "文書署名者",
+      "description": "署名順の文書署名者と署名者別のステータス。"
+    },
+    "workforce-retention-actions": {
+      "name": "保持アクション",
+      "description": "保持アクション：期限、実行、停止状況。"
+    },
+    "workforce-survey-results": {
+      "name": "調査結果",
+      "description": "調査：回答数、ステータス、終了日。"
+    },
+    "workforce-org-chart": {
+      "name": "組織図",
+      "description": "在籍中の雇用：氏名、役職、上長。"
+    },
+    "workforce-one-on-ones": {
+      "name": "1on1ミーティング",
+      "description": "1on1ミーティング：予定日と実施日、ステータス。"
+    },
+    "workforce-feedback": {
+      "name": "フィードバック",
+      "description": "称賛、フィードバック、依頼と公開範囲。"
+    },
+    "workforce-calibration-entries": {
+      "name": "キャリブレーション記録",
+      "description": "キャリブレーション済みレビュー：提案評価と最終評価の並列表示。"
+    },
+    "workforce-talent-reviews": {
+      "name": "タレントレビュー",
+      "description": "タレントレビュー：実績、ポテンシャル、リスク。"
+    },
+    "workforce-scorecards": {
+      "name": "評価集計",
+      "description": "面接ごとの選考委員の評価集計。"
+    },
+    "workforce-interview-slots": {
+      "name": "面接枠",
+      "description": "面接枠：時間帯、種類、ステータス。"
+    },
+    "workforce-offers": {
+      "name": "オファー",
+      "description": "オファー：条件面と署名のステータス。"
+    },
+    "workforce-postings": {
+      "name": "求人掲載",
+      "description": "求人媒体への掲載：応募数と処理結果。"
+    },
+    "workforce-retention-runs": {
+      "name": "保持実行",
+      "description": "保持ルールの評価と結果件数。"
+    },
+    "workforce-pool-members": {
+      "name": "プール所属",
+      "description": "タレントプールのメンバー：プールと登録日。"
+    },
+    "workforce-payroll-anomaly-flags": {
+      "name": "給与異常フラグ",
+      "description": "実行前の給与・タイムシートチェックのフラグ。"
+    },
+    "workforce-ai-decisions": {
+      "name": "AIの判断",
+      "description": "AI支援による回答：対象、情報源、結果。"
+    },
+    "workforce-ai-capabilities": {
+      "name": "AI能力",
+      "description": "AI能力：自律性の上限とレビュー状態。"
+    },
+    "workforce-benefit-payroll-inputs": {
+      "name": "福利厚生の給与拠出額",
+      "description": "給与実行別の福利厚生拠出額、控除、現物給付の計算結果。"
+    },
+    "workforce-benefit-awards": {
+      "name": "福利厚生の報奨と支払い",
+      "description": "従業員プログラムの報奨と、承認証跡、交付参照、給与実行までの系統。"
+    },
+    "shipment-labels": {
+      "name": "配送ラベル",
+      "description": "購入した運送会社ラベルのコスト、追跡状況、仕訳（無効化したものも表示）。"
+    },
+    "shipping-adjustments": {
+      "name": "運送会社調整",
+      "description": "購入後に運送会社が行った重量・寸法・住所の訂正（理由と状態付き）。"
+    },
+    "shipping-cost-by-carrier": {
+      "name": "運送会社別配送コスト",
+      "description": "購入月別・運送会社およびサービス別のラベル購入コストとラベル数。"
+    }
+  },
+  "generalLedger": {
+    "title": "総勘定元帳",
+    "empty": "この期間に記帳済みの活動はありません。",
+    "truncated": "最初の5,000明細を表示中 — 期間を絞り込むか勘定でフィルターするとすべて表示されます。",
+    "opening": "期首残高",
+    "closing": "期末残高",
+    "columns": {
+      "date": "日付",
+      "entry": "仕訳",
+      "detail": "取引先／摘要"
+    }
+  },
+  "journal": {
+    "title": "仕訳帳",
+    "empty": "この期間に記帳済みの仕訳はありません。",
+    "truncated": "最初の4,000明細を表示中 — 期間を絞り込むとすべて表示されます。",
+    "otherOrigin": "その他",
+    "origins": {
+      "document": "書類",
+      "manual": "手動",
+      "payroll": "給与",
+      "labor_burden": "労務負担",
+      "depreciation": "減価償却",
+      "disposal": "除却",
+      "revaluation": "再評価",
+      "revenue_recognition": "収益認識",
+      "revenue_accrual": "未請求収益の見越計上",
+      "inventory": "在庫",
+      "lease": "リース",
+      "allocation": "配賦",
+      "intercompany": "会社間",
+      "fx_settlement": "為替決済",
+      "fx_revaluation": "為替再評価",
+      "translation": "通貨換算",
+      "closing": "決算",
+      "migration": "移行",
+      "tax_provision": "税金引当",
+      "pledge": "寄付誓約",
+      "gift": "寄付",
+      "grant": "助成金",
+      "release": "使途制限の解除",
+      "manufacturing": "製造",
+      "opening": "期首",
+      "book_opening": "帳簿の期首残高",
+      "expense_amortization": "費用の期間配分",
+      "account_merge": "勘定の統合",
+      "asset_capitalization": "資産計上",
+      "equity": "資本"
+    },
+    "columns": {
+      "detail": "取引先／摘要"
+    }
+  },
+  "registers": {
+    "arTitle": "売掛金補助簿",
+    "apTitle": "買掛金補助簿",
+    "receivables": "売掛金",
+    "payables": "買掛金",
+    "truncated": "最初の4,000明細を表示中 — 期間を絞り込むとすべて表示されます。",
+    "empty": "この期間に活動はありません。",
+    "closing": "期末"
+  },
+  "budget": {
+    "title": "予算実績比較",
+    "description": "予算シナリオに対する実際の元帳活動を勘定別に表示します。",
+    "noScenarios": "予算シナリオはまだありません。実績と比較するために作成してください。",
+    "scenario": "シナリオ",
+    "scenarioOption": "{name} · {year}年度 · {status}",
+    "manage": "予算を管理",
+    "actual": "実績",
+    "budget": "予算",
+    "variance": "差異",
+    "variancePct": "差異％"
+  },
+  "statements": {
+    "title": "勘定明細書",
+    "opening": "期首残高",
+    "agingAsOf": "{date}時点のエイジング",
+    "closing": "期末残高"
+  },
+  "detail": {
+    "title": "取引明細",
+    "netTotal": "純合計",
+    "truncated": "最初の2,000明細を表示中 — レポートを絞り込むとすべて表示されます。",
+    "empty": "この値の背後に取引はありません。",
+    "backTo": "{report}に戻る"
+  },
+  "drillDrawer": {
+    "title": "根拠レコード",
+    "supporting": "選択したレポート値の根拠となるレコードです。",
+    "supportingCapped": "根拠レコードは最大10,000件まで表示されます。結果は上限に達しており、不完全な場合があります。",
+    "loadFailed": "根拠レコードを読み込めませんでした。",
+    "recordLoadFailed": "取引を開けませんでした。",
+    "reversalOf": "{entry}の反対仕訳",
+    "hideVoidPairs": "無効化されたペアを非表示 ({count})",
+    "showVoidPairs": "無効化されたペアを表示"
+  },
+  "flyout": {
+    "title": "仕訳",
+    "openTransaction": "取引全体を開く"
+  },
+  "projectProfitability": {
+    "title": "プロジェクト収益性",
+    "empty": "この期間にプロジェクト活動はありません。",
+    "emptyHint": "{period} にプロジェクトへの計上はありません。時間を記録し、請求書や経費をプロジェクトに紐付けするか、より広い期間を選択してください。",
+    "searchPlaceholder": "顧客またはジョブを検索…",
+    "noCustomer": "顧客未割り当て",
+    "unassignedProject": "未割り当て",
+    "expandCustomer": "{customer}を展開",
+    "collapseCustomer": "{customer}を折りたたむ",
+    "projectScope": "プロジェクト",
+    "activeProjects": "有効なプロジェクト",
+    "allProjects": "すべてのプロジェクト",
+    "columns": {
+      "customerJob": "顧客 / ジョブ",
+      "project": "プロジェクト",
+      "customer": "得意先",
+      "revenue": "収益",
+      "cogs": "売上原価",
+      "grossProfit": "売上総利益",
+      "expenses": "費用",
+      "net": "純利益",
+      "margin": "利益率",
+      "hours": "時間"
+    }
+  },
+  "orders": {
+    "title": "受注パイプライン",
+    "description": "見積、受注、発注書の未処理バックログと転換率。",
+    "columns": {
+      "type": "種類",
+      "open": "未処理",
+      "openValue": "未処理金額",
+      "converted": "転換済み",
+      "convRate": "転換率",
+      "voided": "取消済み"
+    },
+    "kinds": {
+      "quote": "見積",
+      "sales_order": "受注",
+      "purchase_order": "発注書"
+    },
+    "note": "変換は取引リンクで追跡されます。履歴上の移行元リンクは移行が必要な場合があります。"
+  },
+  "earnedValue": {
+    "title": "出来高",
+    "description": "プロジェクト・タスク別の予算、完了率、出来高、実績コスト、見積。",
+    "hubDescription": "プロジェクト・タスク別の完了率、CPI、完成時総見積。",
+    "asOf": "{date} 時点",
+    "note": "実績コストは承認済み労務と計上済み原価伝票をタスク別に集計したものです。タスクのない原価はプロジェクト合計にのみ含まれます。完了率は施工数量、次にスケジュール進捗、次に原価比例を使用します。",
+    "search": "プロジェクトまたはタスクを検索…",
+    "allProjects": "すべての有効なプロジェクト",
+    "projectTotal": "プロジェクト合計",
+    "empty": "条件に一致するタスク付きプロジェクトはありません。",
+    "columns": {
+      "project": "プロジェクト",
+      "task": "タスク",
+      "basis": "基準",
+      "percent": "完了率",
+      "bac": "予算 (BAC)",
+      "ev": "出来高 (EV)",
+      "ac": "実績 (AC)",
+      "cpi": "CPI",
+      "etc": "残作業 (ETC)",
+      "eac": "完成時 (EAC)",
+      "vac": "差異 (VAC)"
+    },
+    "basis": {
+      "quantity": "施工数量",
+      "schedule": "スケジュール進捗",
+      "cost": "原価比例",
+      "none": "未測定"
+    }
+  },
+  "projectBudget": {
+    "title": "プロジェクト予算と実績",
+    "description": "各タスクの当初（受注）予算、現行予算、実績時間と実績原価、および各予算との差異。",
+    "asOf": "{date} 時点",
+    "chooseProject": "プロジェクトを選択",
+    "chooseProjectHint": "予算と実績時間・原価を比較するプロジェクトを選択してください。",
+    "unassigned": "タスク未割当",
+    "total": "合計",
+    "empty": "このプロジェクトにはまだタスクがありません。",
+    "originalFromSource": "当初予算は {source} から {date} に記録。差異は予算から実績を引いた値で、マイナスは超過です。",
+    "originalFromWbs": "当初予算は作業分解から {date} に記録。差異は予算から実績を引いた値で、マイナスは超過です。",
+    "noOriginal": "このプロジェクトの当初予算は記録されていません。作業分解でベースラインを設定してください。差異は予算から実績を引いた値です。",
+    "priceNote": "価格：当初 {original} · 現行 {current} · 請求済 {invoiced}。実績原価は承認済み時間×原価単価と計上済みの工事原価の合計です。",
+    "columns": {
+      "project": "プロジェクト",
+      "task": "タスク",
+      "originalHours": "当初時間",
+      "currentHours": "現行時間",
+      "actualHours": "実績時間",
+      "originalCost": "当初原価",
+      "currentCost": "現行原価",
+      "actualCost": "実績原価",
+      "varianceToOriginal": "当初との差異",
+      "varianceToCurrent": "現行との差異",
+      "originalPrice": "当初価格",
+      "currentPrice": "現行価格"
+    },
+    "summary": {
+      "originalPrice": "当初価格",
+      "currentPrice": "現行価格",
+      "invoicedToDate": "請求済額"
+    }
+  },
+  "bookDifferences": {
+    "title": "帳簿間差異",
+    "asOf": "{primary} と {compare} の比較 · {date} 時点",
+    "compareBook": "比較対象",
+    "empty": "どちらの帳簿にも選択条件の残高はありません。",
+    "unavailableTitle": "比較する帳簿がありません",
+    "setupBooks": "会計帳簿",
+    "currencyNote": "主帳簿はこのビューを {primary}、比較帳簿は {compare} で表示するため、差異は計算されません。",
+    "retainedEarningsPrior": "利益剰余金（前年度以前）",
+    "columns": {
+      "accountNumber": "勘定科目",
+      "accountName": "名称",
+      "primary": "{book}残高（{currency}）",
+      "compare": "{book}残高（{currency}）",
+      "difference": "差異"
+    }
+  },
+  "accountingContext": {
+    "label": "会計コンテキスト",
+    "default": "子会社の既定",
+    "base": "基本勘定科目表",
+    "legend": "会計コンテキスト：{context}。{marker} は基本勘定科目表の番号と名称で表示された勘定を示します",
+    "blockedTitle": "この会計コンテキストでは勘定を表示できません"
+  },
+  "journalMeasurements": {
+    "auditTitle": "総勘定元帳監査番号",
+    "statisticalTitle": "統計仕訳",
+    "number": "監査番号",
+    "entry": "仕訳",
+    "date": "日付",
+    "entity": "法人",
+    "period": "期間",
+    "book": "帳簿",
+    "account": "勘定科目",
+    "quantity": "数量",
+    "unit": "単位",
+    "department": "部門",
+    "empty": "この期間の記録はありません。",
+    "allocate": "監査番号を割り当て",
+    "allocateTitle": "総勘定元帳の監査番号を割り当て",
+    "allocateDescription": "法人の総勘定元帳期間を締める必要があります。既存の番号と転記済み仕訳は保持されます。",
+    "reason": "理由",
+    "allocated": "監査番号を割り当てました",
+    "failed": "監査番号の割り当てに失敗しました"
+  },
+  "attendanceExceptions": {
+    "title": "勤怠例外",
+    "description": "欠勤、遅刻、早退、長い休憩、または端末が未同期の終了済みシフト。",
+    "hubDescription": "シフト表の欠勤・遅刻・早退・長い休憩。",
+    "range": "{from}～{to}",
+    "note": "判定は、シフト日に有効な各ボードの勤怠ポリシーに従い、公開済みシフトと端末の打刻を照合したものです。時刻は各シフトのタイムゾーンで表示されます。",
+    "search": "担当者またはボードを検索…",
+    "allBoards": "すべてのシフト表",
+    "allKinds": "すべての例外",
+    "empty": "この条件に一致する勤怠例外はありません。",
+    "closed": "締め済み",
+    "columns": {
+      "date": "日付",
+      "person": "担当者",
+      "board": "ボード",
+      "scheduled": "予定",
+      "firstIn": "最初の出勤",
+      "lastOut": "最後の退勤",
+      "exceptions": "例外",
+      "closed": "確認"
+    },
+    "kinds": {
+      "absent": "欠勤",
+      "late": "遅刻",
+      "left_early": "早退",
+      "over_break": "休憩が予定超過",
+      "waiting_for_sync": "端末待ち"
+    }
+  }
+}

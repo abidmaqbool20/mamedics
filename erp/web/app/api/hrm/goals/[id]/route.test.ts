@@ -1,0 +1,217 @@
+import assert from "node:assert/strict";
+import { registerHooks } from "node:module";
+import nodeTest from "node:test";
+import { NextResponse } from "next/server";
+
+interface RouteState {
+  authz: { user: { id: string; orgId: string } } | null;
+  featureOn: boolean;
+  calls: Array<{ fn: string; args: unknown }>;
+  serviceThrow: unknown;
+  mapped: Array<{ error: unknown }>;
+}
+
+const stateKey = Symbol.for("openbooks.hrm-goal-item-route-test");
+const test = nodeTest;
+
+const routeState: RouteState = {
+  authz: { user: { id: "user-1", orgId: "org-1" } },
+  featureOn: true,
+  calls: [],
+  serviceThrow: null,
+  mapped: [],
+};
+(globalThis as typeof globalThis & Record<symbol, unknown>)[stateKey] = routeState;
+
+const mockSources = new Map<string, string>([
+  [
+    "mock:authz",
+    `
+      const state = globalThis[Symbol.for('openbooks.hrm-goal-item-route-test')]
+      export async function getAuthz() {
+        return state.authz
+      }
+      export async function guardPermission() { return state.authz }; export function guardRootSubsidiaryScope() { return null }; export function guardUnrestrictedScope() { return null }
+    `,
+  ],
+  [
+    "mock:features",
+    `
+      const state = globalThis[Symbol.for('openbooks.hrm-goal-item-route-test')]
+      export async function isFeatureEnabled(orgId, key) {
+        if (key !== 'hrm') throw new Error('unexpected feature ' + key)
+        return state.featureOn
+      }
+    `,
+  ],
+  [
+    "mock:service",
+    `
+      const state = globalThis[Symbol.for('openbooks.hrm-goal-item-route-test')]
+      export async function getGoal(args) {
+        state.calls.push({ fn: 'detail', args })
+        if (state.serviceThrow) throw state.serviceThrow
+        return { goal: { id: args.goalId }, updates: [] }
+      }
+      export async function updateGoalProgress(args) {
+        state.calls.push({ fn: 'progress', args })
+        if (state.serviceThrow) throw state.serviceThrow
+        return { id: args.goalId }
+      }
+      export async function setGoalStatus(args) {
+        state.calls.push({ fn: 'status', args })
+        if (state.serviceThrow) throw state.serviceThrow
+        return { id: args.goalId }
+      }
+    `,
+  ],
+  [
+    "mock:lib",
+    `
+      const state = globalThis[Symbol.for('openbooks.hrm-goal-item-route-test')]
+      const NextResponse = globalThis.openbooksHrmGoalItemRouteNextResponse
+      export function performanceErrorResponse(error) {
+        state.mapped.push({ error })
+        return NextResponse.json({ error: String((error && error.message) || error) }, { status: 409 })
+      }
+    `,
+  ],
+]);
+
+(globalThis as typeof globalThis & Record<string, unknown>).openbooksHrmGoalItemRouteNextResponse =
+  NextResponse;
+
+const mockUrls = new Map<string, string>([
+  ["@/lib/features", "mock:features"],
+  ["../../../../../lib/authz", "mock:authz"],
+  ["../../../../../lib/features", "mock:features"],
+  ["@openbooks/engine/hrm/performance/goals", "mock:service"],
+  ["../../review-cycles/_lib", "mock:lib"],
+]);
+
+registerHooks({
+  resolve(specifier, _context, nextResolve) {
+    const mocked =
+      mockUrls.get(specifier) ?? (specifier === "@/lib/authz" ? "mock:authz" : undefined);
+    if (mocked) return { url: mocked, shortCircuit: true };
+    return nextResolve(specifier);
+  },
+  load(url, _context, nextLoad) {
+    const source = mockSources.get(url);
+    if (source !== undefined) return { format: "module", source, shortCircuit: true };
+    return nextLoad(url);
+  },
+});
+const routeUrl = "./route.ts?hrm-goal-item";
+const itemRoute: typeof import("./route.ts") | undefined = (await import(
+  routeUrl
+)) as typeof import("./route.ts");
+
+const GOAL_ID = "00000000-0000-4000-8000-000000000071";
+const params = { params: Promise.resolve({ id: GOAL_ID }) };
+
+function reset(): void {
+  routeState.authz = { user: { id: "user-1", orgId: "org-1" } };
+  routeState.featureOn = true;
+  routeState.calls = [];
+  routeState.serviceThrow = null;
+  routeState.mapped = [];
+}
+
+function patchRequest(body: unknown): Request {
+  return new Request(`http://openbooks.test/api/hrm/goals/${GOAL_ID}`, {
+    method: "PATCH",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify(body),
+  });
+}
+
+test("a missing feature flag 404s before the service runs", async () => {
+  reset();
+  routeState.featureOn = false;
+  assert.equal((await itemRoute!.GET(new Request("http://openbooks.test/x"), params)).status, 404);
+  assert.deepEqual(routeState.calls, []);
+});
+
+test("an unauthenticated caller never reaches the service", async () => {
+  reset();
+  routeState.authz = null;
+  const response = await itemRoute!.GET(new Request("http://openbooks.test/x"), params);
+  assert.equal(response.status, 401);
+  assert.deepEqual(routeState.calls, []);
+});
+
+test("an unknown id never reaches the service", async () => {
+  reset();
+  const bad = { params: Promise.resolve({ id: "nope" }) };
+  assert.equal((await itemRoute!.GET(new Request("http://openbooks.test/x"), bad)).status, 400);
+  assert.equal(
+    (await itemRoute!.PATCH(patchRequest({ action: "progress", progressPercent: 10 }), bad)).status,
+    400,
+  );
+  assert.deepEqual(routeState.calls, []);
+});
+
+test("progress forwards the percent and note", async () => {
+  reset();
+  const response = await itemRoute!.PATCH(
+    patchRequest({ action: "progress", progressPercent: 50, note: "halfway" }),
+    params,
+  );
+  assert.equal(response.status, 200);
+  assert.deepEqual(routeState.calls, [
+    {
+      fn: "progress",
+      args: {
+        orgId: "org-1",
+        actorId: "user-1",
+        goalId: GOAL_ID,
+        progressPercent: 50,
+        note: "halfway",
+      },
+    },
+  ]);
+});
+
+test("miss and cancel require their note at the real boundary", async () => {
+  reset();
+  assert.equal((await itemRoute!.PATCH(patchRequest({ action: "miss" }), params)).status, 400);
+  assert.equal((await itemRoute!.PATCH(patchRequest({ action: "achieve" }), params)).status, 200);
+  assert.equal(
+    (await itemRoute!.PATCH(patchRequest({ action: "cancel", note: "role eliminated" }), params))
+      .status,
+    200,
+  );
+  assert.deepEqual(
+    routeState.calls.map((c) => c.fn),
+    ["status", "status"],
+  );
+});
+
+test("action routes refuse hostile payloads at the real boundary", async () => {
+  reset();
+  for (const body of ["{not json", "null"]) {
+    const refused: Response = await itemRoute!.PATCH(
+      new Request(`http://openbooks.test/api/hrm/goals/${GOAL_ID}`, {
+        method: "PATCH",
+        headers: { "content-type": "application/json" },
+        body,
+      }),
+      params,
+    );
+    assert.equal(refused.status, 400, `boundary accepted hostile payload: ${body}`);
+  }
+  assert.deepEqual(routeState.calls, []);
+});
+
+test("a service refusal delegates to the shared mapping with the error intact", async () => {
+  reset();
+  const refusal = new Error("only an active goal takes progress");
+  routeState.serviceThrow = refusal;
+  const response = await itemRoute!.PATCH(
+    patchRequest({ action: "progress", progressPercent: 10 }),
+    params,
+  );
+  assert.equal(response.status, 409);
+  assert.equal(routeState.mapped[0]!.error, refusal);
+});

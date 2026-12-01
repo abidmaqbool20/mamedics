@@ -1,0 +1,19 @@
+import { defineRoute } from "@/lib/api/route";
+import { NextResponse } from "next/server";
+import { automationRecipes } from "@openbooks/engine/automations/services";
+import { automationErrorResponse } from "../_lib";
+
+export const runtime = "nodejs";
+
+/** Shipped recipe templates for the builder's recipe picker. */
+export const GET = defineRoute({
+  permission: "automations.read",
+  feature: "automations",
+  handler: async ({ authz: _gate }) => {
+    try {
+      return NextResponse.json({ recipes: automationRecipes() });
+    } catch (e) {
+      return automationErrorResponse(e);
+    }
+  },
+});

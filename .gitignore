@@ -1,0 +1,9 @@
+# OS and editor files
+.DS_Store
+
+# Python build cache (website generator)
+__pycache__/
+*.pyc
+
+# Local-only Docker Compose overrides (may contain credentials)
+erp/compose.override.yaml

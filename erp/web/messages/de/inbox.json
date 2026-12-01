@@ -1,0 +1,56 @@
+{
+  "title": "Posteingang",
+  "description": "Genehmigungen, Checklisten, Anfragen und Unterschriften, die auf Sie warten — erledigen Sie sie hier.",
+  "filters": {
+    "all": "Alle",
+    "approvals": "Genehmigungen",
+    "myTasks": "Meine Aufgaben",
+    "signatures": "Unterschriften",
+    "notices": "Mitteilungen",
+    "overdue": "Überfällig"
+  },
+  "columns": {
+    "task": "Aufgabe",
+    "kind": "Art",
+    "detail": "Detail",
+    "due": "Fällig",
+    "priority": "Priorität",
+    "actions": "Aktionen"
+  },
+  "priorities": {
+    "overdue": "Überfällig",
+    "dueSoon": "Bald fällig",
+    "normal": "Normal"
+  },
+  "kinds": {
+    "flows_approval": "Genehmigung",
+    "hrm_process_step": "Checklistenpunkt",
+    "hrm_leave_request": "Urlaub",
+    "hrm_change_request": "Änderungsantrag",
+    "hrm_review": "Beurteilung",
+    "hrm_benefit_enrollment_window": "Leistungen",
+    "hrm_qualification_alert": "Qualifikation",
+    "field_ticket_signature": "Unterschrift",
+    "timesheet_week": "Stundenzettel",
+    "timesheet_approval": "Stundenzettelgenehmigung",
+    "expense_report": "Spesen",
+    "document_signature": "Unterschrift",
+    "payroll_anomaly_block": "Lohnprüfung",
+    "ai_capability_review": "KI-Prüfung",
+    "notification": "Benachrichtigung",
+    "hrm_feedback_request": "Feedback-Anfrage",
+    "crew_time_batch": "Teamzeiten",
+    "close_reopen_request": "Periodenwiedereröffnung",
+    "equity_action": "Eigenkapitalmaßnahme"
+  },
+  "emptyTitle": "Alles erledigt",
+  "emptyDescription": "Im Moment wartet nichts auf Sie.",
+  "open": "Öffnen",
+  "acted": "Erledigt",
+  "refused": "Konnte nicht abgeschlossen werden: {message}",
+  "sourceUnavailable": "{source} nicht verfügbar: {reason}",
+  "delegatePlaceholder": "Delegieren an…",
+  "count": "{count, plural, one {# Eintrag} other {# Einträge}}",
+  "sourceFailed": "Aufgaben aus {source} konnten gerade nicht geladen werden. Ihre übrigen Aufgaben werden angezeigt; versuchen Sie es gleich noch einmal und informieren Sie Ihren Administrator, wenn das weiterhin passiert.",
+  "waitingSince": "Wartet seit {date}"
+}

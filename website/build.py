@@ -1,0 +1,402 @@
+#!/usr/bin/env python3
+"""Static site builder for the MA Medics website.
+
+Pages live in src/pages as HTML fragments with a front-matter comment.
+Each fragment is wrapped in the shared layout, tokens are resolved and the
+finished site is written to dist/. Uses only the Python standard library.
+
+Usage:  python3 build.py
+Tokens: {{root}}  relative path to the site root
+        {{site.KEY}}  value from site.json
+        {{icon:NAME}}  inline SVG icon
+        {{year}}  current year
+"""
+import datetime
+import json
+import os
+import re
+import shutil
+import sys
+from pathlib import Path
+
+import seo
+
+HERE = Path(__file__).resolve().parent
+SRC = HERE / "src"
+PAGES = SRC / "pages"
+DIST = HERE / "dist"
+SITE = json.loads((HERE / "site.json").read_text(encoding="utf-8"))
+# The domain is the single source for the site URL and any value that
+# references {domain}. SITE_DOMAIN in the environment overrides site.json.
+SITE["domain"] = os.environ.get("SITE_DOMAIN", SITE["domain"]).strip().lower()
+if not SITE["domain"] or "/" in SITE["domain"]:
+    raise SystemExit("SITE_DOMAIN must be a bare domain such as mamedics.com")
+SITE = {k: v.replace("{domain}", SITE["domain"]) if isinstance(v, str) else v for k, v in SITE.items()}
+SITE["url"] = f"https://{SITE['domain']}"
+
+ICONS = {
+    "check": '<path d="M20 6 9 17l-5-5"/>',
+    "arrow": '<path d="M5 12h14M13 6l6 6-6 6"/>',
+    "chevron": '<path d="m6 9 6 6 6-6"/>',
+    "menu": '<path d="M3 6h18M3 12h18M3 18h18"/>',
+    "close": '<path d="M18 6 6 18M6 6l12 12"/>',
+    "phone": '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>',
+    "mail": '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/>',
+    "map": '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
+    "clock": '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+    "shield": '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>',
+    "wrench": '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
+    "chip": '<rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/>',
+    "code": '<path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/>',
+    "truck": '<path d="M1 3h15v13H1zM16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>',
+    "machine": '<rect x="5" y="2" width="14" height="9" rx="1.5"/><path d="M12 11v2"/><rect x="3" y="13" width="18" height="4" rx="1"/><path d="M7 17v3M17 17v3M5 21h4M15 21h4"/>',
+    "convex": '<path d="M12 1v2M9.5 3h5v7l3.5 4.5q-6 4-12 0L9.5 10z"/>',
+    "linear": '<path d="M12 1v2M10 3h4v8l3 3v6H7v-6l3-3z"/><path d="M7 18h10"/>',
+    "phased": '<path d="M12 1v2M9 3h6v10l1.5 2v5h-9v-5L9 13z"/>',
+    "endo": '<path d="M12 1v2M9.5 3h5v7h-5z"/><path d="M11 10h2v10.5a1 1 0 0 1-2 0z"/>',
+    "wireless": '<path d="M9.5 10h5v4l2.5 3.5q-5 3-10 0L9.5 14z"/><path d="M8.5 6.5a5 5 0 0 1 7 0M6 4a8.5 8.5 0 0 1 12 0"/>',
+    "heart": '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/>',
+    "building": '<path d="M3 21h18M5 21V7l7-4 7 4v14"/><path d="M10 9h4M12 7v4M9 21v-5h6v5"/>',
+    "users": '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+    "report": '<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/>',
+    "calendar": '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+    "refresh": '<path d="M21 12a9 9 0 0 1-15 6.7L3 16M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5M3 21v-5h5"/>',
+    "award": '<circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/>',
+    "training": '<path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>',
+    "package": '<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/>',
+    "search": '<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',
+    "pulse": '<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',
+    "layers": '<path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/>',
+    "sliders": '<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>',
+    "network": '<rect x="9" y="2" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/><path d="M12 8v4M5 16v-2h14v2"/>',
+    "zap": '<path d="M13 2 3 14h9l-1 8 10-12h-9z"/>',
+    "eye": '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+    "chat": '<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>',
+    "monitor": '<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>',
+    "tablet": '<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M12 18h.01"/>',
+    "battery": '<rect x="2" y="7" width="16" height="10" rx="2"/><path d="M22 11v2M6 11v2M10 11v2"/>',
+    "lock": '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+    "baby": '<circle cx="12" cy="8" r="5"/><path d="M10 8h.01M14 8h.01M10.5 10.5a2 2 0 0 0 3 0M5 21a7 7 0 0 1 14 0"/>',
+    "drop": '<path d="M12 2.7 6.3 9.1a8 8 0 1 0 11.4 0z"/>',
+    "cable": '<path d="M4 9a2 2 0 0 1-2-2V5h6v2a2 2 0 0 1-2 2zM3 5V3M7 5V3M19 15a2 2 0 0 1 2 2v2h-6v-2a2 2 0 0 1 2-2zM17 21v-2M21 21v-2"/><path d="M5 9v6a4 4 0 0 0 4 4h0a4 4 0 0 0 4-4V9a4 4 0 0 1 4-4h0a4 4 0 0 1 4 4v6"/>',
+    "hdd": '<path d="M22 12H2M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11zM6 16h.01M10 16h.01"/>',
+    "keyboard": '<rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/>',
+    "fan": '<circle cx="12" cy="12" r="2"/><path d="M12 10c0-4 1-8 4-8s2 5-2 8M14 12c4 0 8 1 8 4s-5 2-8-2M12 14c0 4-1 8-4 8s-2-5 2-8M10 12c-4 0-8-1-8-4s5-2 8 2"/>',
+    "printer": '<path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>',
+    "facebook": '<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>',
+    "paw": '<circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/>',
+    "stethoscope": '<path d="M11 2v2M5 2v2M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/>',
+    "up": '<path d="M12 19V5M6 11l6-6 6 6"/>',
+    "target": '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
+}
+
+
+def icon(name):
+    if name not in ICONS:
+        raise SystemExit(f"Unknown icon: {name}")
+    return (f'<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" '
+            f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONS[name]}</svg>')
+
+
+NAV = [
+    ("home", "Home", "index.html", None),
+    ("products", "Products", "products.html", [
+        ("machine", "Ultrasound Machines", "New and refurbished systems", "products/ultrasound-machines.html"),
+        ("convex", "Probes and Transducers", "Convex, linear, phased array, TVS", "products/probes.html"),
+        ("wireless", "Wireless Doppler", "Brand new handheld scanners", "products/wireless-doppler.html"),
+        ("award", "Refurbishment Standard", "How every system is prepared", "refurbishment-standard.html"),
+    ]),
+    ("services", "Services", "services.html", [
+        ("convex", "Probe Repair", "Lens, cable, element and housing", "services/probe-repair.html"),
+        ("chip", "Hardware Repair", "Board level system repair", "services/hardware-repair.html"),
+        ("code", "Software Services", "All major makes and models", "services/software-services.html"),
+        ("truck", "Doorstep Maintenance", "On-site service and contracts", "services/doorstep-maintenance.html"),
+    ]),
+    ("solutions", "Solutions", "for-doctors.html", [
+        ("stethoscope", "For Doctors and Clinics", "Human healthcare by specialty", "for-doctors.html"),
+        ("paw", "Veterinary Ultrasound", "Vets, animal hospitals and farms", "veterinary-ultrasound.html"),
+        ("package", "Dealers and Vendors", "Trade supply, repairs and buy back", "dealers-and-vendors.html"),
+        ("map", "Areas We Serve", "Delivery and service across Pakistan", "service-areas.html"),
+        ("report", "Guides and Resources", "Buying, pricing and probe care", "resources.html"),
+    ]),
+    ("about", "About", "about.html", None),
+    ("contact", "Contact", "contact.html", None),
+]
+
+def logo(cls, height, eager=False):
+    """The MA Medics logo artwork, as supplied by the company."""
+    width = round(height * 1536 / 1024)
+    loading = 'fetchpriority="high"' if eager else 'loading="lazy"'
+    return (f'<img class="{cls}" src="{{{{root}}}}assets/img/logo.png" alt="MA Medics human and veterinary ultrasound machines and service" '
+            f'width="{width}" height="{height}" decoding="async" {loading}>')
+
+
+def render_nav(active):
+    items = []
+    for key, label, href, children in NAV:
+        cls = ' class="is-active"' if key == active else ""
+        if not children:
+            items.append(f'<li{cls}><a class="nav-link" href="{{{{root}}}}{href}">{label}</a></li>')
+            continue
+        dd = "".join(
+            f'<a class="dd-item" href="{{{{root}}}}{h}"><span class="dd-icon">{{{{icon:{ic}}}}}</span>'
+            f'<span><strong>{t}</strong><small>{s}</small></span></a>'
+            for ic, t, s, h in children)
+        items.append(
+            f'<li class="has-dd{" is-active" if key == active else ""}">'
+            f'<a class="nav-link" href="{{{{root}}}}{href}">{label} {{{{icon:chevron}}}}</a>'
+            f'<div class="dd"><div class="dd-inner">{dd}</div></div></li>')
+    return "".join(items)
+
+
+def layout(meta, body, rel):
+    base = SITE["url"].rstrip("/")
+    canonical = base + "/" + ("" if rel == "index.html" else rel)
+    title = f'{meta["title"]} | {SITE["name"]}' if meta.get("title") else f'{SITE["name"]} | {SITE["tagline"]}'
+    desc = meta.get("description", "")
+    body_class = meta.get("bodyclass", "")
+    schema = "" if rel == "404.html" else seo.graph(SITE, meta, body, rel, canonical, title)
+    og_type = "article" if meta.get("article") == "yes" else "website"
+    robots = ('<meta name="robots" content="noindex, follow">' if rel == "404.html" else
+              '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">')
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+{robots}
+<link rel="canonical" href="{canonical}">
+<meta property="og:type" content="{og_type}">
+<meta property="og:locale" content="en_PK">
+<meta property="og:site_name" content="{SITE['name']}">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:url" content="{canonical}">
+<meta property="og:image" content="{base}/assets/img/logo.png">
+<meta property="og:image:width" content="1536">
+<meta property="og:image:height" content="1024">
+<meta property="og:image:alt" content="MA Medics, human and veterinary ultrasound">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{title}">
+<meta name="twitter:description" content="{desc}">
+<meta name="twitter:image" content="{base}/assets/img/logo.png">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="{{{{root}}}}favicon.ico" sizes="48x48">
+<link rel="icon" href="{{{{root}}}}assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="{{{{root}}}}assets/img/favicon-16.png" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="{{{{root}}}}assets/img/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="{{{{root}}}}site.webmanifest">
+<link rel="preload" as="image" href="{{{{root}}}}assets/img/logo.png" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{{{root}}}}assets/css/style.css">
+{schema}
+</head>
+<body class="{body_class}" data-wa="{{{{site.whatsapp}}}}" data-email="{{{{site.email}}}}">
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+<svg class="svg-defs" aria-hidden="true" focusable="false"><defs>
+  <linearGradient id="g-brand" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="22" y2="22"><stop offset="0" stop-color="#18e2e6"/><stop offset=".5" stop-color="#19b6f2"/><stop offset="1" stop-color="#1a7dff"/></linearGradient>
+  <linearGradient id="g-deep" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="22" y2="22"><stop offset="0" stop-color="#0897ad"/><stop offset="1" stop-color="#1a66f0"/></linearGradient>
+</defs></svg>
+<div class="topbar">
+  <div class="container topbar-inner">
+    <div class="tb-group">
+      <span class="tb-hide">{{{{icon:map}}}} Head Office: {{{{site.city}}}}</span>
+      <span>{{{{icon:truck}}}} Serving all of Pakistan</span>
+      <span class="tb-hide tb-wide">{{{{icon:paw}}}} Human and veterinary</span>
+      <span class="tb-hide">{{{{icon:clock}}}} {{{{site.hours}}}}</span>
+    </div>
+    <div class="tb-group">
+      <a href="tel:{{{{site.phoneHref}}}}">{{{{icon:phone}}}} {{{{site.phone}}}}</a>
+      <a class="tb-hide" href="mailto:{{{{site.email}}}}">{{{{icon:mail}}}} {{{{site.email}}}}</a>
+      <a class="tb-hide" href="{{{{site.facebook}}}}" target="_blank" rel="noopener" aria-label="MA Medics on Facebook">{{{{icon:facebook}}}}</a>
+    </div>
+  </div>
+</div>
+<header class="site-header" id="top">
+  <div class="container header-inner">
+    <a class="logo" href="{{{{root}}}}index.html" aria-label="{SITE['name']} home">
+      {logo("logo-img", 72, eager=True)}
+    </a>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <ul class="nav-list">{render_nav(meta.get("nav", ""))}</ul>
+      <div class="nav-actions">
+        <a class="btn btn-ghost" href="{{{{root}}}}book-service.html">Book a Service</a>
+        <a class="btn btn-primary" href="{{{{root}}}}request-quote.html">Request a Quote</a>
+      </div>
+    </nav>
+    <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
+      <span class="when-closed">{{{{icon:menu}}}}</span><span class="when-open">{{{{icon:close}}}}</span>
+    </button>
+  </div>
+</header>
+<main id="main">
+{body}
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="logo logo-light" href="{{{{root}}}}index.html">{logo("logo-img", 120)}</a>
+        <p>Supplier of new and refurbished ultrasound systems, transducers and wireless Doppler scanners for human healthcare and veterinary practice, with in-house repair, software and on-site maintenance services across Pakistan. Headquartered in Faisalabad.</p>
+        <div class="social">
+          <a href="{{{{site.facebook}}}}" target="_blank" rel="noopener me" aria-label="MA Medics on Facebook">{{{{icon:facebook}}}}</a>
+          <a href="https://wa.me/{{{{site.whatsapp}}}}" target="_blank" rel="noopener" aria-label="MA Medics on WhatsApp">{{{{icon:chat}}}}</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h3>Products</h3>
+        <a href="{{{{root}}}}products/ultrasound-machines.html">Ultrasound Machines</a>
+        <a href="{{{{root}}}}products/probes.html">Probes and Transducers</a>
+        <a href="{{{{root}}}}products/wireless-doppler.html">Wireless Doppler</a>
+        <a href="{{{{root}}}}refurbishment-standard.html">Refurbishment Standard</a>
+      </div>
+      <div class="footer-col">
+        <h3>Services</h3>
+        <a href="{{{{root}}}}services/probe-repair.html">Probe Repair</a>
+        <a href="{{{{root}}}}services/hardware-repair.html">Hardware Repair</a>
+        <a href="{{{{root}}}}services/software-services.html">Software Services</a>
+        <a href="{{{{root}}}}services/doorstep-maintenance.html">Doorstep Maintenance</a>
+      </div>
+      <div class="footer-col">
+        <h3>Company</h3>
+        <a href="{{{{root}}}}about.html">About Us</a>
+        <a href="{{{{root}}}}for-doctors.html">For Doctors and Clinics</a>
+        <a href="{{{{root}}}}veterinary-ultrasound.html">Veterinary Ultrasound</a>
+        <a href="{{{{root}}}}dealers-and-vendors.html">Dealers and Vendors</a>
+        <a href="{{{{root}}}}service-areas.html">Areas We Serve</a>
+        <a href="{{{{root}}}}resources.html">Guides and Resources</a>
+        <a href="{{{{root}}}}faq.html">FAQ</a>
+        <a href="{{{{root}}}}contact.html">Contact</a>
+      </div>
+      <div class="footer-col footer-contact">
+        <h3>Get in Touch</h3>
+        <a href="tel:{{{{site.phoneHref}}}}">{{{{icon:phone}}}} {{{{site.phone}}}}</a>
+        <a href="tel:{{{{site.phone2Href}}}}">{{{{icon:phone}}}} {{{{site.phone2}}}}</a>
+        <a href="https://wa.me/{{{{site.whatsapp}}}}" target="_blank" rel="noopener">{{{{icon:chat}}}} Both numbers on WhatsApp</a>
+        <a href="mailto:{{{{site.email}}}}">{{{{icon:mail}}}} {{{{site.email}}}}</a>
+        <span>{{{{icon:map}}}} {{{{site.street}}}}, {{{{site.region}}}}</span>
+        <span>{{{{icon:truck}}}} Service across Pakistan</span>
+        <span>{{{{icon:clock}}}} {{{{site.hours}}}}</span>
+        <div class="footer-map">
+          <iframe title="MA Medics head office location" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps/embed?origin=mfe&amp;pb=!1m3!2m1!1s{{{{site.mapLat}}}},{{{{site.mapLng}}}}!6i15"></iframe>
+          <a href="{{{{site.mapLink}}}}" target="_blank" rel="noopener">{{{{icon:map}}}} Get Directions</a>
+        </div>
+      </div>
+    </div>
+    <nav class="footer-cities" aria-label="Areas we serve">
+      <strong>Serving all of Pakistan:</strong>
+      <a href="{{{{root}}}}service-areas.html#punjab">Lahore</a>
+      <a href="{{{{root}}}}service-areas.html#sindh">Karachi</a>
+      <a href="{{{{root}}}}service-areas.html#islamabad">Islamabad</a>
+      <a href="{{{{root}}}}service-areas.html#punjab">Rawalpindi</a>
+      <a href="{{{{root}}}}service-areas.html#punjab">Faisalabad</a>
+      <a href="{{{{root}}}}service-areas.html#punjab">Multan</a>
+      <a href="{{{{root}}}}service-areas.html#kpk">Peshawar</a>
+      <a href="{{{{root}}}}service-areas.html#balochistan">Quetta</a>
+      <a href="{{{{root}}}}service-areas.html#sindh">Hyderabad</a>
+      <a href="{{{{root}}}}service-areas.html#punjab">Gujranwala</a>
+      <a href="{{{{root}}}}service-areas.html#punjab">Sialkot</a>
+      <a href="{{{{root}}}}service-areas.html#punjab">Bahawalpur</a>
+      <a href="{{{{root}}}}service-areas.html">All cities</a>
+    </nav>
+    <div class="footer-bottom">
+      <p>&copy; {{{{year}}}} {SITE['name']}. All rights reserved.</p>
+      <nav class="footer-legal" aria-label="Legal">
+        <a href="{{{{root}}}}warranty.html">Warranty Policy</a>
+        <a href="{{{{root}}}}terms.html">Terms of Sale</a>
+        <a href="{{{{root}}}}privacy-policy.html">Privacy Policy</a>
+      </nav>
+    </div>
+    <p class="disclaimer">Toshiba, Canon, GE, Hitachi, Aloka, Fujifilm, Siemens, Mindray, SonoScape, Chison and other names are trademarks of their respective owners. {SITE['name']} is an independent supplier and service provider and is not affiliated with or authorised by these manufacturers unless stated in writing.</p>
+  </div>
+</footer>
+<a class="to-top" href="#top" aria-label="Back to top">{{{{icon:up}}}}</a>
+<a class="wa-float" href="https://wa.me/{{{{site.whatsapp}}}}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">{{{{icon:chat}}}}</a>
+<script src="{{{{root}}}}assets/js/main.js" defer></script>
+</body>
+</html>
+"""
+
+
+TOKEN = re.compile(r"\{\{\s*([^}]+?)\s*\}\}")
+
+
+def resolve(html, root, rel):
+    def sub(m):
+        key = m.group(1)
+        if key == "root":
+            return root
+        if key == "year":
+            return str(datetime.date.today().year)
+        if key.startswith("icon:"):
+            return icon(key[5:])
+        if key.startswith("site."):
+            k = key[5:]
+            if k not in SITE:
+                raise SystemExit(f"{rel}: unknown site key {k}")
+            return SITE[k]
+        raise SystemExit(f"{rel}: unknown token {{{{{key}}}}}")
+    # Two passes: layout tokens may expand into icon tokens.
+    return TOKEN.sub(sub, TOKEN.sub(sub, html))
+
+
+def parse(text, rel):
+    m = re.match(r"\s*<!--(.*?)-->", text, re.S)
+    if not m:
+        raise SystemExit(f"{rel}: missing front matter comment")
+    meta = {}
+    for line in m.group(1).strip().splitlines():
+        k, _, v = line.partition(":")
+        meta[k.strip()] = v.strip()
+    return meta, text[m.end():]
+
+
+def main():
+    if DIST.exists():
+        shutil.rmtree(DIST)
+    shutil.copytree(SRC / "assets", DIST / "assets")
+    shutil.copy2(SRC / "favicon.ico", DIST / "favicon.ico")
+    (DIST / "site.webmanifest").write_text(json.dumps({
+        "name": SITE["name"],
+        "short_name": SITE["name"],
+        "icons": [
+            {"src": "/assets/img/icon-192.png", "sizes": "192x192", "type": "image/png"},
+            {"src": "/assets/img/icon-512.png", "sizes": "512x512", "type": "image/png"},
+        ],
+        "theme_color": "#000000",
+        "background_color": "#000000",
+        "display": "standalone",
+        "start_url": "/",
+    }, indent=2) + "\n", encoding="utf-8")
+    urls = []  # (url, lastmod)
+    for path in sorted(PAGES.rglob("*.html")):
+        rel = path.relative_to(PAGES).as_posix()
+        meta, body = parse(path.read_text(encoding="utf-8"), rel)
+        # The error page is served at arbitrary URLs, so it links from the site root.
+        root = "/" if rel == "404.html" else ("../" * rel.count("/") or "./")
+        html = resolve(layout(meta, body, rel), root, rel)
+        if "—" in html:
+            raise SystemExit(f"{rel}: contains an em dash")
+        out = DIST / rel
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(html, encoding="utf-8")
+        if rel != "404.html":
+            lastmod = datetime.date.fromtimestamp(path.stat().st_mtime).isoformat()
+            urls.append((SITE["url"].rstrip("/") + "/" + ("" if rel == "index.html" else rel), lastmod))
+    (DIST / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "".join(f"  <url><loc>{u}</loc><lastmod>{m}</lastmod></url>\n" for u, m in urls)
+        + "</urlset>\n", encoding="utf-8")
+    (DIST / "robots.txt").write_text(
+        f"User-agent: *\nAllow: /\nSitemap: {SITE['url'].rstrip('/')}/sitemap.xml\n", encoding="utf-8")
+    print(f"Built {len(urls) + 1} pages into {DIST}")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,195 @@
+import { defineRoute } from "@/lib/api/route";
+import { z } from "zod";
+import { isoDate, uuidId } from "@/lib/api/json";
+import { NextResponse } from "next/server";
+import { getLocale } from "next-intl/server";
+import {
+  hasActiveDepreciationBook,
+  hasDepreciationPeriod,
+  listVisibleDepreciationAssetIds,
+} from "@openbooks/engine/assets/depreciation-route-queries";
+import { previewDepreciation, runDepreciation } from "@openbooks/engine/assets/depreciation";
+import { businessToday, isIsoCalendarDate } from "@openbooks/engine/platform/business-date/module";
+import { depreciationFailure } from "@/lib/assets/depreciation-error-response";
+import { labelDepreciationRun } from "@/lib/assets/period-labels";
+import { isUuid } from "@/lib/list-params";
+
+export const runtime = "nodejs";
+
+// Typed body (never jsonObject: the financial-boundary ceiling only shrinks).
+// Legacy immediate runs ({assetId?, bookId?}) keep working; the review drawer
+// confirms with {assetIds, fingerprint} plus the shared scope fields, so the
+// server revalidates the exact previewed set under the stale-input fence.
+const runBody = z.object({
+  asOfDate: isoDate().optional(),
+  assetId: uuidId.optional(),
+  bookId: uuidId.optional(),
+  periodId: z.string().optional().nullable(),
+  postingDate: isoDate().optional(),
+  assetIds: z.array(z.string()).optional(),
+  fingerprint: z.string().optional(),
+});
+
+function bad(error: string, field?: string, status = 422) {
+  return NextResponse.json({ error, ...(field ? { field } : {}) }, { status });
+}
+
+/**
+ * Run depreciation: recognize due book amounts idempotently. GL-posting books
+ * use the kernel; reporting-only books retain audited subledger evidence.
+ *
+ * Confirm path (review drawer): revalidates the previewed selection — book,
+ * period, tenant-owned asset ids — recomputes the preview fingerprint over
+ * current state, and refuses stale, schedule-stale, or empty selections by
+ * name. Posting runs as one all-or-nothing batch in a single outer
+ * transaction: the fingerprint is recompared under held locks, then every
+ * line validates before any recognition or journal write issues. Drift, a
+ * closed period, or a config refusal aborts the whole batch (409) — drift
+ * is never downgraded to per-line skips.
+ */
+export const POST = defineRoute({
+  permission: "assets.manage",
+  feature: "fixedAssets",
+  body: runBody,
+  invalidBodyStatus: 422,
+  handler: async ({ authz: gate, body }) => {
+    const user = gate.user;
+    const locale = await getLocale();
+    const asOfDate = body.asOfDate ?? (await businessToday(user.orgId));
+    if (!isIsoCalendarDate(asOfDate)) {
+      return bad("invalid_through_date", "asOfDate");
+    }
+
+    const isConfirm =
+      body.fingerprint !== undefined || body.assetIds !== undefined || body.periodId !== undefined;
+    if (!isConfirm) {
+      try {
+        const result = await runDepreciation(
+          user.orgId,
+          asOfDate,
+          user.id,
+          body.assetId,
+          gate.allowedSubsidiaryIds ? [...gate.allowedSubsidiaryIds] : undefined,
+          body.bookId,
+        );
+        return NextResponse.json(labelDepreciationRun(result, locale));
+      } catch (e: unknown) {
+        return depreciationFailure(e, locale);
+      }
+    }
+
+    const fingerprint = body.fingerprint?.trim() || "";
+    if (!fingerprint) {
+      return bad("fingerprint_required", "fingerprint");
+    }
+    const rawIds = body.assetIds ?? [];
+    const assetIds = [...new Set(rawIds.map((id) => id.trim().toLowerCase()).filter(Boolean))];
+    if (assetIds.length === 0) {
+      return bad("nothing_selected", "assetIds");
+    }
+    if (assetIds.some((id) => !isUuid(id))) return bad("unknown_asset", "assetIds");
+
+    const bookId = body.bookId ?? null;
+    if (bookId) {
+      if (!(await hasActiveDepreciationBook(user.orgId, bookId))) {
+        return bad("book_not_found", "bookId");
+      }
+    }
+    const periodId = body.periodId?.trim().toLowerCase() || null;
+    if (periodId) {
+      if (!isUuid(periodId)) return bad("period_not_found", "periodId");
+      if (!(await hasDepreciationPeriod(user.orgId, periodId))) {
+        return bad("period_not_found", "periodId");
+      }
+    }
+
+    // Tenant-owned and reader-visible, or the selection names nothing: a
+    // foreign or out-of-scope id refuses rather than silently narrowing.
+    const owned = await listVisibleDepreciationAssetIds({
+      orgId: user.orgId,
+      ids: assetIds,
+      allowedSubsidiaryIds: gate.allowedSubsidiaryIds,
+    });
+    const seen = new Set(owned.map((row) => String(row.id).toLowerCase()));
+    if (assetIds.some((id) => !seen.has(id))) return bad("unknown_asset", "assetIds");
+
+    const scope = {
+      asOfDate,
+      bookId: bookId ?? undefined,
+      periodId: periodId ?? undefined,
+      assetIds,
+    };
+    let preview: Awaited<ReturnType<typeof previewDepreciation>>;
+    try {
+      preview = await previewDepreciation(user.orgId, {
+        ...scope,
+        postingDate: body.postingDate ?? undefined,
+        allowedSubsidiaryIds: gate.allowedSubsidiaryIds
+          ? [...gate.allowedSubsidiaryIds]
+          : undefined,
+      });
+    } catch (e: unknown) {
+      return depreciationFailure(e, locale);
+    }
+    if (preview.fingerprint !== fingerprint) {
+      return NextResponse.json({ error: "stale_preview" }, { status: 409 });
+    }
+    // A stored-line preview over a stale schedule silently omits due months
+    // that rollover has not projected yet: refuse by name with the remedy
+    // (rebuild, then preview again) instead of posting a partial as-of set.
+    if (preview.staleAssets.length > 0) {
+      return NextResponse.json(
+        {
+          error: "schedules_stale",
+          assets: preview.staleAssets.map((asset) => ({
+            assetId: asset.assetId,
+            assetNumber: asset.assetNumber,
+            assetName: asset.assetName,
+          })),
+        },
+        { status: 409 },
+      );
+    }
+    if (preview.rows.length === 0) {
+      return bad("nothing_due", "assetIds");
+    }
+
+    try {
+      const result = await runDepreciation(
+        user.orgId,
+        asOfDate,
+        user.id,
+        undefined,
+        gate.allowedSubsidiaryIds ? [...gate.allowedSubsidiaryIds] : undefined,
+        bookId ?? undefined,
+        {
+          assetIds,
+          periodId: periodId ?? undefined,
+          postingDate: body.postingDate ?? preview.postingDate ?? undefined,
+          lineIds: preview.rows.map((row) => row.lineId),
+          expectedFingerprint: fingerprint,
+          expectedLines: preview.rows.map((row) => ({
+            lineId: row.lineId,
+            assetId: row.assetId,
+            amount: row.amount,
+            periodId: row.periodId,
+            bookId: row.bookId,
+            debitAccountId: row.debitAccountId,
+            creditAccountId: row.creditAccountId,
+            subsidiaryId: row.subsidiaryId,
+            departmentId: row.departmentId,
+            projectId: row.projectId,
+            locationId: row.locationId,
+            evidence: row.evidence,
+          })),
+        },
+      );
+      return NextResponse.json({ ...labelDepreciationRun(result, locale), fingerprint });
+    } catch (e: unknown) {
+      // The all-or-nothing batch refuses as a whole: a domain refusal (drift, a
+      // closed period, missing configuration) names its remedy and is a 409; an
+      // unexpected fault is logged and returned as a generic 500.
+      return depreciationFailure(e, locale);
+    }
+  },
+});

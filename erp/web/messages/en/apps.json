@@ -1,0 +1,460 @@
+{
+  "title": "Apps",
+  "description": "Open the workspaces provided by your installed apps. Manage their packages and drafts in Settings → Apps.",
+  "searchPlaceholder": "Search installed apps…",
+  "version": "Version {version}",
+  "noDescription": "No description provided.",
+  "actions": {
+    "library": "App Library",
+    "documentation": "Documentation",
+    "open": "Open app",
+    "openAria": "Open {name}",
+    "manage": "Manage apps"
+  },
+  "empty": {
+    "title": "No apps installed",
+    "description": "Browse the App Library to find apps for your organization.",
+    "action": "Browse App Library"
+  },
+  "noResults": {
+    "title": "No apps found",
+    "description": "Try a different name, key, or description."
+  },
+  "library": {
+    "draftReady": "{name} is ready for review.",
+    "preparing": "Preparing…",
+    "reviewUpdate": "Review update",
+    "reviewInstall": "Review app",
+    "title": "App Library",
+    "description": "Discover and install apps for your organization.",
+    "searchPlaceholder": "Search the App Library…",
+    "install": "Install",
+    "update": "Update",
+    "installed": "Installed",
+    "installing": "Installing…",
+    "installSuccess": "Installed “{name}”",
+    "updateSuccess": "Updated “{name}”",
+    "installFailed": "App installation failed.",
+    "empty": {
+      "title": "The App Library is empty",
+      "description": "Published apps will appear here when they become available."
+    },
+    "noResults": {
+      "title": "No apps found",
+      "description": "Try a different name, key, or description."
+    },
+    "approvalPending": "{name} is awaiting signed approval."
+  },
+  "frame": {
+    "loading": "Loading…",
+    "failedTitle": "This app couldn't be opened.",
+    "failedHint": "Try refreshing. If it keeps happening, contact your administrator."
+  },
+  "bridge": {
+    "previewDraftRefusal": "Draft preview does not execute backend actions or access live data",
+    "unknownMethod": "Unknown bridge method: {method}",
+    "callFailed": "Bridge call failed",
+    "callFailedWithStatus": "Bridge call failed (status {status})"
+  },
+  "runtime": {
+    "notFoundTitle": "App not found",
+    "notInstalled": "This app is not installed, or has no active version.",
+    "disabled": "This app is currently disabled.",
+    "backToApps": "Back to apps"
+  },
+  "admin": {
+    "title": "Apps",
+    "description": "Manage app packages, native screens, source files, permissions, and release history.",
+    "searchPlaceholder": "Search apps…",
+    "status": "Status",
+    "statuses": {
+      "installed": "Installed",
+      "disabled": "Disabled"
+    },
+    "columns": {
+      "name": "Name",
+      "key": "Key",
+      "version": "Version",
+      "endpoints": "Endpoints",
+      "runs": "Runs",
+      "status": "Status",
+      "updated": "Updated"
+    },
+    "empty": "No apps yet. Create one to get a ready-to-open starter, or import a .zip package."
+  },
+  "drawer": {
+    "toolbar": {
+      "newApp": "New app",
+      "newAppPromptTitle": "New app",
+      "newAppPromptLabel": "App name",
+      "newAppPromptPlaceholder": "Expense Insights",
+      "importZip": "Import .zip"
+    },
+    "toasts": {
+      "createdApp": "Created “{name}”",
+      "importedApp": "Imported “{key}”",
+      "settingsSaved": "App settings saved",
+      "appDisabled": "App disabled",
+      "appEnabled": "App enabled",
+      "published": "Published to the marketplace",
+      "uninstalled": "Uninstalled",
+      "fileSaved": "Saved {path}",
+      "fileCreated": "Created {path}",
+      "fileUploaded": "Uploaded {path}",
+      "deleted": "Deleted"
+    },
+    "errors": {
+      "saveFailed": "Save failed",
+      "updateFailed": "Update failed",
+      "publishFailed": "Publish failed",
+      "uninstallFailed": "Uninstall failed",
+      "createFailed": "Create failed",
+      "uploadFailed": "Upload failed",
+      "deleteFailed": "Delete failed"
+    },
+    "confirm": {
+      "uninstallTitle": "Uninstall “{name}”?",
+      "uninstallMessage": "Uninstall this app? Provisioned records and fields are retained. Code and execution evidence are archived in the audit trail; packages with platform contribution history are disabled so their references remain intact.",
+      "deleteFileMessage": "Delete {path}?"
+    },
+    "prompt": {
+      "newFileTitle": "New file",
+      "pathLabel": "Path"
+    },
+    "tabs": {
+      "overview": "Overview",
+      "files": "Files",
+      "runs": "Runs"
+    },
+    "actions": {
+      "open": "Open",
+      "saving": "Saving…",
+      "saveSettings": "Save settings",
+      "saveFile": "Save file",
+      "saved": "Saved",
+      "republish": "Republish to marketplace",
+      "publish": "Publish to marketplace",
+      "disable": "Disable",
+      "enable": "Enable",
+      "uninstall": "Uninstall",
+      "addEndpoint": "Add endpoint",
+      "manageNavigation": "Manage navigation shortcuts",
+      "newFileTitleAttr": "New file",
+      "uploadFileTitleAttr": "Upload file",
+      "deleteFileTitleAttr": "Delete file"
+    },
+    "labels": {
+      "name": "Name",
+      "status": "Status",
+      "description": "Description",
+      "capabilities": "Capabilities",
+      "navigation": "Navigation",
+      "endpoints": "Backend endpoints"
+    },
+    "onMarketplace": "on marketplace",
+    "capabilitiesHelp": "Everything else is denied by default; the app's backend and bridge calls are checked against these grants (always intersected with the calling user's own permissions).",
+    "navigationHelp": "This app remains installed independently of its menu shortcuts. Add, remove, rename, or move a shortcut in Navigation settings.",
+    "endpointsHelp": "The frontend calls these with <call>openbooks.callBackend(name, payload)</call>; each runs its file's <handler>handler(request)</handler> in the sandbox.",
+    "noEndpoints": "No endpoints — this app is frontend-only.",
+    "endpointNamePlaceholder": "name",
+    "capabilities": {
+      "allowFallback": "Allow {permission}",
+      "copy": {
+        "records": {
+          "read": {
+            "label": "Read custom records",
+            "help": "Read published custom record types"
+          },
+          "create": {
+            "label": "Manage custom records",
+            "help": "Create, update, and delete custom records"
+          }
+        },
+        "gl": {
+          "read": {
+            "label": "Read the general ledger",
+            "help": "Read accounts and posted journal entries"
+          },
+          "post": {
+            "label": "Create and post journals",
+            "help": "Create governed balanced journals"
+          }
+        },
+        "ap": {
+          "read": {
+            "label": "Read payables",
+            "help": "Read vendor bills"
+          },
+          "create": {
+            "label": "Manage vendor bills",
+            "help": "Create, update, submit, and delete bills"
+          },
+          "post": {
+            "label": "Post vendor bills",
+            "help": "Post governed vendor bills to the ledger"
+          },
+          "pay": {
+            "label": "Read payments",
+            "help": "Read payment documents"
+          }
+        },
+        "ar": {
+          "read": {
+            "label": "Read receivables",
+            "help": "Read customer invoices"
+          },
+          "create": {
+            "label": "Manage customer invoices",
+            "help": "Create, update, submit, and delete invoices"
+          },
+          "post": {
+            "label": "Post customer invoices",
+            "help": "Post governed customer invoices to the ledger"
+          }
+        },
+        "parties": {
+          "read": {
+            "label": "Read parties",
+            "help": "Read customers, vendors, and employees"
+          },
+          "manage": {
+            "label": "Manage parties",
+            "help": "Create, update, and delete parties"
+          }
+        },
+        "items": {
+          "read": {
+            "label": "Read items and services",
+            "help": "Read the item catalog"
+          },
+          "manage": {
+            "label": "Manage items and services",
+            "help": "Create, update, and delete catalog items"
+          }
+        },
+        "projects": {
+          "read": {
+            "label": "Read projects",
+            "help": "Read projects and jobs"
+          },
+          "manage": {
+            "label": "Manage projects",
+            "help": "Create, update, and delete projects"
+          }
+        },
+        "assets": {
+          "read": {
+            "label": "Read fixed assets",
+            "help": "Read fixed assets"
+          },
+          "manage": {
+            "label": "Manage fixed assets",
+            "help": "Create, update, and delete fixed assets"
+          }
+        }
+      }
+    },
+    "files": {
+      "selectToEdit": "Select a file to edit.",
+      "loading": "Loading…",
+      "binaryInfo": "Binary file · {contentType} · {size} bytes"
+    },
+    "runs": {
+      "empty": "No runs yet — the backend has never been called.",
+      "units": "{units} units"
+    }
+  },
+  "editor": {
+    "tabsLabel": "Package editor",
+    "overview": "Configuration",
+    "sections": { "general": "General", "screens": "Screens", "data": "Data & contributions", "actions": "Actions", "access": "Access" },
+    "files": "Files",
+    "download": "Export package",
+    "draftHelp": "Edit an unpublished package. Saving prepares a draft for validation, preview, and activation; it does not change the running app.",
+    "name": "App name",
+    "titleFollowsNameNative": "The screen heading follows the app name above. To use a fixed heading instead, edit the screen title under Screens.",
+    "titleFollowsNameSandbox": "The page heading follows the app name above through the data-app-title marker. To use a fixed heading instead, edit the heading in Files and remove the marker.",
+    "titleCustom": "The screen heading is custom text, so renaming the app leaves the heading unchanged.",
+    "key": "App key",
+    "version": "Version",
+    "icon": "Icon key",
+    "description": "Description",
+    "renderer": "Interface",
+    "native": "Native OpenBooks screens (ViewSpec)",
+    "sandbox": "HTML, CSS, and JavaScript",
+    "entry": "Frontend entry file",
+    "navLabel": "Launcher label",
+    "navIcon": "Launcher icon",
+    "endpoints": "Backend actions",
+    "endpointsHelp": "Each action runs its JavaScript handler through the governed app runtime. Edit its implementation in Files.",
+    "endpointName": "Action name",
+    "endpointFile": "JavaScript file",
+    "method": "HTTP method",
+    "removeEndpoint": "Remove action",
+    "addEndpoint": "Add action",
+    "permissions": "Requested capabilities",
+    "permissionsHelp": "Declare the capabilities this package requires. Calls also remain limited by the current user’s permissions.",
+    "grants": "Granted capabilities",
+    "grantsHelp": "Choose which requested capabilities this version may actually use. New grants are checked against your authority during activation.",
+    "definitions": "Native screens and source",
+    "definitionsHelp": "Edit native screen definitions and all package source in Files. Custom records and fields are provisioned through OpenBooks’ existing object system when the reviewed version is activated.",
+    "editDefinitions": "Open interface definition",
+    "newFile": "New file",
+    "path": "Package-relative path",
+    "renameFile": "Rename or move file",
+    "deleteFile": "Delete file",
+    "deleteConfirm": "Remove {path} from this draft? Active versions are unchanged.",
+    "invalidPath": "Use a unique relative path, including a filename, without traversal.",
+    "uploadFiles": "Upload files",
+    "fileTooLarge": "Each file must be smaller than 2 MB.",
+    "replaceConfirm": "Replace these draft files: {paths}?",
+    "searchFiles": "Find a file…",
+    "binaryHelp": "Binary asset. Download this file to inspect it, or upload a replacement into its folder.",
+    "invalidManifest": "The manifest is invalid. Open Files to correct it.",
+    "reason": "Reason for this version",
+    "reasonPlaceholder": "Describe what changed and why.",
+    "saveDraft": "Save draft for review",
+    "saving": "Preparing draft…",
+    "unsaved": "Unsaved package changes",
+    "notLive": "Changes take effect only after activation.",
+    "failed": "The package could not be saved.",
+    "pendingDefinition": "Apply or cancel the open definition editor before switching tabs or saving the package.",
+    "uploadFolder": "Upload folder",
+    "downloadFile": "Download file"
+  },
+  "create": {
+    "title": "New app",
+    "ownPackage": "Start with your own package",
+    "help": "Build native screens or work directly with HTML, CSS, JavaScript, and other assets. You can also import an existing package and edit it before activation.",
+    "native": "Native app",
+    "files": "HTML / CSS / JS app",
+    "import": "Import package",
+    "importing": "Importing…",
+    "tooLarge": "Choose a ZIP or JSON package smaller than 10 MB.",
+    "invalidPackage": "The package JSON is invalid. Correct the syntax and try again.",
+    "importReason": "Import app package for review",
+    "failed": "The package could not be imported.",
+    "discardEdits": "Discard unsaved package changes?"
+  },
+  "definitions": {
+    "title": "Records, fields, and platform contributions",
+    "help": "Manage the definitions shipped by this app. Each definition uses the existing platform services and is validated with the package before activation. Removing a definition does not delete historical records.",
+    "edit": "Edit definition",
+    "remove": "Remove definition",
+    "removeConfirm": "Remove this contribution from the draft? Review will show the change before activation.",
+    "type": "Definition type",
+    "key": "New definition key",
+    "add": "Add definition",
+    "apply": "Apply to draft",
+    "cancel": "Cancel",
+    "record_type": "Custom record type",
+    "custom_field": "Custom field",
+    "page": "Page customization",
+    "nav": "Navigation item",
+    "setting": "App setting",
+    "permission": "Role permission",
+    "invalidKey": "Use a lowercase key beginning with a letter, with letters, numbers, and hyphens.",
+    "duplicate": "That definition file already exists.",
+    "invalid": "The definition is invalid.",
+    "route": "Registered page to customize",
+    "chooseRoute": "Choose a registered page",
+    "pageHelp": "Page contributions customize existing registered pages. Add standalone app screens in the native interface file."
+  },
+  "management": {
+    "workspace": "App workspace",
+    "overview": "Overview",
+    "package": "Package",
+    "versions": "Versions",
+    "labels": {
+      "name": "Name"
+    },
+    "runs": "Runs",
+    "audit": "Audit history",
+    "storage": "App storage",
+    "installed": "Enabled",
+    "disabled": "Disabled",
+    "open": "Open app",
+    "editPackage": "Edit package",
+    "download": "Export ZIP",
+    "assistant": "Revise with assistant",
+    "contents": "Package contents",
+    "summary": "{files} files · {actions} backend actions · {definitions} platform contributions",
+    "permissions": "Effective capabilities",
+    "permissionsHelp": "These grants apply to the running version. Edit the package to prepare a reviewed permission change.",
+    "noPermissions": "No platform capabilities granted.",
+    "configuration": "Organization configuration",
+    "navigation": "Navigation settings",
+    "settings": "App settings",
+    "roles": "Roles and permissions",
+    "lifecycle": "Availability and distribution",
+    "lifecycleHelp": "Enable or disable this app for your organization. Publishing shares a copy of its active package through the App Library.",
+    "publish": "Publish to App Library",
+    "updateListing": "Update library listing",
+    "unpublish": "Unpublish listing",
+    "disable": "Disable app",
+    "enable": "Enable app",
+    "uninstall": "Uninstall app",
+    "publishConfirm": "Publish the active package, including its source files, to the App Library for other organizations? Review files for private information before sharing.",
+    "unpublishConfirm": "Remove this listing from the App Library? Existing installations keep their copies.",
+    "disableConfirm": "Disable this app and its contributed pages and navigation? Existing records and audit history are retained.",
+    "enableConfirm": "Enable this app and its approved contributions for your organization?",
+    "uninstallConfirm": "Uninstall this app? Provisioned records and fields are retained. Code and execution evidence are archived in the audit trail; packages with platform contribution history are disabled so their references remain intact.",
+    "discardEdits": "Discard unsaved package changes?",
+    "failed": "The operation could not be completed.",
+    "loading": "Loading…",
+    "refresh": "Refresh",
+    "versionsHelp": "Inspect and export any installed version. Revising a previous version creates a new draft against the current active version.",
+    "runsHelp": "Backend execution history, including errors, logs, resource usage, duration, and actor.",
+    "auditHelp": "Recorded configuration and lifecycle changes with actor and before/after evidence.",
+    "storageHelp": "Inspect app-owned state. Change business data through the app’s governed actions, which preserve its validation and audit rules.",
+    "when": "Date and time",
+    "version": "Version",
+    "key": "Storage key",
+    "activity": "Activity",
+    "status": "Status",
+    "actions": "Actions",
+    "active": "Active",
+    "details": "View details",
+    "reviseVersion": "Prepare revision",
+    "empty": "No entries yet.",
+    "previous": "Previous",
+    "next": "Next",
+    "page": "Page {page}",
+    "fields": {
+      "id": "Record ID",
+      "at": "Date and time",
+      "actor_id": "Actor ID",
+      "version_id": "Version ID",
+      "version": "Version",
+      "status": "Status",
+      "endpoint": "Action",
+      "units": "Units consumed",
+      "duration_ms": "Duration (ms)",
+      "logs": "Execution logs",
+      "error_message": "Error",
+      "changes": "Before / after evidence",
+      "action": "Operation",
+      "namespace": "Namespace",
+      "key": "Key",
+      "value": "Stored value"
+    }
+  },
+  "screens": {
+    "title": "Native app screens",
+    "help": "Manage pages, record workspaces, and action forms. Screen definitions use the native ViewSpec and form schemas; record and action screens connect to governed record types and backend actions.",
+    "page": "Page",
+    "records": "Record workspace",
+    "action": "Action form",
+    "type": "Screen type",
+    "key": "New screen key",
+    "add": "Add screen",
+    "edit": "Edit screen",
+    "remove": "Remove screen",
+    "removeConfirm": "Remove this screen from the draft?",
+    "apply": "Apply to draft",
+    "cancel": "Cancel",
+    "invalid": "The native screen definition needs correction.",
+    "invalidKey": "Use a lowercase key beginning with a letter, with letters, numbers, and hyphens.",
+    "openSource": "Open screen source"
+  }
+}

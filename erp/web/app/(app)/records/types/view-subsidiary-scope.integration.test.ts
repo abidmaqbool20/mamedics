@@ -1,0 +1,173 @@
+import assert from "node:assert/strict";
+import { randomUUID } from "node:crypto";
+import test from "node:test";
+import { sql } from "drizzle-orm";
+
+const stateKey = Symbol.for("openbooks.record-type-view-scope-test");
+const state: { authz: unknown } = { authz: null };
+(globalThis as typeof globalThis & Record<symbol, unknown>)[stateKey] = state;
+
+const mockAuthz = `
+  const state = globalThis[Symbol.for('openbooks.record-type-view-scope-test')]
+  export async function requirePermission() {
+    if (!state.authz) throw new Error('unauthorized')
+    return state.authz
+  }
+`;
+const mockIntl = `
+  export async function getTranslations() { return (key) => key }
+`;
+
+const { stubModules } = await import("../../../../testing/stub-modules");
+stubModules({
+  navigation: false,
+  intl: mockIntl,
+  authz: mockAuthz,
+  features: false,
+});
+
+const viewUrl = "./view.ts?record-type-view-scope-test";
+const { loadRecordTypes } = (await import(viewUrl)) as typeof import("./view.ts");
+
+const { db, env, withBypass, withOrgContext } = await import("@openbooks/engine/platform/db");
+const { createScratchOrg, dropScratchOrg, seedFlowActors } =
+  await import("@openbooks/engine/testing/fixtures");
+
+function typeAuthz(
+  actorId: string,
+  orgId: string,
+  allowedSubsidiaryIds: ReadonlySet<string> | null,
+) {
+  return {
+    user: { id: actorId, orgId, roles: [{ key: "admin", name: "Admin" }] },
+    permissions: new Set(["records.manage_types"]),
+    allowedSubsidiaryIds,
+  };
+}
+
+test(
+  "record-type workspace record counts hide rows whose JSON subsidiary_id is outside the caller fence",
+  { skip: !env.OPENBOOKS_DB_URL },
+  async () => {
+    const scopedKey = `viewcount-${randomUUID().replaceAll("-", "").slice(0, 10)}`;
+    const { org, actorId } = await withBypass(async () => {
+      const created = await createScratchOrg();
+      const actor = (await seedFlowActors(created.orgId)).adminId;
+      const branch = randomUUID();
+      const typeId = randomUUID();
+      const fields = [
+        {
+          id: "main",
+          title: "Details",
+          fields: [
+            { id: "subsidiary_id", type: "text", label: "Subsidiary" },
+            { id: "title", type: "text", label: "Title" },
+          ],
+        },
+      ];
+      await db.execute(sql`
+        insert into subsidiaries
+          (id, org_id, parent_id, name, base_currency, country, tax_ids, is_elimination, is_active, custom)
+        values
+          (${branch}, ${created.orgId}, ${created.subsidiaryId}, 'Type View Branch', 'CAD', 'CA', '{}'::jsonb, false, true, '{}'::jsonb)
+      `);
+      await db.execute(sql`
+        insert into custom_record_types
+          (id, org_id, key, name, plural_name, fields, status, created_by, updated_by)
+        values
+          (${typeId}, ${created.orgId}, ${scopedKey}, 'Type View Scoped', 'Type View Scoped',
+           ${JSON.stringify(fields)}::jsonb, 'published', ${actor}, ${actor})
+      `);
+      for (const [subsidiaryId, title] of [
+        [created.subsidiaryId, "visible"] as const,
+        [branch, "hidden"] as const,
+      ]) {
+        await db.execute(sql`
+          insert into custom_records
+            (org_id, type_id, type_key, record_number, data, search_text, status, created_by, updated_by)
+          values
+            (${created.orgId}, ${typeId}, ${scopedKey}, ${randomUUID()},
+             ${JSON.stringify({ subsidiary_id: subsidiaryId, title })}::jsonb,
+             ${title}, 'active', ${actor}, ${actor})
+        `);
+      }
+      return { org: created, actorId: actor };
+    });
+
+    state.authz = typeAuthz(actorId, org.orgId, new Set([org.subsidiaryId]));
+    try {
+      await withOrgContext(org.orgId, async () => {
+        const data = await loadRecordTypes({});
+        const row = data.rows.find((item) => item.key === scopedKey);
+        assert.equal(row?.recordCount, "1");
+      });
+    } finally {
+      state.authz = null;
+      await withBypass(() => dropScratchOrg(org.orgId));
+    }
+  },
+);
+
+test(
+  "record-type workspace record counts still hide JSON subsidiary_id rows after the type drops the field",
+  { skip: !env.OPENBOOKS_DB_URL },
+  async () => {
+    const droppedKey = `viewtdrop-${randomUUID().replaceAll("-", "").slice(0, 8)}`;
+    const { org, actorId } = await withBypass(async () => {
+      const created = await createScratchOrg();
+      const actor = (await seedFlowActors(created.orgId)).adminId;
+      const branch = randomUUID();
+      const typeId = randomUUID();
+      const fields = [
+        {
+          id: "main",
+          title: "Details",
+          fields: [{ id: "title", type: "text", label: "Title" }],
+        },
+      ];
+      await db.execute(sql`
+        insert into subsidiaries
+          (id, org_id, parent_id, name, base_currency, country, tax_ids, is_elimination, is_active, custom)
+        values
+          (${branch}, ${created.orgId}, ${created.subsidiaryId}, 'Type View Dropped Branch', 'CAD', 'CA', '{}'::jsonb, false, true, '{}'::jsonb)
+      `);
+      await db.execute(sql`
+        insert into custom_record_types
+          (id, org_id, key, name, plural_name, fields, status, created_by, updated_by)
+        values
+          (${typeId}, ${created.orgId}, ${droppedKey}, 'Type View Dropped', 'Type View Dropped',
+           ${JSON.stringify(fields)}::jsonb, 'published', ${actor}, ${actor})
+      `);
+      for (const [subsidiaryId, title] of [
+        [created.subsidiaryId, "visible"] as const,
+        [branch, "hidden"] as const,
+      ]) {
+        await db.execute(sql`
+          insert into custom_records
+            (org_id, type_id, type_key, record_number, data, search_text, status, created_by, updated_by)
+          values
+            (${created.orgId}, ${typeId}, ${droppedKey}, ${randomUUID()},
+             ${JSON.stringify({ subsidiary_id: subsidiaryId, title })}::jsonb,
+             ${title}, 'active', ${actor}, ${actor})
+        `);
+      }
+      return { org: created, actorId: actor };
+    });
+
+    state.authz = typeAuthz(actorId, org.orgId, new Set([org.subsidiaryId]));
+    try {
+      await withOrgContext(org.orgId, async () => {
+        const data = await loadRecordTypes({});
+        const row = data.rows.find((item) => item.key === droppedKey);
+        assert.equal(
+          row?.recordCount,
+          "1",
+          "dropping subsidiary_id must not unscope stored JSON rows",
+        );
+      });
+    } finally {
+      state.authz = null;
+      await withBypass(() => dropScratchOrg(org.orgId));
+    }
+  },
+);

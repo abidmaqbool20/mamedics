@@ -1,0 +1,69 @@
+{
+  "home": {
+    "title": "Achats",
+    "unknownVendor": "Fournisseur inconnu",
+    "description": "Votre espace achat-à-paiement — engagements, factures, paiements et dépenses fournisseurs au même endroit.",
+    "subsidiary": "Filiale",
+    "tabs": {
+      "overview": "Vue d'ensemble"
+    },
+    "vitals": {
+      "openAp": "Dettes ouvertes",
+      "openApSub": "{count} factures ouvertes",
+      "overdue": "En retard",
+      "dueNext7": "Échéance sous 7 jours",
+      "openPos": "BC ouverts",
+      "openPosSub": "{count} commandes",
+      "spend30d": "Dépenses 30 jours",
+      "spend30dSub": "Factures fournisseurs comptabilisées",
+      "activeVendors": "Fournisseurs actifs",
+      "paymentsWeek": "Paiements cette semaine",
+      "paymentsWeekSub": "{count} comptabilisés · 7 derniers jours",
+      "unposted": "Dépenses non comptabilisées",
+      "unpostedSub": "en attente de comptabilisation"
+    },
+    "hero": {
+      "title": "Engagements fournisseurs",
+      "hint": "Bons de commande ouverts et factures ouvertes, plus forte exposition d'abord",
+      "empty": "Aucun engagement ni dette ouverte. Créez un bon de commande ou comptabilisez une facture fournisseur et l’exposition apparaîtra ici.",
+      "createOrder": "Nouveau bon de commande",
+      "createBill": "Nouvelle facture fournisseur",
+      "vendor": "Fournisseur",
+      "openPos": "BC ouverts",
+      "openBills": "Factures",
+      "oldestDue": "Plus ancienne",
+      "overdue": "En retard",
+      "billedOpen": "Facturé ouvert",
+      "hintBillsOnly": "Factures fournisseurs ouvertes, plus forte exposition d'abord",
+      "emptyBillsOnly": "Aucune dette ouverte. Comptabilisez une facture fournisseur et l’exposition apparaîtra ici.",
+      "emptyOrdersOff": "Aucune dette ouverte. Comptabilisez une facture fournisseur et l’exposition apparaîtra ici. Les bons de commande font partie de Devis et commandes, qui est désactivé : un administrateur peut l’activer dans Paramètres de l’entreprise → Fonctionnalités."
+    },
+    "trend": {
+      "title": "Tendance des dépenses",
+      "hint": "13 semaines de factures comptabilisées",
+      "series": "Facturé",
+      "empty": "Aucune facture fournisseur comptabilisée au cours des 13 dernières semaines."
+    },
+    "directory": {
+      "title": "Espace de travail",
+      "posHint": "{value} engagés",
+      "billsHint": "{overdue} en retard",
+      "paymentsHint": "paiements cette semaine",
+      "expensesHint": "en attente de comptabilisation",
+      "vendorsHint": "fournisseurs actifs"
+    },
+    "attention": {
+      "title": "À traiter",
+      "allClear": "Tout est en ordre — rien en retard.",
+      "overdueVendor": "{vendor} a {amount} en retard",
+      "unpostedExpenses": "{count} notes de frais à comptabiliser"
+    },
+    "pulse": {
+      "title": "Pouls des dettes fournisseurs",
+      "open": "En cours",
+      "overdue": "En retard",
+      "due7": "Échéance 7 jours",
+      "cta": "Ouvrir les comptes fournisseurs"
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "list": {
+    "title": "销售订单",
+    "description": "已确认的客户订单 — 先发出，再在开票时转换为发票。",
+    "searchPlaceholder": "搜索销售订单、客户、备注…",
+    "converted": "已转换",
+    "emptyTitle": "暂无销售订单",
+    "emptyDescription": "创建一张销售订单，或从报价单转换生成。",
+    "newButton": "新建销售订单",
+    "createHintAction": "销售订单",
+    "createDraftFailed": "无法创建草稿销售订单"
+  },
+  "agency": {
+    "title": "评估主要责任人或代理人角色",
+    "hint": "评估企业在转让前是否控制指定商品。发货或发票放行前，请通过租户的 Flows 提交评估。代理人确认安排服务费，并将供应商应得款项记为代收代付负债。",
+    "line": "关联销售订单行",
+    "choose": "请选择…",
+    "date": "生效日期",
+    "control": "企业在向客户转让前是否控制这些商品？",
+    "principal": "是 — 主要责任人，按总额确认收入",
+    "agent": "否 — 代理人，按净额确认安排服务费",
+    "account": "供应商代收代付负债科目",
+    "evidence": "合同控制权证据",
+    "reason": "评估原因",
+    "propose": "准备审批提案",
+    "failed": "无法准备控制权评估"
+  },
+  "promotion": {
+    "apply": "应用促销",
+    "chip": "促销",
+    "selectTitle": "应用促销",
+    "selectLabel": "选择促销",
+    "enterCode": "输入代码…",
+    "codeTitle": "应用促销代码",
+    "codeLabel": "促销代码",
+    "applied": "已应用 {code}：{amount}折扣，共{count}行",
+    "precisionUnknown": "折扣已应用，但无法显示{currency}的折扣金额：{currency}在ISO币种登记册（只读参考数据）中没有精度。请查看单据上的促销行。",
+    "loadFailed": "无法加载促销",
+    "applyFailed": "无法应用促销"
+  }
+}

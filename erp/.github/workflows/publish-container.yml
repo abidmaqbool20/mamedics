@@ -1,0 +1,441 @@
+name: Publish container
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Image tag for a manual build
+        required: true
+        default: edge
+      commit_sha:
+        description: Full commit SHA to verify and publish
+        required: true
+      additional_smoke_files:
+        description: Space-separated existing test files for the coordinated source batch
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+  packages: write
+  attestations: write
+  id-token: write
+
+env:
+  IMAGE_NAME: ghcr.io/${{ github.repository }}
+  SOURCE_COMMIT: ${{ github.event_name == 'workflow_dispatch' && inputs.commit_sha || (github.event_name == 'push' && github.sha) }}
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    # Reuse exact-source static checks, then prove financial controls here.
+    # The Docker job builds the scanned deployment artifact once per platform.
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16.9-alpine3.22@sha256:7c688148e5e156d0e86df7ba8ae5a05a2386aaec1e2ad8e6d11bdf10504b1fb7
+        env:
+          POSTGRES_USER: openbooks_owner
+          POSTGRES_PASSWORD: openbooks-owner-release-test-password
+          POSTGRES_DB: openbooks_release
+        ports:
+          - 5433:5432
+        options: >-
+          --health-cmd "pg_isready -U openbooks_owner -d openbooks_release"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+      redis:
+        image: redis:7.4.5-alpine3.21@sha256:bb186d083732f669da90be8b0f975a37812b15e913465bb14d845db72a4e3e08
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    env:
+      OPENBOOKS_DB_URL: postgres://openbooks_owner:openbooks-owner-release-test-password@localhost:5433/openbooks_release
+      OPENBOOKS_RUNTIME_DB_URL: postgres://openbooks_app:openbooks-runtime-release-test-password@localhost:5433/openbooks_release
+      # Cross-tenant (bypass) work runs on its own dedicated BYPASSRLS login
+      # (engine/src/platform/db.ts); production bootstrap provisions it from
+      # this URL via automatic role management, the same path the stock
+      # Compose stack uses.
+      OPENBOOKS_BYPASS_DB_URL: postgres://openbooks_bypass:openbooks-bypass-release-test-password@localhost:5433/openbooks_release
+      OPENBOOKS_REDIS_URL: redis://localhost:6379
+      SESSION_SECRET: openbooks-release-test-secret-not-production
+      OPENBOOKS_DATA_KEY: 000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f
+      ORG_COUNTRY: US
+      ORG_CURRENCY: USD
+      PGPASSWORD: openbooks-owner-release-test-password
+    steps:
+      - name: Validate the pinned source commit
+        run: |
+          if [[ ! "$SOURCE_COMMIT" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "SOURCE_COMMIT must be a full lowercase SHA-1." >&2
+            exit 1
+          fi
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ env.SOURCE_COMMIT }}
+          # The release gate below asks whether this commit is an ancestor of
+          # main. A depth-1 checkout has neither the history nor the ref, so
+          # the question cannot be answered and the gate stops gating.
+          fetch-depth: 0
+      - name: Require passing static checks for the source commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          verified=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs?head_sha=${SOURCE_COMMIT}&status=success" \
+            --jq '[.workflow_runs[] | select(.name == "test" and .event == "push") | .id][0] // empty')
+          if [ -z "$verified" ]; then
+            echo "No successful static 'test' push run for ${SOURCE_COMMIT}." >&2
+            exit 1
+          fi
+          echo "Static checks passed for ${SOURCE_COMMIT} (run ${verified})."
+      - name: Refuse to release a commit that is not on main
+        # Checking out an explicit ref leaves HEAD detached, so the local `main`
+        # branch does not exist even with full history. Materialize it, then
+        # require the pinned commit to be an ancestor of it.
+        run: |
+          git fetch --no-tags --force origin +refs/heads/main:refs/heads/main
+          echo "main is now $(git rev-parse main)"
+          git merge-base --is-ancestor "$SOURCE_COMMIT" main \
+            || { echo "the pinned source commit is not on main; refusing to release it" >&2; exit 1; }
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Require a passing upgrade rehearsal for this commit
+        # Every install upgrades in place: bootstrap applies the pending
+        # migrations over whatever data that install holds. upgrade-rehearsal.yml
+        # (release-only, never per-commit) upgrades the oldest and latest
+        # supported sources on representative populated data to this commit. It
+        # proves ledger parity, harness tie-outs, idempotence, and that the
+        # upgraded catalog matches a fresh install's. Its `upgrade-verification`
+        # job passes only when every cell passed.
+        #
+        # A rehearsal of an earlier commit on this line still covers this one
+        # when nothing between them changes what the rehearsal runs, as decided
+        # by scripts/upgrade-rehearsal/reuse.mjs from the rehearsal's own import
+        # graph. Only the newest passing rehearsal of an ancestor is considered.
+        # Anything else needs a rehearsal of this exact commit, and no covering
+        # rehearsal means no release. Runs after `npm ci`: reuse.mjs needs esbuild.
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          passed() {
+            gh api "repos/${GITHUB_REPOSITORY}/actions/runs/$1/jobs" --paginate \
+              --jq '.jobs[] | select(.name == "upgrade-verification") | .conclusion' \
+              | grep -qw success
+          }
+          runs=$(gh api \
+            "repos/${GITHUB_REPOSITORY}/actions/runs?head_sha=${SOURCE_COMMIT}&status=success" \
+            --jq '[.workflow_runs[] | select(.name == "upgrade-rehearsal") | .id] | join(" ")')
+          for run in $runs; do
+            if passed "$run"; then
+              echo "Upgrade rehearsal passed for ${SOURCE_COMMIT} (run ${run})."
+              exit 0
+            fi
+          done
+          earlier=$(gh api \
+            "repos/${GITHUB_REPOSITORY}/actions/workflows/upgrade-rehearsal.yml/runs?status=success&per_page=50" \
+            --jq '.workflow_runs[] | "\(.id) \(.head_sha)"')
+          while read -r run sha; do
+            [ -n "$run" ] || continue
+            git merge-base --is-ancestor "$sha" "$SOURCE_COMMIT" || continue
+            passed "$run" || continue
+            if node scripts/upgrade-rehearsal/reuse.mjs "$sha" "$SOURCE_COMMIT"; then
+              echo "Upgrade rehearsal run ${run} of ${sha} covers ${SOURCE_COMMIT}."
+              exit 0
+            fi
+            break
+          done <<< "$earlier"
+          echo "No passing 'upgrade-rehearsal' run covers ${SOURCE_COMMIT}." >&2
+          echo "Start one from main with: gh workflow run upgrade-rehearsal.yml --ref main" >&2
+          exit 1
+      - name: Verify deployment workflow contracts
+        run: node --test scripts/deploy-edge-workflow.test.mjs scripts/deploy-production-workflow.test.mjs
+      - name: Bootstrap a clean release database
+        env:
+          NODE_ENV: production
+          # The installer invocation every deployment uses (compose.yaml,
+          # deploy/swarm-release.sh), so release verification exercises it.
+          OPENBOOKS_BOOTSTRAP: "1"
+        run: npx tsx scripts/bootstrap.ts
+      - name: Mark database as the owned ephemeral fixture
+        # Scratch-org fixtures fail closed on a database that does not carry
+        # this nonce (engine/src/testing/fixtures.ts), so a stray run can never
+        # write to a real database. It is stamped only after the throwaway
+        # service for this job is provisioned.
+        shell: bash
+        run: |
+          set -euo pipefail
+          MARKER="openbooks-ci-ephemeral-$(uuidgen)"
+          DB=$(psql "$OPENBOOKS_DB_URL" -Atc 'select current_database()')
+          psql "$OPENBOOKS_DB_URL" -v ON_ERROR_STOP=1 \
+            -c "comment on database \"$DB\" is '$MARKER'"
+          echo "OPENBOOKS_TEST_DB_MARKER=$MARKER" >> "$GITHUB_ENV"
+      - name: Prove production runtime role cannot bypass tenant RLS
+        env:
+          NODE_ENV: production
+          OPENBOOKS_DB_URL: postgres://openbooks_app:openbooks-runtime-release-test-password@localhost:5433/openbooks_release
+        run: >-
+          npx tsx -e "import { assertSafeRuntimeDatabaseRole, pool } from './engine/src/platform/db.ts';
+          void (async () => { try { await assertSafeRuntimeDatabaseRole(); }
+          finally { await pool.end(); } })();"
+      - name: Verify release policies
+        run: |
+          npm run check:rls-bypass-predicate
+          npm run check:repository-artifacts
+          npm run check:dependencies
+          npm run check:container-security
+          npm run check:explicit-any
+          npm run typecheck:e2e
+      - name: Run the release smoke set
+        env:
+          NODE_ENV: test
+          TSX_TSCONFIG_PATH: ${{ github.workspace }}/web/tsconfig.json
+          OPENBOOKS_TRUSTED_TEST_BYPASS: "1"
+          OPENBOOKS_DB_URL: postgres://openbooks_app:openbooks-runtime-release-test-password@localhost:5433/openbooks_release
+          ADDITIONAL_SMOKE_FILES: ${{ inputs.additional_smoke_files }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          smoke=(
+            engine/src/organization/actor-identity-scope.integration.test.ts
+            engine/src/platform/db-rls.integration.test.ts
+            engine/src/ledger/kernel-constraints.integration.test.ts
+            engine/src/ledger/journal-posting-atomic.integration.test.ts
+            engine/src/ledger/document-subledger.integration.test.ts
+            web/lib/assistant/tools-orders.integration.test.ts
+            engine/src/provisioning/built-in-role-seed.integration.test.ts
+            engine/src/sync/source-managed-assets-history.integration.test.ts
+          )
+          # Batch-specific native controls run against this same source and
+          # database, alongside the mandatory financial release controls.
+          additional=()
+          if [ -n "$ADDITIONAL_SMOKE_FILES" ]; then
+            read -r -a additional <<< "${ADDITIONAL_SMOKE_FILES//$'\n'/ }"
+            for file in "${additional[@]}"; do
+              if [[ ! "$file" =~ ^(engine|web|scripts|schema|packages)/[a-zA-Z0-9_./-]+\.test\.(ts|tsx|mjs|js)$ ]] \
+                || [[ "$file" == *..* ]] || [ ! -f "$file" ]; then
+                echo "Additional smoke controls must name existing repository test files: $file" >&2
+                exit 1
+              fi
+            done
+          fi
+          run_controls() {
+            local receipt="$1"; shift
+            node -e 'require("fs").writeFileSync(process.argv[1], JSON.stringify({ files: process.argv.slice(2) }))' "$receipt-selection.json" "$@"
+            node --import ./scripts/test-output-drain.mjs \
+              --import tsx \
+              --import ./scripts/test-hooks.mjs \
+              --import ./engine/src/testing/database-bypass.ts \
+              --test --test-force-exit --test-concurrency=1 \
+              --test-reporter=spec --test-reporter-destination=stdout \
+              --test-reporter=tap --test-reporter-destination="$receipt.tap" \
+              --test-reporter=./scripts/test-hooks.mjs --test-reporter-destination="$receipt-registration.jsonl" \
+              "$@" 2>&1 | tee "$receipt-spec.txt"
+            node -e 'const s=require("fs").readFileSync(process.argv[1],"utf8"); if (/# SKIP(?:\s|$)/im.test(s) || /^not ok \d+ - /m.test(s) || !/^# fail 0$/m.test(s) || !/^ok \d+ - /m.test(s)) { console.error("FATAL: selected controls failed, skipped or registered no tests"); process.exit(1); }' "$receipt.tap"
+            node scripts/verify-test-registration.mjs "$receipt-selection.json" "$receipt-registration.jsonl"
+          }
+          run_controls smoke "${smoke[@]}"
+          if [ "${#additional[@]}" -gt 0 ]; then
+            # Retained-history fixtures need owner authority for their marked,
+            # disposable database only. Ordinary product transactions still use
+            # the constrained runtime login; financial smoke keeps its separate
+            # non-superuser bypass login and receipt above.
+            OPENBOOKS_TEST_DB_ISOLATED=1 \
+              OPENBOOKS_BYPASS_DB_URL=postgres://openbooks_owner:openbooks-owner-release-test-password@localhost:5433/openbooks_release \
+              run_controls focused "${additional[@]}"
+          fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: release-control-receipts
+          path: |
+            smoke*.tap
+            smoke*.txt
+            smoke*.json
+            smoke*.jsonl
+            focused*.tap
+            focused*.txt
+            focused*.json
+            focused*.jsonl
+
+  container-security:
+    needs: verify
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: amd64
+            platform: linux/amd64
+            runner: ubuntu-latest
+          - arch: arm64
+            platform: linux/arm64
+            runner: ubuntu-24.04-arm
+    runs-on: ${{ matrix.runner }}
+    # A cold native build alone takes about twenty minutes; the scan follows it in the same job.
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ env.SOURCE_COMMIT }}
+      - uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3
+      - uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Generate immutable-image labels
+        id: scan-meta
+        uses: docker/metadata-action@c299e40c65443455700f0fdfc63efafe5b349051 # v5
+        with:
+          images: ${{ env.IMAGE_NAME }}
+          labels: |
+            org.opencontainers.image.title=OpenBooks
+            org.opencontainers.image.description=Open-source accounting-first ERP
+            org.opencontainers.image.source=https://github.com/${{ github.repository }}
+            org.opencontainers.image.licenses=AGPL-3.0-or-later
+            org.opencontainers.image.revision=${{ env.SOURCE_COMMIT }}
+      - name: Build and push the native candidate
+        id: build
+        uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6
+        with:
+          context: .
+          platforms: ${{ matrix.platform }}
+          provenance: false
+          push: true
+          tags: ${{ env.IMAGE_NAME }}:scan-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.arch }}
+          labels: ${{ steps.scan-meta.outputs.labels }}
+          build-args: |
+            OPENBOOKS_VERSION=${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || inputs.version }}
+          cache-from: type=gha,scope=image-${{ matrix.arch }}
+          cache-to: type=gha,scope=image-${{ matrix.arch }},mode=max,ignore-error=true
+      # Debian may publish advisories before patched packages exist. Block the
+      # release on every fixable HIGH/CRITICAL finding; the scheduled security
+      # workflow continues reporting newly disclosed, not-yet-fixable issues.
+      - name: Scan the native image for fixable vulnerabilities
+        uses: aquasecurity/trivy-action@a9c7b0f06e461e9d4b4d1711f154ee024b8d7ab8 # v0.36.0
+        env:
+          TRIVY_PLATFORM: ${{ matrix.platform }}
+        with:
+          image-ref: ${{ env.IMAGE_NAME }}@${{ steps.build.outputs.digest }}
+          version: v0.70.0
+          vuln-type: os,library
+          scanners: vuln,secret
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          exit-code: "1"
+      - name: Record the scanned immutable image
+        env:
+          ARCH: ${{ matrix.arch }}
+          PLATFORM: ${{ matrix.platform }}
+          DIGEST: ${{ steps.build.outputs.digest }}
+        run: |
+          mkdir -p scanned-images
+          jq -n --arg arch "$ARCH" --arg platform "$PLATFORM" --arg digest "$DIGEST" \
+            --arg source "$SOURCE_COMMIT" --arg runId "$GITHUB_RUN_ID" \
+            '{arch:$arch,platform:$platform,digest:$digest,source:$source,runId:$runId}' \
+            > "scanned-images/$ARCH.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: scanned-image-${{ matrix.arch }}
+          path: scanned-images/${{ matrix.arch }}.json
+          if-no-files-found: error
+          overwrite: true
+
+  publish:
+    needs: [verify, container-security]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      digest: ${{ steps.merge.outputs.digest }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ env.SOURCE_COMMIT }}
+      - uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3
+      - uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          pattern: scanned-image-*
+          path: scanned-images
+          merge-multiple: true
+      - name: Merge and verify both scanned native images
+        id: merge
+        shell: bash
+        run: |
+          set -euo pipefail
+          source_refs="$(node scripts/scanned-image-manifest.mjs sources scanned-images)"
+          mapfile -t sources <<< "$source_refs"
+          docker buildx imagetools create --metadata-file merged-image.json \
+            --tag "$IMAGE_NAME:scanned-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" "${sources[@]}"
+          digest="$(node scripts/scanned-image-manifest.mjs digest merged-image.json)"
+          docker buildx imagetools inspect "$IMAGE_NAME@$digest" --raw > merged-manifest.json
+          node scripts/scanned-image-manifest.mjs verify scanned-images merged-manifest.json
+          echo "digest=$digest" >> "$GITHUB_OUTPUT"
+      - name: Generate image metadata
+        id: meta
+        uses: docker/metadata-action@c299e40c65443455700f0fdfc63efafe5b349051 # v5
+        with:
+          images: ${{ env.IMAGE_NAME }}
+          tags: |
+            type=semver,pattern={{version}}
+            type=semver,pattern={{major}}.{{minor}}
+            type=raw,value=${{ inputs.version }},enable=${{ github.event_name == 'workflow_dispatch' }}
+          labels: |
+            org.opencontainers.image.title=OpenBooks
+            org.opencontainers.image.description=Open-source accounting-first ERP
+            org.opencontainers.image.source=https://github.com/${{ github.repository }}
+            org.opencontainers.image.licenses=AGPL-3.0-or-later
+            org.opencontainers.image.revision=${{ env.SOURCE_COMMIT }}
+      - name: Publish tags for the exact scanned digest
+        env:
+          OPENBOOKS_RELEASE_TAGS: ${{ steps.meta.outputs.tags }}
+          OPENBOOKS_SCANNED_IMAGE: ${{ env.IMAGE_NAME }}@${{ steps.merge.outputs.digest }}
+        run: |
+          # Without pipefail a failing `sed` would yield an empty tag list
+          # that only the explicit count check below catches.
+          set -o pipefail
+          mapfile -t release_tags < <(printf '%s\n' "$OPENBOOKS_RELEASE_TAGS" | sed '/^$/d')
+          if [ "${#release_tags[@]}" -eq 0 ]; then
+            echo "No release tags were generated" >&2
+            exit 1
+          fi
+          tag_args=()
+          for release_tag in "${release_tags[@]}"; do
+            tag_args+=(--tag "$release_tag")
+          done
+          docker buildx imagetools create "${tag_args[@]}" "$OPENBOOKS_SCANNED_IMAGE"
+      - name: Attest published image
+        uses: actions/attest-build-provenance@43d14bc2b83dec42d39ecae14e916627a18bb661 # v3
+        with:
+          subject-name: ${{ env.IMAGE_NAME }}
+          subject-digest: ${{ steps.merge.outputs.digest }}
+          push-to-registry: true
+
+  # A release tag deploys itself: after the attested publish, the LAN runner
+  # releases the exact digest to the production swarm (deploy-production.yml).
+  # Manual edge publishes never deploy; the `production` environment's
+  # deployment policy additionally refuses any ref that is not a v* tag.
+  deploy:
+    needs: publish
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    uses: ./.github/workflows/deploy-production.yml
+    with:
+      digest: ${{ needs.publish.outputs.digest }}
+      expected_version: ${{ github.ref_name }}
+    secrets: inherit

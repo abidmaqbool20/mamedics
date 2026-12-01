@@ -1,0 +1,303 @@
+{
+  "withholdingLine": {
+    "treatment": "源泉控除区分",
+    "fromItem": "品目から判定",
+    "labour": "労務",
+    "materials": "材料",
+    "excluded": "対象外",
+    "directCost": "材料の直接原価",
+    "directCostHelp": "下請業者の材料の直接原価を、領収書または見積もりに基づき請求書の通貨で入力します。利益の上乗せは除外します。対象となる直接原価がない場合はゼロを入力してください。品目区分から原価は推定されません。",
+    "splitRefusal": "明細の分割または統合前に材料の直接原価を修正してください。"
+  },
+  "list": {
+    "metaTitle": "ドキュメント",
+    "title": "ファイルキャビネット",
+    "description": "組織全体のドキュメントを閲覧、アップロード、管理します。",
+    "searchPlaceholder": "ファイルとフォルダーを検索…",
+    "allFiles": "すべてのファイル",
+    "rootFolder": "ファイルキャビネット",
+    "systemAttachments": "添付ファイル",
+    "empty": {
+      "title": "このフォルダーにはファイルがありません",
+      "description": "ファイルをアップロードするか、フォルダーを作成して始めましょう。",
+      "allTitle": "まだファイルがありません",
+      "allDescription": "最初のファイルをアップロードしてファイルキャビネットを埋めましょう。"
+    },
+    "folderRow": "フォルダー",
+    "linkNotFound": "要求されたファイルまたはフォルダーを開けませんでした。リンクが古いか、アクセス権なしで共有された可能性があります。"
+  },
+  "systemFolders": {
+    "apCapture": "AP取り込み"
+  },
+  "columns": {
+    "name": "名前",
+    "size": "サイズ",
+    "modified": "更新日",
+    "createdBy": "作成者",
+    "type": "タイプ",
+    "location": "場所"
+  },
+  "folderTree": {
+    "expand": "展開",
+    "collapse": "折りたたむ",
+    "label": "フォルダ一覧"
+  },
+  "actions": {
+    "newFolder": "新規フォルダー",
+    "upload": "アップロード",
+    "download": "ダウンロード",
+    "rename": "名前を変更",
+    "move": "移動",
+    "replace": "置き換え",
+    "delete": "削除",
+    "attachExisting": "既存のファイルを添付",
+    "detach": "取り外し"
+  },
+  "folder": {
+    "create": {
+      "title": "新規フォルダー",
+      "description": "フォルダーを作成してファイルを整理します。",
+      "nameLabel": "フォルダー名",
+      "namePlaceholder": "フォルダー名",
+      "parentLabel": "親フォルダー",
+      "submit": "フォルダーを作成"
+    },
+    "tabs": {
+      "details": "詳細",
+      "sharing": "共有",
+      "activity": "アクティビティ"
+    },
+    "edit": {
+      "title": "フォルダーを編集",
+      "nameLabel": "フォルダー名",
+      "parentLabel": "親フォルダー",
+      "private": "プライベートフォルダー",
+      "privateHint": "あなたと管理者のみがこのフォルダーを表示できます。",
+      "inactive": "無効",
+      "inactiveHint": "このフォルダーをリストから非表示にします。",
+      "save": "保存"
+    },
+    "delete": {
+      "title": "このフォルダーを削除しますか？",
+      "body": "このフォルダー内のすべてのファイルが完全に削除されます。この操作は取り消せません。"
+    },
+    "downloadZip": "ZIPとしてダウンロード",
+    "systemNoDelete": "システムフォルダーは削除や名前の変更ができません。",
+    "subfolderCount": "{count, plural, one {#個のフォルダー} other {#個のフォルダー}}",
+    "fileCount": "{count, plural, one {#個のファイル} other {#個のファイル}}",
+    "deleteBlocked": "このフォルダーにはレコードに添付されたファイルが含まれているため削除できません。"
+  },
+  "file": {
+    "drawer": {
+      "title": "ファイル詳細",
+      "tabs": {
+        "preview": "プレビュー",
+        "details": "詳細",
+        "sharing": "共有",
+        "activity": "アクティビティ"
+      },
+      "name": "名前",
+      "folder": "フォルダー",
+      "type": "タイプ",
+      "size": "サイズ",
+      "created": "作成日",
+      "createdBy": "作成者",
+      "modified": "更新日",
+      "modifiedBy": "更新者",
+      "versions": "バージョン",
+      "version": "バージョン{number}",
+      "current": "現在",
+      "noVersions": "以前のバージョンはありません。",
+      "moveTo": "フォルダーに移動",
+      "replaceTitle": "ファイルを置き換え",
+      "replaceBody": "このファイルの新しいバージョンをアップロードします。以前のバージョンはバージョン履歴に保持されます。",
+      "attachedTo": "添付先のレコード",
+      "notAttached": "どのレコードにも添付されていません。",
+      "delete": {
+        "title": "このファイルを削除しますか？",
+        "body": "ファイルはファイルキャビネットから完全に削除され、すべてのレコードから取り外されます。この操作は取り消せません。"
+      }
+    },
+    "preview": {
+      "title": "プレビュー",
+      "loading": "ファイルを読み込み中…",
+      "loadFailed": "このファイルの内容を読み込めませんでした。",
+      "tooLarge": "このファイルは大きすぎてここでプレビューできません。",
+      "unsupported": "このファイルタイプはプレビューできません。ダウンロードして開いてください。"
+    }
+  },
+  "upload": {
+    "dropFiles": "ここにファイルをドロップするか、<browse>参照</browse>",
+    "acceptHint": "PDF、画像、CSV、XLSX、DOCX、TXT · 最大25 MB",
+    "tooLarge": "{name} は25 MBの上限を超えています",
+    "uploading": "{count, plural, one {#個のファイルをアップロード中…} other {#個のファイルをアップロード中…}}",
+    "selectFolder": "アップロード先のフォルダーを選択…",
+    "noFolderHint": "アップロードには保存先が必要です。先にフォルダ一覧からフォルダを選んでください。",
+    "selectFolderAction": "フォルダを選択"
+  },
+  "attach": {
+    "title": "ファイルを添付",
+    "description": "ファイルキャビネットからこのレコードにファイルを添付します。",
+    "searchPlaceholder": "ファイルを検索…",
+    "empty": "ファイルが見つかりません。",
+    "attachExisting": "既存のファイルを添付",
+    "uploadNew": "新しいファイルをアップロード"
+  },
+  "share": {
+    "title": "共有",
+    "subtitle": "既定では会社の全員がこの{kind}を閲覧できます。編集・管理などの追加アクセスを個人やロールに付与できます。閲覧者を制限するには、詳細でフォルダーをプライベートに設定してください。",
+    "kindFolder": "フォルダー",
+    "kindFile": "ファイル",
+    "noGrants": "会社の全員に公開されています。編集者・管理者のアクセスを付与するには、個人やロールを以下に追加してください。",
+    "addPrincipal": "個人またはロールを追加",
+    "selectPrincipal": "個人またはロールを選択…",
+    "usersGroup": "ユーザー",
+    "rolesGroup": "ロール",
+    "add": "追加",
+    "remove": "削除",
+    "you": "あなた",
+    "inheritedHint": "フォルダーのアクセス権は、その中のファイルとサブフォルダーに継承されます。",
+    "tiers": {
+      "viewer": "閲覧者",
+      "editor": "編集者",
+      "manager": "マネージャー",
+      "viewerHint": "表示とダウンロード",
+      "editorHint": "アップロード、名前の変更、移動、置き換え",
+      "managerHint": "削除と共有を含むすべての操作"
+    }
+  },
+  "bulk": {
+    "selected": "{count, plural, one {#件選択中} other {#件選択中}}",
+    "download": "ダウンロード",
+    "delete": "削除",
+    "clear": "クリア",
+    "selectAll": "すべて選択",
+    "deleteConfirm": {
+      "title": "選択した項目をごみ箱に移動しますか？",
+      "body": "選択したファイルとフォルダーはごみ箱に移動されます。後で元に戻すことができます。"
+    },
+    "deleted": "{count}件をごみ箱に移動しました",
+    "partialDeleted": "{done}件をごみ箱に移動しました — {skipped}件をスキップしました ({reasons})",
+    "deleteFailed": "選択内容を削除できませんでした",
+    "downloadFailed": "選択内容をダウンロードできませんでした",
+    "nothingDownloadable": "ダウンロードするファイルを選択してください",
+    "tooManyFiles": "ダウンロードできるファイルは {count} 件までです。選択数を減らしてください。",
+    "selectionTooLarge": "選択したファイルの未圧縮サイズが 250 MB を超えています。選択数を減らしてください。",
+    "nothingAvailable": "選択したファイルはダウンロードできません。アクセス権を確認するか、別のファイルを選択してください。",
+    "downloadForbidden": "これらのファイルをダウンロードする権限がありません。管理者にアクセスを依頼してください。"
+  },
+  "trash": {
+    "title": "ごみ箱",
+    "link": "ごみ箱",
+    "description": "削除したファイルとフォルダー。元に戻すか、完全に削除できます。",
+    "empty": "ごみ箱は空です。",
+    "back": "ファイルキャビネットに戻る",
+    "restore": "元に戻す",
+    "deleteForever": "完全に削除",
+    "purgeConfirm": {
+      "title": "完全に削除しますか？",
+      "body": "この項目とその内容は完全に削除されます。元に戻すことはできません。"
+    },
+    "folderLabel": "フォルダー",
+    "inLocation": "{location}内",
+    "restored": "元に戻しました",
+    "restoreFailed": "元に戻せませんでした",
+    "purged": "完全に削除しました",
+    "purgeFailed": "削除できませんでした",
+    "purgeRetained": "このファイルは転記済みレコードの証跡として保持されているため、完全に削除できません。",
+    "purgeAttached": "このフォルダーにはレコードに添付されたファイルが含まれているため、完全に削除できません。",
+    "purgeSystem": "システムフォルダーは完全に削除できません。",
+    "alreadyGone": "この項目はもう存在しません。"
+  },
+  "activity": {
+    "title": "アクティビティ",
+    "empty": "まだアクティビティは記録されていません。",
+    "loadFailed": "アクティビティを読み込めませんでした。",
+    "events": {
+      "create": "作成",
+      "upload": "アップロード",
+      "rename": "名前を変更",
+      "move": "移動",
+      "replace": "新しいバージョンをアップロード",
+      "delete": "削除",
+      "restore": "復元",
+      "share": "共有",
+      "unshare": "共有を解除"
+    }
+  },
+  "toasts": {
+    "shareUpdated": "共有を更新しました",
+    "shareFailed": "共有を更新できませんでした",
+    "shareRemoved": "アクセスを削除しました",
+    "folderCreated": "フォルダーを作成しました",
+    "folderCreateFailed": "フォルダーを作成できませんでした",
+    "folderRenamed": "フォルダー名を変更しました",
+    "folderRenameFailed": "フォルダー名を変更できませんでした",
+    "folderMoved": "フォルダーを移動しました",
+    "folderMoveFailed": "フォルダーを移動できませんでした",
+    "folderDeleted": "フォルダーを削除しました",
+    "folderDeleteFailed": "フォルダーを削除できませんでした",
+    "fileRenamed": "ファイル名を変更しました",
+    "fileRenameFailed": "ファイル名を変更できませんでした",
+    "fileMoved": "ファイルを移動しました",
+    "fileMoveFailed": "ファイルを移動できませんでした",
+    "fileDeleted": "ファイルを削除しました",
+    "fileDeleteFailed": "ファイルを削除できませんでした",
+    "fileReplaced": "新しいバージョンをアップロードしました",
+    "fileReplaceFailed": "新しいバージョンをアップロードできませんでした",
+    "uploaded": "{name} をアップロードしました",
+    "uploadFailed": "{name} をアップロードできませんでした",
+    "attached": "ファイルを添付しました",
+    "attachFailed": "ファイルを添付できませんでした",
+    "detached": "ファイルを取り外しました",
+    "detachFailed": "ファイルを取り外せませんでした",
+    "linkCopied": "リンクをコピーしました",
+    "linkCopyFailed": "リンクをコピーできませんでした"
+  },
+  "fileTypes": {
+    "pdf": "PDF",
+    "image": "画像",
+    "csv": "CSV",
+    "spreadsheet": "スプレッドシート",
+    "document": "ドキュメント",
+    "text": "テキスト",
+    "other": "ファイル"
+  },
+  "rowMenu": {
+    "open": "開く",
+    "openFolder": "フォルダーを開く",
+    "properties": "プロパティ",
+    "manageAccess": "アクセスを管理",
+    "copyLink": "リンクをコピー"
+  },
+  "rename": {
+    "fileTitle": "ファイル名を変更",
+    "folderTitle": "フォルダー名を変更"
+  },
+  "explicitFx": {
+    "label": "為替レート",
+    "conversion": "{date} 時点 1 {from} = {rate} {to}",
+    "unsaved": "未保存",
+    "sourceLine": "出典: {source}",
+    "clearedUnsaved": "組織の為替レート (未保存)",
+    "marketRates": "計上時の組織の為替レート ({from} から {to})",
+    "staleStored": "このレートは別の計上日または別の法人に対して記録されています。保存する前に {date} のレートを記録するか、組織の為替レートを使用してください。",
+    "stalePending": "このレートは、現在の伝票とは異なる計上日または法人に対するものです。{date} のレートとして記録し直してください。",
+    "record": "レートを記録",
+    "change": "レートを変更",
+    "useMarketRates": "為替レートを使用",
+    "keepRecorded": "記録済みのレートを維持",
+    "entityChanged": "法人の変更を保存してから、その法人のレートを記録してください。",
+    "currencyChanged": "通貨の変更を保存してから、その通貨のレートを記録してください。",
+    "editorTitle": "明示的な為替レート",
+    "editorDescription": "{date} 時点で {from} を伝票の法人の機能通貨である {to} に換算します。",
+    "rate": "レート (1 {from} あたりの {to})",
+    "source": "出典",
+    "sourcePlaceholder": "例: 銀行の確認書",
+    "reason": "理由",
+    "reasonPlaceholder": "この伝票でこのレートを使用する理由",
+    "appliedOnSave": "レートは伝票を保存したときに記録されます。",
+    "cancel": "キャンセル",
+    "apply": "適用"
+  }
+}

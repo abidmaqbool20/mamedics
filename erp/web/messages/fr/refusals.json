@@ -1,0 +1,1164 @@
+{
+  "equity": {
+    "featureOff": {
+      "message": "Le module Capitaux propres et capitalisation n’est pas activé pour cette organisation.",
+      "remedy": "Activez Capitaux propres et capitalisation dans Paramètres de l’entreprise → Fonctionnalités."
+    },
+    "forbidden": {
+      "message": "Cette action nécessite l’autorisation {permission}.",
+      "remedy": "Demandez à un administrateur d’accorder {permission} (Paramètres de l’entreprise → Rôles), puis réessayez."
+    },
+    "forbiddenForEntity": {
+      "message": "Cette action nécessite l’autorisation {permission} pour l’entité juridique.",
+      "remedy": "Demandez à un administrateur d’accorder {permission} et l’accès à l’entité juridique (Paramètres de l’entreprise → Rôles), puis réessayez."
+    },
+    "entityOutsideAccess": {
+      "message": "L’entité juridique n’existe pas ou se trouve hors de votre accès.",
+      "remedy": "Choisissez une entité juridique à laquelle vous pouvez accéder."
+    },
+    "entityInvalid": {
+      "message": "Choisissez une entité juridique valide.",
+      "remedy": "Choisissez une entité juridique de cette organisation."
+    },
+    "entityInactive": {
+      "message": "L’entité juridique n’existe pas ou est inactive.",
+      "remedy": "Choisissez une entité juridique active de cette organisation."
+    },
+    "entityCurrencyMissing": {
+      "message": "L’entité juridique {entity} n’a pas de devise fonctionnelle.",
+      "remedy": "Définissez la devise de base de l’entité juridique dans Paramètres de la société → Filiales."
+    },
+    "currencyUnknown": {
+      "message": "Devise {currency} n’a pas de précision prise en charge dans le registre des devises.",
+      "remedy": "Restaurez {currency} dans le registre des devises (Paramètres de l’entreprise → Devises)."
+    },
+    "currencyPrecisionUnsupported": {
+      "message": "La précision monétaire n’est pas prise en charge.",
+      "remedy": "Restaurez la devise dans Paramètres de l’entreprise → Devises."
+    },
+    "currencyCodeInvalid": {
+      "message": "Choisissez la devise dans laquelle l’enregistrement est déclaré.",
+      "remedy": "Saisissez un code de devise ISO à trois lettres."
+    },
+    "classUnknown": {
+      "message": "La catégorie d’actions n’existe pas pour cette entité juridique.",
+      "remedy": "Choisissez une catégorie d’actions de l’entité juridique."
+    },
+    "classReferenceUnknown": {
+      "message": "Un titre référence une catégorie d’actions inexistante.",
+      "remedy": "Rechargez la table de capitalisation."
+    },
+    "planUnknown": {
+      "message": "Le plan n’existe pas pour cette entité juridique.",
+      "remedy": "Choisissez un plan de l’entité juridique."
+    },
+    "roundUnknown": {
+      "message": "Le tour de financement n’existe pas pour cette personne morale.",
+      "remedy": "Choisissez un tour de financement de la personne morale."
+    },
+    "securityUnknown": {
+      "message": "Le titre n’existe pas.",
+      "remedy": "Choisissez un titre."
+    },
+    "safeUnknown": {
+      "message": "Le SAFE n’existe pas.",
+      "remedy": "Choisissez un SAFE."
+    },
+    "holderInvalid": {
+      "message": "Choisissez un titulaire valide.",
+      "remedy": "Choisissez une personne ou une entreprise dans l’annuaire."
+    },
+    "holderInactive": {
+      "message": "Le titulaire doit être une personne ou une entreprise active de cet organisme.",
+      "remedy": "Choisir une personne ou une entreprise active, ou la réactiver dans l’annuaire."
+    },
+    "idempotencyConflict": {
+      "message": "{subject, select, round {Cette clé de demande a déjà été utilisée pour un changement de cycle de financement différent.} reversal {Cette clé de demande a déjà été utilisée pour une autre annulation.} issuance {Cette clé de demande a déjà été utilisée pour une émission différente.} event {Cette clé de demande a déjà été utilisée pour un autre événement.} action {Cette clé de demande a déjà été utilisée pour une autre action d’équité.} election {Cette clé de demande a déjà été utilisée pour une autre élection.} other {Cette clé de requête a déjà été utilisée pour une autre requête.}}",
+      "remedy": "Réessayez avec une nouvelle clé de demande."
+    },
+    "auditUnwritten": {
+      "message": "L’enregistrement d’audit n’a pas été rédigé ; la modification n’a pas été enregistrée.",
+      "remedy": "Essayez à nouveau la modification."
+    },
+    "reasonRequired": {
+      "message": "Pour « {subject, select, classAmendment {modification de catégorie} split {fractionnement d’actions} reserveChange {variation de réserve} mfnElection {élection MFN} mfnReversal {annulation d’élection MFN} roundAmendment {modification de levée} roundVoid {annulation de levée pour correction} accountPolicy {version de politique comptable} forfeit {déchéance} expire {expiration} cancel {annulation} repurchase {rachat} void {annulation pour correction} reverse {extourne} withdrawal {retrait de l’opération} other {modification}} », indiquez un motif de {min} à {max} caractères.",
+      "remedy": "Expliquez le motif, par exemple la résolution du conseil qui approuve l’opération, puis soumettez de nouveau."
+    },
+    "preMoneyBasisTooShort": {
+      "message": "Décrivez la base de la valorisation avant investissement en {min} à {max} caractères.",
+      "remedy": "Décrivez cette base dans « {field} », par exemple une augmentation de la réserve ou des conversions incluses dans la valorisation, ou laissez ce champ vide."
+    },
+    "fxRateMissing": {
+      "message": "Aucun taux de change {from} à {to} n’est enregistré le ou avant {date}.",
+      "remedy": "Enregistrez le taux spot {from}/{to} pour {date} (Configuration → Taux de change), puis réessayez."
+    },
+    "fxRateUnresolved": {
+      "message": "{subject, select, conversion {Aucun taux de change {from} à {to} n’a été résolu pour la conversion.} model {Aucun taux de change {from} vers {to} n’a été résolu pour ce modèle.} other {Aucun taux de change {from} à {to} n’a été résolu pour le calcul.}}",
+      "remedy": "Enregistrez le taux spot {from}/{to} pour {date} (Configuration → Taux de change), puis réessayez."
+    },
+    "decimalInvalid": {
+      "message": "« {label} » doit être un nombre décimal simple.",
+      "remedy": "Saisissez « {label} » sous forme de chiffres avec un point décimal facultatif, tel que {example}."
+    },
+    "decimalPrecision": {
+      "message": "« {label} » comporte plus de {places} {placesCount, plural, one {décimale} other {décimales}}.",
+      "remedy": "Saisissez « {label} » avec au plus {places} {placesCount, plural, one {décimale} other {décimales}}."
+    },
+    "valueMissing": {
+      "message": "« {label} » est requis.",
+      "remedy": "Enregistrez « {label} » avant de continuer."
+    },
+    "sharesInvalid": {
+      "message": "« {label} » doit être un nombre entier d’actions.",
+      "remedy": "Saisissez « {label} » comme nombre entier d’actions."
+    },
+    "dateInvalid": {
+      "message": "« {label} » doit être une date valide.",
+      "remedy": "Choisissez une date valide pour « {label} »."
+    },
+    "textInvalid": {
+      "message": "« {label} » est obligatoire et ne doit pas dépasser {max} caractères.",
+      "remedy": "Saisissez « {label} »."
+    },
+    "accountPolicyIncomplete": {
+      "message": "La politique de compte de capitaux propres en vigueur à partir de {date} ne mappe pas « {account} ».",
+      "remedy": "Ajoutez une version de stratégie de compte de capitaux propres qui mappe « {account} », en vigueur au plus tard à la date de transaction (Configuration → Comptes de capitaux propres)."
+    },
+    "accountPolicyMissing": {
+      "message": "Aucune politique de comptes de capitaux propres ne s’applique à cette entité juridique au {date}.",
+      "remedy": "Ajoutez une politique applicable au plus tard à la date de la transaction pour cette entité dans Configuration → Comptes de capitaux propres."
+    },
+    "fxAccountMissing": {
+      "message": "Le compte de gain/perte de change réalisé n’est pas configuré.",
+      "remedy": "Mappez le compte de gain/perte de change réalisé dans Configuration → Société et comptabilité → Comptes de contrôle, puis réessayez."
+    },
+    "considerationAccountMissing": {
+      "message": "Choisissez le compte par lequel la contrepartie est réglée.",
+      "remedy": "Dans « {field} », choisissez le compte de caisse ou bancaire qui a reçu ou versé les fonds."
+    },
+    "considerationAccountInvalid": {
+      "message": "Le compte de règlement doit être un compte de caisse ou bancaire actif autorisant la comptabilisation.",
+      "remedy": "Choisissez un compte de caisse ou bancaire actif dans « {field} » ; les comptes clients, de charges constatées d’avance, de stocks et de provisions ne peuvent pas recevoir ou verser les fonds."
+    },
+    "postingRefused": {
+      "message": "Le grand livre a refusé l’écriture de capitaux propres datée de {date} ({reason}).",
+      "remedy": "Résolvez le refus du grand livre (par exemple, rouvrez la période via la clôture de période ou réactivez le compte), puis réessayez."
+    },
+    "postingPeriodClosed": {
+      "message": "L’écriture de capitaux propres datée de {date} tombe dans {period}, qui est clôturée pour comptabilisation.",
+      "remedy": "Demander une réouverture contrôlée de {closing} via la clôture de période ou enregistrer la transaction à une date dans une période ouverte."
+    },
+    "bookMissing": {
+      "message": "L’organisation ne dispose d’aucun livre principal actif qui soit comptabilisé dans le grand livre.",
+      "remedy": "Activez le livre comptable principal dans Paramètres de l’entreprise → Livres comptables."
+    },
+    "periodMissing": {
+      "message": "Aucune période comptable ne couvre le {date}.",
+      "remedy": "Générez les périodes de l’exercice couvrant le {date} dans Configuration → Clôture des périodes → Périodes comptables, puis réessayez."
+    },
+    "entryUnbalanced": {
+      "message": "L’écriture de capitaux propres en date de {date} ne s’équilibre pas.",
+      "remedy": "Vérifiez les montants et réessayez."
+    },
+    "entryUnknown": {
+      "message": "L’écriture à contre-passer n’est pas une écriture de capitaux propres de cette organisation.",
+      "remedy": "Rechargez l’enregistrement et réessayez."
+    },
+    "entryNotPosted": {
+      "message": "L’entrée {entry} n’est pas une entrée validée et ne peut pas être annulée.",
+      "remedy": "Recharger l’enregistrement ; il est peut-être déjà inversé."
+    },
+    "notSaved": {
+      "message": "{record, select, round {Le cycle de financement n’a pas été enregistré.} roundAmendment {L’avenant au cycle de financement n’a pas été enregistré.} roundVoid {L’annulation du cycle de financement n’a pas été sauvegardée.} shareClass {La catégorie d’actions n’a pas été enregistrée.} classAmendment {La modification de catégorie n’a pas été enregistrée.} split {Le fractionnement n’a pas été enregistré.} plan {Le plan n’a pas été enregistré.} reserveChange {La modification de la réserve n’a pas été enregistrée.} security {Le titre n’a pas été enregistrée.} event {L’événement n’a pas été enregistré.} election {L’élection n’a pas été enregistrée.} reversal {L’annulation n’a pas été enregistrée.} accountPolicy {La version de la stratégie n’a pas été enregistrée.} compensationRun {Le traitement de rémunération en actions n’a pas été enregistré.} interestRun {Le cycle d’intérêts n’a pas été sauvegardé.} request {L’action sur capitaux propres n’a pas été enregistrée.} other {La modification n’a pas été enregistrée.}}",
+      "remedy": "Réessayez."
+    },
+    "notStoredCompletely": {
+      "message": "{record, select, compensationLines {Les lignes d’exécution de compensation n’ont pas été entièrement stockées ; rien n’a été sauvegardé.} releaseLines {Les versions de stock restreintes n’ont pas été entièrement stockées ; rien n’a été sauvegardé.} interestLines {Les lignes d’exécution des intérêts n’ont pas été entièrement stockées ; rien n’a été sauvegardé.} positions {Les positions du table de capitalisation n’ont pas été entièrement stockées ; rien n’a été sauvegardé.} vesting {Les tranches d’acquisition n’ont pas été entièrement stockées ; rien n’a été sauvegardé.} other {Les enregistrements n’ont pas été entièrement stockés ; rien n’a été sauvegardé.}}",
+      "remedy": "Réessayez."
+    },
+    "positionsStale": {
+      "message": "Le ledger de position de la table de capitalisation n’a pas été mis à jour ; rien n’a été sauvegardé.",
+      "remedy": "Réessayez."
+    },
+    "issuanceEntryUnknown": {
+      "message": "L’entrée d’émission de {security} n’identifie pas son mandant.",
+      "remedy": "Vérifier l’entrée d’émission de l’instrument dans le journal ; un billet SAFE ou convertible règle le principal crédité par son émission."
+    },
+    "interestUnreconciled": {
+      "message": "Le grand livre comporte {carried} en intérêts courus sur {security}, mais {accrued} est accumulé sur {date}.",
+      "remedy": "Examiner les écritures d’intérêts du obligation convertible dans le journal ; les intérêts courus sont comptabilisés uniquement par les cycles d’intérêts et les règlements."
+    },
+    "eventKindMissing": {
+      "message": "Choisissez ce qui est arrivé à le titre.",
+      "remedy": "Choisissez un type d’événement."
+    },
+    "eventNotApplicable": {
+      "message": "L’événement « {event, select, exercise {exercice} settle {règlement} forfeit {déchéance} expire {expiration} cancel {annulation} repurchase {rachat} transfer {transfert} convert {conversion} void {annulation pour correction} repay {remboursement} reverse {extourne} election_83b {élection 83(b)} other {événement}} » ne peut pas être enregistré sur un titre de type « {kind, select, share {certificat d’actions} option {option} rsu {RSU} warrant {bon de souscription} safe {SAFE} note {obligation convertible} other {titre}} ».",
+      "remedy": "Choisissez un événement qui s’applique à cette titre."
+    },
+    "eventSecurityVoid": {
+      "message": "Le titre {security} est nulle.",
+      "remedy": "Une titre annulée ne nécessite aucun autre événement ; enregistrer l’événement sur un titre qui se tient debout."
+    },
+    "eventBeforeIssue": {
+      "message": "L’événement ne peut pas précéder la date d’émission, {issueDate}.",
+      "remedy": "Datez l’événement à {issueDate} ou après."
+    },
+    "eventQuantityNotPositive": {
+      "message": "La quantité doit être d’au moins une action.",
+      "remedy": "Entrez une quantité d’au moins un sous « {field} »."
+    },
+    "convertibleNotOutstanding": {
+      "message": "Au {date}, le titre {security} a le statut « {status, select, outstanding {en circulation} exercised {exercé} settled {réglé} forfeited {déchu} expired {expiré} cancelled {annulé} repurchased {racheté} transferred {transféré} converted {converti} void {annulé pour correction} repaid {remboursé} not_issued {non encore émis} other {ne reste plus en circulation}} ».",
+      "remedy": "Enregistrez un règlement uniquement pour un SAFE ou une obligation convertible en circulation ; extournez d’abord le règlement précédent s’il a été enregistré par erreur."
+    },
+    "exerciseAfterExpiry": {
+      "message": "Le titre {security} a expiré sur {date}.",
+      "remedy": "Enregistrez plutôt l’expiration."
+    },
+    "nothingVestedUntilNext": {
+      "message": "{event, select, exercise {Chaque unité de {security} acquise par {date} est déjà exercée ou n’est plus en circulation ; les unités suivantes sont acquises sur {nextVest}.} other {Chaque unité de {security} acquise par {date} est déjà réglée ou n’est plus en circulation ; les unités suivantes sont acquises sur {nextVest}.}}",
+      "remedy": "Définissez « {field} » sur ou après {nextVest}, lorsque les prochaines unités seront acquises."
+    },
+    "nothingVestedYet": {
+      "message": "Au {date}, aucune unité de {security} n’est encore acquise ; les premières seront acquises le {nextVest}.",
+      "remedy": "Choisissez le {nextVest} ou une date ultérieure pour « {field} », lorsque les premières unités seront acquises."
+    },
+    "nothingVestedEver": {
+      "message": "{event, select, exercise {Aucune unité de {security} n’est acquise ni exercée sur {date}, et aucune autre unité n’est acquise selon son calendrier.} other {Aucune unité de {security} n’est acquise et non réglée sur {date}, et aucune autre unité n’est acquise selon son calendrier.}}",
+      "remedy": "Consultez l’historique de l’attribution : chaque unité acquise est déjà exercée, réglée, perdue ou expirée."
+    },
+    "exerciseExceedsOutstanding": {
+      "message": "Au {date}, le solde en circulation est de {ceiling} {ceilingCount, plural, one {unité} other {unités}}.",
+      "remedy": "Exercez au maximum {ceiling} {ceilingCount, plural, one {unité} other {unités}}."
+    },
+    "exerciseExceedsVested": {
+      "message": "Au {date}, le solde acquis et {event, select, exercise {non exercé} other {non réglé}} est de {ceiling} {ceilingCount, plural, one {unité} other {unités}}.",
+      "remedy": "Enregistrez au maximum {ceiling} {ceilingCount, plural, one {unité} other {unités}} ; les unités non acquises ne peuvent pas être {event, select, exercise {exercées} other {réglées}}."
+    },
+    "earlyExerciseTermsMissing": {
+      "message": "Grant {security} n’enregistre pas le prix auquel la société rachète les actions non acquises.",
+      "remedy": "{ceilingCount, plural, one {Exercez au maximum {ceiling} unité acquise.} other {Exercez au maximum {ceiling} unités acquises.}}"
+    },
+    "exerciseBelowPar": {
+      "message": "Les actions seraient émises en dessous de leur valeur nominale.",
+      "remedy": "Vérifiez le prix d’exercice et la valeur nominale de la catégorie."
+    },
+    "eventExceedsHolding": {
+      "message": "Au {date}, le solde {event, select, forfeit {non acquis} expire {acquis et non exercé} other {en circulation}} est de {ceiling} {ceilingCount, plural, one {unité} other {unités}}.",
+      "remedy": "Enregistrez au maximum {ceiling} {ceilingCount, plural, one {unité} other {unités}}."
+    },
+    "repurchaseExceedsOutstanding": {
+      "message": "Quantité encore en circulation au {date} : {ceiling} {ceilingCount, plural, one {action} other {actions}}.",
+      "remedy": "Rachetez au maximum {ceiling} {ceilingCount, plural, one {action} other {actions}}."
+    },
+    "restrictedRepurchaseMixed": {
+      "message": "Quantité non acquise au {date} : {ceiling} {ceilingCount, plural, one {action} other {actions}}. Le rachat suit les conditions de l’attribution.",
+      "remedy": "{ceilingCount, plural, one {Rachetez d’abord {ceiling} action non acquise, puis enregistrez séparément le rachat des actions acquises.} other {Rachetez d’abord {ceiling} actions non acquises, puis enregistrez séparément le rachat des actions acquises.}}"
+    },
+    "restrictedRepurchaseTermsMissing": {
+      "message": "Grant {grant} n’enregistre pas le prix de rachat des actions non acquises.",
+      "remedy": "Inscrivez « {field} » dans les conditions de l’attribution avant de racheter les actions non acquises."
+    },
+    "repurchaseFairValueMissing": {
+      "message": "L’attribution permet de racheter des actions non acquises au moindre du coût et de la juste valeur marchande, de sorte que la juste valeur marchande à la date de rachat est requise.",
+      "remedy": "Inscrivez « {field} » à la date de rachat."
+    },
+    "repurchaseFairValueNegative": {
+      "message": "« {field} » ne peut pas être négatif.",
+      "remedy": "Entrez « {field} » comme zéro ou plus."
+    },
+    "repurchasePriceFixed": {
+      "message": "Les conditions de l’attribution fixent le prix de ce rachat à {amount}.",
+      "remedy": "Effacez « {field} » ; le prix de rachat découle des conditions de l’attribution."
+    },
+    "earlyExerciseDepositUnreconciled": {
+      "message": "Le dépôt d’exercice anticipé de {security} ne figure pas au grand livre.",
+      "remedy": "Vérifiez l’écriture d’exercice dans le journal ; l’exercice crédite le dépôt, puis le traitement de rémunération en actions le libère."
+    },
+    "repurchaseAmountNegative": {
+      "message": "« {field} » ne peut pas être négatif.",
+      "remedy": "Inscrivez le montant en espèces payé pour les actions sous « {field} »."
+    },
+    "transfereeIsHolder": {
+      "message": "Le cessionnaire est déjà le porteur.",
+      "remedy": "Choisissez un autre porteur dans « {field} »."
+    },
+    "transferExceedsVested": {
+      "message": "Quantité acquise transférable au {date} : {ceiling} {ceilingCount, plural, one {unité} other {unités}}.",
+      "remedy": "Transférez au maximum {ceiling} {ceilingCount, plural, one {unité} other {unités}}."
+    },
+    "conversionNotPreferred": {
+      "message": "Seules les actions privilégiées sont converties en actions ordinaires.",
+      "remedy": "Choisissez un certificat d’actions privilégiées."
+    },
+    "conversionTargetMissing": {
+      "message": "Choisissez la catégorie d’actions ordinaires de destination.",
+      "remedy": "Choisissez une catégorie d’actions ordinaires de l’entité juridique."
+    },
+    "conversionClassMismatch": {
+      "message": "La catégorie {shareClass} se convertit en {target}.",
+      "remedy": "Convertissez dans la catégorie de conversion de la catégorie ou modifiez d’abord la catégorie de conversion."
+    },
+    "conversionClassMismatchUnnamed": {
+      "message": "La catégorie {shareClass} se convertit en une autre catégorie d’actions ordinaires.",
+      "remedy": "Utilisez la catégorie de conversion prévue ou modifiez d’abord cette catégorie."
+    },
+    "conversionClassNotEffective": {
+      "message": "La catégorie {shareClass} ne prend effet que le {date}.",
+      "remedy": "Datez la conversion du {date} ou d’une date ultérieure."
+    },
+    "conversionExceedsHolding": {
+      "message": "Quantité convertible au {date} : {ceiling} {ceilingCount, plural, one {action} other {actions}}.",
+      "remedy": "Convertissez au maximum {ceiling} {ceilingCount, plural, one {action} other {actions}}."
+    },
+    "conversionBelowOneCommon": {
+      "message": "La conversion produit moins d’une action ordinaire.",
+      "remedy": "Convertissez davantage d’actions."
+    },
+    "conversionRoundMissing": {
+      "message": "Choisissez la levée dans laquelle l’instrument est converti.",
+      "remedy": "Choisissez une levée de l’entité juridique."
+    },
+    "conversionOffClosingDate": {
+      "message": "La levée {round} a été clôturée le {date} ; un instrument ne peut y être converti qu’à cette date.",
+      "remedy": "Datez la conversion sur {date}."
+    },
+    "conversionTermsVoid": {
+      "message": "Le choix MFN de {security} du {electedOn} a adopté les conditions de {source}, instrument annulé à compter du {voidedOn}.",
+      "remedy": "Annulez le choix MFN de {security} avec une date au plus tard le {closedOn} (Titres → {security} → Conditions MFN → Annuler le choix), puis reconvertissez l’instrument selon les conditions applicables."
+    },
+    "conversionBelowOneShare": {
+      "message": "La conversion de l’instrument produit moins d’une action.",
+      "remedy": "Vérifiez le prix de la levée et les conditions de l’instrument."
+    },
+    "convertingAmountUnreconciled": {
+      "message": "Le montant de conversion de {security} ne correspond pas à ce que contient le grand livre.",
+      "remedy": "Vérifiez les écritures d’émission et d’intérêt de l’instrument dans le journal."
+    },
+    "conversionBelowPar": {
+      "message": "La conversion entraînerait l’émission d’actions à un prix inférieur au nominal.",
+      "remedy": "Vérifiez le prix du tour de financement et la valeur nominale de la catégorie."
+    },
+    "repaymentAmountMissing": {
+      "message": "Le montant remboursé doit être supérieur à zéro.",
+      "remedy": "Saisissez les fonds versés au porteur dans « {field} »."
+    },
+    "safeRepaymentAmount": {
+      "message": "Un SAFE est remboursé à son montant d’achat, soit {amount}.",
+      "remedy": "Enregistrez le remboursement au montant d’achat ; comptabilisez tout écart de règlement dans une écriture distincte."
+    },
+    "voidMfnSource": {
+      "message": "{safe} a adopté les conditions de {security} par son élection MFN du {electedOn} ; annuler {security} laisserait cette élection référencer des conditions saisies par erreur.",
+      "remedy": "Annulez d’abord l’élection MFN sur {safe} (Titres → {safe} → Conditions MFN → Annuler le choix), puis annulez {security}."
+    },
+    "voidMfnSourceConverted": {
+      "message": "{safe} a adopté les conditions de {security} par son élection MFN du {electedOn} ; annuler {security} laisserait cette élection référencer des conditions saisies par erreur.",
+      "remedy": "Annulez le certificat {certificate}, produit par la conversion de {safe}, à la date {convertedOn}, date de clôture de la levée. Annulez ensuite l’élection MFN sur {safe} (Titres → {safe} → Conditions MFN → Annuler le choix), puis annulez {security} et convertissez de nouveau {safe}."
+    },
+    "voidHasActivity": {
+      "message": "Le titre {security} comporte des opérations et ne peut pas être annulé pour correction.",
+      "remedy": "Annulez d’abord les certificats produits par ses événements, extournez les autres événements ou enregistrez plutôt une annulation des unités."
+    },
+    "reversalTargetUnknown": {
+      "message": "L’événement à annuler n’existe pas sur ce titre.",
+      "remedy": "Choisissez un événement dans l’historique du titre."
+    },
+    "eventFinal": {
+      "message": "{event, select, void {Une annulation pour correction est définitive.} other {Une extourne est définitive.}}",
+      "remedy": "Ces corrections ne peuvent pas être extournées ; si nécessaire, enregistrez de nouveau le titre ou l’événement."
+    },
+    "eventNotReversible": {
+      "message": "L’événement « {event, select, exercise {exercice} settle {règlement} forfeit {déchéance} expire {expiration} cancel {annulation} repurchase {rachat} transfer {transfert} convert {conversion} void {annulation pour correction} repay {remboursement} reverse {extourne} election_83b {élection 83(b)} other {événement}} » ne peut pas être extourné.",
+      "remedy": "Annulez pour correction le certificat produit par l’événement ; cela annule les effets de cet événement."
+    },
+    "eventAlreadyReversed": {
+      "message": "L’événement est déjà extourné.",
+      "remedy": "Rechargez l’historique du titre."
+    },
+    "reversalBeforeEvent": {
+      "message": "La contre-passation ne peut précéder l’événement qu’elle contre-passe, daté {date}.",
+      "remedy": "Datez la contre-passation à {date} ou après."
+    },
+    "reversalHasDependents": {
+      "message": "{event, select, forfeit {{countCount, plural, one {L’activité ultérieure sur {security} repose sur la confiscation de {date} : événement ultérieur {count}, le dernier sur {latestOn}.} other {L’activité ultérieure sur {security} repose sur la confiscation de {date} : événements ultérieurs {count}, le dernier sur {latestOn}.}}} expire {{countCount, plural, one {L’activité ultérieure sur {security} repose sur l’expiration de {date} : événement ultérieur {count}, le dernier sur {latestOn}.} other {L’activité ultérieure sur {security} repose sur l’expiration de {date} : événements ultérieurs {count}, le dernier sur {latestOn}.}}} cancel {{countCount, plural, one {L’activité ultérieure sur {security} repose sur l’annulation de {date} : événement ultérieur {count}, le dernier sur {latestOn}.} other {L’activité ultérieure sur {security} repose sur l’annulation des événements {date} : {count}, les derniers événements sur {latestOn}.}}} repurchase {{countCount, plural, one {L’activité ultérieure sur {security} repose sur le rachat de {date} : événement ultérieur {count}, le dernier sur {latestOn}.} other {L’activité ultérieure sur {security} repose sur le rachat de {date} : événements ultérieurs {count}, les derniers sur {latestOn}.}}} repay {{countCount, plural, one {L’activité ultérieure sur {security} repose sur le remboursement de {date} : événement ultérieur {count}, le dernier sur {latestOn}.} other {L’activité ultérieure sur {security} repose sur le remboursement de {date} : événements ultérieurs {count}, le dernier sur {latestOn}.}}} election_83b {{countCount, plural, one {L’activité ultérieure sur {security} repose sur l’élection 83(b) de {date} : événement ultérieur {count}, le dernier sur {latestOn}.} other {L’activité ultérieure sur {security} repose sur l’élection 83(b) de {date} : événements ultérieurs {count}, le dernier sur {latestOn}.}}} other {{countCount, plural, one {L’activité ultérieure sur {security} repose sur l’événement {date} : événement ultérieur {count}, le dernier sur {latestOn}.} other {L’activité ultérieure sur {security} repose sur l’événement de {date} : événements ultérieurs de {count}, le dernier sur {latestOn}.}}}}",
+      "remedy": "{latest, select, exercise {{event, select, forfeit {Annulez d’abord l’activité la plus récente, la dernière en premier, en commençant par l’exercice {latestOn} : annulez chacune d’elles ou annulez le certificat qu’elle a produit ; puis annulez cette confiscation.} expire {Annulez d’abord la dernière activité, la dernière en premier, en commençant par l’exercice de {latestOn} : annulez chacune d’elles ou annulez le certificat qu’elle a produit ; puis annulez cette expiration.} cancel {Annulez d’abord l’activité la plus récente, la dernière en premier, en commençant par l’exercice {latestOn} : annulez chacune d’entre elles ou annulez le certificat qu’elle a produit ; puis annulez cette annulation.} repurchase {Annulez d’abord l’activité la plus récente, la dernière en premier, en commençant par l’exercice {latestOn} : annulez chacune d’entre elles ou annulez le certificat qu’elle a produit ; puis annulez ce rachat.} repay {Annulez d’abord l’activité la plus récente, la dernière en premier, en commençant par l’exercice {latestOn} : annulez chacune d’entre elles ou annulez le certificat qu’elle a produit ; puis annulez ce remboursement.} election_83b {Annulez d’abord l’activité la plus récente, la dernière en premier, en commençant par l’exercice {latestOn} : annulez chacune d’entre elles ou annulez le certificat qu’elle a produit ; puis annulez ce choix 83(b).} other {Annulez d’abord l’activité la plus récente, la dernière en premier, en commençant par l’exercice {latestOn} : annulez chacune d’entre elles ou annulez le certificat qu’elle a produit ; puis inversez cet événement.}}} settle {{event, select, forfeit {Annulez d’abord la dernière activité, la dernière en premier, en commençant par le règlement de {latestOn} : annulez chacune d’elles ou annulez le certificat qu’elle a produit ; puis annulez cette confiscation.} expire {Annulez d’abord la dernière activité, la dernière en premier, en commençant par le règlement de {latestOn} : annulez chacune d’elles ou annulez le certificat qu’elle a produit ; puis annulez cette expiration.} cancel {Annulez d’abord la dernière activité, la dernière en premier, en commençant par le règlement de {latestOn} : annulez chacune d’entre elles ou annulez le certificat qu’elle a produit ; puis annulez cette annulation.} repurchase {Annulez d’abord la dernière activité, la dernière en premier, en commençant par le règlement de {latestOn} : annulez chacune d’elles ou annulez le certificat qu’elle a produit ; puis annulez ce rachat.} repay {Annulez d’abord la dernière activité, la dernière en premier, en commençant par le règlement de {latestOn} : annulez chacune d’elles ou annulez le certificat qu’elle a produit ; puis annulez ce remboursement.} election_83b {Annulez d’abord la dernière activité, la dernière en premier, en commençant par le règlement de {latestOn} : annulez chacune d’elles ou annulez le certificat qu’elle a produit ; puis annulez ce choix 83(b).} other {Annulez d’abord la dernière activité, la dernière en premier, en commençant par le règlement de {latestOn} : annulez chacune d’entre elles ou annulez le certificat qu’elle a produit ; puis inversez cet événement.}}} forfeit {{event, select, forfeit {Annulez d’abord la dernière activité, la dernière en premier, en commençant par la confiscation de {latestOn} : annulez chacune d’entre elles ou annulez le certificat qu’elle a produit ; puis annulez cette confiscation.} expire {Annulez d’abord la dernière activité, la dernière en premier, en commençant par la confiscation de {latestOn} : annulez chacune d’entre elles ou annulez le certificat qu’elle a produit ; puis annulez cette expiration.} cancel {Annulez d’abord la dernière activité, la dernière en premier, en commençant par la confiscation de {latestOn} : annulez chacune d’entre elles ou annulez le certificat qu’elle a produit ; puis annulez cette annulation.} repurchase {Annulez d’abord la dernière activité, la dernière en premier, en commençant par la confiscation de {latestOn} : annulez chacune d’entre elles ou annulez le certificat qu’elle a produit ; puis annulez ce rachat.} repay {Annulez d’abord la dernière activité, la dernière en premier, en commençant par la confiscation de {latestOn} : annulez chacune d’entre elles ou annulez le certificat qu’elle a produit ; puis annulez ce remboursement.} election_83b {Annulez d’abord la dernière activité, la dernière en premier, en commençant par la confiscation de {latestOn} : annulez chacune d’entre elles ou annulez le certificat qu’elle a produit ; puis annulez ce choix 83(b).} other {Annulez d’abord la dernière activité, la dernière en premier, en commençant par la confiscation de {latestOn} : annulez chacune d’entre elles ou annulez le certificat qu’elle a produit ; puis inversez cet événement.}}} expire {{event, select, forfeit {Annulez d’abord la dernière activité, la dernière en premier, en commençant par l’expiration de {latestOn} : annulez chacune d’entre elles ou annulez le certificat qu’elle a produit ; puis annulez cette confiscation.} expire {Annulez d’abord la dernière activité, la dernière en premier, en commençant par l’expiration de {latestOn} : annulez chacune d’entre elles ou annulez le certificat qu’elle a produit ; puis annulez cette expiration.} cancel {Annulez d’abord la dernière activité, la dernière en premier, en commençant par l’expiration de {latestOn} : annulez chacune d’entre elles ou annulez le certificat qu’elle a produit ; puis annulez cette annulation.} repurchase {Annulez d’abord l’activité la plus récente, la dernière en premier, en commençant par l’expiration de {latestOn} : annulez chacune d’entre elles ou annulez le certificat qu’elle a produit ; puis annulez ce rachat.} repay {Annulez d’abord la dernière activité, la dernière en premier, en commençant par l’expiration de {latestOn} : annulez chacune d’entre elles ou annulez le certificat qu’elle a produit ; puis annulez ce remboursement.} election_83b {Annulez d’abord la dernière activité, la dernière en premier, en commençant par l’expiration de {latestOn} : annulez chacune d’elles ou annulez le certificat qu’elle a produit ; puis annulez ce choix 83(b).} other {Annulez d’abord la dernière activité, la dernière en premier, en commençant par l’expiration de {latestOn} : annulez chacune d’entre elles ou annulez le certificat qu’elle a produit ; puis inversez cet événement.}}} cancel {{event, select, forfeit {Annulez d’abord la dernière activité, la dernière en premier, en commençant par l’annulation de {latestOn} : annulez chacune d’entre elles ou annulez le certificat qu’elle a produit ; puis annulez cette confiscation.} expire {Annulez d’abord la dernière activité, la dernière en premier, en commençant par l’annulation de {latestOn} : annulez chacune d’entre elles ou annulez le certificat qu’elle a produit ; puis annulez cette expiration.} cancel {Annulez d’abord la dernière activité, la dernière en premier, en commençant par l’annulation de {latestOn} : annulez chacune d’entre elles ou annulez le certificat qu’elle a produit ; puis annulez cette annulation.} repurchase {Annulez d’abord la dernière activité, la dernière en premier, en commençant par l’annulation de {latestOn} : annulez chacune d’elles ou annulez le certificat qu’elle a produit ; puis annulez ce rachat.} repay {Annulez d’abord la dernière activité, la dernière en premier, en commençant par l’annulation de {latestOn} : annulez chacune d’entre elles ou annulez le certificat qu’elle a produit ; puis annulez ce remboursement.} election_83b {Annulez d’abord la dernière activité, la dernière en premier, en commençant par l’annulation de {latestOn} : annulez chacune d’entre elles ou annulez le certificat qu’elle a produit ; puis annulez ce choix 83(b).} other {Annulez d’abord la dernière activité, la dernière en premier, en commençant par l’annulation de {latestOn} : annulez chacune d’entre elles ou annulez le certificat qu’elle a produit ; puis inversez cet événement.}}} repurchase {{event, select, forfeit {Annulez d’abord la dernière activité, la dernière en premier, en commençant par le rachat de {latestOn} : annulez chacune d’entre elles ou annulez le certificat qu’elle a produit ; puis annulez cette confiscation.} expire {Annulez d’abord la dernière activité, la dernière en premier, en commençant par le rachat de {latestOn} : annulez chacune d’entre elles ou annulez le certificat qu’elle a produit ; puis annulez cette expiration.} cancel {Annulez d’abord la dernière activité, la dernière en premier, en commençant par le rachat de {latestOn} : annulez chacune d’entre elles ou annulez le certificat qu’elle a produit ; puis annulez cette annulation.} repurchase {Annulez d’abord la dernière activité, la dernière en premier, en commençant par le rachat de {latestOn} : annulez chacune d’entre elles ou annulez le certificat qu’elle a produit ; puis annulez ce rachat.} repay {Annulez d’abord la dernière activité, la dernière en premier, en commençant par le rachat de {latestOn} : annulez chacune d’entre elles ou annulez le certificat qu’elle a produit ; puis annulez ce remboursement.} election_83b {Annulez d’abord la dernière activité, la dernière en premier, en commençant par le rachat de {latestOn} : annulez chacune d’entre elles ou annulez le certificat qu’elle a produit ; puis annulez ce choix 83(b).} other {Annulez d’abord la dernière activité, la dernière en premier, en commençant par le rachat de {latestOn} : annulez chacune d’entre elles ou annulez le certificat qu’elle a produit ; puis inversez cet événement.}}} transfer {{event, select, forfeit {Annulez d’abord la dernière activité, la dernière en premier, en commençant par le transfert de {latestOn} : annulez chacune d’entre elles ou annulez le certificat qu’elle a produit ; puis annulez cette confiscation.} expire {Annulez d’abord la dernière activité, la dernière en premier, en commençant par le transfert de {latestOn} : annulez chacune d’entre elles ou annulez le certificat qu’elle a produit ; puis annulez cette expiration.} cancel {Annulez d’abord la dernière activité, la dernière en premier, en commençant par le transfert de {latestOn} : annulez chacune d’entre elles ou annulez le certificat qu’elle a produit ; puis annulez cette annulation.} repurchase {Annulez d’abord la dernière activité, la dernière en premier, en commençant par le transfert de {latestOn} : annulez chacune d’entre elles ou annulez le certificat qu’elle a produit ; puis annulez ce rachat.} repay {Annulez d’abord la dernière activité, la dernière en premier, en commençant par le transfert de {latestOn} : annulez chacune d’elles ou annulez le certificat qu’elle a produit ; puis annulez ce remboursement.} election_83b {Annulez d’abord la dernière activité, la dernière en premier, en commençant par le transfert de {latestOn} : annulez chacune d’elles ou annulez le certificat qu’elle a produit ; puis annulez ce choix 83(b).} other {Annulez d’abord la dernière activité, la dernière en premier, en commençant par le transfert de {latestOn} : annulez chacune d’elles ou annulez le certificat qu’elle a produit ; puis inversez cet événement.}}} convert {{event, select, forfeit {Annulez d’abord la dernière activité, la dernière en premier, en commençant par la conversion de {latestOn} : annulez chacune d’entre elles ou annulez le certificat qu’elle a produit ; puis annulez cette confiscation.} expire {Annulez d’abord la dernière activité, la dernière en premier, en commençant par la conversion de {latestOn} : annulez chacune d’elles ou annulez le certificat qu’elle a produit ; puis annulez cette expiration.} cancel {Annulez d’abord la dernière activité, la dernière en premier, en commençant par la conversion de {latestOn} : annulez chacune d’entre elles ou annulez le certificat qu’elle a produit ; puis annulez cette annulation.} repurchase {Annulez d’abord la dernière activité, la dernière en premier, en commençant par la conversion de {latestOn} : annulez chacune d’elles ou annulez le certificat qu’elle a produit ; puis annulez ce rachat.} repay {Annulez d’abord la dernière activité, la dernière en premier, en commençant par la conversion de {latestOn} : annulez chacune d’elles ou annulez le certificat qu’elle a produit ; puis annulez ce remboursement.} election_83b {Annulez d’abord la dernière activité, la dernière en premier, en commençant par la conversion de {latestOn} : annulez chacune d’elles ou annulez le certificat qu’elle a produit ; puis annulez ce choix 83(b).} other {Annulez d’abord la dernière activité, la dernière en premier, en commençant par la conversion de {latestOn} : annulez chacune d’elles ou annulez le certificat qu’elle a produit ; puis inversez cet événement.}}} repay {{event, select, forfeit {Annulez d’abord la dernière activité, la dernière en premier, en commençant par le remboursement de {latestOn} : annulez chacune d’entre elles ou annulez le certificat qu’elle a produit ; puis annulez cette confiscation.} expire {Annulez d’abord la dernière activité, la dernière en premier, en commençant par le remboursement de {latestOn} : annulez chacune d’entre elles ou annulez le certificat qu’elle a produit ; puis annulez cette expiration.} cancel {Annulez d’abord la dernière activité, la dernière en premier, en commençant par le remboursement de {latestOn} : annulez chacune d’entre elles ou annulez le certificat qu’elle a produit ; puis annulez cette annulation.} repurchase {Annulez d’abord la dernière activité, la dernière en premier, en commençant par le remboursement de {latestOn} : annulez chacune d’entre elles ou annulez le certificat qu’elle a produit ; puis annulez ce rachat.} repay {Annulez d’abord la dernière activité, la dernière en premier, en commençant par le remboursement de {latestOn} : annulez chacune d’elles ou annulez le certificat qu’elle a produit ; puis annulez ce remboursement.} election_83b {Annulez d’abord la dernière activité, la dernière en premier, en commençant par le remboursement de {latestOn} : annulez chacune d’entre elles ou annulez le certificat qu’elle a produit ; puis annulez ce choix 83(b).} other {Annulez d’abord la dernière activité, la dernière en premier, en commençant par le remboursement de {latestOn} : annulez chacune d’elles ou annulez le certificat qu’elle a produit ; puis inversez cet événement.}}} election_83b {{event, select, forfeit {Annulez d’abord la dernière activité, la dernière en premier, en commençant par le choix 83(b) de {latestOn} : annulez chacune d’entre elles ou annulez le certificat qu’elle a produit ; puis annulez cette confiscation.} expire {Annulez d’abord la dernière activité, la dernière en premier, en commençant par le choix 83(b) de {latestOn} : annulez chacune d’elles ou annulez le certificat qu’elle a produit ; puis annulez cette expiration.} cancel {Annulez d’abord la dernière activité, la dernière en premier, en commençant par le choix 83(b) de {latestOn} : annulez chacune d’elles ou annulez le certificat qu’elle a produit ; puis annulez cette annulation.} repurchase {Annulez d’abord la dernière activité, la dernière en premier, en commençant par le choix 83(b) de {latestOn} : annulez chacune d’entre elles ou annulez le certificat qu’elle a produit ; puis annulez ce rachat.} repay {Annulez d’abord la dernière activité, la dernière en premier, en commençant par le choix 83(b) de {latestOn} : annulez chacune d’entre elles ou annulez le certificat qu’elle a produit ; puis annulez ce remboursement.} election_83b {Annulez d’abord la dernière activité, la dernière en premier, en commençant par le choix 83(b) de {latestOn} : annulez chacune d’elles ou annulez le certificat qu’elle a produit ; puis annulez ce choix 83(b).} other {Annulez d’abord la dernière activité, la dernière en premier, en commençant par le choix 83(b) de {latestOn} : annulez chacune d’entre elles ou annulez le certificat qu’elle a produit ; puis inversez cet événement.}}} other {{event, select, forfeit {Annulez d’abord la dernière activité, la dernière en premier, en commençant par l’événement {latestOn} : annulez chacune d’elles ou annulez le certificat qu’elle a produit ; puis annulez cette confiscation.} expire {Annulez d’abord la dernière activité, la dernière en premier, en commençant par l’événement {latestOn} : annulez chacune d’elles ou annulez le certificat qu’elle a produit ; puis annulez cette expiration.} cancel {Annulez d’abord la dernière activité, la dernière en premier, en commençant par l’événement {latestOn} : annulez chacune d’elles ou annulez le certificat qu’elle a produit ; puis annulez cette annulation.} repurchase {Annulez d’abord la dernière activité, la dernière en premier, en commençant par l’événement {latestOn} : annulez chacune d’elles ou annulez le certificat qu’elle a produit ; puis annulez ce rachat.} repay {Annulez d’abord la dernière activité, la dernière en premier, en commençant par l’événement {latestOn} : annulez chacune d’elles ou annulez le certificat qu’elle a produit ; puis annulez ce remboursement.} election_83b {Annulez d’abord la dernière activité, la dernière en premier, en commençant par l’événement {latestOn} : annulez chacune d’elles ou annulez le certificat qu’elle a produit ; puis annulez ce choix 83(b).} other {Annulez d’abord la dernière activité, la dernière en premier, en commençant par l’événement {latestOn} : annulez chacune d’elles ou annulez le certificat qu’elle a produit ; puis inversez cet événement.}}}}"
+    },
+    "election83bNotApplicable": {
+      "message": "Le titre {security} n’a pas d’échéancier d’acquisition ; aucune élection 83(b) ne s’applique.",
+      "remedy": "Enregistrez les élections 83(b) uniquement pour des actions restreintes."
+    },
+    "election83bWindowClosed": {
+      "message": "Le délai de dépôt de l’élection 83(b) pour {security} a expiré le {deadline}.",
+      "remedy": "L’élection doit être déposée dans les 30 jours suivant le {issueDate} ; n’enregistrez qu’une élection déposée au plus tard le {deadline}."
+    },
+    "election83bRecorded": {
+      "message": "Une élection 83(b) déposée le {date} est déjà enregistrée.",
+      "remedy": "Extournez d’abord l’élection enregistrée si sa date est erronée."
+    },
+    "mfnNotApplicable": {
+      "message": "Le titre {security} ne comporte pas de clause de la nation la plus favorisée.",
+      "remedy": "Enregistrez les élections MFN uniquement pour les SAFE émis avec cette clause."
+    },
+    "mfnElectionClosed": {
+      "message": "Au {date}, le titre {security} a le statut « {status, select, outstanding {en circulation} exercised {exercé} settled {réglé} forfeited {déchu} expired {expiré} cancelled {annulé} repurchased {racheté} transferred {transféré} converted {converti} void {annulé pour correction} repaid {remboursé} not_issued {non encore émis} other {ne reste plus en circulation}} ». Ses conditions ne peuvent plus être modifiées.",
+      "remedy": "Enregistrez une élection uniquement tant que le SAFE reste en circulation ; pour corriger une conversion, annulez d’abord le certificat qu’elle a produit."
+    },
+    "mfnReversalClosedConverted": {
+      "message": "Au {date}, le titre {security} a le statut « {status, select, outstanding {en circulation} exercised {exercé} settled {réglé} forfeited {déchu} expired {expiré} cancelled {annulé} repurchased {racheté} transferred {transféré} converted {converti} void {annulé pour correction} repaid {remboursé} not_issued {non encore émis} other {ne reste plus en circulation}} ». Ses conditions ne peuvent plus être modifiées.",
+      "remedy": "Annulez pour correction le certificat {certificate}, produit par la conversion, en date du {date}, date de clôture de la levée. Annulez ensuite l’élection et convertissez de nouveau {security}."
+    },
+    "mfnReversalClosed": {
+      "message": "Au {date}, le titre {security} a le statut « {status, select, outstanding {en circulation} exercised {exercé} settled {réglé} forfeited {déchu} expired {expiré} cancelled {annulé} repurchased {racheté} transferred {transféré} converted {converti} void {annulé pour correction} repaid {remboursé} not_issued {non encore émis} other {ne reste plus en circulation}} ». Ses conditions ne peuvent plus être modifiées.",
+      "remedy": "{status, select, repaid {Annulez d’abord le remboursement, puis annulez le choix.} other {Annulez d’abord l’annulation, puis annulez le choix.}}"
+    },
+    "mfnBackdated": {
+      "message": "Un choix MFN ou son annulation est déjà enregistré pour {security} à compter du {date}.",
+      "remedy": "Pour {action, select, election {le choix} other {l’annulation}}, choisissez le {date} ou une date ultérieure dans « {field} »."
+    },
+    "mfnSourceNotConvertible": {
+      "message": "L’instrument n’est ni un SAFE ni une obligation convertible de cette entité juridique.",
+      "remedy": "Choisissez un SAFE ou une obligation convertible émis après ce SAFE."
+    },
+    "mfnSourceNotLater": {
+      "message": "{source} a été émis le {sourceIssuedOn}, et non après {safe}, émis le {safeIssuedOn}.",
+      "remedy": "Choisissez un instrument émis après ce SAFE ; la clause MFN ne couvre que les instruments ultérieurs."
+    },
+    "mfnSourceNotYetIssued": {
+      "message": "{source} n’est pas encore émis au {date}.",
+      "remedy": "Choisissez le {issuedOn} ou une date ultérieure dans « {field} » pour respecter la date d’émission de {source}."
+    },
+    "mfnSourceCurrency": {
+      "message": "{source} est libellé en {sourceCurrency}, et non en {currency}.",
+      "remedy": "Choisissez un instrument libellé en {currency}."
+    },
+    "mfnSourceVoid": {
+      "message": "{source} est annulé pour correction.",
+      "remedy": "Choisissez un instrument valide ; les conditions d’un instrument annulé pour correction ont été saisies par erreur."
+    },
+    "mfnTermsAlreadyAdopted": {
+      "message": "{safe} applique déjà les conditions de {source} depuis le {date}.",
+      "remedy": "Aucune élection supplémentaire n’est nécessaire ; ces conditions sont déjà adoptées."
+    },
+    "mfnSourceNoTerms": {
+      "message": "{source} ne comporte ni plafond de valorisation ni décote.",
+      "remedy": "Choisissez un instrument offrant un plafond ou une décote absent du SAFE ou plus favorable."
+    },
+    "mfnTermsNotBetter": {
+      "message": "Aucune condition de {source} n’est plus favorable que les conditions de {safe} en vigueur au {date}.",
+      "remedy": "Choisissez un instrument avec un plafond inférieur, une décote supérieure ou une conversion post-money lorsque le SAFE est pré-money."
+    },
+    "mfnElectionUnknown": {
+      "message": "L’élection MFN n’existe pas sur ce SAFE.",
+      "remedy": "Choisissez une élection dans les conditions MFN du SAFE."
+    },
+    "mfnElectionAlreadyReversed": {
+      "message": "Le choix MFN est déjà annulé.",
+      "remedy": "Rechargez les conditions MFN du SAFE."
+    },
+    "mfnReversalBeforeElection": {
+      "message": "L’annulation du choix ne peut pas précéder l’élection du {date}.",
+      "remedy": "Datez l’annulation du {date} ou d’une date ultérieure."
+    },
+    "mfnReversalHasDependents": {
+      "message": "Une élection MFN ultérieure est enregistrée sur {security} à compter du {date}.",
+      "remedy": "Annulez d’abord l’élection du {date}, en commençant par la plus récente."
+    },
+    "actionRejected": {
+      "message": "Cette action a été rejetée par son approbateur.",
+      "remedy": "Vérifiez le motif de l’approbateur, puis enregistrez à nouveau l’action avec une nouvelle clé de demande si elle s’applique toujours."
+    },
+    "actionWithdrawn": {
+      "message": "Cette action a été retirée par son demandeur.",
+      "remedy": "Enregistrez à nouveau l’action avec une nouvelle clé de requête si elle s’applique toujours."
+    },
+    "actionPending": {
+      "message": "Une demande « {action, select, void {annulation pour correction} reverse {extourne} repurchase {rachat} repay {remboursement} cancel_convertible {annulation} class_amendment {modification de catégorie} split {fractionnement d’actions} reserve_change {variation de réserve} mfn_election {élection MFN} mfn_reversal {annulation d’élection MFN} compensation_run {traitement de rémunération en actions} interest_run {traitement d’intérêts sur obligations convertibles} account_policy {version de politique comptable} round_amendment {modification de levée} round_void {annulation de levée pour correction} other {opération sur capitaux propres}} » concernant {subject} est déjà en attente d’approbation.",
+      "remedy": "Attendez la décision de l’approbateur ou retirez la demande en attente dans Boîte de réception → Soumis par moi avant d’enregistrer une autre opération."
+    },
+    "actionRoutingFailed": {
+      "message": "L’opération sur capitaux propres n’a pas pu être acheminée pour approbation : {reason}.",
+      "remedy": "Corrigez ou désactivez le Flow d’approbation des opérations sur capitaux propres, puis enregistrez de nouveau l’opération."
+    },
+    "actionChangedWhileApplied": {
+      "message": "L’opération sur capitaux propres a changé pendant son application.",
+      "remedy": "Actualisez et réessayez."
+    },
+    "actionChangedWhileWithdrawn": {
+      "message": "L’opération sur capitaux propres a changé pendant son retrait.",
+      "remedy": "Rechargez la boîte de réception pour consulter le résultat."
+    },
+    "actionChangedWhileDecided": {
+      "message": "L’opération sur capitaux propres a changé pendant la décision.",
+      "remedy": "Rechargez la boîte de réception et décidez de nouveau si elle est toujours en attente."
+    },
+    "withdrawalReasonRequired": {
+      "message": "Indiquez un motif de {min} à {max} caractères pour retirer l’opération.",
+      "remedy": "Expliquez pourquoi l’opération ne s’applique plus, puis retirez-la de nouveau."
+    },
+    "actionUnknown": {
+      "message": "L’opération sur capitaux propres n’existe pas.",
+      "remedy": "Rechargez la boîte de réception."
+    },
+    "withdrawForbidden": {
+      "message": "Seul le demandeur peut retirer une opération sur capitaux propres.",
+      "remedy": "Demandez-lui de la retirer ou rejetez-la depuis la boîte de réception si le Flow vous désigne comme approbateur."
+    },
+    "actionDecidedNoWithdrawal": {
+      "message": "{status, select, pending_approval {L’action en actions est en attente d’approbation, mais pas en attente d’approbation, elle ne peut donc pas être retirée.} applied {L’action en actions est appliquée, sans attente d’approbation, elle ne peut donc pas être retirée.} rejected {L’action en actions est rejetée et n’est pas en attente d’approbation ; elle ne peut donc pas être retirée.} withdrawn {L’action en actions est retirée, sans attente d’approbation, elle ne peut donc pas être retirée.} other {L’action en actions est décidée, sans attente d’approbation, elle ne peut donc pas être retirée.}}",
+      "remedy": "Rechargez la boîte de réception pour voir son résultat."
+    },
+    "actionDecided": {
+      "message": "{status, select, pending_approval {L’action sur actions est en attente d’approbation, mais pas en attente d’approbation.} applied {L’action sur capitaux propres est appliquée, sans attente d’approbation.} rejected {L’action en actions est rejetée et n’est pas en attente d’approbation.} withdrawn {L’action en actions est retirée, sans attente d’approbation.} other {L’action en actions est décidée, sans attente d’approbation.}}",
+      "remedy": "Rechargez la boîte de réception pour voir son résultat."
+    },
+    "approvalSignInRequired": {
+      "message": "L’approbation d’une opération sur capitaux propres exige un utilisateur connecté.",
+      "remedy": "Connectez-vous et prenez la décision depuis la boîte de réception."
+    },
+    "selfApproval": {
+      "message": "Le demandeur ne peut pas décider de l’approbation de sa propre opération sur capitaux propres.",
+      "remedy": "Demandez la décision à un autre approbateur désigné par l’étape du Flow."
+    },
+    "rejectionReasonRequired": {
+      "message": "Enregistrez le motif du rejet de l’action sur capitaux propres.",
+      "remedy": "Ajoutez un commentaire expliquant le rejet, puis rejetez à nouveau."
+    },
+    "accountPolicyEntityMissing": {
+      "message": "Choisissez l’entité juridique à laquelle la stratégie s’applique.",
+      "remedy": "Choisissez l’entité juridique, puis enregistrez à nouveau la version de la stratégie."
+    },
+    "accountPolicyEffectiveDateInvalid": {
+      "message": "Entrez la date à laquelle la stratégie entre en vigueur.",
+      "remedy": "Choisissez une date valide sous « {field} », puis enregistrez à nouveau la version de la stratégie."
+    },
+    "accountPolicyAccountMissing": {
+      "message": "Choisissez le compte pour « {account} ».",
+      "remedy": "Choisissez un compte sous « {account} », puis enregistrez à nouveau la version de la stratégie."
+    },
+    "accountPolicyAccountType": {
+      "message": "« {account} » doit être {kind, select, equity {un compte actif de capitaux propres autorisant la comptabilisation} expense {un compte actif de charges autorisant la comptabilisation} liabilityOrEquity {un compte actif de passif ou de capitaux propres autorisant la comptabilisation} liability {un compte actif d’autres passifs courants ou de passifs à long terme autorisant la comptabilisation} other {un compte actif d’un type accepté autorisant la comptabilisation}} de l’organisation.",
+      "remedy": "Dans « {account} », choisissez {kind, select, equity {un compte actif de capitaux propres autorisant la comptabilisation} expense {un compte actif de charges autorisant la comptabilisation} liabilityOrEquity {un compte actif de passif ou de capitaux propres autorisant la comptabilisation} liability {un compte actif d’autres passifs courants ou de passifs à long terme autorisant la comptabilisation} other {un compte actif d’un type accepté autorisant la comptabilisation}}, puis enregistrez de nouveau la version de la politique."
+    },
+    "accountPolicyBeforeLatestPosting": {
+      "message": "Des écritures de capitaux propres sont comptabilisées jusqu’au {date} ; la nouvelle version de la politique doit prendre effet après cette date pour préserver les comptes des écritures passées.",
+      "remedy": "Enregistrez une nouvelle version prenant effet après le {date}, conformément au grand livre actuel."
+    },
+    "exitValueInvalid": {
+      "message": "{placesCount, plural, one {« {field} » doit être un montant avec au plus {places} décimale.} other {« {field} » doit être un montant comportant au plus {places} décimales.}}",
+      "remedy": "Entrez « {field} » comme montant, par exemple {example}."
+    },
+    "transactionFeesInvalid": {
+      "message": "{placesCount, plural, one {« {field} » doit être un montant avec au plus {places} décimale.} other {« {field} » doit être un montant comportant au plus {places} décimales.}}",
+      "remedy": "Inscrivez les frais payés à la sortie sous « {field} », par exemple {example}, ou laissez-le vide."
+    },
+    "transactionFeesNegative": {
+      "message": "Les frais de transaction ne peuvent pas être négatifs.",
+      "remedy": "Saisissez les frais payés à la sortie ou laissez-les vides."
+    },
+    "transactionFeesExceedExit": {
+      "message": "Les frais de transaction dépassent la valeur de sortie.",
+      "remedy": "Saisissez des frais ne dépassant pas la valeur de sortie."
+    },
+    "exitValueNegative": {
+      "message": "La valeur de sortie ne peut pas être négative.",
+      "remedy": "Saisissez le produit disponible pour les actionnaires."
+    },
+    "waterfallUnsettled": {
+      "message": "Les choix de conversion des catégories de préférence ne convergent pas pour cette valeur de sortie.",
+      "remedy": "Vérifiez les préférences, les plafonds de participation et le rang des catégories, ou modélisez une autre valeur de sortie."
+    },
+    "roundPreMoneyNotPositive": {
+      "message": "La valorisation pré-money doit être supérieure à zéro.",
+      "remedy": "Saisissez la valorisation pré-money."
+    },
+    "roundInvestmentNotPositive": {
+      "message": "L’investissement doit être supérieur à zéro.",
+      "remedy": "Saisissez les nouveaux fonds investis."
+    },
+    "roundTargetPoolOutOfRange": {
+      "message": "Le pourcentage cible de la réserve doit être au moins égal à {min} et strictement inférieur à {max}.",
+      "remedy": "Saisissez le pourcentage cible de la réserve après la levée."
+    },
+    "roundNoShares": {
+      "message": "La société ne dispose d’aucune action sur laquelle évaluer le cycle de financement.",
+      "remedy": "Enregistrez les actions émises par la société avant de modéliser un cycle de financement."
+    },
+    "roundUnpriceable": {
+      "message": "Aucun prix positif ne satisfait ces conditions : les instruments convertibles et l’augmentation de la réserve absorbent toute la valorisation pré-money.",
+      "remedy": "Augmentez la valorisation pré-money, réduisez la réserve cible ou vérifiez les plafonds et décotes des instruments convertibles."
+    },
+    "roundInvestmentBelowOneShare": {
+      "message": "L’investissement achète moins d’une action au prix du cycle de financement.",
+      "remedy": "Augmentez l’investissement ou réduisez la valorisation pré-money."
+    },
+    "runPeriodNotEnded": {
+      "message": "L’exécution {run, select, compensation {de rémunération en actions} interest {des intérêts sur obligations convertibles} other {de comptabilisation}} jusqu’au {date} relève de {period}, qui se termine le {endsOn}, après la date du jour ({today}).",
+      "remedy": "Choisissez la fin d’une période terminée au plus tard aujourd’hui ({today}). La vue des exécutions propose la prochaine période comportant des montants à comptabiliser et y inclut les montants enregistrés depuis la dernière exécution."
+    },
+    "runPeriodClosed": {
+      "message": "L’exécution {run, select, compensation {de rémunération en actions} interest {des intérêts sur obligations convertibles} other {de comptabilisation}} jusqu’au {date} relève de {period}, qui est fermée à la comptabilisation.",
+      "remedy": "Choisissez la fin d’une période ouverte comportant des montants à comptabiliser ou demandez la réouverture contrôlée de {closing} dans la clôture des périodes."
+    },
+    "compensationRunBackdated": {
+      "message": "Une exécution de rémunération en actions jusqu’au {last} est déjà comptabilisée.",
+      "remedy": "Choisissez une date postérieure au {last} ; les périodes précédentes ont déjà été prises en compte."
+    },
+    "interestRunBackdated": {
+      "message": "Un traitement d’intérêts sur obligations convertibles jusqu’au {last} est déjà comptabilisé.",
+      "remedy": "Choisissez une date postérieure au {last} ; les intérêts des périodes précédentes sont déjà comptabilisés."
+    },
+    "compensationNothingDue": {
+      "message": "Aucune rémunération en actions n’est à comptabiliser jusqu’au {date}.",
+      "remedy": "Choisissez une fin de période ultérieure après de nouvelles attributions ou acquisitions de droits ; cette période ne comporte aucun changement."
+    },
+    "compensationNothingDueSince": {
+      "message": "Aucune rémunération en actions supplémentaire n’est à comptabiliser jusqu’au {date} au-delà du traitement jusqu’au {last}.",
+      "remedy": "Choisissez une fin de période ultérieure après de nouvelles attributions ou acquisitions de droits ; cette période ne comporte aucun changement."
+    },
+    "interestNothingDue": {
+      "message": "Aucun intérêt sur obligations convertibles n’est à comptabiliser jusqu’au {date}.",
+      "remedy": "Aucune obligation ne produit d’intérêts pendant cette période ; choisissez une fin de période ultérieure tant qu’une obligation reste en circulation."
+    },
+    "interestNothingDueSince": {
+      "message": "Aucun intérêt supplémentaire sur les obligations convertibles n’est dû jusqu’au {date} au-delà de l’exécution jusqu’au {last}.",
+      "remedy": "Aucun intérêt supplémentaire ne court pendant cette période. Choisissez une fin de période ultérieure tant qu’une obligation convertible reste en circulation."
+    },
+    "interestBelowAccrued": {
+      "message": "Les intérêts calculés sur {security} jusqu’au {date} sont inférieurs aux intérêts déjà comptabilisés.",
+      "remedy": "Vérifiez les écritures d’intérêts et les règlements de l’obligation dans le journal ; seuls les titres annulés pour correction peuvent entraîner une diminution des intérêts courus."
+    },
+    "noteDayCountMissing": {
+      "message": "Le obligation convertible n’a pas de convention de décompte des jours.",
+      "remedy": "Enregistrez le nombre de jours du obligation convertible (Réel/365, Réel/360, 30/360 ou Réel/Réel)."
+    },
+    "noteInterestBasisMissing": {
+      "message": "Le obligation convertible ne comporte aucune base d’intérêt.",
+      "remedy": "Enregistrez la façon dont les intérêts du obligation convertible augmentent (simples ou composés annuellement, semestriellement, trimestriellement ou mensuellement)."
+    },
+    "equityIdNotGenerated": {
+      "message": "Aucun identifiant n’a été généré.",
+      "remedy": "Réessayez."
+    },
+    "issuanceKindRequired": {
+      "message": "Choisissez le type de titre à émettre.",
+      "remedy": "Choisissez une action, une option, une RSU, un bon de souscription, un SAFE ou une obligation convertible dans « {field} »."
+    },
+    "issuanceMemoTooLong": {
+      "message": "« {field} » dépasse {max} {maxCount, plural, one {caractère} other {caractères}}.",
+      "remedy": "Limitez « {field} » à {max} {maxCount, plural, one {caractère} other {caractères}}."
+    },
+    "issuanceClassRequired": {
+      "message": "Choisissez la catégorie d’actions de cette entité juridique dans laquelle se trouve le titre.",
+      "remedy": "Choisissez une catégorie d’actions sous « {field} »."
+    },
+    "issuanceClassNotYetEffective": {
+      "message": "La catégorie {code} n’est effective qu’à partir de {date}.",
+      "remedy": "Datez l’émission à {date} ou après sous « {field} »."
+    },
+    "issuancePlanKindInvalid": {
+      "message": "Seules les options et les UAR sont attribuées dans le cadre d’un plan.",
+      "remedy": "Effacez « {field} »."
+    },
+    "issuancePlanClassMismatch": {
+      "message": "Le plan {plan} attribue des droits dans sa propre catégorie d’actions.",
+      "remedy": "Choisissez la catégorie d’actions du plan sous « {field} »."
+    },
+    "issuancePlanNotYetEffective": {
+      "message": "Le plan {plan} n’est effectif qu’à partir de {date}.",
+      "remedy": "Datez l’octroi à {date} ou après sous « {field} »."
+    },
+    "issuanceRoundKindInvalid": {
+      "message": "Seuls les titres de type action ou bon de souscription peuvent être émis dans une levée.",
+      "remedy": "Effacez « {field} »."
+    },
+    "issuanceRoundClassMismatch": {
+      "message": "La levée émet des actions de catégorie {code}.",
+      "remedy": "Choisissez la catégorie d’actions de la levée dans « {field} »."
+    },
+    "issuanceQuantityNotPositive": {
+      "message": "Émettez au moins une action.",
+      "remedy": "Saisissez au moins une action dans « {field} »."
+    },
+    "issuanceConvertibleQuantity": {
+      "message": "Les SAFE et les obligations convertibles sont mesurés en montants monétaires, pas en actions.",
+      "remedy": "Effacez « {quantity} » et saisissez « {principal} »."
+    },
+    "issuanceRoundCurrencyMismatch": {
+      "message": "La levée est libellée en {currency}.",
+      "remedy": "Choisissez {currency} dans « {field} » ou laissez ce champ vide pour reprendre la devise de la levée."
+    },
+    "issuanceCurrencyInvalid": {
+      "message": "Choisissez la devise dans laquelle le titre est libellé.",
+      "remedy": "Choisissez un code de devise ISO à trois lettres sous « {field} »."
+    },
+    "issuanceExercisePriceRequired": {
+      "message": "Saisissez le prix d’exercice par action.",
+      "remedy": "Saisissez « {field} »."
+    },
+    "issuancePriceNegative": {
+      "message": "« {field} » ne peut pas être négatif.",
+      "remedy": "Entrez zéro ou plus sous « {field} »."
+    },
+    "issuanceConvertiblePrice": {
+      "message": "Un SAFE ou une obligation convertible n’a pas de prix par action.",
+      "remedy": "Effacez « {field} »."
+    },
+    "issuanceRsuPrice": {
+      "message": "Une RSU n’a pas de prix d’achat ou d’exercice.",
+      "remedy": "Effacez « {field} »."
+    },
+    "issuanceConsiderationNegative": {
+      "message": "« {field} » ne peut pas être négatif.",
+      "remedy": "Entrez l’argent reçu sous « {field} »."
+    },
+    "issuancePrincipalRequired": {
+      "message": "Entrez le principal payé par l’investisseur.",
+      "remedy": "Inscrivez le montant de l’achat ou le capital du obligation convertible sous « {field} »."
+    },
+    "issuanceAwardConsideration": {
+      "message": "Les attributions sont accordées sans contrepartie ; le prix d’exercice est payé lors de l’exercice.",
+      "remedy": "Effacez « {field} »."
+    },
+    "issuanceVestingKindInvalid": {
+      "message": "Seules les actions, les options et les RSU peuvent comporter une acquisition progressive de droits.",
+      "remedy": "Effacez les conditions d’acquisition."
+    },
+    "issuanceAccelerationRequired": {
+      "message": "Choisissez les termes d’accélération.",
+      "remedy": "Choisissez aucun, déclenchement simple ou déclenchement double sous « {field} »."
+    },
+    "issuanceAccelerationOutOfRange": {
+      "message": "« {field} » doit être supérieur à {zero} et au maximum {hundred}.",
+      "remedy": "Saisissez la part des unités non acquises qui accélère sous « {field} »."
+    },
+    "issuanceAccelerationKindInvalid": {
+      "message": "L’accélération ne s’applique qu’aux titres assortis d’une acquisition progressive de droits.",
+      "remedy": "Effacez « {field} »."
+    },
+    "issuanceExpirationNotAfterIssue": {
+      "message": "« {field} » doit suivre « {issueDate} ».",
+      "remedy": "Choisissez une date pour « {field} » après « {issueDate} »."
+    },
+    "issuanceExpirationKindInvalid": {
+      "message": "Seuls les titres de type option ou bon de souscription comportent une date d’expiration.",
+      "remedy": "Effacez « {field} »."
+    },
+    "issuanceOptionTypeRequired": {
+      "message": "Choisissez si l’option est une option incitative ou non admissible.",
+      "remedy": "Choisissez ISO ou NSO sous « {field} »."
+    },
+    "issuanceEarlyExerciseKindInvalid": {
+      "message": "Seules les options admettent un exercice anticipé.",
+      "remedy": "Désactivez « {field} »."
+    },
+    "issuanceRepurchaseBasisRequired": {
+      "message": "Choisissez le prix auquel la société rachète les actions non acquises et exercées par anticipation.",
+      "remedy": "Choisissez le coût, ou le moindre du coût et de la juste valeur marchande, sous « {field} »."
+    },
+    "issuanceRepurchaseBasisUnused": {
+      "message": "Seule une option autorisant l’exercice anticipé comporte un prix de rachat des actions non acquises.",
+      "remedy": "Effacez « {field} » ou activez « {earlyExercise} »."
+    },
+    "issuanceSafeTypeRequired": {
+      "message": "Choisissez un SAFE pré-money ou post-money.",
+      "remedy": "Choisissez pré-money ou post-money dans « {field} »."
+    },
+    "issuanceMfnKindInvalid": {
+      "message": "Seul un SAFE peut comporter une clause de la nation la plus favorisée.",
+      "remedy": "Désactivez « {field} »."
+    },
+    "issuanceCapDiscountKindInvalid": {
+      "message": "Seuls les SAFE et les obligations convertibles comportent un plafond de valorisation ou une décote.",
+      "remedy": "Effacez « {cap} » et « {discount} »."
+    },
+    "issuanceValuationCapNotPositive": {
+      "message": "« {field} » doit être supérieur à zéro.",
+      "remedy": "Entrez un montant supérieur à zéro sous « {field} » ou effacez-le."
+    },
+    "issuanceDiscountOutOfRange": {
+      "message": "« {field} » doit être au moins égal à {zero} et strictement inférieur à {hundred}.",
+      "remedy": "Saisissez une décote comprise entre {zero} inclus et {hundred} exclu dans « {field} », ou laissez le champ vide pour aucune décote."
+    },
+    "issuanceInterestRateRequired": {
+      "message": "Saisissez le taux d’intérêt annuel du obligation convertible.",
+      "remedy": "Inscrivez le taux annuel sous « {field} », ou zéro pour aucun."
+    },
+    "issuanceInterestBasisRequired": {
+      "message": "Choisissez la manière dont les intérêts de la obligation convertible sont courus.",
+      "remedy": "Choisissez un intérêt simple, ou composé annuellement, semestriellement, trimestriellement ou mensuellement, sous « {field} »."
+    },
+    "issuanceDayCountRequired": {
+      "message": "Choisissez la convention de décompte des jours du obligation convertible.",
+      "remedy": "Choisissez Réel/365, Réel/360, 30/360 ou Réel/Réel sous « {field} »."
+    },
+    "issuanceMaturityNotAfterIssue": {
+      "message": "« {field} » doit suivre « {issueDate} ».",
+      "remedy": "Choisissez une date pour « {field} » après « {issueDate} »."
+    },
+    "issuanceDayCountKindInvalid": {
+      "message": "Seul un obligation convertible comporte une convention de décompte des jours.",
+      "remedy": "Effacez « {field} »."
+    },
+    "issuanceValuationRequired": {
+      "message": "Les attributions nécessitent une évaluation à la date d’attribution.",
+      "remedy": "Saisissez « {field} » et les hypothèses d’évaluation."
+    },
+    "issuanceAttributionRequired": {
+      "message": "Choisissez le mode de répartition du coût de l’attribution.",
+      "remedy": "Choisissez linéaire ou par tranche dans « {field} »."
+    },
+    "issuanceGrantSharePriceNotPositive": {
+      "message": "« {field} » doit être supérieur à zéro.",
+      "remedy": "Inscrire la juste valeur d’une action à la date d’attribution sous « {field} »."
+    },
+    "issuanceValuationKindInvalid": {
+      "message": "Seules les options et les RSU comportent une évaluation de paiement fondée sur des actions.",
+      "remedy": "Effacez la valorisation."
+    },
+    "issuanceNumberTooLong": {
+      "message": "« {field} » dépasse {max} {maxCount, plural, one {caractère} other {caractères}}.",
+      "remedy": "Limitez « {field} » à {max} {maxCount, plural, one {caractère} other {caractères}}."
+    },
+    "securityNumberTaken": {
+      "message": "Le numéro de titre {number} est déjà utilisé par cette entité juridique.",
+      "remedy": "Saisissez un autre numéro dans « {field} » ou laissez le champ vide pour une numérotation automatique."
+    },
+    "issuanceBelowPar": {
+      "message": "La contrepartie est inférieure à la valeur nominale des actions.",
+      "remedy": "Les actions ne peuvent pas être émises en dessous du pair ; saisissez toute la contrepartie reçue dans « {field} »."
+    },
+    "issuanceParConsiderationRequired": {
+      "message": "Les actions ont une valeur nominale ; leur émission exige une contrepartie.",
+      "remedy": "Inscrivez le montant en espèces reçu pour les actions sous « {field} » et le compte qui l’a reçu sous « {account} »."
+    },
+    "vestingShapesMixed": {
+      "message": "Un échéancier est constitué soit de tranches datées, soit d’un échéancier basé sur le temps, et non les deux.",
+      "remedy": "Supprimez les modalités temporelles ou les tranches."
+    },
+    "vestingTrancheDateInvalid": {
+      "message": "Chaque tranche nécessite une date AAAA-MM-JJ valide.",
+      "remedy": "Corrigez les dates de tranche."
+    },
+    "vestingTranchesUnordered": {
+      "message": "Les dates de tranche doivent être distinctes et classées par ordre croissant.",
+      "remedy": "Répertoriez chaque tranche une fois, la plus ancienne en premier."
+    },
+    "vestingTrancheEmpty": {
+      "message": "Chaque tranche doit rendre acquise au moins une action.",
+      "remedy": "Supprimez les tranches vides."
+    },
+    "vestingTranchesTotalMismatch": {
+      "message": "Les tranches rendent acquises {total} {totalCount, plural, one {action} other {actions}}, alors que le titre porte {quantity} {quantityCount, plural, one {action} other {actions}}.",
+      "remedy": "Faire en sorte que la somme des quantités des tranches corresponde à la quantité du titre."
+    },
+    "vestingCliffWithoutTerm": {
+      "message": "Une période de carence ou une fréquence exige une durée d’acquisition en mois.",
+      "remedy": "Renseignez « {months} » ou effacez « {cliff} » et « {frequency} »."
+    },
+    "vestingMonthsOutOfRange": {
+      "message": "« {field} » doit correspondre à un nombre entier de mois compris entre {min} et {max}.",
+      "remedy": "Entrez un nombre entier de mois de {min} à {max} sous « {field} »."
+    },
+    "vestingCliffOutOfRange": {
+      "message": "« {field} » doit être un nombre entier de mois compris dans « {term} ».",
+      "remedy": "Entrez les mois entiers à partir de {min} jusqu’à la valeur de « {term} » sous « {field} »."
+    },
+    "vestingFrequencyRequired": {
+      "message": "Un planning basé sur le temps nécessite une fréquence d’acquisition.",
+      "remedy": "Choisissez mensuel, trimestriel ou annuel sous « {field} »."
+    },
+    "vestingStartRequired": {
+      "message": "Un calendrier basé sur le temps nécessite une date de début d’acquisition.",
+      "remedy": "Choisissez une date pour « {field} »."
+    },
+    "vestingStoredTranchesNotList": {
+      "message": "Les tranches d’acquisition enregistrées ne constituent pas une liste.",
+      "remedy": "Enregistrez une liste de quantités entières d’actions avec leurs dates d’acquisition."
+    },
+    "vestingStoredTrancheInvalid": {
+      "message": "Une tranche d’acquisition nécessite une date AAAA-MM-JJ et une quantité entière d’actions.",
+      "remedy": "Corrigez les dates et les quantités des tranches."
+    },
+    "valuationLogarithmUndefined": {
+      "message": "Le logarithme nécessite une valeur positive.",
+      "remedy": "Vérifiez « {sharePrice} » et « {exercisePrice} »."
+    },
+    "valuationSharePriceNotPositive": {
+      "message": "« {field} » doit être supérieur à zéro.",
+      "remedy": "Inscrire la juste valeur d’une action à la date d’attribution sous « {field} »."
+    },
+    "valuationExercisePriceNegative": {
+      "message": "« {field} » ne peut pas être négatif.",
+      "remedy": "Entrez zéro ou plus sous « {field} »."
+    },
+    "valuationVolatilityNotPositive": {
+      "message": "« {field} » doit être supérieur à zéro.",
+      "remedy": "Saisissez la volatilité attendue en pourcentage sous « {field} »."
+    },
+    "valuationTermNotPositive": {
+      "message": "« {field} » doit être supérieur à zéro.",
+      "remedy": "Entrez la durée prévue en années sous « {field} »."
+    },
+    "valuationDividendYieldNegative": {
+      "message": "« {field} » ne peut pas être négatif.",
+      "remedy": "Entrez le rendement attendu du dividende en pourcentage sous « {field} », ou zéro pour aucun."
+    },
+    "awardFairValueNegative": {
+      "message": "Le titre {security} présente une juste valeur négative.",
+      "remedy": "Vérifiez l’évaluation de l’attribution."
+    },
+    "securityNotShareBased": {
+      "message": "Le titre {security} n’est pas fondé sur des actions.",
+      "remedy": "Utilisez la vue des instruments convertibles pour les SAFE et les obligations convertibles."
+    },
+    "holdingEventQuantityMissing": {
+      "message": "Un événement sur {security} n’a pas de quantité.",
+      "remedy": "Enregistrez la quantité de l’événement."
+    },
+    "holdingEventExceeded": {
+      "message": "{kind, select, exercise {{quantityCount, plural, one {L’exercice de l’unité {quantity} sur {date} dépasse ce que détenait {security}.} other {L’exercice des unités {quantity} sur {date} dépasse ce que détenait {security}.}}} settle {{quantityCount, plural, one {Le règlement de l’unité {quantity} sur {date} dépasse ce que détenait {security}.} other {Le règlement des unités {quantity} sur {date} dépasse ce que détenait {security}.}}} forfeit {{quantityCount, plural, one {La confiscation de l’unité {quantity} sur {date} dépasse ce que détenait {security}.} other {La confiscation des unités {quantity} sur {date} dépasse ce que détenait {security}.}}} expire {{quantityCount, plural, one {L’expiration de l’unité {quantity} sur {date} dépasse celle détenue par {security}.} other {L’expiration des unités {quantity} sur {date} dépasse ce que détenait {security}.}}} cancel {{quantityCount, plural, one {L’annulation de l’unité {quantity} sur {date} dépasse ce que détenait {security}.} other {L’annulation des unités {quantity} sur {date} dépasse ce que détenait {security}.}}} repurchase {{quantityCount, plural, one {Le rachat de l’unité {quantity} sur {date} dépasse ce que détenait {security}.} other {Le rachat d’unités {quantity} sur {date} dépasse ce que détenait {security}.}}} transfer {{quantityCount, plural, one {Le transfert de l’unité {quantity} sur {date} dépasse ce que détenait {security}.} other {Le transfert des unités {quantity} sur {date} dépasse ce que détenait {security}.}}} convert {{quantityCount, plural, one {La conversion de l’unité {quantity} sur {date} dépasse ce que contenait {security}.} other {La conversion des unités {quantity} sur {date} dépasse ce que contenait {security}.}}} other {{quantityCount, plural, one {L’événement de l’unité {quantity} sur {date} dépasse celui détenu par {security}.} other {L’événement des unités {quantity} sur {date} dépasse celui détenu par {security}.}}}}",
+      "remedy": "Consultez l’historique du titre ; les quantités enregistrées ne peuvent pas être rejouées."
+    },
+    "classConversionTermsMissing": {
+      "message": "La catégorie {code} ne comporte aucun terme de conversion.",
+      "remedy": "Enregistrez les « {issuePrice} » et « {conversionPrice} » de la catégorie."
+    },
+    "securityNotConvertible": {
+      "message": "Le titre {security} n’est pas un instrument convertible.",
+      "remedy": "Choisissez un SAFE ou une obligation convertible."
+    },
+    "postMoneyOverclaim": {
+      "message": "Les SAFE post-money plafonnés représentent au moins {limit} du capital ; la conversion n’a donc pas de solution cohérente.",
+      "remedy": "Vérifiez « {principal} » et « {cap} » des SAFE post-money ; un plafond saisi dans une unité erronée est une cause fréquente."
+    },
+    "postMoneyUnsettled": {
+      "message": "Le calcul de conversion post-money ne converge pas.",
+      "remedy": "Vérifiez « {cap} » des SAFE à convertir."
+    },
+    "conversionPriceZero": {
+      "message": "Le prix de conversion s’arrondit à zéro.",
+      "remedy": "Vérifiez le prix de la levée ainsi que « {cap} » et « {discount} » des instruments convertibles."
+    },
+    "conversionRoundPriceNotPositive": {
+      "message": "Le prix du cycle de financement doit être supérieur à zéro.",
+      "remedy": "Saisissez le prix du tour de financement par action."
+    },
+    "conversionNotOutstanding": {
+      "message": "L’instrument {security} n’est pas en circulation au {date}, date de clôture de la levée.",
+      "remedy": "Vérifiez sa date d’émission et son historique."
+    },
+    "authorizedExceeded": {
+      "message": "Au {date}, la catégorie {shareClass} engagerait {committed} {committedCount, plural, one {action} other {actions}}, alors que seules {authorized} sont autorisées.",
+      "remedy": "{purpose, select, authorized_amendment {Autorisez au moins {committed} {committedCount, plural, one {action} other {actions}} de catégorie {shareClass} : ses actions et attributions en circulation ainsi que ses réserves non allouées en ont besoin au {date}.} reserve_increase {Ajoutez au maximum {room} {roomCount, plural, one {action} other {actions}} à la réserve ou augmentez d’abord les actions autorisées de la catégorie {shareClass} à au moins {committed} {committedCount, plural, one {action} other {actions}}.} plan {Réservez au maximum {room} {roomCount, plural, one {action} other {actions}} ou augmentez d’abord les actions autorisées de la catégorie {shareClass} à au moins {committed} {committedCount, plural, one {action} other {actions}}.} reversal {Augmentez les actions autorisées de la catégorie {shareClass} à au moins {committed} {committedCount, plural, one {action} other {actions}} avant d’extourner l’événement.} other {Augmentez les actions autorisées de la catégorie {shareClass} à au moins {committed} {committedCount, plural, one {action} other {actions}} ou émettez {excess} {excessCount, plural, one {action} other {actions}} de moins.}}"
+    },
+    "poolExhausted": {
+      "message": "Au {date}, le solde disponible du plan {plan} serait de {available} {availableCount, plural, one {action} other {actions}}.",
+      "remedy": "{action, select, reduce {Retirez au maximum {maximum} {maximumCount, plural, one {action} other {actions}} de la réserve du plan {plan} à compter du {from} ; le reste est engagé dans des attributions.} empty {Le plan {plan} n’a pas d’actions non allouées à retirer à compter du {from} ; enregistrez d’abord les déchéances ou annulations d’attributions.} other {Réduisez l’attribution de {shortfall} {shortfallCount, plural, one {unité} other {unités}} ou augmentez d’abord la réserve du plan {plan}.}}"
+    },
+    "classIdUnknown": {
+      "message": "La catégorie d’actions n’existe pas.",
+      "remedy": "Choisissez une catégorie d’actions."
+    },
+    "planIdUnknown": {
+      "message": "Le plan n’existe pas.",
+      "remedy": "Choisissez un plan."
+    },
+    "roundIdUnknown": {
+      "message": "Le tour de financement n’existe pas.",
+      "remedy": "Choisissez un tour de financement de la personne morale."
+    },
+    "authorizedSharesNotPositive": {
+      "message": "Autorisez au moins une action.",
+      "remedy": "Saisissez au moins une action dans « {field} »."
+    },
+    "parValueNegative": {
+      "message": "La valeur nominale ne peut pas être négative.",
+      "remedy": "Saisissez la valeur nominale par action sous « {field} » (zéro pour les actions sans valeur nominale)."
+    },
+    "classKindInvalid": {
+      "message": "Une catégorie d’actions doit être ordinaire ou de préférence.",
+      "remedy": "Choisissez ordinaire ou de préférence dans « {field} »."
+    },
+    "classSeniorityInvalid": {
+      "message": "Le rang de priorité doit être un entier compris entre {min} et {max}.",
+      "remedy": "Saisissez un entier compris entre {min} et {max} dans « {field} » ; un rang plus élevé est payé en premier."
+    },
+    "preferredPricesNotPositive": {
+      "message": "Les actions privilégiées nécessitent un prix d’émission initial et un prix de conversion positifs.",
+      "remedy": "Entrez le prix auquel la catégorie a été vendue sous « {issue} » et un prix de conversion supérieur à zéro sous « {conversion} » s’il diffère."
+    },
+    "liquidationMultipleNegative": {
+      "message": "Le multiple de liquidation ne peut pas être négatif.",
+      "remedy": "Entrez « {field} » comme zéro ou plus, par exemple {example}."
+    },
+    "participationCapNotAboveMultiple": {
+      "message": "Le plafond de participation du {cap} doit être supérieur au multiple de liquidation du {multiple}.",
+      "remedy": "Saisissez « {field} » au-dessus de {multiple}."
+    },
+    "liquidationPreferenceBasisInvalid": {
+      "message": "Choisissez sur quoi la préférence de liquidation est mesurée.",
+      "remedy": "Choisissez le montant payé pour chaque certificat ou le prix d’émission initial de la catégorie sous « {field} »."
+    },
+    "classCodeTaken": {
+      "message": "Le code de catégorie {code} est déjà utilisé par cette entité juridique.",
+      "remedy": "Choisissez un code de catégorie différent."
+    },
+    "conversionClassRequired": {
+      "message": "Choisissez la catégorie d’actions ordinaires dans laquelle les actions de préférence se convertissent.",
+      "remedy": "Choisissez une catégorie d’actions ordinaires de l’entité dans « {field} », en la créant d’abord si nécessaire."
+    },
+    "conversionClassNotYetEffective": {
+      "message": "La catégorie {target} n’est effective qu’à partir de {date}.",
+      "remedy": "Datez la catégorie à partir de {date}, ou choisissez une autre catégorie de conversion."
+    },
+    "conversionClassNotEffectiveForAmendment": {
+      "message": "La catégorie {target} n’est effective qu’à partir de {date}.",
+      "remedy": "Datez la modification à {date} ou après."
+    },
+    "conversionClassOnCommon": {
+      "message": "Seule une catégorie de préférence est convertie en une autre catégorie.",
+      "remedy": "Effacez « {field} »."
+    },
+    "conversionClassAmendmentOnCommon": {
+      "message": "Seule une catégorie de préférence est convertie en une autre catégorie.",
+      "remedy": "Modifier plutôt les actions autorisées."
+    },
+    "conversionPriceAmendmentOnCommon": {
+      "message": "Seule une catégorie de préférence a un prix de conversion.",
+      "remedy": "Modifier plutôt les actions autorisées."
+    },
+    "conversionPriceNotPositive": {
+      "message": "Le prix de conversion doit être supérieur à zéro.",
+      "remedy": "Saisissez le nouveau prix de conversion sous « {field} »."
+    },
+    "classAmendmentBeforeClass": {
+      "message": "Une modification ne peut précéder la date d’entrée en vigueur de la catégorie {shareClass} ({date}).",
+      "remedy": "Datez la modification à {date} ou après."
+    },
+    "conversionClassUnchanged": {
+      "message": "La catégorie {shareClass} est déjà convertie en {target}.",
+      "remedy": "Choisissez une catégorie de conversion différente."
+    },
+    "conversionClassSplitRecorded": {
+      "message": "Un fractionnement de la catégorie de conversion est enregistré le {date} ; modifier rétroactivement la catégorie réinterpréterait ce fractionnement.",
+      "remedy": "Datez la modification après le {date}."
+    },
+    "classAmendmentKindInvalid": {
+      "message": "Choisissez les conditions à modifier.",
+      "remedy": "Modifiez les actions autorisées, le prix de conversion ou la catégorie de conversion."
+    },
+    "splitRatioInvalid": {
+      "message": "Le ratio de fractionnement exige deux entiers positifs différents.",
+      "remedy": "Saisissez le nouveau et l’ancien nombre d’actions dans « {newShares} » et « {oldShares} », par exemple 2 pour 1 ou 1 pour 10."
+    },
+    "splitBackdated": {
+      "message": "La catégorie {shareClass} comporte des opérations jusqu’au {date} ; le fractionnement doit être postérieur.",
+      "remedy": "Datez le fractionnement après le {date}."
+    },
+    "splitBackdatedByConversion": {
+      "message": "La catégorie {shareClass} se convertit en {splitClass} et comporte des opérations jusqu’au {date} ; le fractionnement modifie son prix de conversion et doit être postérieur.",
+      "remedy": "Datez le fractionnement après le {date}."
+    },
+    "splitConversionClassMissing": {
+      "message": "{classesCount, plural, one {La catégorie de préférence {codes} ne précise pas sa catégorie d’actions ordinaires de conversion ; l’effet du fractionnement sur le prix de conversion est inconnu.} other {Les catégories de préférence {codes} ne précisent pas leur catégorie d’actions ordinaires de conversion ; l’effet du fractionnement sur leurs prix de conversion est inconnu.}}",
+      "remedy": "Renseignez la catégorie de conversion de chaque catégorie de préférence (Catégories d’actions → Modifier → « {field} »), puis enregistrez le fractionnement."
+    },
+    "planReserveNotPositive": {
+      "message": "Réservez au moins une action.",
+      "remedy": "Saisissez les actions réservées au plan dans « {field} »."
+    },
+    "planBeforeClass": {
+      "message": "Un plan ne peut précéder sa catégorie d’actions, à compter de {date}.",
+      "remedy": "Datez le plan à {date} ou après."
+    },
+    "planCodeTaken": {
+      "message": "Le code de plan {code} est déjà utilisé par cette entité juridique.",
+      "remedy": "Choisissez un code de plan différent."
+    },
+    "reserveChangeInvalid": {
+      "message": "La variation de réserve doit être un nombre entier d’actions non nul.",
+      "remedy": "Saisissez le nombre d’actions à ajouter dans « {field} », ou un nombre négatif pour en retirer."
+    },
+    "reserveChangeBeforePlan": {
+      "message": "Une modification de réserve ne peut précéder le plan {plan}, à compter de {date}.",
+      "remedy": "Datez le changement à {date} ou après."
+    },
+    "preMoneyUnmeasurable": {
+      "message": "La valorisation pré-money de {preMoney} ne peut pas être rapprochée du prix de la levée de {price} : aucune action n’est en circulation avant la levée.",
+      "remedy": "Précisez la base de la valorisation dans « {field} »."
+    },
+    "preMoneyInconsistent": {
+      "message": "La valorisation pré-money de {preMoney} ne correspond pas au prix de la levée de {price} multiplié par {fullyDiluted} {fullyDilutedCount, plural, one {action} other {actions}} sur une base entièrement diluée avant la levée ({implied}).",
+      "remedy": "Saisissez une valorisation pré-money de {implied} ou un prix par action de {impliedPrice}. Si la valorisation repose sur une autre base, par exemple une augmentation de la réserve ou des conversions incluses, précisez-la dans « {field} »."
+    },
+    "preMoneyInconsistentPriceLocked": {
+      "message": "La valorisation pré-money de {preMoney} ne correspond pas au prix de la levée de {price} multiplié par {fullyDiluted} {fullyDilutedCount, plural, one {action} other {actions}} sur une base entièrement diluée avant la levée ({implied}).",
+      "remedy": "Saisissez une valorisation pré-money de {implied}. Le prix reste fixé à {price}, car des titres encore valides ont été émis ou convertis à ce prix. Si la valorisation repose sur une autre base, précisez-la dans « {field} »."
+    },
+    "preMoneyInconsistentValuationOnly": {
+      "message": "La valorisation pré-money de {preMoney} ne correspond pas au prix de la levée de {price} multiplié par {fullyDiluted} {fullyDilutedCount, plural, one {action} other {actions}} sur une base entièrement diluée avant la levée ({implied}).",
+      "remedy": "Saisissez une valorisation pré-money de {implied}. Si la valorisation repose sur une autre base, par exemple une augmentation de la réserve ou des conversions incluses, précisez-la dans « {field} »."
+    },
+    "roundPricePerShareNotPositive": {
+      "message": "Le prix par action doit être supérieur à zéro.",
+      "remedy": "Saisissez le prix par action du tour de financement sous « {field} »."
+    },
+    "roundPreMoneyValuationNotPositive": {
+      "message": "La valorisation pré-money doit être supérieure à zéro.",
+      "remedy": "Saisissez la valorisation pré-money sous « {field} »."
+    },
+    "roundBeforeClass": {
+      "message": "Un tour de financement ne peut pas être clôturé avant que sa catégorie d’actions ne soit effective sur {date}.",
+      "remedy": "Datez le cycle de financement à {date} ou après."
+    },
+    "roundNameTaken": {
+      "message": "Un tour de financement nommé {name} existe déjà pour cette entité juridique, ou existait avant qu’elle ne soit renommée ou annulée.",
+      "remedy": "Choisissez un autre nom de cycle de financement."
+    },
+    "roundNameTooLong": {
+      "message": "Le nom de la levée ne doit pas dépasser {max} caractères.",
+      "remedy": "Limitez « {field} » à {max} caractères."
+    },
+    "roundIsVoid": {
+      "message": "La levée est annulée pour correction.",
+      "remedy": "Enregistrez une nouvelle levée si nécessaire ; une levée annulée ne peut plus être modifiée."
+    },
+    "roundTermsUnchanged": {
+      "message": "{round} dispose déjà de ces conditions.",
+      "remedy": "Modifiez le nom, le prix par action ou la valorisation pré-money."
+    },
+    "roundAmendmentBeforeClose": {
+      "message": "Un avenant ne peut précéder la date de clôture du tour de financement {round} ({date}).",
+      "remedy": "Datez la modification à {date} ou après."
+    },
+    "roundPriceLockedBySecurities": {
+      "message": "{round} a émis ou converti {securities} à son prix.",
+      "remedy": "Annulez d’abord ces certificats (chaque annulation annule son entrée), puis modifiez le prix et enregistrez-le à nouveau ; ou enregistrez le bon tour de financement et annulez celui-ci une fois qu’il est vide."
+    },
+    "roundVoidBeforeClose": {
+      "message": "L’annulation ne peut précéder la date de clôture du tour de financement {round} ({date}).",
+      "remedy": "Datez l’annulation à partir de {date}."
+    },
+    "roundVoidHasSecurities": {
+      "message": "La levée {round} comporte encore les titres suivants, émis ou convertis : {securities}.",
+      "remedy": "Annulez d’abord ces certificats pour correction : chaque annulation extourne l’écriture et remet en circulation le SAFE ou l’obligation convertible qui a été converti. Annulez ensuite la levée."
+    },
+    "antiDilutionBaseMissing": {
+      "message": "L’ajustement moyen pondéré nécessite les actions en circulation avant le cycle de financement.",
+      "remedy": "Enregistrez les actions en circulation de la société avant de modéliser le cycle de financement."
+    },
+    "terms": {
+      "roundPrice": "Prix de la levée",
+      "runDate": "Date d’exécution",
+      "eventDate": "Date de l’événement",
+      "trancheDate": "Date de la tranche",
+      "trancheQuantity": "Quantité de la tranche",
+      "exchangeRate": "Taux de change",
+      "payout": "Versement",
+      "convertibleTerm": "Condition de conversion",
+      "sharePrice": "Cours de l’action",
+      "price": "Prix"
+    }
+  }
+}

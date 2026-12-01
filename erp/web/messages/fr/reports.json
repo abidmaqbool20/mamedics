@@ -1,0 +1,4308 @@
+{
+  "hub": {
+    "title": "Rapports",
+    "description": "Les états sont calculés en direct à partir du grand livre — jamais des instantanés en cache.",
+    "savedViews": "Vues enregistrées",
+    "cards": {
+      "pnlTitle": "État des résultats",
+      "pnlDescription": "Résultat de la période, avec comparatifs et ventilations",
+      "balanceSheetTitle": "Bilan",
+      "balanceSheetDescription": "Situation financière à toute date, bénéfices non répartis calculés",
+      "trialBalanceTitle": "Balance de vérification",
+      "trialBalanceDescription": "Chaque compte avec débits, crédits et solde net",
+      "payablesTitle": "Comptes fournisseurs par fournisseur",
+      "payablesDescription": "Solde impayé des comptes fournisseurs par tiers",
+      "receivablesTitle": "Comptes clients par client",
+      "receivablesDescription": "Solde à recevoir des comptes clients par tiers",
+      "agingTitle": "Balance âgée clients / fournisseurs",
+      "agingDescription": "Soldes des postes ouverts par tiers, ventilés par ancienneté",
+      "cashFlowTitle": "Tableau des flux de trésorerie",
+      "cashFlowDescription": "Méthode directe — exploitation, investissement et financement, rapproché aux mouvements bancaires",
+      "generalLedgerTitle": "Grand livre",
+      "generalLedgerDescription": "Activité comptabilisée par compte, avec solde progressif",
+      "journalTitle": "Journal",
+      "journalDescription": "Chaque écriture comptabilisée avec ses lignes — le livre chronologique des écritures d'origine",
+      "registersTitle": "Registres clients et fournisseurs",
+      "registersDescription": "Registres de transactions par client et par fournisseur avec soldes progressifs",
+      "budgetTitle": "Budget vs Réel",
+      "budgetDescription": "Réels par rapport à un scénario budgétaire, par compte, avec écart $ et %",
+      "projectProfitabilityTitle": "Rentabilité des projets",
+      "projectProfitabilityDescription": "Produits, coûts et marge par projet, avec les heures approuvées",
+      "ordersTitle": "Pipeline de commandes",
+      "ordersDescription": "Devis, commandes client et bons de commande ouverts — nombre, valeur et conversion",
+      "cashFlowIndirectTitle": "Flux de trésorerie (indirect)",
+      "cashFlowIndirectDescription": "Méthode indirecte — résultat net rapproché des flux opérationnels avec le détail du fonds de roulement",
+      "payrollDescription": "Rapport de paie intégré sur les bulletins — les données de salaire exigent la permission paie.",
+      "hrmDescription": "Rapport intégré sur les effectifs à partir des dossiers d'emploi — nécessite l'autorisation emploi RH.",
+      "builtInDescription": "Rapport opérationnel intégré du catalogue unifié de rapports.",
+      "resourcingUtilizationTitle": "Prévision d’utilisation",
+      "resourcingUtilizationDescription": "Utilisation facturable prévue par rapport à la capacité nette hebdomadaire.",
+      "resourcingBenchTitle": "Capacité disponible",
+      "resourcingBenchDescription": "Capacité hebdomadaire sans réservation ferme.",
+      "resourcingCapacityDemandTitle": "Capacité et demande",
+      "resourcingCapacityDemandDescription": "Compare la capacité nette à la demande nominative, générique et pondérée du pipeline.",
+      "resourcingEngagementTitle": "Prévision des missions",
+      "resourcingEngagementDescription": "Prévision des heures, revenus, coûts de main-d’œuvre et marges par mois et devise.",
+      "projectBudgetVsActualTitle": "Budget du projet vs réel",
+      "projectBudgetVsActualDescription": "Budget initial et actuel par rapport aux heures et coûts réels, par tâche.",
+      "necPreparationTitle": "Préparation 1099-NEC",
+      "necPreparationDescription": "Paiements fournisseurs au comptant par case pour l'année fiscale.",
+      "statementsTitle": "Relevés clients",
+      "statementsDescription": "Choisissez un client pour ouvrir son relevé : pièces ouvertes, paiements et ancienneté de la période.",
+      "statementBatchesTitle": "Envois de relevés",
+      "statementBatchesDescription": "Envoyez les relevés à tous les clients avec un solde, puis suivez chaque envoi jusqu’à sa livraison.",
+      "intercompanyReconciliationTitle": "Rapprochement intercompagnies",
+      "intercompanyReconciliationDescription": "Soldes de chaque paire intercompagnies par devise dans les deux livres et écart restant.",
+      "bookDifferencesTitle": "Écarts entre livres",
+      "bookDifferencesDescription": "Chaque compte du livre principal à côté d’un livre secondaire, avec l’écart",
+      "statisticalJournalTitle": "Journal statistique",
+      "statisticalJournalDescription": "Aucun enregistrement pour cette période.",
+      "glAuditNumbersTitle": "Numéros d’audit du grand livre",
+      "glAuditNumbersDescription": "La période du grand livre de l’entité doit être fermée. Les numéros et écritures existants sont conservés."
+    },
+    "groups": {
+      "financial": "États financiers",
+      "ledger": "Grand livre",
+      "receivablesPayables": "Clients et fournisseurs",
+      "budgeting": "Budgets",
+      "custom": "Personnalisés et enregistrés",
+      "projects": "Projets",
+      "orders": "Ventes et commandes",
+      "payroll": "Paie",
+      "hrm": "Ressources humaines",
+      "crm": "Relation client",
+      "inventory": "Stocks",
+      "allocations": "Répartitions",
+      "aiGovernance": "Gouvernance de l’IA",
+      "other": "Autres rapports",
+      "resourcing": "Ressources",
+      "fixedAssets": "Immobilisations",
+      "service": "Service à la clientèle"
+    },
+    "customStudio": {
+      "title": "Constructeur de rapports",
+      "description": "Créez, enregistrez et planifiez vos propres rapports sur le grand livre"
+    },
+    "searchPlaceholder": "Rechercher des rapports…",
+    "noMatches": "Aucun rapport ne correspond à votre recherche.",
+    "all": "Tous les rapports",
+    "browseGroups": "Groupes de rapports",
+    "reportCount": "{count, plural, one {# rapport} other {# rapports}}"
+  },
+  "baseCurrency": {
+    "title": "La devise de référence n'est pas configurée",
+    "description": "Les rapports convertissent chaque ligne dans la devise de référence de l'entreprise. Configurez-la d'abord dans les paramètres de l'entreprise — les données existantes sont conservées.",
+    "action": "Ouvrir les paramètres de l'entreprise"
+  },
+  "statement": {
+    "sectionTotal": "Total {section}",
+    "other": "Autres",
+    "otherTotal": "Total Autres",
+    "accumulatedEarnings": "Bénéfices accumulés (calculés)",
+    "retainedEarningsPrior": "Bénéfices non distribués (exercices antérieurs)",
+    "currentYearEarnings": "Résultat de l'exercice",
+    "translationAdjustment": "Écart de conversion cumulatif",
+    "historicalEvidenceBlockedTitle": "Les justificatifs des apports historiques sont requis",
+    "historicalEvidenceBlockedAction": "Examiner la source de l’écriture",
+    "ratesBlockedTitle": "Taux consolidés non encore calculés",
+    "ratesBlockedAction": "Calculer les taux dans la clôture",
+    "currencyBasisBlockedTitle": "Cette vue couvre plusieurs devises"
+  },
+  "saveView": {
+    "namePrompt": "Nommez cette vue :",
+    "save": "Enregistrer la vue",
+    "savedToast": "« {name} » enregistrée",
+    "saveFailed": "Impossible d’enregistrer cette vue"
+  },
+  "dimensionFilter": {
+    "departmentAria": "Filtre de département",
+    "allDepartments": "Tous les départements",
+    "projectAria": "Filtre de projet",
+    "allProjects": "Tous les projets"
+  },
+  "filterBar": {
+    "period": "Période",
+    "subsidiary": "Filiale",
+    "asOf": "Au",
+    "from": "Du",
+    "to": "Au",
+    "apply": "Appliquer",
+    "customer": "Client",
+    "allCustomers": "Tous les clients",
+    "breakout": "Ventilation",
+    "breakoutNone": "Total",
+    "breakoutOpts": {
+      "department": "Département",
+      "project": "Projet",
+      "location": "Emplacement",
+      "class": "Classe",
+      "month": "Mois",
+      "quarter": "Trimestre"
+    },
+    "compare": "Comparer",
+    "compareNone": "Aucun",
+    "comparePriorPeriod": "Période précédente",
+    "comparePriorYear": "Année précédente",
+    "basis": "Base",
+    "basisAccrual": "Comptabilité d'engagement",
+    "basisCash": "Comptabilité de caisse",
+    "department": "Filtre de département",
+    "project": "Filtre de projet",
+    "location": "Filtre d'emplacement",
+    "class": "Filtre de classe",
+    "allDepartments": "Tous les départements",
+    "allProjects": "Tous les projets",
+    "allLocations": "Tous les emplacements",
+    "allClasses": "Toutes les classes",
+    "allSegment": "Tous les éléments de {name}",
+    "scale": "Échelle",
+    "scaleActual": "Réel",
+    "scaleThousands": "Milliers",
+    "scaleMillions": "Millions",
+    "showZeros": "Afficher les zéros",
+    "truncated": "Certaines colonnes de ventilation ont été masquées pour garder le rapport lisible.",
+    "options": "Options",
+    "expandAll": "Tout développer",
+    "collapseAll": "Tout réduire",
+    "expandSection": "Développer {section}",
+    "collapseSection": "Réduire {section}",
+    "payPeriods": "Périodes de paie",
+    "fiscalPeriods": "Périodes fiscales"
+  },
+  "balanceSheet": {
+    "title": "Bilan",
+    "asOf": "au {date}",
+    "assets": "Actif",
+    "liabilities": "Passif",
+    "equity": "Capitaux propres",
+    "equation": "A = P + CP",
+    "balanced": "équilibré",
+    "offBy": "écart de {amount}",
+    "liabilitiesAndEquity": "Total passif et capitaux propres"
+  },
+  "pnl": {
+    "title": "État des résultats",
+    "dateRange": "{from} → {to}",
+    "vsPriorYear": "vs exercice précédent",
+    "revenue": "Produits",
+    "grossProfit": "Bénéfice brut",
+    "netIncome": "Bénéfice net",
+    "costOfGoodsSold": "Coût des marchandises vendues",
+    "expenses": "Charges",
+    "totalRevenue": "Total des produits",
+    "columns": {
+      "current": "Période courante",
+      "priorYear": "Exercice précédent",
+      "delta": "Δ",
+      "deltaPct": "Δ%"
+    }
+  },
+  "trialBalance": {
+    "title": "Balance de vérification",
+    "description": "au {date} · {count, plural, one {# compte} other {# comptes}} avec activité",
+    "columns": {
+      "debits": "Débits",
+      "credits": "Crédits"
+    },
+    "totals": "Totaux"
+  },
+  "partners": {
+    "payablesTitle": "Comptes fournisseurs par fournisseur",
+    "receivablesTitle": "Comptes clients par client",
+    "description": "Position nette par tiers, à partir des lignes ouvertes du grand livre.",
+    "payables": "Comptes fournisseurs",
+    "receivables": "Comptes clients",
+    "searchPlaceholder": "Rechercher un tiers…",
+    "totalOutstanding": "Total impayé",
+    "partiesWithBalance": "Tiers avec solde",
+    "columns": {
+      "outstanding": "Impayé",
+      "glLines": "Lignes du GL"
+    },
+    "noPartyOnLines": "(aucun tiers sur les lignes)",
+    "noPartyDrillLabel": "Lignes de comptes de contrôle sans contrepartie"
+  },
+  "statementsPicker": {
+    "title": "Relevés clients",
+    "searchPlaceholder": "Rechercher un client…",
+    "columnCustomer": "Client",
+    "columnBalance": "En cours",
+    "periodRange": "{from} → {to}",
+    "periodDefault": "Période en cours",
+    "emptyTitle": "Aucun client avec un solde",
+    "emptyHint": "Comptabilisez une facture client et elle apparaîtra ici.",
+    "sendAction": "Envoyer les relevés"
+  },
+  "statementBatch": {
+    "title": "Envoyer les relevés",
+    "sendsTitle": "Envois de relevés",
+    "periodRange": "{from} → {to}",
+    "periodDefault": "Soldes à ce jour",
+    "overdueAll": "Tous les soldes",
+    "overdueOnly": "En retard uniquement",
+    "currencyLabel": "Devise",
+    "currencyAll": "Toutes les devises",
+    "columnCustomer": "Client",
+    "columnBalance": "Solde",
+    "columnOverdue": "En retard",
+    "columnEmail": "E-mail des relevés",
+    "columnCreated": "Créé",
+    "columnPeriod": "Période",
+    "columnRecipients": "Destinataires",
+    "columnSent": "Envoyés",
+    "columnFailed": "Échoués",
+    "columnSkipped": "Ignorés",
+    "columnStatus": "Statut",
+    "columnError": "Erreur",
+    "summaryReady": "{count} prêts à envoyer · {skipped} sans adresse e-mail",
+    "sendButton": "Envoyer les relevés",
+    "sending": "Envoi…",
+    "viewBatches": "Voir les envois",
+    "emptyTitle": "Aucun client avec un solde",
+    "emptyHint": "Comptabilisez une facture client et elle apparaîtra ici.",
+    "sendsEmptyTitle": "Aucun envoi pour l’instant",
+    "sendsEmptyHint": "Envoyez des relevés depuis le rapport et chaque envoi apparaîtra ici.",
+    "exclusionsTitle": "Aucun e-mail enregistré",
+    "exclusionFix": "Ajouter un e-mail",
+    "notAllowed": "L’envoi des relevés exige l’accès d’envoi AR — demandez à un administrateur de l’ajouter à votre rôle.",
+    "periodInputError": "La période des relevés est invalide. Corrigez les dates : Début doit précéder ou égaler Fin, au format AAAA-MM-JJ.",
+    "statusQueued": "En attente",
+    "statusSending": "En cours",
+    "statusDone": "Terminé",
+    "statusSent": "Envoyé",
+    "statusFailed": "Échoué",
+    "statusSkipped": "Ignoré",
+    "retryButton": "Relancer les échecs",
+    "retrying": "Relance…"
+  },
+  "necPreparation": {
+    "cashBasisNotice": "Base caisse : paiements effectivement versés en {year}, non les montants facturés. Les paiements par carte sont exclus.",
+    "searchPlaceholder": "Rechercher des fournisseurs",
+    "columnThreshold": "Seuil",
+    "columnPayments": "Paiements",
+    "columnNotes": "Notes",
+    "columnCardPaid": "Par carte (exclu)",
+    "columnDate": "Date",
+    "columnNumber": "Numéro",
+    "columnCash": "Payé",
+    "totalLabel": "Total NEC déclarable",
+    "cardTotalLabel": "Paiements par carte exclus",
+    "thresholdReportable": "Déclarable",
+    "thresholdBelow": "Sous le seuil",
+    "cardExcluded": "{amount} payé par carte — exclu",
+    "paymentsTitle": "Paiements à {vendor}",
+    "allVendors": "Tous les fournisseurs",
+    "emptyTitle": "Aucun fournisseur déclarable",
+    "emptyDescription": "Aucun paiement fournisseur comptabilisé dans les cases 1099-NEC pour {year}.",
+    "refusalTitle": "Préparation indisponible",
+    "emptyVendorsDescription": "Il manque des informations déclarables pour {year} à ces fournisseurs payés : {vendors}. Ouvrez la fiche fournisseur pour les signaler ou compléter les informations manquantes.",
+    "emptyVendorAction": "Ouvrir la fiche fournisseur",
+    "emptyUnpostedDescription": "{count} paiements fournisseurs ({total}) en {year} ne sont pas comptabilisés. Comptabilisez-les pour les voir ici.",
+    "emptyPaymentsAction": "Ouvrir les paiements"
+  },
+  "aging": {
+    "receivablesTitle": "Balance âgée clients",
+    "payablesTitle": "Balance âgée fournisseurs",
+    "asOf": "postes ouverts au {date}",
+    "receivables": "Comptes clients",
+    "payables": "Comptes fournisseurs",
+    "noParty": "(aucun tiers)",
+    "noPartyNote": "Aucune contrepartie enregistrée — par exemple une écriture d'ouverture.",
+    "empty": "Aucun poste ouvert à cette date.",
+    "columns": {
+      "total": "Total",
+      "due": "Échéance",
+      "age": "Ancienneté (jours)",
+      "bucket": "Tranche",
+      "currency": "Dev.",
+      "txnOpen": "Ouvert (transaction)",
+      "ageBasisDate": "Date de référence d’ancienneté",
+      "ageBasisSource": "Base d’ancienneté"
+    },
+    "buckets": {
+      "current": "Courant",
+      "b1": "1–30",
+      "b2": "31–60",
+      "b3": "61–90",
+      "b4": "90+"
+    },
+    "summary": "Résumé",
+    "detail": "Détail",
+    "fromBase": "depuis la devise de base",
+    "fromTransaction": "depuis la devise de transaction",
+    "inCurrency": "en {currency}",
+    "currency": "Devise",
+    "convertFrom": "Convertir depuis",
+    "baseOption": "Devise de base",
+    "transactionOption": "Devise de transaction",
+    "controlEntries": {
+      "label": "Écritures du compte de contrôle sans élément ouvert",
+      "hint": "Comptabilisées sur le compte de contrôle sans facture, pièce ou avoir correspondant",
+      "more": "+{count} autres"
+    },
+    "dateSources": {
+      "due_date": "Date d’échéance",
+      "posting_date": "Date de comptabilisation",
+      "document_date": "Date du document"
+    }
+  },
+  "cashFlow": {
+    "title": "Tableau des flux de trésorerie",
+    "dateRange": "{from} → {to}",
+    "openingCash": "Trésorerie d’ouverture",
+    "closingCash": "Trésorerie de clôture",
+    "netChange": "Variation nette de trésorerie",
+    "fxEffect": "Effet des variations de change sur la trésorerie",
+    "empty": "Aucun mouvement de trésorerie sur cette période.",
+    "sections": {
+      "operating": "Activités d’exploitation",
+      "investing": "Activités d’investissement",
+      "financing": "Activités de financement"
+    },
+    "subtotal": "Flux net des {section}",
+    "reconciliation": "Ouverture + variation nette = clôture",
+    "reconciled": "rapproché",
+    "offBy": "écart de {amount}"
+  },
+  "cashFlowIndirect": {
+    "title": "Tableau des flux de trésorerie (méthode indirecte)",
+    "dateRange": "{from} → {to}",
+    "openingCash": "Trésorerie d’ouverture",
+    "closingCash": "Trésorerie de clôture",
+    "netChange": "Variation nette de trésorerie",
+    "empty": "Aucun mouvement de trésorerie sur cette période.",
+    "netIncome": "Résultat net",
+    "adjustmentsHeader": "Ajustements pour rapprocher le résultat net de la trésorerie",
+    "wcHeader": "Variation du fonds de roulement opérationnel",
+    "sections": {
+      "operating": "Activités d’exploitation",
+      "investing": "Activités d’investissement",
+      "financing": "Activités de financement"
+    },
+    "adjustments": {
+      "depreciation": "Amortissement et dépréciation",
+      "disposal": "(Gain) perte sur cession d'immobilisations",
+      "unrealizedFx": "Écart de change non réalisé (gain) perte"
+    },
+    "subtotals": {
+      "operating": "Flux nets de trésorerie liés aux activités opérationnelles",
+      "investing": "Flux nets de trésorerie liés aux activités d'investissement",
+      "financing": "Flux nets de trésorerie liés aux activités de financement"
+    },
+    "fxEffect": "Effet des variations de change sur la trésorerie",
+    "reconciliation": "Ouverture + variation nette = clôture",
+    "reconciled": "rapproché",
+    "offBy": "écart de {amount}"
+  },
+  "custom": {
+    "kind": {
+      "builtIn": "Intégré",
+      "custom": "Personnalisé"
+    },
+    "running": "Exécution en cours…",
+    "list": {
+      "title": "Rapports personnalisés",
+      "description": "Créez, enregistrez, exécutez et planifiez des rapports sur le grand livre — lignes détaillées ou sommaires groupés, avec filtres, ventilations et mesures.",
+      "searchPlaceholder": "Rechercher des rapports…",
+      "kindFilterLabel": "Genre",
+      "emptyTitle": "Aucun rapport pour l’instant",
+      "emptyDescription": "Amorcez les rapports intégrés ou créez votre premier rapport personnalisé pour commencer.",
+      "columns": {
+        "report": "Rapport",
+        "kind": "Genre"
+      },
+      "summarySummarize": "Sommaire de {source} · {groups, plural, one {# groupe} other {# groupes}}, {measures, plural, one {# mesure} other {# mesures}}",
+      "summaryRows": "Détail de {source} · {columns, plural, one {# colonne} other {# colonnes}}"
+    },
+    "actions": {
+      "run": "Exécuter",
+      "clone": "Dupliquer",
+      "loadFailed": "Impossible de charger le rapport",
+      "cloneFailed": "Impossible de dupliquer le rapport",
+      "cloned": "Rapport dupliqué",
+      "copyName": "{name} (copie)",
+      "deleteConfirm": "Supprimer ce rapport? Ses planifications et son historique d’exécution seront aussi supprimés.",
+      "deleteFailed": "Impossible de supprimer le rapport",
+      "deleted": "Rapport supprimé"
+    },
+    "newButton": {
+      "label": "Nouveau rapport",
+      "untitledName": "Rapport sans titre",
+      "createFailed": "Impossible de créer un rapport"
+    },
+    "filterTree": {
+      "match": "Correspondance",
+      "allOfFollowing": "TOUTES les conditions suivantes",
+      "anyOfFollowing": "AU MOINS UNE des conditions suivantes",
+      "noConditions": "Aucune condition — le rapport retourne toutes les lignes.",
+      "addCondition": "Condition",
+      "addGroup": "Groupe",
+      "noValue": "(aucune valeur)",
+      "valuePlaceholder": "valeur",
+      "listPlaceholder": "valeurs séparées par des virgules",
+      "moneyValue": "Montant {index}",
+      "addMoneyValue": "Ajouter un montant",
+      "removeMoneyValue": "Retirer le montant {index}",
+      "removeConditionAria": "Retirer la condition"
+    },
+    "resultView": {
+      "noRows": "Aucune ligne ne correspond à ce rapport."
+    },
+    "builder": {
+      "namePlaceholder": "Nom du rapport",
+      "nameRequired": "Saisissez un nom de rapport pour enregistrer.",
+      "descriptionPlaceholder": "Description (facultative)",
+      "allChangesSaved": "Toutes les modifications sont enregistrées",
+      "unsavedChanges": "Modifications non enregistrées…",
+      "runAndSchedule": "Exécuter et planifier",
+      "source": "Source",
+      "sourceSearchPlaceholder": "Rechercher des sources de rapport…",
+      "mode": "Mode",
+      "detailRows": "Lignes détaillées",
+      "summarize": "Sommariser",
+      "sortBy": "Trier par",
+      "sortDefault": "Par défaut",
+      "direction": "Sens",
+      "descending": "Décroissant",
+      "ascending": "Croissant",
+      "rowLimit": "Limite de lignes",
+      "rowLimitHint": "Les exécutions complètes utilisent cette limite. Les aperçus affichent les {previewRows} premières lignes.",
+      "pageSetup": {
+        "title": "Mise en page PDF",
+        "hint": "Contrôle l'impression du rapport en PDF (format, orientation, densité, marges).",
+        "paper": "Format du papier",
+        "paperLetter": "Lettre",
+        "paperA4": "A4",
+        "paperLegal": "Légal",
+        "orientation": "Orientation",
+        "landscape": "Paysage",
+        "portrait": "Portrait",
+        "density": "Densité",
+        "densityStandard": "Standard",
+        "densityCompact": "Compacte (plus de lignes par page)",
+        "marginMm": "Marges (mm)",
+        "showSummary": "Afficher le bandeau récapitulatif"
+      },
+      "livePreview": "Aperçu en direct",
+      "previewFailed": "Échec de l’aperçu",
+      "runningPreview": "Génération de l’aperçu…",
+      "previewEmptyHint": "Ajustez le rapport pour voir un aperçu en direct.",
+      "columns": "Colonnes",
+      "sectionBy": "Sectionner par (facultatif)",
+      "noSections": "Aucune section",
+      "sectionByHint": "Regroupe les lignes détaillées en sections titrées selon cette colonne.",
+      "groupBy": "Grouper par",
+      "noGroupsHint": "Aucun groupe — les mesures se cumulent en un seul total général.",
+      "measures": "Mesures",
+      "noBin": "Aucun intervalle",
+      "removeGroupAria": "Retirer le groupe",
+      "removeMeasureAria": "Retirer la mesure",
+      "addMeasure": "Ajouter une mesure",
+      "addFormula": "Ajouter une formule",
+      "measureLabel": "Libellé de la mesure",
+      "filterThisMeasure": "Filtrer cette mesure",
+      "formulaExpression": "Expression de formule",
+      "formulaOperandKind": "Type d’opérande",
+      "formulaOperandMeasure": "Mesure",
+      "formulaOperandConstant": "Constante",
+      "formulaOperandOperation": "Opération",
+      "formulaOperator": "Opérateur",
+      "formulaAdd": "Additionner",
+      "formulaSubtract": "Soustraire",
+      "formulaMultiply": "Multiplier",
+      "formulaDivide": "Diviser",
+      "formulaFormat": "Format",
+      "formulaUndefinedLabel": "Libellé du résultat indéfini",
+      "formulaGuards": "Conditions de résultat indéfini",
+      "addFormulaGuard": "Ajouter une condition",
+      "formulaGuardMeasure": "Mesure contrôlée",
+      "formulaGuardWhen": "Quand la valeur est",
+      "formulaGuardZero": "Zéro",
+      "formulaGuardNull": "Nulle",
+      "formulaGuardLabel": "Explication",
+      "removeFormulaGuardAria": "Retirer la condition",
+      "bin": {
+        "day": "par jour",
+        "week": "par semaine",
+        "month": "par mois",
+        "quarter": "par trimestre",
+        "year": "par année",
+        "fiscal_period": "par période fiscale",
+        "fiscal_quarter": "par trimestre fiscal",
+        "fiscal_year": "par exercice fiscal"
+      },
+      "agg": {
+        "count": "Nombre de lignes",
+        "countDistinct": "Nombre distinct",
+        "sum": "Somme",
+        "avg": "Moyenne",
+        "min": "Min",
+        "max": "Max"
+      },
+      "running": "Exécution…",
+      "selectedColumns": "Colonnes sélectionnées",
+      "columnPickerHint": "Recherchez tous les champs de cette source, y compris les enregistrements liés et les identifiants stables.",
+      "columnSearchPlaceholder": "Rechercher des colonnes…",
+      "useDefaults": "Par défaut",
+      "selectAll": "Tout sélectionner",
+      "clearAll": "Effacer",
+      "noColumnsMatch": "Aucune colonne disponible ne correspond à cette recherche.",
+      "fieldGroups": {
+        "record": "Champs de l’enregistrement",
+        "related": "Champs liés et joints",
+        "identifiers": "Identifiants"
+      },
+      "addColumn": "Ajouter une colonne",
+      "labelOverridePlaceholder": "Renommer…",
+      "moveUpAria": "Monter",
+      "moveDownAria": "Descendre",
+      "removeColumnAria": "Retirer la colonne",
+      "thenBy": "Puis par",
+      "addSortLevel": "Ajouter un niveau de tri",
+      "removeSortAria": "Retirer le niveau de tri",
+      "noColumnsSelected": "Aucune colonne sélectionnée — ajoutez-en au moins une.",
+      "tabs": {
+        "source": "Données",
+        "columns": "Colonnes",
+        "grouping": "Regrouper",
+        "sorting": "Trier",
+        "filter": "Filtre",
+        "format": "Mise en page"
+      }
+    },
+    "runner": {
+      "downloadCsv": "Télécharger le CSV",
+      "downloadPdf": "Télécharger le PDF",
+      "downloadXlsx": "Télécharger le fichier Excel",
+      "runNow": "Exécuter maintenant",
+      "runFailed": "L’exécution du rapport a échoué",
+      "runFailedHelp": "Le rapport n’a pas pu être exécuté. Réessayez et contactez votre administrateur si le problème persiste.",
+      "runComplete": "Exécution du rapport terminée",
+      "emptyHint": "Exécutez le rapport pour voir les résultats ici. Les exécutions sont enregistrées et téléchargeables en CSV.",
+      "scheduledDelivery": "Envoi planifié",
+      "recentRuns": "Exécutions récentes",
+      "columns": {
+        "trigger": "Déclencheur",
+        "rows": "Lignes",
+        "finished": "Terminée",
+        "delivery": "Envoi"
+      },
+      "status": {
+        "succeeded": "Réussie",
+        "running": "En cours",
+        "queued": "En file d’attente",
+        "failed": "Échouée"
+      },
+      "trigger": {
+        "manual": "Manuelle",
+        "scheduled": "Planifiée"
+      },
+      "deliveryEvidence": "{sent}/{total} envoyés · {failed} en échec · {suppressed} bloqués",
+      "pdf": "Justificatif PDF",
+      "csv": "CSV"
+    },
+    "nl": {
+      "title": "Interroger les rapports",
+      "description": "Posez votre question en langage courant — l'assistant rédige une définition validée, vous la prévisualisez puis l'enregistrez en vue.",
+      "placeholder": "p. ex. effectifs par service au T3",
+      "ask": "Poser",
+      "draftsTitle": "Vos brouillons",
+      "empty": "Aucun brouillon — posez une question ci-dessus puis enregistrez le brouillon.",
+      "question": "Question",
+      "entity": "Entité",
+      "status": "Statut",
+      "created": "Créé",
+      "saveAsView": "Enregistrer en vue",
+      "discard": "Abandonner",
+      "failed": "Les brouillons n'ont pas pu être chargés.",
+      "statuses": {
+        "drafted": "Brouillon",
+        "saved": "Enregistré",
+        "discarded": "Abandonné"
+      }
+    }
+  },
+  "schedule": {
+    "updateFailed": "La mise à jour a échoué",
+    "paused": "Planification mise en pause",
+    "resumed": "Planification reprise",
+    "deleteConfirm": "Supprimer cette planification?",
+    "deleted": "Planification supprimée",
+    "noScheduleYet": "Aucune planification d’envoi pour l’instant.",
+    "addOneHint": "Ajoutez-en une pour envoyer ce rapport par courriel à intervalle régulier.",
+    "pausedBadge": "En pause",
+    "pause": "Mettre en pause",
+    "resume": "Reprendre",
+    "deleteAria": "Supprimer la planification",
+    "recipientsTo": "À {emails}",
+    "noRecipients": "Aucun destinataire défini",
+    "nextRun": "Prochaine exécution {time}",
+    "addSchedule": "Ajouter une planification",
+    "cadence": "Fréquence",
+    "cadences": {
+      "daily": "Quotidienne",
+      "weekly": "Hebdomadaire",
+      "monthly": "Mensuelle"
+    },
+    "dayOfWeek": "Jour de la semaine",
+    "weekdays": {
+      "sunday": "Dimanche",
+      "monday": "Lundi",
+      "tuesday": "Mardi",
+      "wednesday": "Mercredi",
+      "thursday": "Jeudi",
+      "friday": "Vendredi",
+      "saturday": "Samedi"
+    },
+    "dayOfMonth": "Jour du mois",
+    "time": "Heure",
+    "timezone": "Fuseau horaire",
+    "recipients": "Destinataires",
+    "recipientsPlaceholder": "finance@example.com, cfo@example.com",
+    "recipientsHint": "Adresses courriel séparées par des virgules. L’envoi est mis en file pour le processus de traitement (voir ci-dessous).",
+    "saveSchedule": "Enregistrer la planification",
+    "saved": "Planification enregistrée",
+    "saveFailed": "Impossible d’enregistrer la planification",
+    "describe": {
+      "daily": "Chaque jour à {time} ({zone})",
+      "weekly": "Chaque semaine le {day} à {time} ({zone})",
+      "monthly": "Chaque mois le {dayOfMonth} à {time} ({zone})",
+      "weekdays": {
+        "sun": "dimanche",
+        "mon": "lundi",
+        "tue": "mardi",
+        "wed": "mercredi",
+        "thu": "jeudi",
+        "fri": "vendredi",
+        "sat": "samedi"
+      }
+    },
+    "drawerDescription": "Envoyez ce rapport par courriel à intervalle régulier. Les planifications utilisent les filtres enregistrés à leur création.",
+    "loading": "Chargement des planifications…"
+  },
+  "catalog": {
+    "entities": {
+      "equity_compensation_run_lines": {
+        "label": "Lignes des calculs de rémunération en actions",
+        "description": "Lignes de rémunération en actions comptabilisées : coût constaté à ce jour et variation par calcul."
+      },
+      "equity_securities_register": {
+        "label": "Registre des titres de capital",
+        "description": "Chaque titre émis à la date de référence, avec ses conditions, son statut et sa quantité à cette date."
+      },
+      "equity_cap_table_positions": {
+        "label": "Mouvements des positions de la table de capitalisation",
+        "description": "Chaque variation d’une position de certificat, d’attribution ou de réserve, retraitée et convertie."
+      },
+      "ledger_lines": {
+        "label": "Lignes du grand livre",
+        "description": "Détail des lignes d’écriture joint à l’écriture, au compte, au tiers et aux dimensions — le grand livre brut. Une ligne par ligne d’écriture de journal comptabilisée (ou en brouillon)."
+      },
+      "documents": {
+        "label": "Transactions",
+        "description": "Toutes les transactions — factures fournisseurs et clients, avoirs, paiements, notes de frais, chèques, dépenses par carte, écritures, commandes et devis. Filtrez le type pour cibler une ou plusieurs natures."
+      },
+      "parties": {
+        "label": "Tiers",
+        "description": "Clients, fournisseurs et employés — une ligne par tiers avec ses indicateurs de rôle et son détail d’employé."
+      },
+      "accounts": {
+        "label": "Comptes",
+        "description": "Le plan comptable — numéro, nom, type et indicateurs de comptabilisation."
+      },
+      "transaction_lines": {
+        "label": "Lignes de transaction",
+        "description": "Détail des transactions au niveau ligne, tous types confondus — article, compte, quantités, montants, état de facturation et dimensions."
+      },
+      "promotion_performance": {
+        "label": "Performance des promotions",
+        "description": "Lignes de réduction issues des promotions, avec la remise accordée et le chiffre d’affaires brut et net rattaché, par période et promotion."
+      },
+      "journal_entries": {
+        "label": "Écritures de journal",
+        "description": "En-têtes d’écritures — numéro, date de comptabilisation, statut, origine et mémo."
+      },
+      "items": {
+        "label": "Articles",
+        "description": "Le catalogue d’articles et de services — services, stock, main-d’œuvre, frais et remises avec taux et comptes."
+      },
+      "inventory_lot_movements": {
+        "label": "Mouvements de lots de stock",
+        "description": "Chaque mouvement de stock lié à un lot — article, expiration, quantité, emplacement, document source et tiers pour les rappels et la traçabilité."
+      },
+      "projects": {
+        "label": "Projets",
+        "description": "Projets / chantiers — statut, client, méthode de facturation, calendrier et n° de BC."
+      },
+      "timesheets": {
+        "label": "Saisies de temps",
+        "description": "Saisies de feuilles de temps — employé, date, heures, facturable, projet et statut d’approbation."
+      },
+      "timesheet_weeks": {
+        "label": "Semaines de feuille de temps",
+        "description": "Feuilles de temps hebdomadaires, dates de soumission et d’approbation, et total des heures."
+      },
+      "field_clock_events": {
+        "label": "Pointages terrain",
+        "description": "Actions d’horloge mobiles et sur kiosque — qui, quand, indicateur de zone, et tarification de la paire. Indicateurs uniquement ; les coordonnées brutes exigent la permission d’emploi RH."
+      },
+      "field_clock_coordinates": {
+        "label": "Coordonnées de pointage",
+        "description": "Coordonnées brutes par pointage — localisation du travailleur, visibles uniquement avec la permission d’emploi RH. Les indicateurs pour les autres sont dans Pointages terrain."
+      },
+      "crew_time_batches": {
+        "label": "Lots d’équipe",
+        "description": "Lots d’équipe du contremaître par projet et par jour — statut dans les étapes d’approbation, heures et effectif."
+      },
+      "fixed_assets": {
+        "label": "Immobilisations",
+        "description": "Le registre des immobilisations — statut, acquisition, coût, dépositaire et dimensions."
+      },
+      "tax_codes": {
+        "label": "Codes de taxe",
+        "description": "Codes de taxe — juridiction, portée et récupérabilité."
+      },
+      "pay_stubs": {
+        "label": "Bulletins de paie",
+        "description": "Une ligne par employé et par cycle de paie : brut, retenues légales, net et coût employeur. Requiert l’autorisation paie."
+      },
+      "pay_stub_lines": {
+        "label": "Lignes de bulletin de paie",
+        "description": "Détail de paie par composante : une ligne par gain, déduction ou cotisation patronale d’un bulletin, avec heures, taux, montant et cumul annuel. Requiert l’autorisation paie."
+      },
+      "payroll_parallel_findings": {
+        "label": "Constats du parallélisme",
+        "description": "Exécution parallèle avec l’ancien fournisseur, cellule par cellule : pour chaque employé et chaque composante, ce que l’ancienne paie versait, ce que ce système calcule et l’écart. Requiert l’autorisation paie."
+      },
+      "equipment": {
+        "label": "Équipement",
+        "description": "Unités possédées et louées : identité, capacité, l’article facturable et la grille tarifaire utilisés pour la facturation, ainsi que les coûts engagés et récupérés de chaque unité."
+      },
+      "entitlement_balances": {
+        "label": "Soldes de droits",
+        "description": "Une ligne par employé et banque de congés : vacances, temps bancarisé, reprise d’avantages, avec le solde, la limite en vigueur et la marge restante. Requiert l’autorisation paie."
+      },
+      "entitlement_service_milestones": {
+        "label": "Jalons d’ancienneté",
+        "description": "Quand chaque employé atteint un palier de droits fondé sur le service et quel palier est en vigueur aujourd’hui. Requiert l’autorisation paie."
+      },
+      "allocation_runs": {
+        "label": "Répartitions",
+        "description": "Une ligne par calcul ou comptabilisation de répartition périodique — règle, version, période, livre, totaux source et répartis, écart résiduel et statut. Requiert la permission de répartition."
+      },
+      "allocation_lineage": {
+        "label": "Traçabilité des répartitions",
+        "description": "Chaque ligne répartie rattachée à sa version de règle, période source, compte et dimensions, avec part de l’inducteur et montant. Requiert la permission de répartition."
+      },
+      "crm_opportunities": {
+        "label": "Opportunités",
+        "description": "Opportunités commerciales avec étapes, dates de clôture prévues, montants, probabilités et responsables."
+      },
+      "crm_opportunity_lines": {
+        "label": "Lignes d'opportunité",
+        "description": "Lignes d'articles et prestations avec quantités, prix, montants, coûts et références produits."
+      },
+      "crm_account_profiles": {
+        "label": "Comptes & prospects CRM",
+        "description": "Profils de relation avec étapes du cycle de vie, qualification, secteur et territoire d'attribution."
+      },
+      "crm_activities": {
+        "label": "Activités CRM",
+        "description": "Activités commerciales et relationnelles telles que tâches, appels, réunions, courriels et notes."
+      },
+      "hrm_headcount": {
+        "label": "Effectif",
+        "description": "Une ligne par filiale employeuse et par service : emplois en cours à la date d'arrêté du rapport, avec les totaux d'équivalents temps plein issus de l'affectation principale en vigueur. Requiert l'autorisation d'emploi RH."
+      },
+      "hrm_employment_history": {
+        "label": "Historique d'emploi",
+        "description": "Une ligne par version d'emploi : personne, employeur, statut, horodatages d'effet et d'enregistrement, et le motif de la preuve de clôture. Requiert l'autorisation d'emploi RH."
+      },
+      "hrm_change_requests": {
+        "label": "Demandes de changement",
+        "description": "Une ligne par demande de changement d'emploi : statut, type, emploi, demandeur, horodatages de soumission et de décision, exécution d'approbation liée et liaison de révision. Requiert l'autorisation d'emploi RH."
+      },
+      "hrm_positions": {
+        "label": "Postes",
+        "description": "Une ligne par poste établi à la date du rapport : code, intitulé, statut, service, employeur et ETP prévus, financés et pourvus. Requiert la permission des postes RH."
+      },
+      "hrm_processes": {
+        "label": "Listes de processus",
+        "description": "Une ligne par étape de liste de processus — type et statut du processus, employé, modèle, responsable de l’étape, échéance, type de preuve, et statut de l’étape avec sa preuve. Requiert la permission de processus RH."
+      },
+      "hrm_leave_absences": {
+        "label": "Absences",
+        "description": "Une ligne par jour d'absence — personne, employeur, service d'alors, type de congé et heures. Les contre-passations sont des lignes propres ; les totaux sont nets. Requiert la permission congés."
+      },
+      "hrm_requisitions": {
+        "label": "Réquisitions",
+        "description": "Une ligne par besoin : numéro, titre, statut, employeur, département, poste, effectif prévu contre pourvu. Requiert la permission de recrutement."
+      },
+      "hrm_applications": {
+        "label": "Candidatures",
+        "description": "Une ligne par candidature avec son étape du parcours et le délai de pourvoi. Les coordonnées n'apparaissent jamais — noms uniquement. Requiert la permission de recrutement."
+      },
+      "hrm_reviews": {
+        "label": "Évaluations",
+        "description": "Une ligne par évaluation de performance — cycle et période, personne, type, statut, et la note de l’auteur à côté de la note calibrée. RH uniquement : les exécutants détiennent l’autorisation performance, donc les évaluations non partagées ne quittent jamais le périmètre RH."
+      },
+      "hrm_goals": {
+        "label": "Objectifs",
+        "description": "Une ligne par objectif de performance — personne, titre, statut, progression et échéance."
+      },
+      "hrm_turnover": {
+        "label": "Rotation",
+        "description": "Une ligne par départ — personne, date de fin, ancienneté en jours, motif de sortie et indicateurs volontaire et regretté issus de la fiche de sortie. Regroupez par mois de fin et service pour le tableau des départs ; les taux viennent du panneau de rétention."
+      },
+      "hrm_benefit_enrollments": {
+        "label": "Adhésions avantages",
+        "description": "Une ligne par adhésion — personne, employeur, service à l'adhésion, régime et niveau de couverture, statut et montants enregistrés par période. Exige la permission avantages."
+      },
+      "automations": {
+        "label": "Automatisations",
+        "description": "Une ligne par recette d'automatisation — type de déclencheur, statut, version et dernière exécution. Requiert la permission automatisations."
+      },
+      "automation_runs": {
+        "label": "Exécutions d'automatisation",
+        "description": "Une ligne par déclenchement — version exécutée, sujet, statut, étapes et erreur. Requiert la permission automatisations."
+      },
+      "hrm_action_reasons": {
+        "label": "Motifs d'action",
+        "description": "Une ligne par code de motif et action RH — le vocabulaire des demandes de changement. Requiert la permission emploi RH."
+      },
+      "hrm_rate_schedule_lines": {
+        "label": "Grilles salariales",
+        "description": "Une ligne par grille, classification et date : base résoluble, avantages en espèces, crédit et heures supplémentaires."
+      },
+      "hrm_per_diem_entries": {
+        "label": "Indemnités journalières",
+        "description": "Une ligne par emploi, projet et jour : journalières et déplacements calculés avec statut."
+      },
+      "hrm_comp_class_split": {
+        "label": "Répartition des classes",
+        "description": "Règles de priorité avec leurs classes : quelle classe chiffre chaque heure et son taux pour 100."
+      },
+      "hrm_certified_runs": {
+        "label": "Paies certifiées",
+        "description": "Paies certifiées par projet et semaine : données figées avec format et fichier."
+      },
+      "hrm_compliance_findings": {
+        "label": "Constats",
+        "description": "Marqueurs préalables par type : ratios, taux manquants, classes non résolues."
+      },
+      "hrm_pay_bands": {
+        "label": "Fourchettes",
+        "description": "Consultez les rémunérations minimale, cible et maximale par niveau de poste, entité juridique, devise et date de prise d’effet."
+      },
+      "hrm_comp_cycle_lines": {
+        "label": "Lignes de mérite",
+        "description": "Une ligne par décision : personne, employeur, taux figé, proposition et statut."
+      },
+      "hrm_headcount_plan_lines": {
+        "label": "Lignes du plan",
+        "description": "Une ligne par mouvement : plan, nature, titre, ETP, coût chiffré et statut."
+      },
+      "hrm_pay_gap_snapshots": {
+        "label": "Mesures d'écart",
+        "description": "Une ligne par mesure et catégorie : niveau, effectifs, écarts et marque."
+      },
+      "hrm_qualifications": {
+        "label": "Qualifications",
+        "description": "Une ligne par certification ou licence détenue — titulaire, employeur, type et catégorie, délivrance et expiration, et statut enregistré avec sa vérification."
+      },
+      "hrm_qualification_alerts": {
+        "label": "Alertes de qualification",
+        "description": "Une ligne par alerte de renouvellement de certification — titulaire, type, expiration, le calendrier d’anticipation sur lequel elle s’est déclenchée, et si elle a été envoyée."
+      },
+      "hrm_one_on_ones": {
+        "label": "Entretiens individuels",
+        "description": "Une ligne par entretien individuel : responsable, collaborateur, dates prévue et tenue, et statut. Nécessite l’autorisation de performance RH."
+      },
+      "hrm_feedback": {
+        "label": "Retours",
+        "description": "Une ligne par félicitation, retour ou demande : personne concernée, type, visibilité et date d’enregistrement. Nécessite l’autorisation de performance RH."
+      },
+      "hrm_calibration_entries": {
+        "label": "Entrées de calibrage",
+        "description": "Une ligne par évaluation calibrée : session, collaborateur, note proposée face à la note calibrée, potentiel et décideur. Nécessite l’autorisation de performance RH."
+      },
+      "hrm_talent_reviews": {
+        "label": "Revues de talents",
+        "description": "Une ligne par revue de talents : collaborateur, performance et potentiel, impact et risque de départ, et aptitude à la promotion. Nécessite l’autorisation de performance RH."
+      },
+      "hrm_documents": {
+        "label": "Documents RH",
+        "description": "Une ligne par document RH — titre, catégorie déclarée, statut du cycle de vie, envoi/achèvement/expiration et suspension légale."
+      },
+      "hrm_document_signers": {
+        "label": "Signataires de documents",
+        "description": "Une ligne par signataire ordonné — document, ordre, rôle et statut."
+      },
+      "hrm_retention_actions": {
+        "label": "Actions de conservation",
+        "description": "Une ligne par action de conservation — document, catégorie, échéance, action terminale, exécution et blocage légal."
+      },
+      "hrm_survey_results": {
+        "label": "Résultats d’enquêtes",
+        "description": "Une ligne par enquête — type, degré d’anonymat, statut, nombres d’invitations et de réponses, date de clôture."
+      },
+      "hrm_org_chart": {
+        "label": "Organigramme",
+        "description": "Une ligne par emploi en service à la date du rapport — nom, titre, département et manager."
+      },
+      "hrm_interview_slots": {
+        "description": "Une ligne par créneau proposé, réservé ou refusé, avec fenêtre et type. Ni coordonnées ni jetons ne sortent d'ici.",
+        "label": "Créneaux d'entretien"
+      },
+      "hrm_offers": {
+        "description": "Une ligne par offre avec statut commercial, état de signature et version. Montants, courriers et preuves ne sortent jamais par les états.",
+        "label": "Offres"
+      },
+      "hrm_pool_members": {
+        "description": "Une ligne par membre du vivier : vivier, nom du candidat et date d'ajout. Noms uniquement, jamais de coordonnées.",
+        "label": "Membres du vivier"
+      },
+      "hrm_postings": {
+        "description": "Une ligne par annonce avec statut, candidatures et décisions transmises pour mesurer chaque site (par site, par besoin).",
+        "label": "Annonces"
+      },
+      "hrm_retention_runs": {
+        "description": "Une ligne par passage de la règle avec anonymisés, supprimés et prolongations demandées.",
+        "label": "Passages de conservation"
+      },
+      "hrm_scorecards": {
+        "description": "Une ligne par entretien avec les agrégats du jury : avis rendus et taille plus la distribution globale. Le détail par évaluateur ne sort jamais.",
+        "label": "Avis"
+      },
+      "payroll_anomaly_flags": {
+        "label": "Alertes d'anomalies de paie",
+        "description": "Une ligne par alerte déterministe préalable : type, niveau, statut, période, emploi et explication."
+      },
+      "ai_decisions": {
+        "label": "Décisions IA",
+        "description": "Une ligne par réponse assistée : capacité, objet, sources citées, résumé sans PII et résultat. Digests et prompts jamais projetés."
+      },
+      "ai_capabilities": {
+        "label": "Capacités IA",
+        "description": "Une ligne par capacité : plafond d'autonomie, relecteur, mention, état et dernière revue."
+      },
+      "backorders": {
+        "label": "Reliquats de commande",
+        "description": "Lignes de stock des commandes client approuvées encore dues au client : quantité commandée, livrée, annulée et restante par ligne, avec client, article et emplacement de stock."
+      },
+      "saas_metrics_subscriptions": {
+        "label": "Indicateurs d’abonnement SaaS",
+        "description": "Mouvements mensuels des abonnements avec les noms des clients et des offres."
+      },
+      "saas_metrics_facts": {
+        "label": "Données mensuelles SaaS",
+        "description": "Données additives mensuelles par entité juridique, avec leur base de revenus."
+      },
+      "saas_metrics_cohorts": {
+        "label": "Cohortes SaaS",
+        "description": "Niveaux mensuels de clients et de MRR par cohorte d’abonnement."
+      },
+      "deferred_revenue_runoff": {
+        "label": "Échéancier du revenu différé",
+        "description": "Reconnaissance future non comptabilisée par mois, compte de produits différés, livre et devise."
+      },
+      "fund_ledger_lines": {
+        "label": "Lignes du grand livre des fonds",
+        "description": "Lignes de journal comptabilisées avec code, nom et classe de restriction du fonds."
+      },
+      "functional_ledger_lines": {
+        "label": "Lignes fonctionnelles du grand livre",
+        "description": "Charges comptabilisées avec les fonctions en vigueur des services et projets."
+      },
+      "grant_pipeline": {
+        "label": "Portefeuille de subventions",
+        "description": "Subventions, sponsors, périodes, statuts et classification du fonds associé."
+      },
+      "usage_billing_lines": {
+        "label": "Lignes de facturation à l’usage",
+        "description": "Lignes de facture évaluées avec la traçabilité du calcul, de la version du plan, du compteur, du hachage des enregistrements sources, de la période et de la fenêtre d’engagement."
+      },
+      "resourcing_utilization": {
+        "label": "Prévision d’utilisation",
+        "description": "Utilisation facturable prévue par rapport à la capacité nette hebdomadaire."
+      },
+      "resourcing_bench": {
+        "label": "Capacité disponible",
+        "description": "Capacité hebdomadaire sans réservation ferme."
+      },
+      "resourcing_capacity_demand": {
+        "label": "Capacité et demande",
+        "description": "Compare la capacité nette à la demande nominative, générique et pondérée du pipeline."
+      },
+      "resourcing_engagement": {
+        "label": "Prévision des missions",
+        "description": "Prévision des heures, revenus, coûts de main-d’œuvre et marges par mois et devise."
+      },
+      "sales_evidence": {
+        "label": "Preuves de vente",
+        "description": "Crédits de vente attribués immuables et extournes, y compris les lacunes historiques d’attribution."
+      },
+      "sales_quota_attainment": {
+        "label": "Atteinte des quotas de vente",
+        "description": "Version du quota, cycle de vie, objectif employé ou équipe, et réalisés issus des preuves de vente immuables dans la devise cible."
+      },
+      "cash_tenders": {
+        "label": "Moyens de paiement (ventes au comptant)",
+        "description": "Comment les ventes au comptant ont été réglées — une ligne par moyen de paiement avec son mode, son compte de règlement ou sa carte de valeur stockée, et son montant — par période, mode et compte."
+      },
+      "hrm_benefit_payroll_inputs": {
+        "label": "Entrées de paie des avantages",
+        "description": "Montants mensuels de couverture, retenues salariales, cotisations patronales et traitements de paie associés."
+      },
+      "hrm_benefit_awards": {
+        "label": "Récompenses et versements",
+        "description": "Récompenses des employés, preuves d’approbation, références de remise et liens vers les entrées de paie."
+      },
+      "contract_balances": {
+        "label": "Soldes des contrats",
+        "description": "Facturé, comptabilisé et position nette par contrat de revenus dans le livre principal — actifs et passifs contractuels."
+      },
+      "remaining_performance_obligations": {
+        "label": "Obligations de prestation restantes",
+        "description": "Prix de transaction restant à comptabiliser par obligation et par mois dans le livre principal, avec échéance attendue (ASC 606-10-50-13)."
+      },
+      "contract_cost_rollforward": {
+        "label": "Variation des coûts de contrat",
+        "description": "Soldes capitalisés, amortis, dépréciés et de clôture par actif de coûts de contrat."
+      },
+      "contract_cost_postings": {
+        "label": "Écritures de coûts de contrat",
+        "description": "Lignes de capitalisation, d’amortissement et de dépréciation par période depuis le grand livre marqué."
+      },
+      "billing_import_reconciliation": {
+        "label": "Rapprochement d'import de facturation",
+        "description": "Rapprochement par import : MRR mensuel source face à OpenBooks, créances ouvertes par client et écarts bloquant la bascule."
+      },
+      "shipment_labels": {
+        "label": "Étiquettes d’expédition",
+        "description": "Étiquettes transporteur achetées avec coût en direct, état de suivi et écriture de coût."
+      },
+      "shipping_adjustments": {
+        "label": "Ajustements transporteur",
+        "description": "Corrections de facturation appliquées après l’achat, avec motif et état de comptabilisation."
+      },
+      "stored_value_movements": {
+        "label": "Mouvements de cartes cadeaux et avoirs",
+        "description": "Une ligne par écriture — émission, utilisation, ajustement, expiration et non-utilisation — avec le programme, le code masqué, le client et le solde. Regroupez par programme et par mois pour la justification du passif."
+      },
+      "stored_value_balances": {
+        "label": "Soldes de cartes cadeaux et avoirs",
+        "description": "Une ligne par compte avec son solde, la région du client et la dernière activité. Filtrez par statut et regroupez par région et mois d’activité pour la revue des avoirs en déshérence."
+      },
+      "pos_sessions": {
+        "label": "Services de caisse",
+        "description": "Une ligne par service de tiroir-caisse avec ses ventes, remboursements, fond de caisse initial, espèces attendues et comptées, et excédent ou manque. Filtrez les services clôturés pour l’historique des rapports Z."
+      },
+      "pos_transactions": {
+        "label": "Ventes et remboursements en caisse",
+        "description": "Une ligne par vente ou remboursement en caisse avec son ticket, sa caisse, son service, son caissier et son client. Regroupez par caisse ou par caissier pour les ventes par caisse et par caissier."
+      },
+      "demand_forecast_accuracy": {
+        "label": "Précision des prévisions",
+        "description": "Prévisions de demande passées comparées aux sorties réelles, par classe d'articles : semaines évaluées, erreur absolue moyenne en pourcentage et biais."
+      },
+      "channel_sales": {
+        "label": "Ventes du canal",
+        "description": "Commandes de la boutique par canal, jour, article, emplacement et encaissement — une ligne par ligne de commande avec son statut comptable et sa pièce."
+      },
+      "order_economics": {
+        "label": "Marge de la commande",
+        "description": "Faits de marge sur coût variable enregistrés par ligne de commande du canal, la marge en mesures de formule."
+      },
+      "collection_recovery": {
+        "label": "Recouvrement des encaissements",
+        "description": "Une ligne par facture prélevée par le recouvrement automatique — tentatives, première classe de refus, récupération éventuelle par une position ultérieure et par quelle voie, et jours jusqu'à la récupération. Regroupez par classe de refus et par prestataire pour les taux de recouvrement."
+      },
+      "payout_reconciliation": {
+        "label": "Rapprochement des versements",
+        "description": "Chaque versement du prestataire détaillé en lignes de règlement avec son document rattaché, son dépôt bancaire et sa provision de transit — une ligne par écriture avec le statut et l'écart du versement."
+      },
+      "manufacturing_work_orders": {
+        "label": "Ordres de fabrication",
+        "description": "Cycle de vie des ordres de fabrication par filiale. Les décomptes portent sur les ordres, et non sur des quantités exprimées dans des unités différentes."
+      },
+      "managed_property_portfolio": {
+        "label": "Biens immobiliers gérés",
+        "description": "Cycle de vie actuel du portefeuille, limité aux entités juridiques autorisées pour l’utilisateur."
+      },
+      "prepaid_amortization_plan": {
+        "label": "Plan d’étalement des charges constatées d’avance",
+        "description": "Périodes prévues et étalées des charges constatées d’avance, par mois, compte et échéancier."
+      },
+      "prepaid_amortization_reconciliation": {
+        "label": "Rapprochement des charges constatées d’avance",
+        "description": "Mouvements des comptes de régularisation au grand livre à côté de leurs échéanciers, avec l’écart à une date."
+      },
+      "fixed_asset_register": {
+        "label": "Registre des immobilisations par livre",
+        "description": "Toutes les immobilisations de chaque livre actif — y compris les immobilisations en cours et les composants — avec leur statut, leur immobilisation parente, leur coût, leur amortissement cumulé et leur valeur comptable à ce jour."
+      },
+      "fixed_asset_rollforward": {
+        "label": "Tableau de variation des immobilisations",
+        "description": "Coût et amortissement cumulé en fin de mois par immobilisation et par livre : ouverture, acquisitions, transferts, cessions, immobilisations en cours immobilisées, amortissement, réévaluation et clôture. Synthétisez par livre et par catégorie pour obtenir le tableau de variation."
+      },
+      "fixed_asset_depreciation_forecast": {
+        "label": "Prévision d’amortissement",
+        "description": "Amortissement prévu non encore comptabilisé, par immobilisation, livre et période, selon le plan actuel de chaque immobilisation."
+      },
+      "asset_proposals": {
+        "label": "Propositions d’immobilisation",
+        "description": "Lignes d’achat comptabilisées proposées pour immobilisation, avec leur origine, leur fournisseur, leur compte, leur règle, leur montant et la décision prise."
+      },
+      "asset_maintenance_due": {
+        "label": "Entretiens d’immobilisations à échéance",
+        "description": "Plans d’entretien actifs avec leur prochaine date d’échéance et valeur de compteur, le dernier relevé, et leur situation (planifié, à échéance ou en retard) à la date du rapport."
+      },
+      "asset_insured_values": {
+        "label": "Valeur assurée et valeur nette comptable",
+        "description": "Toutes les immobilisations couvertes par une police en vigueur à la date du rapport, avec leur valeur assurée et leur valeur de remplacement comparées à leur valeur comptable dans le livre principal, et l’écart."
+      },
+      "asset_cip_costs": {
+        "label": "Coûts des immobilisations en cours",
+        "description": "Toutes les lignes du grand livre liées à un dossier d’immobilisation en cours — factures, écritures et coûts de projet — avec leur dossier, compte, projet et montant, pour rapprocher le registre auxiliaire des comptes d’immobilisations en cours."
+      },
+      "customer_rebate_accruals": {
+        "label": "Ristournes clients acquises",
+        "description": "Ristournes acquises, ajustements rétroactifs des paliers et écritures d’origine, conservés sans modification."
+      },
+      "customer_rebate_claims": {
+        "label": "Demandes de ristournes clients",
+        "description": "Demandes acquises, approbations par les Flows du locataire et instruments de règlement natifs."
+      },
+      "vendor_rebate_accruals": {
+        "label": "Ristournes fournisseurs acquises",
+        "description": "Ristournes acquises, ajustements rétroactifs des paliers et écritures d’origine, conservés sans modification."
+      },
+      "vendor_rebate_claims": {
+        "label": "Demandes de ristournes fournisseurs",
+        "description": "Demandes acquises, approbations par les Flows du locataire et instruments de règlement natifs."
+      },
+      "service_jobs_by_status": {
+        "label": "Bons de travail par statut",
+        "description": "Une ligne par bon de travail avec son statut, sa priorité, sa facturation et son client. Les bons ouverts indiquent leur ancienneté en jours à la date du rapport et leur tranche d’ancienneté; les bons terminés indiquent le nombre de jours qu’ils ont pris."
+      },
+      "service_technician_utilization": {
+        "label": "Taux d’utilisation des techniciens",
+        "description": "Une ligne par technicien et par jour : les heures réservées sur des interventions selon les affectations de répartition en vigueur, comparées aux heures de main-d’œuvre saisies sur les interventions."
+      },
+      "service_first_time_fix": {
+        "label": "Résolution au premier passage",
+        "description": "Une ligne par bon de travail terminé hors contrats récurrents : interventions terminées et non réalisables, et résolution ou non au premier passage (exactement une intervention terminée et aucune non réalisable)."
+      },
+      "service_quote_win_rate": {
+        "label": "Soumissions de service",
+        "description": "Une ligne par soumission de service envoyée avec sa décision, le montant soumis et le montant accepté (options retenues et taxes comprises), dans la devise de la soumission."
+      },
+      "service_revenue_per_job": {
+        "label": "Revenu par bon de travail",
+        "description": "Une ligne par bon de travail terminé avec le revenu (avant taxes) et le montant des factures comptabilisées qui le facturent, dans la devise du bon."
+      }
+    },
+    "columns": {
+      "equity_compensation_run_lines": {
+        "through_date": "Calcul jusqu’au",
+        "security_number": "Titre",
+        "security_kind": "Type",
+        "holder": "Détenteur",
+        "share_class": "Catégorie d’actions",
+        "plan": "Plan",
+        "subsidiary": "Filiale",
+        "currency": "Devise",
+        "cumulative": "Comptabilisé à ce jour",
+        "previous": "Comptabilisé précédemment",
+        "period": "Comptabilisé par ce calcul",
+        "run_id": "Calcul (id)",
+        "security_id": "Titre (id)",
+        "journal_entry_id": "Écriture de journal (id)"
+      },
+      "equity_securities_register": {
+        "issue_date": "Date d’émission",
+        "security_number": "Titre",
+        "security_kind": "Type",
+        "holder": "Détenteur",
+        "share_class": "Catégorie d’actions",
+        "plan": "Plan",
+        "round": "Tour de financement",
+        "subsidiary": "Filiale",
+        "status": "Statut",
+        "quantity_issued": "Quantité émise",
+        "quantity_outstanding": "Quantité en circulation",
+        "price_per_share": "Prix par action",
+        "currency": "Devise",
+        "consideration": "Contrepartie",
+        "fair_value_per_unit": "Juste valeur par unité",
+        "voided": "Annulé",
+        "security_id": "Titre (id)",
+        "journal_entry_id": "Écriture d’émission (id)"
+      },
+      "equity_cap_table_positions": {
+        "effective_on": "Date d’effet",
+        "share_class": "Catégorie d’actions",
+        "class_kind": "Type de catégorie",
+        "position_kind": "Type de position",
+        "holder": "Détenteur",
+        "security_number": "Titre",
+        "security_kind": "Type de titre",
+        "plan_pool": "Réserve du plan",
+        "subsidiary": "Filiale",
+        "outstanding": "Actions en circulation",
+        "as_converted_outstanding": "En circulation, après conversion",
+        "awards_outstanding": "Attributions en cours",
+        "pool_available": "Réserve disponible, après conversion",
+        "fully_diluted": "Entièrement dilué",
+        "shares_delta": "Variation des actions",
+        "as_converted_delta": "Variation après conversion",
+        "security_id": "Titre (id)",
+        "plan_id": "Plan d’actions (id)",
+        "holder_party_id": "Détenteur (id)",
+        "movement_id": "Mouvement (id)"
+      },
+      "ledger_lines": {
+        "posting_date": "Date de comptabilisation",
+        "entry_number": "N° d’écriture",
+        "entry_status": "Statut de l’écriture",
+        "origin": "Origine",
+        "account_number": "N° de compte",
+        "account_name": "Compte",
+        "account_type": "Type de compte",
+        "party_name": "Tiers",
+        "department": "Département",
+        "project": "Projet",
+        "location": "Emplacement",
+        "class": "Classe",
+        "memo": "Note",
+        "amount": "Montant (base)",
+        "debit": "Débit",
+        "credit": "Crédit",
+        "currency": "Devise",
+        "txn_amount": "Montant (transaction)",
+        "quantity": "Quantité",
+        "unit": "Unité",
+        "due_date": "Date d’échéance",
+        "is_open_item": "Poste ouvert",
+        "open_amount": "Montant ouvert (base)",
+        "has_open_balance": "Solde ouvert",
+        "reconciled_at": "Rapproché le",
+        "entry_id": "Écriture (id)",
+        "account_id": "Compte (id)",
+        "party_id": "Tiers (id)",
+        "equipment": "Équipement",
+        "base_currency": "Monnaie fonctionnelle",
+        "book": "Livre comptable",
+        "book_code": "Code du livre",
+        "book_id": "ID du livre"
+      },
+      "documents": {
+        "kind": "Type",
+        "document_number": "N° de document",
+        "party_name": "Tiers",
+        "document_date": "Date du document",
+        "posting_date": "Date de comptabilisation",
+        "due_date": "Date d’échéance",
+        "status": "Statut",
+        "currency": "Devise",
+        "subtotal": "Sous-total",
+        "tax_total": "Taxe",
+        "total": "Total",
+        "reference_number": "N° de référence",
+        "billing_method": "Mode de facturation",
+        "payment_hold_reason": "Retenue de paiement",
+        "expected_pay_date": "Date de paiement prévue",
+        "department": "Département",
+        "project": "Projet",
+        "memo": "Note",
+        "created_at": "Créé le",
+        "id": "Transaction (id)",
+        "party_id": "Tiers (id)",
+        "is_final_invoice": "Facture finale",
+        "location": "Emplacement",
+        "class": "Classe"
+      },
+      "parties": {
+        "display_name": "Nom",
+        "legal_name": "Raison sociale",
+        "kind": "Genre",
+        "short_code": "Code court",
+        "email": "Courriel",
+        "phone": "Téléphone",
+        "is_active": "Actif",
+        "is_customer": "Client",
+        "is_vendor": "Fournisseur",
+        "is_employee": "Employé",
+        "employee_number": "N° d’employé",
+        "hired_on": "Embauché le",
+        "terminated_on": "Fin d’emploi le",
+        "created_at": "Créé le",
+        "id": "Tiers (id)"
+      },
+      "accounts": {
+        "number": "N° de compte",
+        "name": "Nom",
+        "type": "Type",
+        "description": "Description",
+        "is_summary": "Sommaire",
+        "is_active": "Actif",
+        "reconcilable": "Rapprochable",
+        "currency_restriction": "Restriction de devise",
+        "created_at": "Créé le",
+        "id": "Compte (id)",
+        "parent_id": "Parent (id)"
+      },
+      "transaction_lines": {
+        "kind": "Type",
+        "document_number": "N° de document",
+        "document_date": "Date du document",
+        "status": "Statut",
+        "party_name": "Tiers",
+        "party_id": "Tiers (id)",
+        "line_number": "N° de ligne",
+        "item_name": "Article",
+        "family_code": "Code famille",
+        "family_name": "Famille",
+        "account_number": "N° de compte",
+        "account_name": "Compte",
+        "description": "Description",
+        "quantity": "Quantité",
+        "unit": "Unité",
+        "unit_price": "Prix unitaire",
+        "amount": "Montant",
+        "tax_amount": "Montant de taxe",
+        "is_billable": "Facturable",
+        "quantity_fulfilled": "Qté livrée",
+        "quantity_billed": "Qté facturée",
+        "employee_name": "Employé",
+        "department": "Département",
+        "project": "Projet",
+        "location": "Emplacement",
+        "class": "Classe",
+        "created_at": "Créé le",
+        "id": "Ligne (id)",
+        "document_id": "Transaction (id)",
+        "equipment": "Équipement",
+        "cost_rate": "Taux de coût",
+        "bill_rate": "Taux de facturation",
+        "cost_amount": "Montant du coût",
+        "bill_amount": "Montant facturé",
+        "currency": "Devise"
+      },
+      "promotion_performance": {
+        "promotion_code": "Code promo",
+        "promotion_name": "Promotion",
+        "promotion_kind": "Type de promotion",
+        "document_date": "Date du document",
+        "document_number": "Document",
+        "document_kind": "Type de document",
+        "customer": "Client",
+        "currency": "Devise",
+        "discount_given": "Remise accordée",
+        "attached_gross": "Brut rattaché",
+        "attached_net": "Net rattaché"
+      },
+      "journal_entries": {
+        "entry_number": "N° d’écriture",
+        "posting_date": "Date de comptabilisation",
+        "status": "Statut",
+        "origin": "Origine",
+        "memo": "Mémo",
+        "created_at": "Créé le",
+        "id": "Écriture (id)",
+        "source_document_id": "Transaction source (id)",
+        "book": "Livre comptable",
+        "book_code": "Code du livre",
+        "book_id": "ID du livre"
+      },
+      "items": {
+        "code": "Code",
+        "name": "Nom",
+        "kind": "Type",
+        "category": "Catégorie",
+        "default_rate": "Taux par défaut",
+        "unit": "Unité",
+        "family_code": "Code famille",
+        "family_name": "Famille",
+        "option_values": "Valeurs d'option",
+        "income_account": "Compte de produits",
+        "expense_account": "Compte de charges",
+        "show_on_timesheet": "Sur les feuilles de temps",
+        "is_active": "Actif",
+        "created_at": "Créé le",
+        "id": "Article (id)",
+        "default_cost": "Coût par défaut",
+        "description": "Description",
+        "recovery_account": "Compte de récupération"
+      },
+      "inventory_lot_movements": {
+        "lot_number": "Numéro de lot",
+        "expires_on": "Date d’expiration",
+        "item": "Article",
+        "item_code": "Code article",
+        "item_name": "Nom de l’article",
+        "family_code": "Code famille",
+        "family_name": "Famille",
+        "movement_kind": "Type de mouvement",
+        "kind": "Type de mouvement",
+        "moved_at": "Date du mouvement",
+        "quantity": "Quantité",
+        "unit_cost": "Coût unitaire",
+        "total_value": "Valeur totale",
+        "location": "Emplacement",
+        "location_code": "Emplacement de stock",
+        "status": "Statut de comptabilisation",
+        "document_number": "N° de document",
+        "party_name": "Tiers",
+        "document_party_id": "Tiers (id)",
+        "document_date": "Date de transaction",
+        "memo": "Note",
+        "reversal_reason": "Motif de contrepassation",
+        "movement_id": "Mouvement (id)",
+        "lot_id": "Lot (id)",
+        "item_id": "Article (id)",
+        "document_id": "Transaction (id)",
+        "document_kind": "Type de document",
+        "stock_location_id": "Emplacement de stock (id)",
+        "document_line_id": "Ligne de transaction (id)",
+        "journal_entry_id": "Écriture (id)",
+        "transaction_entry_id": "Écriture de transaction (id)",
+        "paired_movement_id": "Mouvement associé (id)",
+        "reverses_movement_id": "Mouvement contrepassé (id)"
+      },
+      "projects": {
+        "code": "Code",
+        "name": "Nom",
+        "status": "Statut",
+        "customer_name": "Client",
+        "manager_name": "Responsable",
+        "billing_method": "Méthode de facturation",
+        "customer_po_number": "N° BC client",
+        "starts_on": "Débute le",
+        "ends_on": "Se termine le",
+        "is_active": "Actif",
+        "created_at": "Créé le",
+        "id": "Projet (id)",
+        "project_type": "Type de projet"
+      },
+      "timesheets": {
+        "employee_name": "Employé",
+        "worked_on": "Travaillé le",
+        "hours": "Heures",
+        "status": "Statut",
+        "is_billable": "Facturable",
+        "project": "Projet",
+        "item_name": "Article de service",
+        "department": "Département",
+        "memo": "Mémo",
+        "created_at": "Créé le",
+        "equipment_unit": "Unité d’équipement",
+        "equipment_hours": "Heures d’équipement",
+        "cost_code_ref": "Code de coût",
+        "id": "Saisie de temps (id)"
+      },
+      "timesheet_weeks": {
+        "employee_name": "Employé",
+        "week_start": "Semaine du",
+        "week_end": "Semaine au",
+        "status": "Statut",
+        "total_hours": "Heures totales",
+        "billable_hours": "Heures facturables",
+        "submitted_by": "Soumis par",
+        "submitted_at": "Soumis le",
+        "approved_by": "Approuvé par",
+        "approved_at": "Approuvé le",
+        "rejection_reason": "Motif du rejet",
+        "id": "Semaine (id)"
+      },
+      "field_clock_events": {
+        "employee_name": "Employé",
+        "kind": "Action",
+        "occurred_at": "Heure de l’appareil",
+        "project": "Projet",
+        "cost_code_ref": "Code de coût",
+        "geo_check": "Géorepérage",
+        "accuracy_m": "Précision du repère (m)",
+        "source": "Source",
+        "status": "Statut",
+        "auto_closed": "Fermé auto",
+        "has_photo": "Photo jointe",
+        "id": "Pointage (id)"
+      },
+      "field_clock_coordinates": {
+        "employee_name": "Employé",
+        "occurred_at": "Heure de l’appareil",
+        "latitude": "Latitude",
+        "longitude": "Longitude",
+        "accuracy_m": "Précision du repère (m)",
+        "id": "Pointage (id)"
+      },
+      "crew_time_batches": {
+        "foreman_name": "Contremaître",
+        "project": "Projet",
+        "worked_on": "Travaillé le",
+        "status": "Statut",
+        "total_hours": "Heures totales",
+        "worker_count": "Ouvriers",
+        "line_count": "Lignes",
+        "submitted_at": "Soumis le",
+        "id": "Lot d’équipe (id)"
+      },
+      "fixed_assets": {
+        "asset_number": "N° d’immobilisation",
+        "name": "Nom",
+        "status": "Statut",
+        "category": "Catégorie",
+        "acquired_on": "Acquis le",
+        "in_service_on": "Mis en service le",
+        "acquisition_cost": "Coût d’acquisition",
+        "remaining_cost": "Coût restant (livre principal)",
+        "carrying_value": "Valeur comptable (livre principal)",
+        "accumulated_depreciation": "Amortissement cumulé (livre principal)",
+        "salvage_value": "Valeur résiduelle",
+        "serial_number": "N° de série",
+        "custodian_name": "Dépositaire",
+        "project": "Projet",
+        "department": "Département",
+        "created_at": "Créé le",
+        "id": "Immobilisation (id)"
+      },
+      "tax_codes": {
+        "code": "Code",
+        "name": "Nom",
+        "country": "Pays",
+        "region": "Région",
+        "applies_to": "S’applique à",
+        "recoverable_percent": "% récupérable",
+        "is_active": "Actif",
+        "id": "Code de taxe (id)"
+      },
+      "pay_stubs": {
+        "employee": "Employé",
+        "run_number": "N° de cycle de paie",
+        "schedule": "Calendrier",
+        "pay_date": "Date de paie",
+        "period_start": "Début de période",
+        "period_end": "Fin de période",
+        "tax_year": "Année d’imposition",
+        "province": "Province / État",
+        "run_status": "Statut du traitement",
+        "paid": "Payé",
+        "gross": "Salaire brut",
+        "cpp_fica": "RPC / FICA (part de l’employé)",
+        "ei": "AE (part de l’employé)",
+        "income_tax": "Impôt sur le revenu",
+        "net_pay": "Salaire net",
+        "employer_cost": "Coût employeur",
+        "vacation_accrued": "Vacances acquises",
+        "pensionable": "Gains ouvrant droit à pension",
+        "insurable": "Gains assurables",
+        "currency": "Devise de paie"
+      },
+      "pay_stub_lines": {
+        "employee": "Employé",
+        "run_number": "N° de cycle de paie",
+        "schedule": "Calendrier",
+        "pay_date": "Date de paie",
+        "period_start": "Début de période",
+        "period_end": "Fin de période",
+        "run_status": "Statut du traitement",
+        "component": "Composante",
+        "component_code": "Code de composante",
+        "line_description": "Description de la ligne",
+        "line_kind": "Type",
+        "hours": "Heures",
+        "rate": "Taux",
+        "amount": "Montant",
+        "ytd_amount": "Montant cumulé annuel",
+        "project": "Projet",
+        "department": "Département",
+        "tax_year": "Année d’imposition",
+        "province": "Province / État",
+        "stub_id": "Bulletin (id)",
+        "component_id": "Composante (id)"
+      },
+      "payroll_parallel_findings": {
+        "employee": "Employé",
+        "register": "Registre précédent",
+        "provider": "Fournisseur précédent",
+        "run_number": "N° de cycle de paie",
+        "pay_date": "Date de paie",
+        "period_start": "Début de période",
+        "period_end": "Fin de période",
+        "component": "Composante",
+        "slot": "Clé de composante",
+        "line_kind": "Type",
+        "classification": "Résultat",
+        "prior_amount": "Système précédent",
+        "our_amount": "Ce système",
+        "difference": "Différence",
+        "tolerance_applied": "Tolérance admise",
+        "source_column": "Colonne source",
+        "comparison_status": "Issue de la comparaison",
+        "employees_compared": "Employés comparés",
+        "employees_prior": "Employés du registre précédent",
+        "employees_ours": "Employés de notre traitement",
+        "unmapped_column_count": "Colonnes sources non associées",
+        "blocked_reason": "Pourquoi rien n’a été comparé",
+        "compared_at": "Comparé le",
+        "run_status": "Statut du traitement",
+        "comparison_id": "Comparaison (id)",
+        "employee_id": "Employé (id)"
+      },
+      "entitlement_balances": {
+        "employee": "Employé",
+        "employee_id": "Employé (id)",
+        "employer": "Employeur légal",
+        "employment_id": "Emploi (id)",
+        "plan": "Régime",
+        "plan_code": "Code de régime",
+        "plan_id": "Régime (id)",
+        "unit": "Unité",
+        "direction": "Sens",
+        "balance": "Solde",
+        "owed_to_employer": "Dû à l’employeur",
+        "max_balance": "Solde maximal",
+        "notify_balance": "Aviser à",
+        "headroom": "Marge avant la limite",
+        "limit_scope": "Limite définie à",
+        "limit_state": "État de la limite",
+        "liability_account": "Compte de passif",
+        "last_movement_date": "Dernier mouvement",
+        "movement_count": "Mouvements",
+        "job_title": "Poste",
+        "trade": "Métier",
+        "department": "Département"
+      },
+      "entitlement_service_milestones": {
+        "employee": "Employé",
+        "employee_id": "Employé (id)",
+        "plan_id": "Régime (id)",
+        "component_id": "Composante (id)",
+        "milestone": "Jalon",
+        "milestone_kind": "Type de jalon",
+        "milestone_date": "Date du jalon",
+        "after_months": "Après mois de service",
+        "after_years": "Après années de service",
+        "accrual_value": "Valeur acquise",
+        "tier_active": "Palier en vigueur",
+        "eligible": "Admissible",
+        "hired_on": "Embauché le",
+        "terminated_on": "Terminé le",
+        "job_title": "Poste",
+        "department": "Département"
+      },
+      "equipment": {
+        "id": "Équipement (id)",
+        "name": "Nom",
+        "description": "Description",
+        "unit_number": "N° d’unité",
+        "serial_number": "Numéro de série",
+        "fixed_asset_number": "Numéro d’immobilisation",
+        "status": "Statut",
+        "subsidiary": "Entité",
+        "capacity_quantity": "Capacité",
+        "capacity_unit": "Unité de capacité",
+        "charge_item": "Article facturable",
+        "rate_book": "Grille tarifaire",
+        "acquired_on": "Acquis le",
+        "in_service_on": "Mise en service",
+        "purchase_price": "Prix d’achat",
+        "depreciation": "Amortissement",
+        "usage": "Utilisation",
+        "cost_recovery": "Récupération des coûts",
+        "billable_value": "Valeur facturable",
+        "billed_revenue": "Revenus facturés",
+        "created_at": "Créé le"
+      },
+      "allocation_runs": {
+        "rule_name": "Règle",
+        "rule_key": "Clé de règle",
+        "rule_mode": "Mode de règle",
+        "version_no": "Version n°",
+        "period": "Période",
+        "period_start": "Début de période",
+        "period_end": "Fin de période",
+        "book": "Livre comptable",
+        "book_id": "Livre comptable (id)",
+        "subsidiary": "Entité",
+        "status": "Statut",
+        "trigger_kind": "Déclencheur",
+        "source_total": "Total source",
+        "allocated_total": "Réparti",
+        "residual": "Écart résiduel",
+        "started_at": "Démarré le",
+        "run_id": "Exécution (id)"
+      },
+      "allocation_lineage": {
+        "rule_name": "Règle",
+        "mode": "Mode",
+        "period": "Période",
+        "book": "Livre comptable",
+        "account_number": "N° de compte",
+        "account_name": "Compte",
+        "department": "Département",
+        "location": "Emplacement",
+        "class": "Classe",
+        "project": "Projet",
+        "share": "Part",
+        "driver_value": "Valeur d’inducteur",
+        "amount": "Montant",
+        "residual": "Écart résiduel",
+        "created_at": "Créé le"
+      },
+      "crm_opportunities": {
+        "opportunity_number": "Opportunité n°",
+        "title": "Titre",
+        "party_name": "Compte",
+        "contact_name": "Contact principal",
+        "owner_name": "Responsable",
+        "sales_team_name": "Équipe commerciale",
+        "lead_source_name": "Origine prospect",
+        "status_name": "Étape",
+        "status_key": "Clé d'étape",
+        "is_closed": "Clôturé",
+        "is_won": "Gagné",
+        "forecast_category": "Catégorie de prévision",
+        "probability": "Probabilité (%)",
+        "currency": "Devise",
+        "projected_amount": "Montant projeté",
+        "weighted_amount": "Montant pondéré",
+        "range_low": "Fourchette basse",
+        "range_high": "Fourchette haute",
+        "expected_close_date": "Date de clôture prévue",
+        "next_step": "Prochaine étape",
+        "win_loss_reason": "Motif gain/perte",
+        "description": "Détails de l'opportunité",
+        "subsidiary": "Filiale",
+        "department": "Département",
+        "location": "Site",
+        "class": "Classe",
+        "created_at": "Créé le",
+        "id": "ID",
+        "party_id": "Tiers (ID)"
+      },
+      "crm_opportunity_lines": {
+        "opportunity_number": "Opportunité n°",
+        "opportunity_title": "Titre de l'opportunité",
+        "line_number": "Ligne n°",
+        "item_name": "Article",
+        "item_code": "Code article",
+        "description": "Détails de la ligne",
+        "quantity": "Quantité",
+        "unit": "Unité",
+        "unit_price": "Prix unitaire",
+        "amount": "Montant",
+        "unit_cost": "Coût unitaire",
+        "cost_amount": "Montant du coût",
+        "gross_profit": "Marge brute",
+        "probability": "Probabilité (%)",
+        "expected_amount": "Montant attendu",
+        "party_name": "Compte",
+        "owner_name": "Responsable",
+        "status_name": "Étape",
+        "expected_close_date": "Date de clôture prévue",
+        "currency": "Devise",
+        "created_at": "Créé le",
+        "id": "ID",
+        "opportunity_id": "Opportunité (ID)"
+      },
+      "crm_account_profiles": {
+        "party_name": "Compte",
+        "lifecycle_stage": "Étape du cycle de vie",
+        "status_name": "Étape",
+        "is_qualified": "Qualifié",
+        "is_closed": "Clôturé",
+        "owner_name": "Responsable",
+        "territory_name": "Territoire",
+        "lead_source_name": "Origine prospect",
+        "industry": "Secteur d'activité",
+        "category": "Catégorie",
+        "annual_revenue": "Chiffre d'affaires annuel",
+        "employee_count": "Nombre de salariés",
+        "qualification_score": "Score de qualification",
+        "email": "E-mail",
+        "phone": "Téléphone",
+        "website": "Site web",
+        "subsidiary": "Filiale",
+        "next_action_at": "Prochaine action le",
+        "last_activity_at": "Dernière activité le",
+        "qualified_at": "Qualifié le",
+        "converted_at": "Converti le",
+        "acquired_on": "Acquis le",
+        "is_active": "Actif",
+        "created_at": "Créé le",
+        "id": "ID",
+        "party_id": "Tiers (ID)"
+      },
+      "crm_activities": {
+        "kind": "Nature",
+        "status": "Statut",
+        "subject": "Objet",
+        "priority": "Priorité",
+        "owner_name": "Responsable",
+        "assigned_name": "Assigné à",
+        "starts_at": "Début le",
+        "ends_at": "Fin le",
+        "due_at": "Échéance le",
+        "completed_at": "Terminé le",
+        "duration_minutes": "Durée (minutes)",
+        "is_private": "Privé",
+        "created_at": "Créé le",
+        "id": "ID"
+      },
+      "hrm_headcount": {
+        "subsidiary": "Filiale",
+        "department": "Service",
+        "headcount": "Effectif",
+        "fte_total": "Total ETP",
+        "subsidiary_id": "Filiale (id)",
+        "department_id": "Service (id)"
+      },
+      "hrm_employment_history": {
+        "person": "Personne",
+        "employer": "Employeur",
+        "status": "Statut",
+        "effective_from": "Effet à partir du",
+        "effective_to": "Effet jusqu'au",
+        "recorded_at": "Enregistré le",
+        "recorded_until": "Enregistré jusqu'au",
+        "version_no": "Numéro de version",
+        "change_reason": "Motif du changement",
+        "employment_id": "Emploi (id)",
+        "worker_id": "Personne (id)"
+      },
+      "hrm_change_requests": {
+        "status": "Statut",
+        "kind": "Type",
+        "employment": "Emploi",
+        "employer": "Employeur",
+        "requested_by": "Demandé par",
+        "submitted_at": "Soumis le",
+        "decided_at": "Décidé le",
+        "flow_run_id": "Exécution d'approbation (id)",
+        "request_revision": "Révision de la demande",
+        "expected_employment_revision": "Révision d'emploi attendue",
+        "applied_at": "Appliqué le",
+        "reason": "Motif",
+        "created_at": "Créé le",
+        "id": "Demande (id)",
+        "employment_id": "Emploi (id)",
+        "action": "Action",
+        "reason_code": "Code de motif"
+      },
+      "hrm_positions": {
+        "code": "Code",
+        "title": "Titre",
+        "status": "Statut",
+        "employer": "Employeur",
+        "department": "Service",
+        "planned_fte": "ETP prévus",
+        "funded_fte": "ETP financés",
+        "filled_fte": "ETP pourvus",
+        "vacant_fte": "ETP vacants",
+        "position_id": "Poste (id)"
+      },
+      "hrm_processes": {
+        "process_kind": "Type de processus",
+        "process_status": "Statut du processus",
+        "effective_date": "Date d’effet",
+        "employee": "Employé",
+        "employer": "Employeur",
+        "template": "Modèle",
+        "step": "Étape",
+        "step_status": "Statut de l’étape",
+        "owner": "Responsable",
+        "due_on": "Échéance",
+        "evidence": "Preuve",
+        "done_at": "Terminé le",
+        "skip_reason": "Motif",
+        "process_id": "Processus (id)",
+        "employment_id": "Emploi (id)"
+      },
+      "hrm_leave_absences": {
+        "on_date": "Date",
+        "person": "Personne",
+        "employer": "Employeur",
+        "department": "Service",
+        "leave_type": "Type de congé",
+        "hours": "Heures",
+        "source": "Source",
+        "employment_id": "Emploi (id)",
+        "id": "Absence (id)"
+      },
+      "hrm_requisitions": {
+        "number": "Numéro",
+        "title": "Titre",
+        "status": "Statut",
+        "employer": "Employeur",
+        "department": "Département",
+        "position": "Poste",
+        "headcount": "Postes",
+        "filled_count": "Pourvus",
+        "opened_on": "Ouverture",
+        "closed_on": "Clôture",
+        "requisition_id": "Réquisition (id)"
+      },
+      "hrm_applications": {
+        "requisition_number": "Réquisition",
+        "candidate": "Candidat",
+        "stage": "Étape",
+        "status": "Statut",
+        "applied_on": "Candidature",
+        "opened_on": "Réquisition ouverte",
+        "hired_on": "Embauché",
+        "days_to_fill": "Délai de pourvoi",
+        "application_id": "Candidature (id)"
+      },
+      "hrm_reviews": {
+        "cycle": "Intitulé du cycle",
+        "period_end_on": "Fin de période",
+        "employee": "Personne employée",
+        "employer": "Employeur",
+        "kind": "Type",
+        "status": "Statut",
+        "overall_rating": "Note",
+        "calibrated_rating": "Note calibrée",
+        "employment_id": "Emploi (id)",
+        "id": "Évaluation (id)"
+      },
+      "hrm_goals": {
+        "employee": "Personne employée",
+        "employer": "Employeur",
+        "title": "Titre",
+        "status": "Statut",
+        "progress": "Progression",
+        "due_on": "Échéance",
+        "employment_id": "Emploi (id)",
+        "id": "Objectif (id)"
+      },
+      "hrm_turnover": {
+        "person": "Personne",
+        "employer": "Employeur",
+        "department": "Service",
+        "terminated_on": "Fin le",
+        "tenure_days": "Ancienneté (jours)",
+        "reason": "Motif",
+        "voluntary": "Volontaire",
+        "regrettable": "Regretté",
+        "employment_id": "Emploi (id)"
+      },
+      "hrm_benefit_enrollments": {
+        "effective_from": "En vigueur depuis",
+        "person": "Personne",
+        "employer": "Employeur",
+        "department": "Service",
+        "plan": "Régime",
+        "plan_name": "Nom du régime",
+        "coverage": "Couverture",
+        "status": "Statut",
+        "employee_amount": "Montant salarié",
+        "employer_amount": "Montant employeur",
+        "currency": "Devise",
+        "effective_to": "En vigueur jusqu'au",
+        "employment_id": "Emploi (id)",
+        "id": "Adhésion (id)"
+      },
+      "hrm_rate_schedule_lines": {
+        "schedule": "Grille",
+        "classification": "Classification",
+        "base_rate": "Taux de base",
+        "fringe_rate": "Avantages",
+        "currency": "Devise",
+        "effective_from": "En vigueur le"
+      },
+      "hrm_per_diem_entries": {
+        "worked_on": "Jour",
+        "amount": "Montant",
+        "currency": "Devise",
+        "status": "Statut",
+        "employment_id": "Emploi (id)"
+      },
+      "hrm_comp_class_split": {
+        "class": "Classe",
+        "priority": "Priorité",
+        "rate": "Taux / 100"
+      },
+      "hrm_certified_runs": {
+        "week_ending": "Semaine au",
+        "format_key": "Format",
+        "status": "Statut",
+        "project_id": "Projet (id)"
+      },
+      "hrm_compliance_findings": {
+        "kind": "Type",
+        "worked_on": "Jour",
+        "status": "Statut",
+        "project_id": "Projet (id)"
+      },
+      "hrm_pay_bands": {
+        "level": "Niveau",
+        "family": "Famille",
+        "employer": "Employeur",
+        "currency": "Devise",
+        "basis": "Base",
+        "min": "Minimum",
+        "target": "Cible",
+        "max": "Maximum",
+        "effective_from": "Effet",
+        "effective_to": "Fin",
+        "id": "Fourchette (id)"
+      },
+      "hrm_comp_cycle_lines": {
+        "cycle": "Campagne",
+        "person": "Personne",
+        "employer": "Employeur",
+        "current_rate": "Taux actuel",
+        "currency": "Devise",
+        "compa_ratio": "Ratio compa",
+        "proposed_pct": "Proposé %",
+        "proposed_rate": "Taux proposé",
+        "status": "Statut",
+        "effective_on": "Effet",
+        "employment_id": "Emploi (id)",
+        "id": "Ligne (id)"
+      },
+      "hrm_headcount_plan_lines": {
+        "plan": "Programme",
+        "kind": "Nature",
+        "title": "Titre",
+        "employer": "Employeur",
+        "planned_fte": "ETP prévu",
+        "start_on": "Début",
+        "est_annual_cost": "Coût annuel est.",
+        "currency": "Devise",
+        "status": "Statut",
+        "id": "Ligne (id)"
+      },
+      "hrm_pay_gap_snapshots": {
+        "as_of": "Date",
+        "employer": "Employeur",
+        "level": "Niveau",
+        "count_a": "Effectifs A",
+        "count_b": "Effectifs B",
+        "mean_gap_pct": "Écart moyen %",
+        "median_gap_pct": "Écart médian %",
+        "unexplained_gap_pct": "Écart inexpliqué %",
+        "method": "Méthode",
+        "joint_assessment_due": "Examen conjoint",
+        "id": "Mesure (id)"
+      },
+      "hrm_qualifications": {
+        "employee": "Employé",
+        "employer": "Employeur",
+        "type_code": "Code de type",
+        "type_name": "Type",
+        "category": "Catégorie",
+        "identifier": "N° de licence",
+        "issued_on": "Délivré le",
+        "expires_on": "Date d’expiration",
+        "status": "Statut",
+        "verified_at": "Vérifié le",
+        "qualification_id": "Qualification (id)",
+        "employment_id": "Emploi (id)"
+      },
+      "hrm_qualification_alerts": {
+        "employee": "Employé",
+        "type_code": "Code de type",
+        "type_name": "Type",
+        "expires_on": "Date d’expiration",
+        "due_on": "Échéance",
+        "lead_days": "Jours d’anticipation",
+        "sent_at": "Envoyé le",
+        "channel": "Canal",
+        "alert_id": "Alerte (id)",
+        "qualification_id": "Qualification (id)"
+      },
+      "automations": {
+        "name": "Nom",
+        "status": "Statut",
+        "trigger_kind": "Déclencheur",
+        "version": "Version",
+        "priority": "Priorité",
+        "last_run_at": "Dernière exécution",
+        "error_message": "Erreur",
+        "created_at": "Créé le",
+        "id": "Automatisation (id)"
+      },
+      "automation_runs": {
+        "automation": "Automatisation",
+        "status": "Statut",
+        "version": "Version",
+        "subject_kind": "Type d’objet",
+        "subject_id": "Objet (id)",
+        "started_at": "Démarré le",
+        "finished_at": "Terminé le",
+        "error": "Erreur",
+        "created_at": "Créé le",
+        "id": "Exécution (id)"
+      },
+      "hrm_action_reasons": {
+        "action": "Action",
+        "reason_code": "Code",
+        "label": "Libellé",
+        "requires_comment": "Commentaire requis",
+        "is_active": "Actif",
+        "created_at": "Créé le",
+        "id": "Motif (id)"
+      },
+      "hrm_one_on_ones": {
+        "scheduled_at": "Prévu",
+        "held_at": "Tenu",
+        "manager": "Responsable",
+        "report": "Collaborateur",
+        "employer": "Employeur",
+        "status": "Statut",
+        "id": "Entretien (id)"
+      },
+      "hrm_feedback": {
+        "recorded_at": "Enregistré",
+        "employee": "Collaborateur",
+        "employer": "Employeur",
+        "kind": "Type",
+        "visibility": "Visibilité",
+        "id": "Retour (id)"
+      },
+      "hrm_calibration_entries": {
+        "session": "Session",
+        "employee": "Collaborateur",
+        "employer": "Employeur",
+        "proposed_rating": "Proposée",
+        "calibrated_rating": "Calibrée",
+        "potential_key": "Potentiel",
+        "decided_at": "Décidée",
+        "id": "Entrée (id)"
+      },
+      "hrm_talent_reviews": {
+        "reviewed_at": "Évalué",
+        "employee": "Collaborateur",
+        "employer": "Employeur",
+        "performance_key": "Performance",
+        "potential_key": "Potentiel",
+        "impact_of_loss": "Impact du départ",
+        "risk_of_loss": "Risque de départ",
+        "id": "Revue (id)"
+      },
+      "hrm_documents": {
+        "title": "Titre",
+        "person": "Personne",
+        "category": "Catégorie",
+        "status": "Statut",
+        "sent_at": "Envoyé le",
+        "completed_at": "Achevé le",
+        "expires_at": "Expire le",
+        "legal_hold": "Suspension légale",
+        "document_id": "Document (id)"
+      },
+      "hrm_document_signers": {
+        "document": "Document",
+        "ord": "Ordre",
+        "role": "Rôle",
+        "status": "Statut",
+        "signed_at": "Signé le",
+        "document_id": "Document (id)"
+      },
+      "hrm_retention_actions": {
+        "document": "Document",
+        "category": "Catégorie",
+        "due_on": "Échéance le",
+        "action": "Action",
+        "executed_at": "Exécuté le",
+        "blocked_reason": "Motif du blocage",
+        "document_id": "Document (id)"
+      },
+      "hrm_survey_results": {
+        "name": "Nom",
+        "kind": "Type",
+        "anonymity": "Anonymat",
+        "status": "Statut",
+        "invitations": "Invitations",
+        "responded": "Réponses",
+        "closes_at": "Clôture le",
+        "survey_id": "Enquête (id)"
+      },
+      "hrm_org_chart": {
+        "employee": "Salarié",
+        "title": "Titre",
+        "department": "Département",
+        "manager": "Manager",
+        "employment_id": "Emploi (id)"
+      },
+      "hrm_interview_slots": {
+        "booked_on": "Réservé",
+        "candidate": "Candidat",
+        "ends_at": "Fin",
+        "kind": "Type",
+        "requisition": "Besoin",
+        "slot_id": "Créneau (id)",
+        "starts_at": "Début",
+        "timezone": "Fuseau horaire"
+      },
+      "hrm_offers": {
+        "candidate": "Candidat",
+        "expires_on": "Expire le",
+        "job_title": "Intitulé du poste",
+        "offer_id": "Offre (id)",
+        "requisition": "Besoin",
+        "sent_on": "Envoyée",
+        "signature_status": "Signature",
+        "signed_on": "Signée",
+        "status": "Statut",
+        "version": "Version"
+      },
+      "hrm_pool_members": {
+        "added_on": "Ajouté le",
+        "candidate": "Candidat",
+        "note": "Note",
+        "pool": "Vivier"
+      },
+      "hrm_postings": {
+        "applies": "Candidatures",
+        "board": "Site",
+        "closed_on": "Fermé le",
+        "dispositions": "Décisions",
+        "posting_id": "Annonce (id)",
+        "published_on": "Publié le",
+        "requisition": "Besoin",
+        "status": "Statut"
+      },
+      "hrm_retention_runs": {
+        "anonymized": "Anonymisés",
+        "deleted": "Supprimés",
+        "extensions": "Prolongations",
+        "ran_at": "Passage",
+        "rule": "Règle",
+        "run_id": "Passage (id)"
+      },
+      "hrm_scorecards": {
+        "candidate": "Candidat",
+        "interview_id": "Entretien (id)",
+        "kind": "Type",
+        "no": "Non",
+        "panel": "Jury",
+        "requisition": "Besoin",
+        "scheduled_on": "Planifié le",
+        "strong_no": "Non franc",
+        "strong_yes": "Oui franc",
+        "submitted": "Envoyés",
+        "yes": "Oui"
+      },
+      "payroll_anomaly_flags": {
+        "kind": "Type",
+        "severity": "Niveau",
+        "status": "Statut",
+        "pay_period_from": "Période du",
+        "pay_period_to": "Période au",
+        "employee": "Salarié",
+        "explanation": "Explication",
+        "reason": "Motif du changement",
+        "resolved_at": "Résolu le",
+        "flag_id": "Alerte (id)",
+        "employment_id": "Emploi (id)"
+      },
+      "ai_decisions": {
+        "recorded_at": "Consigné le",
+        "capability": "Capacité",
+        "subject_kind": "Type d'objet",
+        "subject_id": "Objet (id)",
+        "summary": "Résumé",
+        "outcome": "Résultat",
+        "reviewer_id": "Relecteur (id)",
+        "reviewed_at": "Revu le",
+        "model": "Modèle",
+        "decision_id": "Décision (id)"
+      },
+      "ai_capabilities": {
+        "capability": "Capacité",
+        "name": "Nom",
+        "purpose": "Objet",
+        "autonomy": "Autonomie",
+        "reviewer": "Relecteur",
+        "notice_required": "Mention requise",
+        "enabled": "Activée",
+        "last_reviewed_at": "Dernière revue",
+        "reviewed_by": "Revu par"
+      },
+      "backorders": {
+        "document_number": "N° de commande",
+        "document_date": "Date de commande",
+        "party_name": "Client",
+        "line_number": "N° de ligne",
+        "item_code": "Code article",
+        "item_name": "Article",
+        "family_code": "Code famille",
+        "family_name": "Famille",
+        "location_code": "Emplacement de stock",
+        "quantity": "Commandée",
+        "quantity_fulfilled": "Livrée",
+        "quantity_cancelled": "Annulée",
+        "open_quantity": "Restante",
+        "document_kind": "Type de transaction",
+        "line_id": "Ligne de commande (id)",
+        "document_id": "Commande (id)",
+        "item_id": "Article (id)",
+        "transaction_entry_id": "Écriture de transaction (id)"
+      },
+      "saas_metrics_subscriptions": {
+        "month": "Mois",
+        "subsidiary": "Filiale",
+        "reporting_currency": "Devise de reporting",
+        "customer": "Client",
+        "plan": "Offre",
+        "subscription_id": "Abonnement (id)",
+        "cohort_month": "Mois de cohorte",
+        "movement": "Mouvement",
+        "mrr_start": "MRR initial",
+        "mrr_end": "MRR final",
+        "new_mrr": "Nouveau MRR",
+        "expansion_mrr": "Expansion du MRR",
+        "contraction_mrr": "Contraction du MRR",
+        "churned_mrr": "MRR résilié",
+        "reactivation_mrr": "MRR réactivé",
+        "recognized_revenue": "Revenu constaté",
+        "deferred_delta": "Variation du revenu différé"
+      },
+      "saas_metrics_facts": {
+        "month": "Mois",
+        "subsidiary": "Filiale",
+        "reporting_currency": "Devise de reporting",
+        "basis": "Base de revenus",
+        "mrr_start": "MRR initial",
+        "mrr_end": "MRR final",
+        "new_mrr": "Nouveau MRR",
+        "expansion_mrr": "Expansion du MRR",
+        "contraction_mrr": "Contraction du MRR",
+        "churned_mrr": "MRR résilié",
+        "reactivation_mrr": "MRR réactivé",
+        "recognized_revenue": "Revenu constaté",
+        "deferred_delta": "Variation du revenu différé",
+        "mrr_at_risk": "MRR à risque",
+        "customers_start": "Clients au début",
+        "customers_end": "Clients à la fin",
+        "customers_new": "Nouveaux clients",
+        "customers_churned": "Clients résiliés",
+        "customers_reactivated": "Clients réactivés",
+        "gl_revenue": "Revenus du grand livre",
+        "gl_cogs": "Coût des ventes du grand livre",
+        "bookings": "Commandes",
+        "billings": "Facturation",
+        "deferred_balance": "Solde différé"
+      },
+      "saas_metrics_cohorts": {
+        "cohort_month": "Mois de cohorte",
+        "month": "Mois",
+        "months_since_start": "Mois depuis le début",
+        "subsidiary": "Filiale",
+        "reporting_currency": "Devise de reporting",
+        "start_mrr": "MRR initial",
+        "mrr": "MRR de la cohorte",
+        "start_customers": "Clients au début",
+        "customers": "Clients de la cohorte"
+      },
+      "deferred_revenue_runoff": {
+        "month": "Mois",
+        "future_month": "Mois futur",
+        "deferred_account": "Compte de produits différés",
+        "deferred_account_id": "Compte de produits différés (id)",
+        "contract_number": "Contrat",
+        "book_id": "Livre (id)",
+        "currency": "Devise",
+        "amount": "Reconnaissance prévue",
+        "schedule_status": "État du calendrier",
+        "obligation_status": "État de l’obligation",
+        "journal_entry_id": "Écriture comptable (id)"
+      },
+      "fund_ledger_lines": {
+        "posting_date": "Date de comptabilisation",
+        "entry_number": "N° d’écriture",
+        "entry_status": "Statut de l’écriture",
+        "origin": "Origine",
+        "account_number": "N° de compte",
+        "account_name": "Compte",
+        "account_type": "Type de compte",
+        "party_name": "Tiers",
+        "department": "Département",
+        "project": "Projet",
+        "location": "Emplacement",
+        "class": "Classe",
+        "memo": "Note",
+        "amount": "Montant (base)",
+        "debit": "Débit",
+        "credit": "Crédit",
+        "currency": "Devise",
+        "txn_amount": "Montant (transaction)",
+        "quantity": "Quantité",
+        "unit": "Unité",
+        "due_date": "Date d’échéance",
+        "is_open_item": "Poste ouvert",
+        "open_amount": "Montant ouvert (base)",
+        "has_open_balance": "Solde ouvert",
+        "reconciled_at": "Rapproché le",
+        "entry_id": "Écriture (id)",
+        "account_id": "Compte (id)",
+        "party_id": "Tiers (id)",
+        "equipment": "Équipement",
+        "base_currency": "Monnaie fonctionnelle",
+        "book": "Livre comptable",
+        "book_code": "Code du livre",
+        "book_id": "ID du livre",
+        "fund_id": "Fonds (id)",
+        "fund_code": "Code du fonds",
+        "fund_name": "Fonds",
+        "restriction_class": "Classe de restriction"
+      },
+      "functional_ledger_lines": {
+        "posting_date": "Date de comptabilisation",
+        "entry_number": "N° d’écriture",
+        "entry_status": "Statut de l’écriture",
+        "origin": "Origine",
+        "account_number": "N° de compte",
+        "account_name": "Compte",
+        "account_type": "Type de compte",
+        "party_name": "Tiers",
+        "department": "Département",
+        "project": "Projet",
+        "location": "Emplacement",
+        "class": "Classe",
+        "memo": "Note",
+        "amount": "Montant (base)",
+        "debit": "Débit",
+        "credit": "Crédit",
+        "currency": "Devise",
+        "txn_amount": "Montant (transaction)",
+        "quantity": "Quantité",
+        "unit": "Unité",
+        "due_date": "Date d’échéance",
+        "is_open_item": "Poste ouvert",
+        "open_amount": "Montant ouvert (base)",
+        "has_open_balance": "Solde ouvert",
+        "reconciled_at": "Rapproché le",
+        "entry_id": "Écriture (id)",
+        "account_id": "Compte (id)",
+        "party_id": "Tiers (id)",
+        "equipment": "Équipement",
+        "base_currency": "Monnaie fonctionnelle",
+        "book": "Livre comptable",
+        "book_code": "Code du livre",
+        "book_id": "ID du livre",
+        "functional_category": "Fonction",
+        "program_key": "Programme",
+        "mapping_status": "Statut d’affectation"
+      },
+      "grant_pipeline": {
+        "grant_code": "Code de subvention",
+        "grant_name": "Subvention",
+        "sponsor_name": "Organisme financeur",
+        "sponsor_kind": "Type d’organisme financeur",
+        "determination": "Qualification",
+        "award_amount": "Montant attribué",
+        "period_from": "Période du",
+        "period_to": "Période au",
+        "status": "Statut",
+        "fund_code": "Code du fonds",
+        "fund_name": "Fonds",
+        "restriction_class": "Classe de restriction",
+        "base_currency": "Devise de base"
+      },
+      "usage_billing_lines": {
+        "document_number": "N° de facture",
+        "document_date": "Date de facture",
+        "status": "État de la facture",
+        "party_name": "Client",
+        "line_number": "N° de ligne",
+        "currency": "Devise",
+        "amount": "Montant",
+        "run_id": "Exécution de tarification (id)",
+        "plan_version_id": "Version du plan (id)",
+        "meter_id": "Compteur (id)",
+        "meter_key": "Clé du compteur",
+        "kind": "Type de tarification",
+        "band_seq": "N° de tranche",
+        "quantity": "Quantité évaluée",
+        "unit_price": "Prix unitaire évalué",
+        "records_hash": "Empreinte des enregistrements",
+        "period_start": "Début de période d’usage",
+        "period_end": "Fin de période d’usage",
+        "commit_window_start": "Début de fenêtre d’engagement",
+        "commit_window_end": "Fin de fenêtre d’engagement",
+        "rated_total": "Total évalué avant engagement"
+      },
+      "resourcing_utilization": {
+        "week_start": "Début de semaine",
+        "person": "Personne",
+        "person_id": "Identifiant personne",
+        "department": "Service",
+        "job_title": "Intitulé de poste",
+        "capacity": "Capacité",
+        "net_capacity": "Capacité nette",
+        "hard_billable": "Heures fermes facturables",
+        "hard_non_billable": "Heures fermes non facturables",
+        "soft_hours": "Heures provisoires",
+        "unknown_capacity": "Capacité inconnue"
+      },
+      "resourcing_bench": {
+        "week_start": "Début de semaine",
+        "department": "Service",
+        "job_title": "Intitulé de poste",
+        "person_id": "Identifiant personne",
+        "idle_net_capacity": "Capacité nette inactive"
+      },
+      "resourcing_capacity_demand": {
+        "week_start": "Début de semaine",
+        "department": "Service",
+        "job_title": "Intitulé de poste",
+        "person_id": "Identifiant personne",
+        "capacity": "Capacité",
+        "named_hard": "Heures fermes nominatives",
+        "named_soft": "Heures provisoires nominatives",
+        "generic_hard": "Heures fermes génériques",
+        "generic_soft": "Heures provisoires génériques",
+        "pipeline_demand": "Heures pondérées du pipeline",
+        "unknown_capacity": "Capacité inconnue"
+      },
+      "resourcing_engagement": {
+        "week_start": "Début de semaine",
+        "project": "Projet",
+        "customer": "Client",
+        "currency": "Devise",
+        "department": "Service",
+        "job_title": "Intitulé de poste",
+        "hours": "Heures",
+        "revenue": "Revenu prévisionnel",
+        "cost": "Coût prévisionnel",
+        "unpriced_hours": "Heures facturables sans prix",
+        "unpriced_count": "Missions sans prix",
+        "uncosted_count": "Missions sans coût",
+        "month": "Mois",
+        "bill_status": "État de facturation",
+        "cost_status": "État du coût de main-d’œuvre"
+      },
+      "sales_evidence": {
+        "id": "Clé de preuve",
+        "source_id": "Enregistrement source",
+        "source_kind": "Type de source",
+        "source_number": "Numéro de source",
+        "employee": "Employé",
+        "employee_id": "Employé (id)",
+        "team": "Équipe",
+        "effective_date": "Date d’effet",
+        "metric": "Mesure",
+        "event_kind": "Type d’événement",
+        "currency": "Devise",
+        "amount": "Montant"
+      },
+      "sales_quota_attainment": {
+        "id": "Quota (id)",
+        "name": "Quota",
+        "target": "Objectif",
+        "employee_id": "Employé (id)",
+        "sales_team_id": "Équipe (id)",
+        "parent_quota_id": "Quota parent",
+        "supersedes_id": "Remplace le quota",
+        "period_start": "Début de période",
+        "period_end": "Fin de période",
+        "lifecycle": "Cycle de vie",
+        "metric": "Mesure",
+        "currency": "Devise",
+        "amount": "Montant cible",
+        "actual": "Réalisé",
+        "attainment": "Pourcentage d’atteinte"
+      },
+      "cash_tenders": {
+        "document_date": "Date du document",
+        "document_number": "N° de document",
+        "document_kind": "Type de document",
+        "document_status": "Statut du document",
+        "customer": "Client",
+        "method": "Mode",
+        "method_label": "Libellé du mode",
+        "account": "Compte",
+        "account_number": "N° de compte",
+        "stored_value_last4": "Carte (4 derniers)",
+        "currency": "Devise",
+        "amount": "Montant",
+        "reference": "N° de référence",
+        "external_ref": "Référence du fournisseur"
+      },
+      "hrm_benefit_payroll_inputs": {
+        "coverage_from": "Début de couverture",
+        "coverage_to": "Fin de couverture",
+        "person": "Employé",
+        "employer": "Entité juridique",
+        "plan": "Régime d’avantages",
+        "kind": "Type d’entrée",
+        "component": "Élément de paie",
+        "amount": "Montant de couverture",
+        "currency": "Devise",
+        "status": "Statut de l’entrée",
+        "payroll_run_id": "Traitement de paie associé",
+        "id": "Identifiant de l’entrée"
+      },
+      "hrm_benefit_awards": {
+        "period_from": "Période acquise du",
+        "period_to": "Période acquise au",
+        "person": "Employé",
+        "employer": "Entité juridique",
+        "program": "Programme",
+        "family": "Famille de programme",
+        "value": "Valeur de la récompense",
+        "currency": "Devise",
+        "status": "Statut de la récompense",
+        "approved_at": "Approuvé le",
+        "external_reference": "Référence de remise externe",
+        "source_key": "Référence source",
+        "id": "Identifiant de la récompense",
+        "pay_run_document_id": "Exécution de paie",
+        "pay_run_adjustment_id": "Ajustement de paie"
+      },
+      "contract_balances": {
+        "contract_number": "Contrat",
+        "customer": "Client",
+        "scope": "Périmètre",
+        "status": "Statut",
+        "currency": "Devise",
+        "billed": "Facturé",
+        "recognized": "Comptabilisé",
+        "remaining": "Restant",
+        "net": "Position nette",
+        "position": "Position",
+        "starts_on": "Début",
+        "ends_on": "Fin"
+      },
+      "remaining_performance_obligations": {
+        "contract_number": "Contrat",
+        "obligation": "Obligation",
+        "scope": "Périmètre",
+        "month": "Mois",
+        "timing_band": "Échéance",
+        "remaining": "Restant",
+        "currency": "Devise",
+        "schedule_status": "Statut du plan",
+        "obligation_status": "Statut de l'obligation",
+        "journal_entry_id": "Écriture (id)"
+      },
+      "contract_cost_rollforward": {
+        "id": "Clé d’actif",
+        "contract_number": "Contrat",
+        "customer": "Client",
+        "sales_rep": "Commercial",
+        "cost_type": "Nature du coût",
+        "status": "Statut",
+        "capitalized_on": "Capitalisé le",
+        "amort_start_on": "Amortir à partir du",
+        "amort_end_on": "Amortir jusqu’au",
+        "currency": "Devise",
+        "capitalized": "Capitalisé",
+        "amortized": "Amorti",
+        "impaired": "Déprécié",
+        "closing": "Solde de clôture"
+      },
+      "contract_cost_postings": {
+        "id": "Clé d’actif",
+        "period": "Période",
+        "posting_date": "Date comptable",
+        "event": "Événement",
+        "account": "Compte",
+        "contract_number": "Contrat",
+        "currency": "Devise",
+        "amount": "Montant",
+        "entry_id": "Écriture",
+        "asset_id": "Clé d’actif",
+        "book_id": "ID du livre"
+      },
+      "billing_import_reconciliation": {
+        "run_id": "Import (id)",
+        "provider": "Fournisseur",
+        "section": "Section",
+        "ref": "Mois / client / enregistrement",
+        "source_major": "Montant source",
+        "openbooks_major": "Montant OpenBooks",
+        "diff_major": "Écart",
+        "explanation": "Explication"
+      },
+      "shipment_labels": {
+        "id": "Étiquette (id)",
+        "shipment_number": "Envoi",
+        "order_number": "Commande",
+        "shipment_id": "Envoi (id)",
+        "account": "Compte transporteur",
+        "provider": "Fournisseur",
+        "carrier": "Transporteur",
+        "service": "Service",
+        "tracking_number": "Suivi",
+        "tracking_status": "État de suivi",
+        "status": "État d’étiquette",
+        "amount": "Coût d’étiquette",
+        "currency": "Devise",
+        "purchased_at": "Achetée le",
+        "purchased_date": "Date d’achat",
+        "voided_at": "Annulée le",
+        "cost_entry_id": "Écriture de coût (id)"
+      },
+      "shipping_adjustments": {
+        "id": "Ajustement (id)",
+        "shipment_number": "Envoi",
+        "carrier": "Transporteur",
+        "service": "Service",
+        "kind": "Motif",
+        "amount": "Ajustement",
+        "currency": "Devise",
+        "reason": "Détail",
+        "status": "État de comptabilisation",
+        "occurred_at": "Survenu le",
+        "entry_id": "Écriture d’ajustement (id)"
+      },
+      "stored_value_movements": {
+        "id": "Clé d’écriture",
+        "program": "Programme",
+        "program_kind": "Type de programme",
+        "account_code": "Compte",
+        "customer": "Client",
+        "kind": "Mouvement",
+        "amount": "Montant",
+        "balance_after": "Solde après",
+        "currency": "Devise",
+        "entered_on": "Saisi le",
+        "reason": "Motif",
+        "document_id": "Clé de pièce",
+        "functional_amount": "Montant (fonctionnel)",
+        "fx_rate": "Taux de change",
+        "base_currency": "Monnaie fonctionnelle",
+        "subsidiary": "Filiale"
+      },
+      "stored_value_balances": {
+        "account_code": "Compte",
+        "customer": "Client",
+        "customer_region": "Région du client",
+        "program": "Programme",
+        "program_kind": "Type de programme",
+        "status": "Statut",
+        "balance": "Solde ouvert",
+        "currency": "Devise",
+        "last_activity_on": "Dernière activité",
+        "expires_on": "Expire le",
+        "inactivity_months": "Seuil d’inactivité du programme (mois)",
+        "functional_balance": "Solde ouvert (fonctionnel)",
+        "base_currency": "Monnaie fonctionnelle",
+        "subsidiary": "Filiale"
+      },
+      "pos_sessions": {
+        "id": "Clé du service",
+        "register_code": "Code de caisse",
+        "register": "Caisse",
+        "session_number": "Service",
+        "status": "Statut",
+        "business_date": "Date comptable",
+        "opened_by": "Ouvert par",
+        "closed_by": "Clôturé par",
+        "opening_float": "Fond de caisse initial",
+        "sale_count": "Ventes",
+        "sales_total": "Total des ventes",
+        "refund_count": "Remboursements",
+        "refunds_total": "Total des remboursements",
+        "expected_cash": "Espèces attendues",
+        "counted_cash": "Espèces comptées",
+        "over_short": "Excédent / manque",
+        "currency": "Devise",
+        "subsidiary": "Filiale",
+        "close_note": "Note de clôture"
+      },
+      "pos_transactions": {
+        "id": "Clé de transaction",
+        "receipt_number": "Ticket",
+        "kind": "Nature",
+        "document_status": "Statut de la pièce",
+        "business_date": "Date comptable",
+        "register_code": "Code de caisse",
+        "register": "Caisse",
+        "session_number": "Service",
+        "cashier": "Caissier",
+        "customer": "Client",
+        "total": "Montant total",
+        "net_sales": "Ventes nettes",
+        "cash_applied": "Espèces imputées",
+        "change_given": "Monnaie rendue",
+        "currency": "Devise",
+        "subsidiary": "Filiale",
+        "document_id": "Clé de pièce"
+      },
+      "demand_forecast_accuracy": {
+        "item_class": "Classe d'articles",
+        "scored_weeks": "Semaines évaluées",
+        "mape": "MAPE",
+        "bias": "Biais"
+      },
+      "channel_sales": {
+        "channel": "Canal",
+        "ordered_day": "Date de commande",
+        "order_number": "Commande",
+        "customer": "Client",
+        "currency": "Devise",
+        "item": "Article",
+        "sku": "Code article",
+        "quantity": "Quantité",
+        "unit_price": "Prix unitaire",
+        "discount": "Remise",
+        "line_total": "Total de ligne",
+        "tenders": "Encaissements",
+        "location": "Emplacement",
+        "posting_status": "Statut comptable",
+        "document_number": "Document"
+      },
+      "order_economics": {
+        "channel": "Canal",
+        "ordered_day": "Jour de commande",
+        "order_number": "Commande",
+        "customer": "Client",
+        "customer_cohort": "Cohorte client",
+        "region": "Région",
+        "country": "Pays",
+        "sku": "Code article",
+        "promotion": "Promotion",
+        "line": "Ligne de commande",
+        "component": "Composante du coût",
+        "source": "Source du coût",
+        "costing": "État du coût",
+        "currency": "Devise",
+        "amount": "Montant"
+      },
+      "collection_recovery": {
+        "invoice": "Facture",
+        "customer": "Client",
+        "invoice_day": "Date de facture",
+        "due_day": "Échéance",
+        "currency": "Devise",
+        "invoice_total": "Total de la facture",
+        "attempts": "Tentatives",
+        "failed_attempts": "Tentatives échouées",
+        "first_decline_class": "Première classe de refus",
+        "provider": "Prestataire",
+        "recovered": "Récupéré",
+        "recovered_via": "Récupéré via",
+        "recovered_amount": "Montant récupéré",
+        "recovered_day": "Jour de récupération",
+        "days_to_recover": "Jours jusqu'à récupération",
+        "first_attempt_day": "Jour de la première tentative"
+      },
+      "payout_reconciliation": {
+        "provider": "Prestataire",
+        "payout_ref": "Versement",
+        "settlement_day": "Jour de règlement",
+        "batch_status": "Statut du lot",
+        "currency": "Devise",
+        "line_number": "Ligne",
+        "line_kind": "Nature",
+        "line_amount": "Montant",
+        "match_status": "Rapprochement",
+        "document_number": "Document",
+        "deposit_status": "Dépôt",
+        "deposit_total": "Total du dépôt",
+        "gap": "Écart",
+        "accrued_amount": "Provisionné"
+      },
+      "manufacturing_work_orders": {
+        "number": "Numéro d’ordre",
+        "status": "Statut",
+        "planned_start": "Début prévu",
+        "planned_end": "Fin prévue"
+      },
+      "managed_property_portfolio": {
+        "code": "Code du bien",
+        "name": "Bien immobilier",
+        "status": "Statut"
+      },
+      "prepaid_amortization_plan": {
+        "month": "Mois",
+        "schedule_number": "Échéancier",
+        "schedule_status": "État de l’échéancier",
+        "line_status": "État de la période",
+        "deferral_account": "Compte de régularisation",
+        "destination_account": "Compte de charge",
+        "subsidiary": "Filiale",
+        "currency": "Devise",
+        "amortized": "Étalé",
+        "scheduled": "Prévu",
+        "schedule_id": "Échéancier (ID)",
+        "journal_entry_id": "Écriture (ID)",
+        "book_id": "ID du livre"
+      },
+      "prepaid_amortization_reconciliation": {
+        "moved_on": "Date du mouvement",
+        "deferral_account": "Compte de régularisation",
+        "subsidiary": "Filiale",
+        "book": "Livre",
+        "currency": "Devise",
+        "source": "Origine",
+        "ledger": "Grand livre",
+        "subledger": "Échéanciers",
+        "difference": "Écart",
+        "account_id": "ID du compte",
+        "book_id": "ID du livre"
+      },
+      "fixed_asset_register": {
+        "book_id": "Clé du livre",
+        "book": "Livre comptable",
+        "asset_number": "Numéro d’immobilisation",
+        "name": "Nom",
+        "status": "Statut",
+        "category": "Catégorie",
+        "parent_asset": "Immobilisation parente",
+        "subsidiary": "Entité juridique",
+        "base_currency": "Monnaie fonctionnelle",
+        "acquired_on": "Acquise le",
+        "in_service_on": "En service le",
+        "cost": "Coût",
+        "accumulated_depreciation": "Amortissement cumulé",
+        "carrying_value": "Valeur comptable",
+        "id": "Clé de l’immobilisation"
+      },
+      "fixed_asset_rollforward": {
+        "book_id": "Clé du livre",
+        "book": "Livre comptable",
+        "month": "Mois",
+        "asset_number": "Numéro d’immobilisation",
+        "name": "Nom",
+        "status": "Statut",
+        "category": "Catégorie",
+        "subsidiary": "Entité juridique",
+        "base_currency": "Monnaie fonctionnelle",
+        "cost_opening": "Coût d’ouverture",
+        "additions": "Acquisitions",
+        "transfers": "Transferts et cessions partielles",
+        "disposals": "Cessions",
+        "capitalized": "Immobilisations en cours immobilisées",
+        "cost_closing": "Coût de clôture",
+        "accumulated_opening": "Amortissement cumulé d’ouverture",
+        "depreciation": "Amortissement",
+        "remeasurement": "Dépréciation et réévaluation",
+        "accumulated_other": "Amortissement cumulé sur acquisitions, transferts et cessions",
+        "accumulated_closing": "Amortissement cumulé de clôture",
+        "asset_id": "Clé de l’immobilisation"
+      },
+      "fixed_asset_depreciation_forecast": {
+        "book_id": "Clé du livre",
+        "book": "Livre comptable",
+        "period": "Période",
+        "period_ends_on": "Fin de période",
+        "asset_number": "Numéro d’immobilisation",
+        "name": "Nom",
+        "category": "Catégorie",
+        "subsidiary": "Entité juridique",
+        "base_currency": "Monnaie fonctionnelle",
+        "posted": "Comptabilisé",
+        "planned": "Amortissement prévu",
+        "asset_id": "Clé de l’immobilisation"
+      },
+      "asset_proposals": {
+        "posting_date": "Comptabilisée le",
+        "source": "Origine",
+        "description": "Libellé",
+        "vendor": "Fournisseur",
+        "account": "Compte",
+        "rule": "Règle",
+        "status": "Statut",
+        "subsidiary": "Entité juridique",
+        "base_currency": "Monnaie fonctionnelle",
+        "amount": "Montant",
+        "resolution_reason": "Note de décision",
+        "id": "Clé de la proposition"
+      },
+      "asset_maintenance_due": {
+        "asset_number": "Numéro d’immobilisation",
+        "asset": "Immobilisation",
+        "task": "Tâche",
+        "vendor": "Fournisseur",
+        "next_due_on": "Prochaine échéance le",
+        "next_due_usage": "Prochaine échéance au compteur",
+        "current_usage": "Dernier relevé de compteur",
+        "usage_unit": "Unité de compteur",
+        "standing": "Situation",
+        "is_active": "Actif",
+        "subsidiary": "Entité juridique",
+        "base_currency": "Monnaie fonctionnelle",
+        "estimated_cost": "Coût estimé",
+        "id": "Clé du plan"
+      },
+      "asset_insured_values": {
+        "policy_number": "Police",
+        "insurer": "Assureur",
+        "coverage_ends_on": "Fin de la couverture",
+        "asset_number": "Numéro d’immobilisation",
+        "asset": "Immobilisation",
+        "subsidiary": "Entité juridique",
+        "base_currency": "Monnaie fonctionnelle",
+        "insured_value": "Valeur assurée",
+        "replacement_value": "Valeur de remplacement",
+        "net_book_value": "Valeur nette comptable",
+        "gap": "Valeur assurée moins valeur nette comptable",
+        "asset_id": "Clé de l’immobilisation"
+      },
+      "asset_cip_costs": {
+        "cip_number": "Dossier d’immobilisation en cours",
+        "cip_name": "Nom de l’immobilisation en cours",
+        "cip_status": "Statut du dossier",
+        "account": "Compte",
+        "entry_number": "Écriture",
+        "posting_date": "Comptabilisé le",
+        "project": "Projet",
+        "memo": "Note",
+        "link_status": "Statut de liaison",
+        "subsidiary": "Entité juridique",
+        "base_currency": "Monnaie fonctionnelle",
+        "amount": "Montant",
+        "id": "Clé du coût"
+      },
+      "customer_rebate_accruals": {
+        "id": "Droit acquis",
+        "agreement": "Accord",
+        "counterparty": "Contrepartie",
+        "source_document": "Transaction source",
+        "accrued_on": "Date d’acquisition",
+        "currency": "Devise",
+        "earned": "Ajustement acquis",
+        "revision": "Version de l’évaluation",
+        "journal_entry_id": "Écriture comptable"
+      },
+      "customer_rebate_claims": {
+        "id": "Demande",
+        "agreement": "Accord",
+        "counterparty": "Contrepartie",
+        "cutoff_on": "Acquis jusqu’au",
+        "status": "État",
+        "currency": "Devise",
+        "amount": "Montant demandé",
+        "settlement_on": "Date de règlement",
+        "document_id": "Document de règlement"
+      },
+      "vendor_rebate_accruals": {
+        "id": "Droit acquis",
+        "agreement": "Accord",
+        "counterparty": "Contrepartie",
+        "source_document": "Transaction source",
+        "accrued_on": "Date d’acquisition",
+        "currency": "Devise",
+        "earned": "Ajustement acquis",
+        "revision": "Version de l’évaluation",
+        "journal_entry_id": "Écriture comptable"
+      },
+      "vendor_rebate_claims": {
+        "id": "Demande",
+        "agreement": "Accord",
+        "counterparty": "Contrepartie",
+        "cutoff_on": "Acquis jusqu’au",
+        "status": "État",
+        "currency": "Devise",
+        "amount": "Montant demandé",
+        "settlement_on": "Date de règlement",
+        "document_id": "Document de règlement"
+      },
+      "service_jobs_by_status": {
+        "id": "Clé du bon de travail",
+        "job_number": "Bon de travail",
+        "title": "Titre",
+        "status": "Statut",
+        "priority": "Priorité",
+        "billing_mode": "Facturation",
+        "customer": "Client",
+        "customer_id": "Clé du client",
+        "subsidiary": "Filiale",
+        "recurring": "Contrat récurrent",
+        "created_on": "Ouvert le",
+        "completed_on": "Terminé le",
+        "age_days": "Ancienneté (jours)",
+        "age_bucket": "Tranche d’ancienneté",
+        "days_to_complete": "Jours avant achèvement"
+      },
+      "service_technician_utilization": {
+        "work_date": "Date du travail",
+        "technician": "Technicien",
+        "technician_id": "Clé du technicien",
+        "subsidiary": "Filiale",
+        "booked_hours": "Heures réservées",
+        "worked_hours": "Heures saisies",
+        "booked_visits": "Interventions réservées",
+        "worked_visits": "Interventions avec temps saisi"
+      },
+      "service_first_time_fix": {
+        "id": "Clé du bon de travail",
+        "job_number": "Bon de travail",
+        "title": "Titre",
+        "status": "Statut",
+        "priority": "Priorité",
+        "billing_mode": "Facturation",
+        "customer": "Client",
+        "customer_id": "Clé du client",
+        "subsidiary": "Filiale",
+        "recurring": "Contrat récurrent",
+        "created_on": "Ouvert le",
+        "completed_on": "Terminé le",
+        "completed_visits": "Interventions terminées",
+        "unable_visits": "Interventions non réalisables",
+        "first_time_fix": "Résolu au premier passage"
+      },
+      "service_quote_win_rate": {
+        "id": "Clé de la soumission",
+        "quote_number": "Soumission",
+        "status": "Décision",
+        "sent_on": "Envoyée le",
+        "decided_on": "Décidée le",
+        "customer": "Client",
+        "subsidiary": "Filiale",
+        "request_number": "Demande",
+        "job_number": "Bon de travail",
+        "currency": "Devise",
+        "quoted_total": "Montant soumis",
+        "accepted_total": "Montant accepté",
+        "document_id": "Clé de la pièce de soumission"
+      },
+      "service_revenue_per_job": {
+        "id": "Clé du bon de travail",
+        "job_number": "Bon de travail",
+        "title": "Titre",
+        "status": "Statut",
+        "priority": "Priorité",
+        "billing_mode": "Facturation",
+        "customer": "Client",
+        "customer_id": "Clé du client",
+        "subsidiary": "Filiale",
+        "recurring": "Contrat récurrent",
+        "created_on": "Ouvert le",
+        "completed_on": "Terminé le",
+        "currency": "Devise",
+        "invoiced_revenue": "Revenu facturé",
+        "invoiced_total": "Montant facturé",
+        "invoice_count": "Factures comptabilisées",
+        "other_currency_invoices": "Factures dans une autre devise"
+      }
+    },
+    "enumValues": {
+      "vendor_bill": "Facture fournisseur",
+      "vendor_credit": "Avoir fournisseur",
+      "vendor_payment": "Paiement fournisseur",
+      "customer_invoice": "Facture client",
+      "customer_credit": "Avoir client",
+      "customer_payment": "Paiement client",
+      "expense_report": "Note de frais",
+      "check": "Chèque",
+      "card_charge": "Dépense par carte",
+      "card_refund": "Remboursement par carte",
+      "transfer": "Virement",
+      "journal": "Écriture de journal",
+      "purchase_order": "Bon de commande",
+      "sales_order": "Commande client",
+      "quote": "Devis",
+      "draft": "Brouillon",
+      "pending_approval": "En attente d’approbation",
+      "approved": "Approuvé",
+      "posted": "Comptabilisé",
+      "voided": "Annulé",
+      "reversed": "Contre-passé",
+      "submitted": "Soumis",
+      "rejected": "Rejeté",
+      "time_and_materials": "Régie",
+      "fixed_price": "Forfait",
+      "cost_plus": "Coût majoré",
+      "service": "Service",
+      "non_inventory": "Hors stock",
+      "inventory": "Stock",
+      "assembly": "Assemblage",
+      "kit": "Kit",
+      "other_charge": "Autres frais",
+      "labor": "Main-d’œuvre",
+      "absence": "Absence",
+      "discount": "Remise",
+      "quoted": "Devisé",
+      "awarded": "Attribué",
+      "active": "Actif",
+      "substantially_complete": "Quasi achevé",
+      "closed": "Clôturé",
+      "cancelled": "Annulé",
+      "in_service": "En service",
+      "fully_depreciated": "Totalement amorti",
+      "disposed": "Cédé",
+      "written_off": "Passé en perte",
+      "sales": "Ventes",
+      "purchases": "Achats",
+      "both": "Les deux",
+      "true": "Oui",
+      "false": "Non",
+      "earning": "Gain",
+      "deduction": "Retenue",
+      "employer_contribution": "Cotisation patronale",
+      "match": "Rapprochement exact",
+      "within_tolerance": "Dans la tolérance",
+      "difference": "Écart",
+      "prior_only": "Seulement dans l’ancien système",
+      "our_only": "Seulement ici",
+      "employee_prior_only": "Employé absent de notre paie",
+      "employee_our_only": "Employé absent du registre",
+      "unattributed": "Qu’aucune composante n’explique",
+      "clean": "Rapproché exactement",
+      "clean_within_tolerance": "Rapproché dans la tolérance",
+      "differences": "Écarts à résoudre",
+      "no_comparable_data": "Rien n’a été comparé",
+      "offered": "Proposé",
+      "on_leave": "En congé",
+      "suspended": "Suspendu",
+      "terminated": "Terminé",
+      "withdrawn": "Retirée",
+      "applied": "Appliquée",
+      "hire": "Embauche",
+      "status_change": "Changement de statut",
+      "assignment_change": "Changement d'affectation",
+      "termination": "Fin d'emploi",
+      "frozen": "Gelé",
+      "filled": "Pourvu",
+      "open": "Ouvert",
+      "planned": "Prévu",
+      "position_assignment": "Affectation à un poste",
+      "valid": "Valide",
+      "revoked": "Révoquée",
+      "pending_verification": "Vérification en attente",
+      "inbox": "Boîte de réception",
+      "email": "E-mail",
+      "priced": "Tarif défini",
+      "non_billable": "Non facturable",
+      "no_bill_item": "Aucun article facturable affecté",
+      "no_bill_rate": "Aucun tarif de facturation trouvé",
+      "no_employee": "Aucune personne affectée",
+      "no_cost_rate": "Aucun taux de coût de main-d’œuvre trouvé",
+      "no_cost_fx": "Aucun cours pour convertir le coût",
+      "pending": "En attente",
+      "summarized": "En récapitulatif",
+      "exception": "À traiter",
+      "excluded": "Exclue",
+      "new": "Nouveau",
+      "returning": "Récurrent",
+      "unidentified": "Non identifié",
+      "net_revenue": "Chiffre d’affaires net",
+      "cogs": "Coût des ventes",
+      "processor_fee": "Frais de paiement",
+      "shipping_label": "Étiquettes d’expédition",
+      "marketplace_fee": "Frais de la place de marché",
+      "stored_value_funding": "Financement en avoir",
+      "returns": "Retours",
+      "restocking_fee": "Produit de restockage",
+      "ad_spend": "Dépenses publicitaires",
+      "posting": "Comptabilisation",
+      "fulfilment": "Expédition",
+      "label": "Étiquette",
+      "payout": "Versement",
+      "refund": "Remboursement",
+      "sale": "Vente",
+      "estimate": "Estimation",
+      "import": "Importation",
+      "manual": "Manuel",
+      "settled": "Réglé",
+      "estimated": "Estimé",
+      "hard": "Refus définitif",
+      "soft": "Refus temporaire",
+      "insufficient_funds": "Fonds insuffisants",
+      "needs_authentication": "Authentification requise",
+      "primary": "Méthode principale",
+      "backup": "Méthode de secours",
+      "construction": "Immobilisation en cours",
+      "capitalized": "Immobilisée",
+      "accepted": "Acceptée",
+      "scheduled": "Planifié",
+      "due": "À échéance",
+      "overdue": "En retard",
+      "linked": "Lié",
+      "unlinked": "Non lié",
+      "completed": "Terminé",
+      "low": "Basse",
+      "normal": "Normale",
+      "high": "Haute",
+      "urgent": "Urgente",
+      "per_job": "Facturer par bon de travail",
+      "per_visit": "Facturer par intervention",
+      "not_billable": "Non facturable",
+      "sent": "Envoyée",
+      "declined": "Refusée",
+      "age_00_07": "0 à 7 jours",
+      "age_08_30": "8 à 30 jours",
+      "age_31_90": "31 à 90 jours",
+      "age_91_plus": "Plus de 90 jours"
+    },
+    "columnValues": {
+      "equity_compensation_run_lines": {
+        "security_kind": {
+          "option": "Option",
+          "rsu": "RSU"
+        }
+      },
+      "equity_securities_register": {
+        "security_kind": {
+          "share": "Certificat d’actions",
+          "option": "Option",
+          "rsu": "RSU",
+          "warrant": "Bon de souscription",
+          "safe": "SAFE",
+          "note": "Obligation convertible"
+        },
+        "status": {
+          "outstanding": "En circulation",
+          "exercised": "Exercé",
+          "settled": "Réglé",
+          "converted": "Converti",
+          "transferred": "Transféré",
+          "forfeited": "Déchu",
+          "expired": "Expiré",
+          "cancelled": "Annulé",
+          "repurchased": "Racheté",
+          "repaid": "Remboursé",
+          "void": "Annulé (erreur)"
+        }
+      },
+      "equity_cap_table_positions": {
+        "class_kind": {
+          "common": "Ordinaires",
+          "preferred": "De préférence"
+        },
+        "position_kind": {
+          "share": "Actions",
+          "award": "Attributions",
+          "pool": "Réserve non attribuée"
+        },
+        "security_kind": {
+          "share": "Certificat d’actions",
+          "option": "Option",
+          "rsu": "RSU",
+          "warrant": "Bon de souscription"
+        }
+      }
+    }
+  },
+  "operators": {
+    "eq": "est égal à",
+    "neq": "est différent de",
+    "in": "est l’un de",
+    "not_in": "n’est aucun de",
+    "gte": "à partir du / ≥",
+    "lte": "jusqu’au / ≤",
+    "is_null": "est vide",
+    "is_not_null": "est renseigné",
+    "is_true": "est oui",
+    "is_false": "est non",
+    "contains": "contient",
+    "between_days_ago": "dans les N derniers jours",
+    "due_within_days": "à échéance dans les N prochains jours",
+    "since_today": "est aujourd’hui",
+    "this_week": "est cette semaine",
+    "this_month": "est ce mois-ci",
+    "this_year": "est cette année",
+    "before_now": "est dans le passé (en retard)",
+    "period_preset": "dans la période fiscale"
+  },
+  "aggs": {
+    "count": "Nombre",
+    "count_distinct": "Nombre distinct",
+    "sum": "Somme",
+    "avg": "Moyenne",
+    "min": "Min",
+    "max": "Max",
+    "latest": "Dernier",
+    "opening": "Ouverture",
+    "closing": "Clôture",
+    "formula": "Formule"
+  },
+  "formats": {
+    "ratio": "Ratio",
+    "percent": "Pourcentage",
+    "money": "Montant",
+    "number": "Nombre"
+  },
+  "run": {
+    "results": "Résultats",
+    "summary": "Sommaire",
+    "section": "{label} : {value}",
+    "rowCount": "{count, plural, one {# ligne} other {# lignes}}",
+    "groupCount": "{count, plural, one {# groupe} other {# groupes}}",
+    "summaryRows": "Lignes",
+    "summaryGroups": "Groupes",
+    "summarySource": "Source",
+    "summaryTotal": "Total {measure}",
+    "undefinedFormula": "Indéfini — division par zéro",
+    "notTotalled": "Non totalisé",
+    "none": "(aucune)",
+    "yes": "oui",
+    "no": "non",
+    "measureOf": "{fn} de {column}",
+    "breakoutBy": "{column} (par {bin})",
+    "bins": {
+      "day": "jour",
+      "week": "semaine",
+      "month": "mois",
+      "quarter": "trimestre",
+      "year": "année",
+      "fiscal_period": "période fiscale",
+      "fiscal_quarter": "trimestre fiscal",
+      "fiscal_year": "exercice fiscal"
+    },
+    "csvSection": "Section",
+    "exportTruncated": "Affichage des {shown} premières lignes sur {total} — réduisez la période ou ajoutez des filtres pour tout voir.",
+    "grandTotals": "Totaux généraux",
+    "subtotal": "{level} — total"
+  },
+  "builtIns": {
+    "equity-stock-compensation-schedule": {
+      "name": "Échéancier de charge de rémunération en actions",
+      "description": "Rémunération en actions comptabilisée par période et par devise, à partir des calculs comptabilisés."
+    },
+    "equity-cap-table": {
+      "name": "Table de capitalisation à une date",
+      "description": "Actions en circulation et entièrement diluées par catégorie et détenteur à la date choisie."
+    },
+    "ap-aging-by-vendor": {
+      "name": "Âge des comptes fournisseurs par fournisseur",
+      "description": "Soldes fournisseurs ouverts par fournisseur, par mois d’échéance."
+    },
+    "open-ar-by-customer": {
+      "name": "Comptes clients ouverts par client",
+      "description": "Soldes clients ouverts par client."
+    },
+    "gl-activity-by-account-fy": {
+      "name": "Activité du GL par compte",
+      "description": "Mouvement net et nombre de lignes par compte, cet exercice."
+    },
+    "expense-detail-by-department-fy": {
+      "name": "Détail des charges par département",
+      "description": "Lignes de charges et de coût des ventes de l’exercice, par département."
+    },
+    "lot-recall": {
+      "name": "Rappel de lot",
+      "description": "Chaque mouvement d’un lot — article, emplacement, quantité, expiration."
+    },
+    "payroll-journal": {
+      "name": "Journal de paie",
+      "description": "Détail d’audit par employé — gains, retenues, montants et cumul."
+    },
+    "payroll-deductions-register": {
+      "name": "Registre des retenues et cotisations",
+      "description": "Retenues et cotisations patronales par composante, avec cumul."
+    },
+    "payroll-cost-by-department": {
+      "name": "Coût de la paie par département",
+      "description": "Montants de paie par département et nature de composante."
+    },
+    "payroll-employee-totals": {
+      "name": "Totaux par employé (cumul annuel)",
+      "description": "Brut, impôt, net et coût patronal par employé, avec compteurs."
+    },
+    "payroll-parallel-run": {
+      "name": "Rapprochement du cycle parallèle",
+      "description": "Une période comparée à l’ancien fournisseur, par résultat."
+    },
+    "payroll-parallel-run-totals": {
+      "name": "Totaux du cycle parallèle par composante",
+      "description": "Totaux antérieurs contre calculés par composante, avec écarts."
+    },
+    "crm-pipeline-summary": {
+      "name": "Synthèse du pipeline par étape",
+      "description": "Montants, volumes et valeurs pondérées du pipeline ouvert, par étape."
+    },
+    "crm-forecast-by-owner": {
+      "name": "Prévisions du pipeline par responsable",
+      "description": "Pipeline prévisionnel et pondéré par responsable et catégorie."
+    },
+    "crm-win-loss-analysis": {
+      "name": "Analyse gains et pertes",
+      "description": "Affaires conclues par résultat et motif, avec totaux."
+    },
+    "crm-lead-conversion-funnel": {
+      "name": "Cycle de vie et origines des prospects",
+      "description": "Comptes par étape de cycle de vie, statut et origine."
+    },
+    "headcount-statement": {
+      "name": "État des effectifs",
+      "description": "Effectif et équivalents temps plein par filiale et service, avec totaux."
+    },
+    "mrr-movements": {
+      "name": "Mouvements du MRR",
+      "description": "Présente les mouvements mensuels du MRR, les soldes d’ouverture et de clôture et le ratio rapide."
+    },
+    "arr-summary": {
+      "name": "Synthèse ARR",
+      "description": "L’ARR mensuel correspond à douze fois le MRR de clôture."
+    },
+    "revenue-churn": {
+      "name": "Attrition des revenus et clients",
+      "description": "Compare chaque mois le MRR et les comptes de facturation perdus aux soldes d’ouverture."
+    },
+    "nrr-grr": {
+      "name": "Rétention nette et brute",
+      "description": "Présente la rétention nette et brute des revenus par rapport au MRR d’ouverture chaque mois."
+    },
+    "cohort-retention": {
+      "name": "Rétention par cohorte",
+      "description": "Présente le MRR conservé et les comptes de facturation par cohorte et mois écoulé."
+    },
+    "arpa-ltv": {
+      "name": "ARPA et valeur vie",
+      "description": "Présente le revenu moyen sur 12 mois, l’attrition mensuelle, la marge brute et la valeur vie par compte."
+    },
+    "gross-margin": {
+      "name": "Marge brute",
+      "description": "Compare chaque mois les revenus et les coûts des ventes pour calculer la marge brute."
+    },
+    "deferred-waterfall": {
+      "name": "Échéancier du revenu différé",
+      "description": "Présente les produits différés actifs à reconnaître, par mois, compte et devise."
+    },
+    "bookings-billings-revenue": {
+      "name": "Réservations, facturation et revenus",
+      "description": "Présente les commandes, la facturation et les revenus par mois."
+    },
+    "backorders": {
+      "name": "Reliquats de commande",
+      "description": "Stock restant dû sur les commandes : quantités commandées, livrées, annulées et ouvertes."
+    },
+    "statement-of-financial-position": {
+      "name": "État de la situation financière",
+      "description": "Soldes comptabilisés par compte, fonds, devise de base et classe de restriction."
+    },
+    "statement-of-activities": {
+      "name": "État des activités",
+      "description": "Produits, charges et libérations brutes comptabilisés par classe."
+    },
+    "functional-expense-matrix": {
+      "name": "Matrice des charges fonctionnelles",
+      "description": "Charges comptabilisées par compte naturel et fonction."
+    },
+    "cash-flow-reconciliation": {
+      "name": "Rapprochement des flux de trésorerie",
+      "description": "Mouvements de trésorerie comptabilisés avec rapprochement de l’actif net."
+    },
+    "grant-pipeline": {
+      "name": "Portefeuille de subventions",
+      "description": "Subventions, sponsors, périodes, statuts et classification du fonds."
+    },
+    "usage-billing-detail": {
+      "name": "Détail de la facturation à l’usage",
+      "description": "Liste chaque ligne de facture d’usage avec son compteur, son exécution de tarification, la version du plan et la traçabilité des enregistrements sources."
+    },
+    "analytics-project-portfolio": {
+      "name": "Portefeuille de projets",
+      "description": "Cycle de vie actuel des projets : travaux en cours, devis, projets attribués et projets clôturés."
+    },
+    "analytics-asset-lifecycle": {
+      "name": "Cycle de vie des immobilisations",
+      "description": "Registre actuel des immobilisations : en service, entièrement amorties, sorties du patrimoine et en attente de mise en service."
+    },
+    "analytics-production": {
+      "name": "Aperçu de la production",
+      "description": "Ordres de fabrication actuels : lancés, en cours, suspendus et terminés."
+    },
+    "analytics-property-portfolio": {
+      "name": "Portefeuille immobilier",
+      "description": "Portefeuille actuel des biens immobiliers gérés : actifs, inactifs, vendus et nombre total de biens."
+    },
+    "analytics-grant-portfolio": {
+      "name": "Portefeuille de subventions",
+      "description": "Cycle de vie actuel des subventions : accordées, actives, clôturées et en préparation. Nécessite l’autorisation d’accès aux rapports des organismes à but non lucratif."
+    },
+    "analytics-allocation-controls": {
+      "name": "Contrôles des répartitions",
+      "description": "Contrôles actuels des traitements de répartition : comptabilisés, en attente d’approbation, calculs échoués et nombre total de traitements."
+    },
+    "analytics-payroll-reconciliation": {
+      "name": "Rapprochement de paie",
+      "description": "Résultats de comparaison de paie enregistrés : écarts, correspondances exactes, écarts tolérés et montants non attribués. Les décomptes portent sur les cellules de comparaison."
+    },
+    "analytics-workforce-capacity": {
+      "name": "Capacité des effectifs",
+      "description": "Structure actuelle des effectifs : équivalents temps plein prévus, financés, pourvus et vacants."
+    },
+    "prepaid-expense-waterfall": {
+      "name": "Cascade des charges constatées d’avance",
+      "description": "Charges constatées d’avance étalées et prévues par mois, compte de régularisation et devise."
+    },
+    "prepaid-expense-reconciliation": {
+      "name": "Rapprochement des charges constatées d’avance",
+      "description": "Soldes des comptes de régularisation face au restant à étaler des échéanciers, par compte et livre."
+    },
+    "register-z-report-history": {
+      "name": "Historique des rapports Z de caisse",
+      "description": "Services de caisse clôturés avec ventes, remboursements, espèces attendues et comptées, et excédent ou manque."
+    },
+    "register-sales-by-register-and-cashier": {
+      "name": "Ventes par caisse et caissier",
+      "description": "Ventes, remboursements et ventes nettes en caisse comptabilisés, par caisse et par caissier."
+    },
+    "service-jobs-by-status": {
+      "name": "Bons de travail par statut et ancienneté",
+      "description": "Bons de travail par statut, ancienneté des bons ouverts et priorité, avec l’ancienneté moyenne et maximale en jours."
+    },
+    "service-technician-utilization": {
+      "name": "Taux d’utilisation des techniciens",
+      "description": "Heures d’intervention réservées comparées aux heures de main-d’œuvre saisies, par technicien et par semaine."
+    },
+    "service-first-time-fix": {
+      "name": "Taux de résolution au premier passage",
+      "description": "Bons de travail terminés résolus dès la première intervention, par mois d’achèvement."
+    },
+    "service-quote-win-rate": {
+      "name": "Taux d’acceptation des soumissions",
+      "description": "Soumissions envoyées, acceptées et refusées par mois, avec la valeur acceptée et le taux d’acceptation."
+    },
+    "service-revenue-per-job": {
+      "name": "Revenu par bon de travail",
+      "description": "Revenu facturé et revenu moyen par bon de travail facturable terminé, par mois et par devise."
+    },
+    "fixed-asset-register": {
+      "name": "Registre des immobilisations par livre",
+      "description": "Immobilisations par statut, livre et catégorie, y compris les immobilisations en cours."
+    },
+    "fixed-asset-roll-forward": {
+      "name": "Tableau de variation des immobilisations",
+      "description": "Coût d’ouverture, acquisitions, transferts, cessions et coût de clôture des immobilisations par livre."
+    },
+    "depreciation-roll-forward": {
+      "name": "Tableau de variation des amortissements",
+      "description": "Amortissements cumulés d’ouverture, dotation, réévaluation, cessions et solde de clôture par livre."
+    },
+    "depreciation-forecast": {
+      "name": "Prévision d’amortissement",
+      "description": "Amortissement planifié non encore comptabilisé, par livre et par mois."
+    },
+    "asset-proposals-pending": {
+      "name": "Propositions d’immobilisation en attente",
+      "description": "Lignes d’achat en attente d’une décision d’immobilisation."
+    },
+    "asset-maintenance-due": {
+      "name": "Entretiens d’immobilisations à échéance",
+      "description": "Plans d’entretien échus ou en retard à la date du rapport."
+    },
+    "insured-value-vs-net-book-value": {
+      "name": "Valeur assurée et valeur nette comptable",
+      "description": "Immobilisations couvertes avec valeur assurée, valeur nette comptable et écart entre les deux."
+    },
+    "construction-in-progress-costs": {
+      "name": "Coûts des immobilisations en cours",
+      "description": "Lignes du grand livre liées aux immobilisations en cours, par enregistrement et par compte."
+    },
+    "sales-evidence": {
+      "name": "Preuves de vente",
+      "description": "Crédits de vente attribués immuables et leurs contrepassations, y compris les lacunes d’attribution historiques."
+    },
+    "sales-quota-attainment": {
+      "name": "Atteinte des quotas de vente",
+      "description": "Versions de quota et réalisations issues des preuves de vente immuables, dans la devise cible."
+    },
+    "promotion-performance": {
+      "name": "Performance des promotions",
+      "description": "Remises promotionnelles avec chiffre d’affaires brut et net, par période et par promotion."
+    },
+    "cash-tenders": {
+      "name": "Moyens de paiement (ventes au comptant)",
+      "description": "Mode de règlement des ventes payées à la vente : une ligne par moyen de paiement, par période, méthode et compte."
+    },
+    "channel-sales": {
+      "name": "Ventes par canal",
+      "description": "Lignes de commande de la boutique par canal, jour, article, emplacement et moyen de paiement, avec statut de comptabilisation."
+    },
+    "order-economics": {
+      "name": "Marge de la commande",
+      "description": "Données de marge sur coûts variables enregistrées par ligne de commande de canal, avec la marge en mesures calculées."
+    },
+    "payout-reconciliation": {
+      "name": "Rapprochement des versements",
+      "description": "Versements du prestataire en lignes de règlement, rapprochés des pièces et des dépôts bancaires, avec les écarts."
+    },
+    "customer-rebate-accruals": {
+      "name": "Ristournes clients acquises",
+      "description": "Ristournes acquises en ajout seul, ajustements rétroactifs de paliers et provenance des écritures."
+    },
+    "customer-rebate-claims": {
+      "name": "Demandes de ristournes clients",
+      "description": "Demandes acquises, approbations par les Flows du locataire et instruments de règlement natifs."
+    },
+    "vendor-rebate-accruals": {
+      "name": "Ristournes fournisseurs acquises",
+      "description": "Ristournes acquises en ajout seul, ajustements rétroactifs de paliers et provenance des écritures."
+    },
+    "vendor-rebate-claims": {
+      "name": "Demandes de ristournes fournisseurs",
+      "description": "Demandes acquises, approbations par les Flows du locataire et instruments de règlement natifs."
+    },
+    "contract-cost-rollforward": {
+      "name": "Variation des coûts de contrat",
+      "description": "Coûts de contrat immobilisés par actif : amorti, déprécié et valeur comptable de clôture."
+    },
+    "contract-cost-postings": {
+      "name": "Écritures de coûts de contrat",
+      "description": "Lignes d’immobilisation, d’amortissement et de dépréciation par période, issues des mouvements comptables étiquetés."
+    },
+    "prepaid-amortization-plan": {
+      "name": "Plan d’étalement des charges constatées d’avance",
+      "description": "Périodes de charges constatées d’avance planifiées et étalées, par mois, compte et échéancier."
+    },
+    "prepaid-amortization-reconciliation": {
+      "name": "Rapprochement des charges constatées d’avance",
+      "description": "Mouvements du compte de report au grand livre à côté de leurs échéanciers, avec l’écart à une date."
+    },
+    "equity-compensation-run-lines": {
+      "name": "Lignes des calculs de rémunération en actions",
+      "description": "Lignes de rémunération en actions comptabilisées : coût constaté à ce jour et variation par calcul."
+    },
+    "equity-cap-table-positions": {
+      "name": "Mouvements des positions de la table de capitalisation",
+      "description": "Chaque variation d’une position de certificat, d’attribution ou de réserve, retraitée et convertie."
+    },
+    "equity-securities-register": {
+      "name": "Registre des titres de capital",
+      "description": "Chaque titre émis à la date de référence, avec ses conditions, son statut et sa quantité à cette date."
+    },
+    "billing-import-reconciliation": {
+      "name": "Rapprochement d’import de facturation",
+      "description": "Exécutions d’import : MRR par mois face à OpenBooks, créances clients ouvertes par client et blocages de la bascule."
+    },
+    "collection-recovery": {
+      "name": "Recouvrement des encaissements",
+      "description": "Une ligne par facture prélevée automatiquement : tentatives, premier rejet et voie de recouvrement."
+    },
+    "collection-recovery-rate": {
+      "name": "Taux de recouvrement des encaissements",
+      "description": "Factures et chiffre d’affaires recouvrés, et taux de recouvrement par classe de rejet, prestataire et mois."
+    },
+    "stored-value-liability-roll-forward": {
+      "name": "Variation du passif des valeurs prépayées",
+      "description": "Cartes cadeaux et avoirs magasin émis, utilisés, expirés et ajustés, avec le passif de clôture."
+    },
+    "stored-value-unclaimed-property": {
+      "name": "Valeurs prépayées non réclamées",
+      "description": "Soldes ouverts de cartes cadeaux et d’avoirs magasin par région du client, pour l’examen des biens en déshérence."
+    },
+    "order-margin-by-channel": {
+      "name": "Marge des commandes par canal",
+      "description": "Marge sur coûts variables par canal et par mois : MCV1, MCV2 et MCV3, avec le taux de marge."
+    },
+    "order-margin-by-sku": {
+      "name": "Marge des commandes par article",
+      "description": "Marge sur coûts variables par article et par canal, avec la même échelle MCV1, MCV2 et MCV3."
+    },
+    "demand-forecast-accuracy": {
+      "name": "Précision des prévisions",
+      "description": "Erreur de prévision par classe d’article : semaines évaluées, MAPE et biais (positif : surestimation)."
+    },
+    "payroll-register": {
+      "name": "Registre de paie",
+      "description": "Bulletins de paie de l’exercice : brut, retenues, net et coût patronal."
+    },
+    "payroll-cost-by-month": {
+      "name": "Coût de la paie par mois",
+      "description": "Totaux mensuels de paie : brut, net, impôts et coût patronal."
+    },
+    "entitlement-balances": {
+      "name": "Soldes de droits",
+      "description": "Soldes de congés et d’avantages par employé, avec les plafonds du plan."
+    },
+    "allocation-summary": {
+      "name": "Synthèse des répartitions",
+      "description": "Source regroupée, total réparti et reliquat, par règle et par période."
+    },
+    "allocation-lineage": {
+      "name": "Traçabilité des répartitions",
+      "description": "Lignes réparties retracées jusqu’à la règle, la source, le compte et la part."
+    },
+    "entitlement-service-milestones": {
+      "name": "Jalons d’ancienneté atteints",
+      "description": "Anniversaires d’ancienneté de l’exercice qui modifient les droits."
+    },
+    "workforce-employment-history": {
+      "name": "Historique d’emploi",
+      "description": "Versions d’emploi : personne, statut, dates et motifs."
+    },
+    "workforce-change-requests": {
+      "name": "Demandes de changement",
+      "description": "Demandes de changement : statut, nature, demandeur et décision."
+    },
+    "workforce-positions": {
+      "name": "Postes",
+      "description": "Postes établis : code, intitulé, statut et ETP."
+    },
+    "workforce-processes": {
+      "name": "Listes de contrôle de processus",
+      "description": "Étapes des listes de contrôle de processus : responsable, échéance et preuve."
+    },
+    "workforce-leave-absences": {
+      "name": "Absences",
+      "description": "Jours d’absence : personne, type de congé et heures."
+    },
+    "workforce-requisitions": {
+      "name": "Demandes de recrutement",
+      "description": "Postes à pourvoir : intitulé, statut et nombre de postes pourvus."
+    },
+    "workforce-applications": {
+      "name": "Candidatures",
+      "description": "Candidatures avec étape de l’entonnoir et délai de recrutement."
+    },
+    "workforce-reviews": {
+      "name": "Évaluations",
+      "description": "Évaluations de performance : notes à côté du calibrage."
+    },
+    "workforce-goals": {
+      "name": "Objectifs",
+      "description": "Objectifs de performance : statut, avancement et échéance."
+    },
+    "workforce-turnover": {
+      "name": "Rotation du personnel",
+      "description": "Départs : ancienneté, motif de départ et indicateurs."
+    },
+    "workforce-benefit-enrollments": {
+      "name": "Adhésions aux avantages",
+      "description": "Choix d’avantages : plan, niveau et montants."
+    },
+    "workforce-pay-bands": {
+      "name": "Fourchettes salariales",
+      "description": "Fourchettes salariales en vigueur : niveau, périmètre et minimum, cible et maximum."
+    },
+    "workforce-comp-cycle-lines": {
+      "name": "Lignes du cycle de mérite",
+      "description": "Décisions de mérite : proposition, barème indicatif et statut."
+    },
+    "workforce-headcount-plan-lines": {
+      "name": "Lignes du plan d’effectifs",
+      "description": "Mouvements planifiés : ETP, coût et statut."
+    },
+    "workforce-pay-gap-snapshots": {
+      "name": "Instantanés d’écart de rémunération",
+      "description": "Instantanés figés d’écart de rémunération par catégorie : agrégats uniquement."
+    },
+    "workforce-automations": {
+      "name": "Automatisations",
+      "description": "Recettes d’automatisation : déclencheur, statut et dernière exécution."
+    },
+    "workforce-automation-runs": {
+      "name": "Exécutions d’automatisation",
+      "description": "Déclenchements d’automatisations : objet, statut et erreurs."
+    },
+    "workforce-action-reasons": {
+      "name": "Motifs d’action",
+      "description": "Codes de motif sous lesquels chaque action RH est enregistrée."
+    },
+    "workforce-rate-schedule-lines": {
+      "name": "Lignes des grilles salariales",
+      "description": "Lignes de grille salariale : base, avantages annexes et coefficients."
+    },
+    "workforce-per-diem-entries": {
+      "name": "Indemnités journalières",
+      "description": "Montants d’indemnités et de déplacement par jour, avec statut."
+    },
+    "workforce-comp-class-split": {
+      "name": "Répartition par classe de risque",
+      "description": "Heures de projet valorisées par classe de risque, par jour."
+    },
+    "workforce-certified-runs": {
+      "name": "Paies certifiées",
+      "description": "Paies certifiées par projet et par semaine."
+    },
+    "workforce-compliance-findings": {
+      "name": "Constats de conformité",
+      "description": "Alertes préalables à l’exécution par nature, avec statut du cycle de vie."
+    },
+    "workforce-qualifications": {
+      "name": "Qualifications du personnel",
+      "description": "Certifications détenues : titulaire, type et expiration."
+    },
+    "workforce-qualification-alerts": {
+      "name": "Alertes de qualification",
+      "description": "Alertes de renouvellement de certification : envoyées ou en attente."
+    },
+    "workforce-documents": {
+      "name": "Documents RH",
+      "description": "Documents RH : catégorie, statut et conservation légale."
+    },
+    "workforce-document-signers": {
+      "name": "Signataires de documents",
+      "description": "Signataires de documents dans l’ordre, avec le statut de chacun."
+    },
+    "workforce-retention-actions": {
+      "name": "Actions de conservation",
+      "description": "Actions de conservation : échéance, exécution et blocages."
+    },
+    "workforce-survey-results": {
+      "name": "Résultats d’enquêtes",
+      "description": "Enquêtes : réponses, statut et date de clôture."
+    },
+    "workforce-org-chart": {
+      "name": "Organigramme",
+      "description": "Emplois en cours : nom, intitulé et manager."
+    },
+    "workforce-one-on-ones": {
+      "name": "Entretiens individuels",
+      "description": "Réunions individuelles : dates prévues et tenues, statut."
+    },
+    "workforce-feedback": {
+      "name": "Retours",
+      "description": "Félicitations, retours et demandes, avec visibilité."
+    },
+    "workforce-calibration-entries": {
+      "name": "Entrées de calibrage",
+      "description": "Évaluations calibrées : note proposée à côté de la note finale."
+    },
+    "workforce-talent-reviews": {
+      "name": "Revues de talents",
+      "description": "Revues de talents : performance, potentiel et risque."
+    },
+    "workforce-scorecards": {
+      "name": "Fiches d’évaluation",
+      "description": "Entretiens avec les agrégats des avis du jury."
+    },
+    "workforce-interview-slots": {
+      "name": "Créneaux d’entretien",
+      "description": "Créneaux d’entretien : plage, type et statut."
+    },
+    "workforce-offers": {
+      "name": "Offres",
+      "description": "Offres : statut commercial et statut de signature."
+    },
+    "workforce-postings": {
+      "name": "Annonces d’emploi",
+      "description": "Annonces sur les sites d’emploi : candidatures et décisions."
+    },
+    "workforce-retention-runs": {
+      "name": "Passages de conservation",
+      "description": "Évaluations des règles de conservation avec décompte des résultats."
+    },
+    "workforce-pool-members": {
+      "name": "Membres du vivier",
+      "description": "Membres des viviers de talents : vivier et date d’entrée."
+    },
+    "workforce-payroll-anomaly-flags": {
+      "name": "Alertes d’anomalies de paie",
+      "description": "Alertes issues des contrôles préalables de la paie et des feuilles de temps."
+    },
+    "workforce-ai-decisions": {
+      "name": "Décisions IA",
+      "description": "Réponses assistées par IA : objet, sources et résultat."
+    },
+    "workforce-ai-capabilities": {
+      "name": "Capacités IA",
+      "description": "Capacités IA : plafond d’autonomie et état de revue."
+    },
+    "workforce-benefit-payroll-inputs": {
+      "name": "Cotisations d’avantages en paie",
+      "description": "Cotisations d’avantages calculées, retenues et avantages en nature par exécution de paie."
+    },
+    "workforce-benefit-awards": {
+      "name": "Récompenses et versements d’avantages",
+      "description": "Récompenses des programmes salariés avec preuve d’approbation, références de remise et filiation jusqu’à la paie."
+    },
+    "shipment-labels": {
+      "name": "Étiquettes d’expédition",
+      "description": "Étiquettes transporteur achetées avec coût, état de suivi et écriture ; les étiquettes annulées restent listées."
+    },
+    "shipping-adjustments": {
+      "name": "Ajustements transporteur",
+      "description": "Corrections de poids, de dimensions et d’adresse du transporteur après achat, avec motif et statut."
+    },
+    "shipping-cost-by-carrier": {
+      "name": "Coût d’expédition par transporteur",
+      "description": "Coût des étiquettes achetées par transporteur et service, par mois d’achat, avec le nombre d’étiquettes."
+    }
+  },
+  "generalLedger": {
+    "title": "Grand livre",
+    "empty": "Aucune activité comptabilisée sur cette période.",
+    "truncated": "Affichage des 5 000 premières lignes — réduisez la période ou filtrez par compte pour tout voir.",
+    "opening": "Solde d'ouverture",
+    "closing": "Solde de clôture",
+    "columns": {
+      "date": "Date",
+      "entry": "Écriture",
+      "detail": "Tiers / mémo"
+    }
+  },
+  "journal": {
+    "title": "Journal",
+    "empty": "Aucune écriture comptabilisée sur cette période.",
+    "truncated": "Affichage des 4 000 premières lignes — réduisez la période pour tout voir.",
+    "otherOrigin": "Autre",
+    "origins": {
+      "document": "Document",
+      "manual": "Manuel",
+      "payroll": "Paie",
+      "labor_burden": "Charges de main-d’œuvre",
+      "depreciation": "Amortissement",
+      "disposal": "Sortie d’actif",
+      "revaluation": "Réévaluation",
+      "revenue_recognition": "Constatation du revenu",
+      "revenue_accrual": "Régularisation des produits non facturés",
+      "inventory": "Stock",
+      "lease": "Contrat de location",
+      "allocation": "Affectation",
+      "intercompany": "Intercompagnie",
+      "fx_settlement": "Règlement de change",
+      "fx_revaluation": "Réévaluation de change",
+      "translation": "Conversion de devises",
+      "closing": "Clôture",
+      "migration": "Migration",
+      "tax_provision": "Provision fiscale",
+      "pledge": "Promesse de don",
+      "gift": "Don",
+      "grant": "Subvention",
+      "release": "Levée des restrictions",
+      "manufacturing": "Fabrication",
+      "opening": "Ouverture",
+      "book_opening": "Soldes d’ouverture du livre",
+      "expense_amortization": "Étalement des charges",
+      "account_merge": "Fusion de comptes",
+      "asset_capitalization": "Immobilisation d’actifs",
+      "equity": "Capitaux propres"
+    },
+    "columns": {
+      "detail": "Tiers / mémo"
+    }
+  },
+  "registers": {
+    "arTitle": "Registre clients",
+    "apTitle": "Registre fournisseurs",
+    "receivables": "Clients",
+    "payables": "Fournisseurs",
+    "truncated": "Affichage des 4 000 premières lignes — réduisez la période pour tout voir.",
+    "empty": "Aucune activité sur cette période.",
+    "closing": "Clôture"
+  },
+  "budget": {
+    "title": "Budget vs Réel",
+    "description": "Activité réelle du grand livre par rapport à un scénario budgétaire, par compte.",
+    "noScenarios": "Aucun scénario budgétaire pour le moment. Créez-en un pour comparer aux réels.",
+    "scenario": "Scénario",
+    "scenarioOption": "{name} · EF{year} · {status}",
+    "manage": "Gérer les budgets",
+    "actual": "Réel",
+    "budget": "Budget",
+    "variance": "Écart",
+    "variancePct": "Écart %"
+  },
+  "statements": {
+    "title": "Relevé de compte",
+    "opening": "Solde d'ouverture",
+    "agingAsOf": "Ancienneté au {date}",
+    "closing": "Solde de clôture"
+  },
+  "detail": {
+    "title": "Détail des transactions",
+    "netTotal": "Total net",
+    "truncated": "Affichage des 2 000 premières lignes — affinez le rapport pour tout voir.",
+    "empty": "Aucune transaction derrière cette valeur.",
+    "backTo": "Retour à {report}"
+  },
+  "drillDrawer": {
+    "title": "Écritures justificatives",
+    "supporting": "Les écritures à l’origine de la valeur sélectionnée dans le rapport.",
+    "supportingCapped": "10 000 écritures justificatives au maximum sont affichées ; le résultat est limité et peut être incomplet.",
+    "loadFailed": "Impossible de charger les écritures justificatives.",
+    "recordLoadFailed": "Impossible d’ouvrir la transaction.",
+    "reversalOf": "Contre-passation de {entry}",
+    "hideVoidPairs": "Masquer les paires annulées ({count})",
+    "showVoidPairs": "Afficher les paires annulées"
+  },
+  "flyout": {
+    "title": "Écriture de journal",
+    "openTransaction": "Ouvrir la transaction complète"
+  },
+  "export": {
+    "pdf": "PDF",
+    "xlsx": "Excel",
+    "csv": "CSV",
+    "columns": {
+      "accountNumber": "N° de compte",
+      "accountName": "Compte",
+      "amount": "Montant",
+      "balance": "Solde",
+      "type": "Type",
+      "party": "Tiers",
+      "latestDue": "Dernière échéance"
+    },
+    "print": "Imprimer",
+    "printFailed": "Impossible d'ouvrir la boîte d'impression",
+    "exported": "{filename} exporté.",
+    "exportFailed": "Impossible d'exporter {format}.",
+    "exporting": "Exportation de {format}…",
+    "export": "Exporter",
+    "pageOf": "Page {page} sur {total}"
+  },
+  "projectProfitability": {
+    "title": "Rentabilité des projets",
+    "empty": "Aucune activité de projet sur cette période.",
+    "emptyHint": "Rien n’a été comptabilisé sur les projets sur {period}. Saisissez du temps, affectez factures et dépenses à un projet ou choisissez une période plus large.",
+    "searchPlaceholder": "Rechercher des clients ou des projets…",
+    "noCustomer": "Client non attribué",
+    "unassignedProject": "Non attribué",
+    "expandCustomer": "Développer {customer}",
+    "collapseCustomer": "Réduire {customer}",
+    "projectScope": "Projets",
+    "activeProjects": "Projets actifs",
+    "allProjects": "Tous les projets",
+    "columns": {
+      "customerJob": "Client / Projet",
+      "project": "Projet",
+      "customer": "Client",
+      "revenue": "Produits",
+      "cogs": "Coût des ventes",
+      "grossProfit": "Marge brute",
+      "expenses": "Charges",
+      "net": "Résultat net",
+      "margin": "Marge",
+      "hours": "Heures"
+    }
+  },
+  "orders": {
+    "title": "Pipeline de commandes",
+    "description": "Carnet ouvert et conversion des devis, commandes client et bons de commande.",
+    "columns": {
+      "type": "Type",
+      "open": "Ouverts",
+      "openValue": "Valeur ouverte",
+      "converted": "Convertis",
+      "convRate": "Conversion",
+      "voided": "Annulés"
+    },
+    "kinds": {
+      "quote": "Devis",
+      "sales_order": "Commandes client",
+      "purchase_order": "Bons de commande"
+    },
+    "note": "La conversion est suivie via les liens de transactions ; les liens historiques de la source peuvent nécessiter une migration."
+  },
+  "earnedValue": {
+    "title": "Valeur acquise",
+    "description": "Budget, pourcentage d’achèvement, valeur acquise, coût réel et estimations par projet et par tâche.",
+    "hubDescription": "Pourcentage d’achèvement, CPI et estimation à l’achèvement par projet et par tâche.",
+    "asOf": "Au {date}",
+    "note": "Le coût réel correspond à la main-d’œuvre approuvée et aux pièces de coût comptabilisées, affectées par tâche ; un coût sans tâche ne compte que dans le total du projet. Le pourcentage d’achèvement utilise la quantité réalisée, puis l’avancement du planning, puis les coûts engagés.",
+    "search": "Rechercher un projet ou une tâche…",
+    "allProjects": "Tous les projets actifs",
+    "projectTotal": "Total du projet",
+    "empty": "Aucun projet avec des tâches ne correspond à ces filtres.",
+    "columns": {
+      "project": "Projet",
+      "task": "Tâche",
+      "basis": "Base",
+      "percent": "% achevé",
+      "bac": "Budget (BAC)",
+      "ev": "Acquis (EV)",
+      "ac": "Réel (AC)",
+      "cpi": "CPI",
+      "etc": "Reste à faire (ETC)",
+      "eac": "À l’achèvement (EAC)",
+      "vac": "Écart (VAC)"
+    },
+    "basis": {
+      "quantity": "Quantité réalisée",
+      "schedule": "Avancement du planning",
+      "cost": "Coûts engagés",
+      "none": "Non mesuré"
+    }
+  },
+  "projectBudget": {
+    "title": "Budget du projet vs réel",
+    "description": "Le budget initial (vendu), le budget actuel et les heures et coûts réels de chaque tâche, avec l'écart par rapport à chaque budget.",
+    "asOf": "Au {date}",
+    "chooseProject": "Choisir un projet",
+    "chooseProjectHint": "Choisissez un projet pour comparer son budget aux heures et coûts réels.",
+    "unassigned": "Non affecté à une tâche",
+    "total": "Total",
+    "empty": "Ce projet n'a pas encore de tâches.",
+    "originalFromSource": "Budget initial issu de {source}, enregistré le {date}. L'écart est le budget moins le réel : négatif signale un dépassement.",
+    "originalFromWbs": "Budget initial issu de l'organigramme des tâches, enregistré le {date}. L'écart est le budget moins le réel : négatif signale un dépassement.",
+    "noOriginal": "Aucun budget initial n'a été enregistré pour ce projet ; fixez une référence dans son organigramme des tâches. L'écart est le budget moins le réel.",
+    "priceNote": "Prix : initial {original} · actuel {current} · facturé à ce jour {invoiced}. Le coût réel correspond au temps approuvé au taux de coût plus les coûts de chantier comptabilisés.",
+    "columns": {
+      "project": "Projet",
+      "task": "Tâche",
+      "originalHours": "Heures initiales",
+      "currentHours": "Heures actuelles",
+      "actualHours": "Heures réelles",
+      "originalCost": "Coût initial",
+      "currentCost": "Coût actuel",
+      "actualCost": "Coût réel",
+      "varianceToOriginal": "Écart vs initial",
+      "varianceToCurrent": "Écart vs actuel",
+      "originalPrice": "Prix initial",
+      "currentPrice": "Prix actuel"
+    },
+    "summary": {
+      "originalPrice": "Prix initial",
+      "currentPrice": "Prix actuel",
+      "invoicedToDate": "Facturé à ce jour"
+    }
+  },
+  "bookDifferences": {
+    "title": "Écarts entre livres",
+    "asOf": "{primary} comparé à {compare} · au {date}",
+    "compareBook": "Comparer avec",
+    "empty": "Aucun des deux livres n’a de solde pour la sélection.",
+    "unavailableTitle": "Aucun livre à comparer",
+    "setupBooks": "Livres comptables",
+    "currencyNote": "Le livre principal présente cette vue en {primary} et le livre comparé en {compare} ; aucun écart n’est donc calculé.",
+    "retainedEarningsPrior": "Résultats non distribués (exercices antérieurs)",
+    "columns": {
+      "accountNumber": "Compte",
+      "accountName": "Nom",
+      "primary": "Solde {book} ({currency})",
+      "compare": "Solde {book} ({currency})",
+      "difference": "Écart"
+    }
+  },
+  "accountingContext": {
+    "label": "Contexte comptable",
+    "default": "Par défaut de la filiale",
+    "base": "Plan comptable de base",
+    "legend": "Contexte comptable : {context} ; {marker} signale un compte affiché avec le numéro et le nom du plan de base",
+    "blockedTitle": "Ce contexte comptable ne peut pas libeller les comptes"
+  },
+  "journalMeasurements": {
+    "auditTitle": "Numéros d’audit du grand livre",
+    "statisticalTitle": "Journal statistique",
+    "number": "Numéro d’audit",
+    "entry": "Écriture",
+    "date": "Date",
+    "entity": "Entité juridique",
+    "period": "Période",
+    "book": "Livre",
+    "account": "Compte",
+    "quantity": "Quantité",
+    "unit": "Unité",
+    "department": "Service",
+    "empty": "Aucun enregistrement pour cette période.",
+    "allocate": "Attribuer les numéros d’audit",
+    "allocateTitle": "Attribuer les numéros d’audit du grand livre",
+    "allocateDescription": "La période du grand livre de l’entité doit être fermée. Les numéros et écritures existants sont conservés.",
+    "reason": "Motif",
+    "allocated": "Numéros d’audit attribués",
+    "failed": "Échec de l’attribution des numéros d’audit"
+  },
+  "attendanceExceptions": {
+    "title": "Écarts de présence",
+    "description": "Quarts terminés avec une absence, un retard, un départ anticipé, une longue pause ou un appareil pas encore synchronisé.",
+    "hubDescription": "Absences, retards, départs anticipés et longues pauses des plannings de quarts.",
+    "range": "Du {from} au {to}",
+    "note": "Les observations comparent les quarts publiés aux pointages selon la politique de présence du tableau en vigueur à la date du quart. Les heures se lisent dans le fuseau horaire de chaque quart.",
+    "search": "Rechercher une personne ou un tableau…",
+    "allBoards": "Tous les plannings de quarts",
+    "allKinds": "Tous les écarts",
+    "empty": "Aucun écart de présence ne correspond à ces filtres.",
+    "closed": "Clôturé",
+    "columns": {
+      "date": "Date du quart",
+      "person": "Personne",
+      "board": "Tableau",
+      "scheduled": "Prévu",
+      "firstIn": "Première entrée",
+      "lastOut": "Dernière sortie",
+      "exceptions": "Écart",
+      "closed": "Contrôle"
+    },
+    "kinds": {
+      "absent": "Absence",
+      "late": "Retard",
+      "left_early": "Parti tôt",
+      "over_break": "Pause plus longue que prévu",
+      "waiting_for_sync": "En attente de l’appareil"
+    }
+  }
+}

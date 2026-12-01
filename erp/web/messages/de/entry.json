@@ -1,0 +1,119 @@
+{
+  "moreDetails": "Weitere Details",
+  "noPaymentTermsVendor": "Keine Zahlungsbedingungen für {name} — legen Sie Bedingungen beim Lieferanten oder einen Unternehmensstandard fest",
+  "partyDefault": {
+    "configured": "Neue Zeilen verwenden {account}, das Standardkonto für {party}.",
+    "history": "Neue Zeilen verwenden {account}, zuletzt verwendet in {count, plural, one {# Beleg} other {# Belegen}} von {party}.",
+    "taxConfigured": "Neue Zeilen werden mit {tax} besteuert, dem Standardsteuercode für {party}.",
+    "taxHistory": "Neue Zeilen werden mit {tax} besteuert, zuletzt verwendet in {count, plural, one {# Beleg} other {# Belegen}} von {party}."
+  },
+  "controlTotal": {
+    "label": "Kontrollsumme",
+    "help": "Geben Sie die Summe ein, die auf dem Beleg des Lieferanten steht. Gespeichert wird erst, wenn die Zeilen diese Summe ergeben.",
+    "off": "Abweichung: {difference}",
+    "mismatch": "Die Zeilen ergeben noch nicht die Kontrollsumme: Die Abweichung beträgt {difference}. Korrigieren Sie eine Zeile oder leeren Sie die Kontrollsumme.",
+    "invalid": "Die Kontrollsumme ist kein Betrag. Geben Sie eine Zahl wie 1250.00 ein oder leeren Sie das Feld."
+  },
+  "postAfterSave": {
+    "posted": "{number} gespeichert und gebucht",
+    "pending": "{number} gespeichert und zur Genehmigung eingereicht"
+  },
+  "buttons": {
+    "saveDraft": "Entwurf speichern",
+    "saveHint": "Als Entwurf speichern (⌘S / Ctrl+S)",
+    "saveAndNew": "Speichern & neu",
+    "saveAndNewHint": "Speichern und den nächsten Beleg beginnen (⌃⌥S / Ctrl+Alt+S)",
+    "postAndNew": "Buchen & neu",
+    "postAndNewHint": "Speichern, buchen und den nächsten Beleg beginnen (⌘↵ / Ctrl+Enter)",
+    "post": "Buchen",
+    "postHint": "Speichern und buchen (⌘⇧↵ / Ctrl+Shift+Enter)"
+  },
+  "createParty": {
+    "vendor": "Lieferant „{name}“ anlegen",
+    "customer": "Kunde „{name}“ anlegen",
+    "failed": "Der Geschäftspartner konnte nicht angelegt werden."
+  },
+  "duplicate": {
+    "title": "Für diesen Lieferanten gibt es bereits eine Eingangsrechnung mit dieser Rechnungsnummer",
+    "match": "{number} · {date} · {total} · {status}"
+  },
+  "recall": {
+    "offer": "Zuletzt von diesem Geschäftspartner: {number} · {date} · {total} · {lines, plural, one {# Zeile} other {# Zeilen}}",
+    "use": "Zeilen übernehmen",
+    "shortcut": "Zeilen des letzten Belegs übernehmen",
+    "shortcutHint": "Zeilen aus dem letzten Beleg dieses Geschäftspartners übernehmen (⌃⌥L / Ctrl+Alt+L)",
+    "applied": "Zeilen aus {number} übernommen. Ändern Sie alles, was abweicht.",
+    "undo": "Rückgängig"
+  },
+  "preferences": {
+    "saveFailed": "Die Einstellung konnte nicht gespeichert werden. Versuchen Sie es erneut.",
+    "enterMovesToNextField": {
+      "label": "Enter wechselt zum nächsten Feld",
+      "help": "Enter springt durch die Felder einer Zeile und weiter zur nächsten Zeile, wie in Desktop-Buchhaltungssystemen. Aus: Enter bewegt sich in der Spalte nach unten."
+    },
+    "autoDecimal": {
+      "label": "Dezimaltrennzeichen automatisch setzen",
+      "help": "Geben Sie 1785 ein, um in Betragsfeldern 17.85 zu erfassen — für die Eingabe über den Ziffernblock. Ein eingegebenes Dezimaltrennzeichen funktioniert weiterhin wie gewohnt."
+    },
+    "keepDateOnNew": {
+      "label": "Datum bei Speichern & neu beibehalten",
+      "help": "Der nächste Beleg beginnt mit dem zuletzt verwendeten Datum."
+    },
+    "keepPartyOnNew": {
+      "label": "Lieferant oder Kunde bei Speichern & neu beibehalten",
+      "help": "Zum Erfassen mehrerer Belege desselben Geschäftspartners."
+    },
+    "recallLastDocument": {
+      "label": "Wenn Sie einen Lieferanten oder Kunden auswählen",
+      "help": "Sein letzter Beleg derselben Art kann die Zeilen für Sie ausfüllen.",
+      "suggest": "Letzte Zeilen anbieten",
+      "apply": "Aus dem letzten Beleg ausfüllen",
+      "off": "Nicht übernehmen"
+    }
+  },
+  "keys": {
+    "title": "Zeilen, Listen und Beträge",
+    "preferencesTitle": "Einstellungen zur Datenerfassung",
+    "gridEnter": "Nächste Zeile (oder nächstes Feld, je nach Einstellung)",
+    "gridShiftEnter": "Vorherige Zeile",
+    "gridArrows": "Zwischen Zeilen wechseln",
+    "gridTab": "Nächstes Feld; nach dem letzten Feld eine neue Zeile",
+    "gridInsertBelow": "Zeile darunter einfügen",
+    "gridInsertAbove": "Zeile darüber einfügen",
+    "gridCopyAbove": "Feld aus der Zeile darüber kopieren",
+    "gridDuplicate": "Zeile duplizieren",
+    "gridRemove": "Zeile entfernen",
+    "gridMove": "Zeile nach oben oder unten verschieben",
+    "gridMenu": "Zeilenmenü",
+    "gridPaste": "Aus einer Tabellenkalkulation kopierte Zeilen einfügen",
+    "pickerType": "Tippen, um eine Liste zu durchsuchen (Namen und Codes)",
+    "pickerTab": "Einen eindeutig passenden Namen oder Code übernehmen und weitergehen",
+    "pickerOpen": "Liste öffnen",
+    "pickerClose": "Liste schließen und Wert beibehalten",
+    "pickerCreate": "Eingegebenen Lieferanten oder Kunden anlegen",
+    "pickerClear": "Optionales Listenfeld leeren",
+    "amountMath": "Rechnen in Betragsfeldern (200+47.83)"
+  },
+  "bulk": {
+    "selectAll": "Alle auf dieser Seite auswählen",
+    "selectRow": "{number} auswählen",
+    "selected": "{count, plural, one {# ausgewählt} other {# ausgewählt}}",
+    "post": "{count, plural, one {# Beleg} other {# Belege}} buchen",
+    "submit": "{count, plural, one {# Entwurf} other {# Entwürfe}} einreichen",
+    "clear": "Aufheben",
+    "dismiss": "Schließen",
+    "running": "Wird verarbeitet… {done} von {total}",
+    "summary": "{posted} gebucht · {pending} zur Genehmigung gesendet · {refused} abgelehnt",
+    "refusedFallback": "Der Beleg konnte nicht verarbeitet werden.",
+    "confirmPostTitle": "{count, plural, one {# Beleg} other {# Belege}} buchen?",
+    "confirmPostBody": "Jeder Beleg wird bei Bedarf eingereicht und mit seinen eigenen Prüfungen gebucht. Ein Beleg, für den ein Genehmigungsworkflow gilt, wird stattdessen zur Genehmigung gesendet. Abgelehnte Belege bleiben mit dem Grund ausgewählt.",
+    "confirmSubmitTitle": "{count, plural, one {# Entwurf} other {# Entwürfe}} einreichen?",
+    "confirmSubmitBody": "Jeder Entwurf wird mit seinen eigenen Prüfungen eingereicht. Entwürfe, für die kein Genehmigungsworkflow gilt, werden genehmigt und sind bereit zum Buchen.",
+    "keys": {
+      "next": "Nächste Zeile",
+      "previous": "Vorherige Zeile",
+      "toggle": "Zeile auswählen oder abwählen",
+      "extend": "Auswahl erweitern"
+    }
+  }
+}

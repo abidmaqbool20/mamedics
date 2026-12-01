@@ -1,0 +1,119 @@
+{
+  "moreDetails": "Plus de détails",
+  "noPaymentTermsVendor": "Aucune condition de paiement pour {name} — définissez des conditions sur le fournisseur ou une valeur par défaut de la société",
+  "partyDefault": {
+    "configured": "Les nouvelles lignes utilisent {account}, le compte par défaut de {party}.",
+    "history": "Les nouvelles lignes utilisent {account}, utilisé sur {count, plural, one {# document récent} other {# documents récents}} de {party}.",
+    "taxConfigured": "Les nouvelles lignes utilisent la taxe {tax}, le code de taxe par défaut de {party}.",
+    "taxHistory": "Les nouvelles lignes utilisent la taxe {tax}, utilisée sur {count, plural, one {# document récent} other {# documents récents}} de {party}."
+  },
+  "controlTotal": {
+    "label": "Total de contrôle",
+    "help": "Saisissez le total imprimé sur le document du fournisseur. L’enregistrement n’est possible que lorsque les lignes atteignent ce total.",
+    "off": "Écart de {difference}",
+    "mismatch": "Les lignes ne correspondent pas encore au total de contrôle : l’écart est de {difference}. Corrigez une ligne ou effacez le total de contrôle.",
+    "invalid": "Le total de contrôle n’est pas un montant. Saisissez un nombre tel que 1250.00, ou effacez-le."
+  },
+  "postAfterSave": {
+    "posted": "{number} enregistré et comptabilisé",
+    "pending": "{number} enregistré et soumis pour approbation"
+  },
+  "buttons": {
+    "saveDraft": "Enregistrer le brouillon",
+    "saveHint": "Enregistrer comme brouillon (⌘S / Ctrl+S)",
+    "saveAndNew": "Enregistrer et nouveau",
+    "saveAndNewHint": "Enregistrer et commencer le suivant (⌃⌥S / Ctrl+Alt+S)",
+    "postAndNew": "Comptabiliser et nouveau",
+    "postAndNewHint": "Enregistrer, comptabiliser et commencer le suivant (⌘↵ / Ctrl+Enter)",
+    "post": "Comptabiliser",
+    "postHint": "Enregistrer et comptabiliser (⌘⇧↵ / Ctrl+Shift+Enter)"
+  },
+  "createParty": {
+    "vendor": "Créer le fournisseur « {name} »",
+    "customer": "Créer le client « {name} »",
+    "failed": "Le tiers n’a pas pu être créé."
+  },
+  "duplicate": {
+    "title": "Ce fournisseur a déjà une facture avec ce numéro de facture",
+    "match": "{number} · {date} · {total} · {status}"
+  },
+  "recall": {
+    "offer": "Dernier document de ce tiers : {number} · {date} · {total} · {lines, plural, one {# ligne} other {# lignes}}",
+    "use": "Reprendre ses lignes",
+    "shortcut": "Reprendre les lignes du dernier document",
+    "shortcutHint": "Remplir les lignes à partir du dernier document de ce tiers (⌃⌥L / Ctrl+Alt+L)",
+    "applied": "Lignes reprises de {number}. Modifiez ce qui diffère.",
+    "undo": "Annuler"
+  },
+  "preferences": {
+    "saveFailed": "La préférence n’a pas pu être enregistrée. Réessayez.",
+    "enterMovesToNextField": {
+      "label": "Enter passe au champ suivant",
+      "help": "Enter parcourt la ligne puis passe à la suivante, comme dans les logiciels de comptabilité de bureau. Désactivé : Enter descend dans la colonne."
+    },
+    "autoDecimal": {
+      "label": "Placer le séparateur décimal automatiquement",
+      "help": "Tapez 1785 pour saisir 17.85 dans les champs de montant — pour la saisie au pavé numérique. La saisie d’un séparateur décimal fonctionne toujours normalement."
+    },
+    "keepDateOnNew": {
+      "label": "Conserver la date avec Enregistrer et nouveau",
+      "help": "Le document suivant reprend la date que vous venez d’utiliser."
+    },
+    "keepPartyOnNew": {
+      "label": "Conserver le fournisseur ou le client avec Enregistrer et nouveau",
+      "help": "Pour saisir plusieurs documents du même tiers."
+    },
+    "recallLastDocument": {
+      "label": "Lorsque vous choisissez un fournisseur ou un client",
+      "help": "Son document le plus récent du même type peut remplir les lignes à votre place.",
+      "suggest": "Proposer ses dernières lignes",
+      "apply": "Remplir à partir de son dernier document",
+      "off": "Ne pas reprendre"
+    }
+  },
+  "keys": {
+    "title": "Lignes, listes et montants",
+    "preferencesTitle": "Préférences de saisie",
+    "gridEnter": "Ligne suivante (ou champ suivant, selon la préférence)",
+    "gridShiftEnter": "Ligne précédente",
+    "gridArrows": "Se déplacer entre les lignes",
+    "gridTab": "Champ suivant ; après le dernier champ, une nouvelle ligne",
+    "gridInsertBelow": "Insérer une ligne en dessous",
+    "gridInsertAbove": "Insérer une ligne au-dessus",
+    "gridCopyAbove": "Copier le champ de la ligne du dessus",
+    "gridDuplicate": "Dupliquer la ligne",
+    "gridRemove": "Retirer la ligne",
+    "gridMove": "Déplacer la ligne vers le haut ou le bas",
+    "gridMenu": "Menu de la ligne",
+    "gridPaste": "Coller des lignes copiées depuis un tableur",
+    "pickerType": "Saisir pour rechercher dans une liste (noms et codes)",
+    "pickerTab": "Accepter un nom ou un code correspondant précisément et continuer",
+    "pickerOpen": "Ouvrir la liste",
+    "pickerClose": "Fermer une liste et conserver la valeur",
+    "pickerCreate": "Créer le fournisseur ou le client saisi",
+    "pickerClear": "Effacer un champ de liste facultatif",
+    "amountMath": "Calculs dans les montants (200+47.83)"
+  },
+  "bulk": {
+    "selectAll": "Tout sélectionner sur cette page",
+    "selectRow": "Sélectionner {number}",
+    "selected": "{count, plural, one {# sélectionné} other {# sélectionnés}}",
+    "post": "Comptabiliser {count, plural, one {# document} other {# documents}}",
+    "submit": "Soumettre {count, plural, one {# brouillon} other {# brouillons}}",
+    "clear": "Effacer",
+    "dismiss": "Fermer",
+    "running": "Traitement… {done} sur {total}",
+    "summary": "{posted} comptabilisé(s) · {pending} envoyé(s) pour approbation · {refused} refusé(s)",
+    "refusedFallback": "Le document n’a pas pu être traité.",
+    "confirmPostTitle": "Comptabiliser {count, plural, one {# document} other {# documents}} ?",
+    "confirmPostBody": "Chaque document est soumis si nécessaire et comptabilisé avec ses propres contrôles. Un document soumis à un workflow d’approbation est envoyé pour approbation à la place. Tout document refusé reste sélectionné avec le motif.",
+    "confirmSubmitTitle": "Soumettre {count, plural, one {# brouillon} other {# brouillons}} ?",
+    "confirmSubmitBody": "Chaque brouillon est soumis avec ses propres contrôles. Les brouillons auxquels aucun workflow d’approbation ne s’applique deviennent approuvés et prêts à être comptabilisés.",
+    "keys": {
+      "next": "Ligne suivante",
+      "previous": "Ligne précédente",
+      "toggle": "Sélectionner ou désélectionner la ligne",
+      "extend": "Étendre la sélection"
+    }
+  }
+}

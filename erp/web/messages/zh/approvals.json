@@ -1,0 +1,119 @@
+{
+  "title": "收件箱",
+  "description": "跨流程和策略等待您处理的所有事项，以及您自己提交事项的状态。",
+  "tabs": {
+    "mine": "我的审批",
+    "submitted": "我提交的",
+    "all": "全部审批"
+  },
+  "empty": {
+    "title": "没有待您处理的事项",
+    "description": "分配、路由或委派给您的审批将显示在此处。",
+    "noApprovalFlows": "尚未设置审批流程，因此不会将任何内容发送给任何人审批，单据按其直接审批和过账步骤处理。管理员可以在 设置 → 流程 中添加审批流程。"
+  },
+  "emptySubmitted": {
+    "title": "没有待处理的提交",
+    "description": "您提交审批的所有内容在等待期间都会显示在这里。"
+  },
+  "submitted": {
+    "withdrawn": "已撤回 {document}，未应用任何内容"
+  },
+  "emptyAll": {
+    "title": "没有待处理事项",
+    "description": "此组织中没有待处理的审批。"
+  },
+  "table": {
+    "document": "单据",
+    "kind": "类型",
+    "step": "步骤",
+    "decision": "决定",
+    "approval": "审批",
+    "requested": "请求于",
+    "assignee": "受理人",
+    "pendingWith": "待处理人",
+    "waitingSince": "等待自"
+  },
+  "kinds": {
+    "vendor_bill": "应付账单",
+    "customer_invoice": "客户发票",
+    "expense_report": "费用报销单",
+    "journal": "日记账",
+    "purchase_order": "采购订单",
+    "sales_order": "销售订单",
+    "quote": "报价单",
+    "field_ticket": "现场工单",
+    "close_run": "期间结账",
+    "budget_scenario": "预算",
+    "hrm_employment_change_request": "雇佣变更",
+    "prebill": "预开票单",
+    "equity_action": "股权操作"
+  },
+  "decide": {
+    "rejectionReason": "驳回原因：",
+    "decisionFailed": "决定失败"
+  },
+  "aging": {
+    "days": "{days}天"
+  },
+  "bulk": {
+    "selectRow": "选择 {document}",
+    "selectedOnPage": "本页已选择 {count} 项",
+    "selectAllOnPage": "全选本页",
+    "tooMany": "单次请求最多选择 {count} 项",
+    "approveSelected": "批准所选",
+    "rejectSelected": "驳回所选",
+    "rejectTitle": "驳回 {count} 项审批？",
+    "reasonLabel": "驳回原因（应用于每个所选项目）",
+    "approvedCount": "已批准 {count} 项",
+    "rejectedCount": "已驳回 {count} 项",
+    "failedCount": "失败 {count} 项（{error}）",
+    "signatureBlocked": "所选审批中有需要签名的——请逐个审批。"
+  },
+  "ooo": {
+    "button": "外出",
+    "title": "外出",
+    "description": "在您离开期间将收到的审批路由给委派人。",
+    "delegateTo": "委派给",
+    "delegatePlaceholder": "选择委派人…",
+    "from": "从",
+    "until": "至",
+    "invalid": "请选择委派人和有效的日期范围",
+    "saved": "已安排委派",
+    "unavailable": "委派服务尚不可用",
+    "banner": "您的审批已委派给 {name}，直至 {date}",
+    "endNow": "立即结束",
+    "ended": "委派已结束"
+  },
+  "gates": {
+    "rejectTitle": "驳回此审批？",
+    "waitingOthers": "已记录 — 等待其他审批人",
+    "delegate": "委派",
+    "delegatePlaceholder": "委派给…",
+    "delegated": "审批已委派",
+    "badges": {
+      "quorumAll": "所有审批人",
+      "reminder": "提醒 {date}",
+      "escalates": "升级 {date}",
+      "signature": "需要签名"
+    },
+    "signTitle": "签名以审批",
+    "signLabel": "输入全名以签署该审批"
+  },
+  "awaitingOthersSummary": "{count} 项等待其他审批人",
+  "statuses": {
+    "draft": "草稿",
+    "pending_approval": "待审批",
+    "approved": "已批准",
+    "posted": "已过账",
+    "voided": "已作废",
+    "in_progress": "进行中",
+    "review": "审核中",
+    "closed": "已关闭",
+    "published": "已发布",
+    "cancelled": "已取消"
+  },
+  "quantity": {
+    "shares": "{count, plural, other {{quantity} 股}}"
+  },
+  "weekOf": "{date} 当周"
+}

@@ -1,0 +1,3065 @@
+{
+  "version": 1,
+  "runs": [
+    {
+      "at": "2026-09-22T18:08:51.186Z",
+      "sha": "f43bb7b9394c2f111611f814c354a83e4478e7f0",
+      "pr": null,
+      "actor": "braedonsaunders",
+      "files": 7356,
+      "functions": 23191,
+      "loc": 1703861,
+      "languages": 15,
+      "topLanguages": [
+        {
+          "ext": "ts",
+          "pct": 68,
+          "lines": 1163008
+        },
+        {
+          "ext": "json",
+          "pct": 13,
+          "lines": 226129
+        },
+        {
+          "ext": "tsx",
+          "pct": 12,
+          "lines": 196292
+        },
+        {
+          "ext": "sql",
+          "pct": 5,
+          "lines": 86748
+        },
+        {
+          "ext": "mjs",
+          "pct": 1,
+          "lines": 21571
+        }
+      ],
+      "dead": 147,
+      "deadPct": 0.6,
+      "circular": 1,
+      "godObjects": 1,
+      "avgCoupling": 9.7,
+      "securityIssues": 819,
+      "patterns": 10,
+      "duplicates": 308,
+      "layerViolations": 15090,
+      "connections": 71245,
+      "avgFnLines": 15.7,
+      "longestFn": 16,
+      "testFiles": 2737,
+      "testRatio": 37.2,
+      "topFolders": [
+        {
+          "name": "web",
+          "count": 4692
+        },
+        {
+          "name": "engine",
+          "count": 1938
+        },
+        {
+          "name": "schema",
+          "count": 371
+        },
+        {
+          "name": "packages",
+          "count": 159
+        },
+        {
+          "name": "scripts",
+          "count": 101
+        }
+      ],
+      "folders": 5,
+      "grade": "F",
+      "score": 58,
+      "topBlast": {
+        "path": "web/lib/docs/articles/taxes.ts",
+        "direct": 3489,
+        "transitive": 7030,
+        "total": 10519
+      },
+      "fragility": [
+        {
+          "path": "web/lib/docs/articles/taxes.ts",
+          "direct": 3489,
+          "transitive": 7030,
+          "total": 10519
+        },
+        {
+          "path": "web/app/(app)/admin/customization/FormDesigner-duplicate.test.ts",
+          "direct": 3469,
+          "transitive": 7012,
+          "total": 10481
+        },
+        {
+          "path": "web/lib/customization/resolve.ts",
+          "direct": 3024,
+          "transitive": 7021,
+          "total": 10045
+        }
+      ]
+    },
+    {
+      "at": "2026-09-22T18:18:46.298Z",
+      "sha": "45cf02b99d39edfa0db70fa78b0c09e5f30dc296",
+      "pr": null,
+      "actor": "braedonsaunders",
+      "files": 7358,
+      "functions": 23196,
+      "loc": 1704265,
+      "languages": 15,
+      "topLanguages": [
+        {
+          "ext": "ts",
+          "pct": 68,
+          "lines": 1163228
+        },
+        {
+          "ext": "json",
+          "pct": 13,
+          "lines": 226129
+        },
+        {
+          "ext": "tsx",
+          "pct": 12,
+          "lines": 196292
+        },
+        {
+          "ext": "sql",
+          "pct": 5,
+          "lines": 86790
+        },
+        {
+          "ext": "mjs",
+          "pct": 1,
+          "lines": 21713
+        }
+      ],
+      "dead": 147,
+      "deadPct": 0.6,
+      "circular": 1,
+      "godObjects": 1,
+      "avgCoupling": 9.7,
+      "securityIssues": 822,
+      "patterns": 10,
+      "duplicates": 308,
+      "layerViolations": 15092,
+      "connections": 71266,
+      "avgFnLines": 15.7,
+      "longestFn": 16,
+      "testFiles": 2738,
+      "testRatio": 37.2,
+      "topFolders": [
+        {
+          "name": "web",
+          "count": 4692
+        },
+        {
+          "name": "engine",
+          "count": 1939
+        },
+        {
+          "name": "schema",
+          "count": 372
+        },
+        {
+          "name": "packages",
+          "count": 159
+        },
+        {
+          "name": "scripts",
+          "count": 101
+        }
+      ],
+      "folders": 5,
+      "grade": "F",
+      "score": 58,
+      "topBlast": {
+        "path": "web/lib/docs/articles/taxes.ts",
+        "direct": 3490,
+        "transitive": 7031,
+        "total": 10521
+      },
+      "fragility": [
+        {
+          "path": "web/lib/docs/articles/taxes.ts",
+          "direct": 3490,
+          "transitive": 7031,
+          "total": 10521
+        },
+        {
+          "path": "web/app/(app)/admin/customization/FormDesigner-duplicate.test.ts",
+          "direct": 3470,
+          "transitive": 7013,
+          "total": 10483
+        },
+        {
+          "path": "web/lib/customization/resolve.ts",
+          "direct": 3024,
+          "transitive": 7022,
+          "total": 10046
+        }
+      ]
+    },
+    {
+      "at": "2026-09-22T18:28:23.972Z",
+      "sha": "474481a0dbc116f53bc68e3f7d9dc675cd7b531c",
+      "pr": null,
+      "actor": "braedonsaunders",
+      "files": 7358,
+      "functions": 23196,
+      "loc": 1704299,
+      "languages": 15,
+      "topLanguages": [
+        {
+          "ext": "ts",
+          "pct": 68,
+          "lines": 1163262
+        },
+        {
+          "ext": "json",
+          "pct": 13,
+          "lines": 226129
+        },
+        {
+          "ext": "tsx",
+          "pct": 12,
+          "lines": 196292
+        },
+        {
+          "ext": "sql",
+          "pct": 5,
+          "lines": 86790
+        },
+        {
+          "ext": "mjs",
+          "pct": 1,
+          "lines": 21713
+        }
+      ],
+      "dead": 147,
+      "deadPct": 0.6,
+      "circular": 1,
+      "godObjects": 1,
+      "avgCoupling": 9.7,
+      "securityIssues": 822,
+      "patterns": 10,
+      "duplicates": 308,
+      "layerViolations": 15092,
+      "connections": 71270,
+      "avgFnLines": 15.7,
+      "longestFn": 16,
+      "testFiles": 2738,
+      "testRatio": 37.2,
+      "topFolders": [
+        {
+          "name": "web",
+          "count": 4692
+        },
+        {
+          "name": "engine",
+          "count": 1939
+        },
+        {
+          "name": "schema",
+          "count": 372
+        },
+        {
+          "name": "packages",
+          "count": 159
+        },
+        {
+          "name": "scripts",
+          "count": 101
+        }
+      ],
+      "folders": 5,
+      "grade": "F",
+      "score": 58,
+      "topBlast": {
+        "path": "web/lib/docs/articles/taxes.ts",
+        "direct": 3490,
+        "transitive": 7031,
+        "total": 10521
+      },
+      "fragility": [
+        {
+          "path": "web/lib/docs/articles/taxes.ts",
+          "direct": 3490,
+          "transitive": 7031,
+          "total": 10521
+        },
+        {
+          "path": "web/app/(app)/admin/customization/FormDesigner-duplicate.test.ts",
+          "direct": 3470,
+          "transitive": 7013,
+          "total": 10483
+        },
+        {
+          "path": "web/lib/customization/resolve.ts",
+          "direct": 3025,
+          "transitive": 7022,
+          "total": 10047
+        }
+      ]
+    },
+    {
+      "at": "2026-09-22T19:03:07.302Z",
+      "sha": "5e7550f3e7b4c34faca0e92e5ccf425a1c8bce8d",
+      "pr": null,
+      "actor": "braedonsaunders",
+      "files": 7358,
+      "functions": 23197,
+      "loc": 1704463,
+      "languages": 15,
+      "topLanguages": [
+        {
+          "ext": "ts",
+          "pct": 68,
+          "lines": 1163405
+        },
+        {
+          "ext": "json",
+          "pct": 13,
+          "lines": 226129
+        },
+        {
+          "ext": "tsx",
+          "pct": 12,
+          "lines": 196295
+        },
+        {
+          "ext": "sql",
+          "pct": 5,
+          "lines": 86790
+        },
+        {
+          "ext": "mjs",
+          "pct": 1,
+          "lines": 21731
+        }
+      ],
+      "dead": 147,
+      "deadPct": 0.6,
+      "circular": 1,
+      "godObjects": 1,
+      "avgCoupling": 9.7,
+      "securityIssues": 822,
+      "patterns": 10,
+      "duplicates": 308,
+      "layerViolations": 15092,
+      "connections": 71270,
+      "avgFnLines": 15.7,
+      "longestFn": 16,
+      "testFiles": 2738,
+      "testRatio": 37.2,
+      "topFolders": [
+        {
+          "name": "web",
+          "count": 4692
+        },
+        {
+          "name": "engine",
+          "count": 1939
+        },
+        {
+          "name": "schema",
+          "count": 372
+        },
+        {
+          "name": "packages",
+          "count": 159
+        },
+        {
+          "name": "scripts",
+          "count": 101
+        }
+      ],
+      "folders": 5,
+      "grade": "F",
+      "score": 58,
+      "topBlast": {
+        "path": "web/lib/docs/articles/taxes.ts",
+        "direct": 3490,
+        "transitive": 7031,
+        "total": 10521
+      },
+      "fragility": [
+        {
+          "path": "web/lib/docs/articles/taxes.ts",
+          "direct": 3490,
+          "transitive": 7031,
+          "total": 10521
+        },
+        {
+          "path": "web/app/(app)/admin/customization/FormDesigner-duplicate.test.ts",
+          "direct": 3470,
+          "transitive": 7013,
+          "total": 10483
+        },
+        {
+          "path": "web/lib/customization/resolve.ts",
+          "direct": 3025,
+          "transitive": 7022,
+          "total": 10047
+        }
+      ]
+    },
+    {
+      "at": "2026-09-22T19:11:51.580Z",
+      "sha": "6c9311672147d1ccc4c7e761cca6a2ddae6847c8",
+      "pr": null,
+      "actor": "braedonsaunders",
+      "files": 7358,
+      "functions": 23197,
+      "loc": 1704484,
+      "languages": 15,
+      "topLanguages": [
+        {
+          "ext": "ts",
+          "pct": 68,
+          "lines": 1163426
+        },
+        {
+          "ext": "json",
+          "pct": 13,
+          "lines": 226129
+        },
+        {
+          "ext": "tsx",
+          "pct": 12,
+          "lines": 196295
+        },
+        {
+          "ext": "sql",
+          "pct": 5,
+          "lines": 86790
+        },
+        {
+          "ext": "mjs",
+          "pct": 1,
+          "lines": 21731
+        }
+      ],
+      "dead": 147,
+      "deadPct": 0.6,
+      "circular": 1,
+      "godObjects": 1,
+      "avgCoupling": 9.7,
+      "securityIssues": 822,
+      "patterns": 10,
+      "duplicates": 308,
+      "layerViolations": 15093,
+      "connections": 71271,
+      "avgFnLines": 15.7,
+      "longestFn": 16,
+      "testFiles": 2738,
+      "testRatio": 37.2,
+      "topFolders": [
+        {
+          "name": "web",
+          "count": 4692
+        },
+        {
+          "name": "engine",
+          "count": 1939
+        },
+        {
+          "name": "schema",
+          "count": 372
+        },
+        {
+          "name": "packages",
+          "count": 159
+        },
+        {
+          "name": "scripts",
+          "count": 101
+        }
+      ],
+      "folders": 5,
+      "grade": "F",
+      "score": 58,
+      "topBlast": {
+        "path": "web/lib/docs/articles/taxes.ts",
+        "direct": 3490,
+        "transitive": 7031,
+        "total": 10521
+      },
+      "fragility": [
+        {
+          "path": "web/lib/docs/articles/taxes.ts",
+          "direct": 3490,
+          "transitive": 7031,
+          "total": 10521
+        },
+        {
+          "path": "web/app/(app)/admin/customization/FormDesigner-duplicate.test.ts",
+          "direct": 3470,
+          "transitive": 7013,
+          "total": 10483
+        },
+        {
+          "path": "web/lib/customization/resolve.ts",
+          "direct": 3025,
+          "transitive": 7022,
+          "total": 10047
+        }
+      ]
+    },
+    {
+      "at": "2026-09-22T19:27:30.044Z",
+      "sha": "80fd50cf68a0d77e2a45a4e59228fca32547c437",
+      "pr": null,
+      "actor": "braedonsaunders",
+      "files": 7358,
+      "functions": 23200,
+      "loc": 1704549,
+      "languages": 15,
+      "topLanguages": [
+        {
+          "ext": "ts",
+          "pct": 68,
+          "lines": 1163491
+        },
+        {
+          "ext": "json",
+          "pct": 13,
+          "lines": 226129
+        },
+        {
+          "ext": "tsx",
+          "pct": 12,
+          "lines": 196295
+        },
+        {
+          "ext": "sql",
+          "pct": 5,
+          "lines": 86790
+        },
+        {
+          "ext": "mjs",
+          "pct": 1,
+          "lines": 21731
+        }
+      ],
+      "dead": 147,
+      "deadPct": 0.6,
+      "circular": 1,
+      "godObjects": 1,
+      "avgCoupling": 9.7,
+      "securityIssues": 822,
+      "patterns": 10,
+      "duplicates": 308,
+      "layerViolations": 15093,
+      "connections": 71270,
+      "avgFnLines": 15.7,
+      "longestFn": 16,
+      "testFiles": 2738,
+      "testRatio": 37.2,
+      "topFolders": [
+        {
+          "name": "web",
+          "count": 4692
+        },
+        {
+          "name": "engine",
+          "count": 1939
+        },
+        {
+          "name": "schema",
+          "count": 372
+        },
+        {
+          "name": "packages",
+          "count": 159
+        },
+        {
+          "name": "scripts",
+          "count": 101
+        }
+      ],
+      "folders": 5,
+      "grade": "F",
+      "score": 58,
+      "topBlast": {
+        "path": "web/lib/docs/articles/taxes.ts",
+        "direct": 3490,
+        "transitive": 7031,
+        "total": 10521
+      },
+      "fragility": [
+        {
+          "path": "web/lib/docs/articles/taxes.ts",
+          "direct": 3490,
+          "transitive": 7031,
+          "total": 10521
+        },
+        {
+          "path": "web/app/(app)/admin/customization/FormDesigner-duplicate.test.ts",
+          "direct": 3470,
+          "transitive": 7013,
+          "total": 10483
+        },
+        {
+          "path": "web/lib/customization/resolve.ts",
+          "direct": 3025,
+          "transitive": 7022,
+          "total": 10047
+        }
+      ]
+    },
+    {
+      "at": "2026-09-22T19:50:37.329Z",
+      "sha": "2fdeb46c0fd9db823dc4b69828b125197aa6c6cb",
+      "pr": null,
+      "actor": "braedonsaunders",
+      "files": 7358,
+      "functions": 23200,
+      "loc": 1704594,
+      "languages": 15,
+      "topLanguages": [
+        {
+          "ext": "ts",
+          "pct": 68,
+          "lines": 1163518
+        },
+        {
+          "ext": "json",
+          "pct": 13,
+          "lines": 226147
+        },
+        {
+          "ext": "tsx",
+          "pct": 12,
+          "lines": 196295
+        },
+        {
+          "ext": "sql",
+          "pct": 5,
+          "lines": 86790
+        },
+        {
+          "ext": "mjs",
+          "pct": 1,
+          "lines": 21731
+        }
+      ],
+      "dead": 147,
+      "deadPct": 0.6,
+      "circular": 1,
+      "godObjects": 1,
+      "avgCoupling": 9.7,
+      "securityIssues": 822,
+      "patterns": 10,
+      "duplicates": 308,
+      "layerViolations": 15093,
+      "connections": 71271,
+      "avgFnLines": 15.7,
+      "longestFn": 16,
+      "testFiles": 2738,
+      "testRatio": 37.2,
+      "topFolders": [
+        {
+          "name": "web",
+          "count": 4692
+        },
+        {
+          "name": "engine",
+          "count": 1939
+        },
+        {
+          "name": "schema",
+          "count": 372
+        },
+        {
+          "name": "packages",
+          "count": 159
+        },
+        {
+          "name": "scripts",
+          "count": 101
+        }
+      ],
+      "folders": 5,
+      "grade": "F",
+      "score": 58,
+      "topBlast": {
+        "path": "web/lib/docs/articles/taxes.ts",
+        "direct": 3490,
+        "transitive": 7031,
+        "total": 10521
+      },
+      "fragility": [
+        {
+          "path": "web/lib/docs/articles/taxes.ts",
+          "direct": 3490,
+          "transitive": 7031,
+          "total": 10521
+        },
+        {
+          "path": "web/app/(app)/admin/customization/FormDesigner-duplicate.test.ts",
+          "direct": 3470,
+          "transitive": 7013,
+          "total": 10483
+        },
+        {
+          "path": "web/lib/customization/resolve.ts",
+          "direct": 3025,
+          "transitive": 7022,
+          "total": 10047
+        }
+      ]
+    },
+    {
+      "at": "2026-09-22T20:39:14.989Z",
+      "sha": "6af240891c8388574fb3970a896b62f056900a1a",
+      "pr": null,
+      "actor": "braedonsaunders",
+      "files": 7361,
+      "functions": 23215,
+      "loc": 1705776,
+      "languages": 15,
+      "topLanguages": [
+        {
+          "ext": "ts",
+          "pct": 68,
+          "lines": 1164229
+        },
+        {
+          "ext": "json",
+          "pct": 13,
+          "lines": 226147
+        },
+        {
+          "ext": "tsx",
+          "pct": 12,
+          "lines": 196766
+        },
+        {
+          "ext": "sql",
+          "pct": 5,
+          "lines": 86790
+        },
+        {
+          "ext": "mjs",
+          "pct": 1,
+          "lines": 21731
+        }
+      ],
+      "dead": 147,
+      "deadPct": 0.6,
+      "circular": 1,
+      "godObjects": 1,
+      "avgCoupling": 9.7,
+      "securityIssues": 822,
+      "patterns": 10,
+      "duplicates": 308,
+      "layerViolations": 15111,
+      "connections": 71353,
+      "avgFnLines": 15.7,
+      "longestFn": 16,
+      "testFiles": 2741,
+      "testRatio": 37.2,
+      "topFolders": [
+        {
+          "name": "web",
+          "count": 4693
+        },
+        {
+          "name": "engine",
+          "count": 1941
+        },
+        {
+          "name": "schema",
+          "count": 372
+        },
+        {
+          "name": "packages",
+          "count": 159
+        },
+        {
+          "name": "scripts",
+          "count": 101
+        }
+      ],
+      "folders": 5,
+      "grade": "F",
+      "score": 58,
+      "topBlast": {
+        "path": "web/lib/docs/articles/taxes.ts",
+        "direct": 3491,
+        "transitive": 7034,
+        "total": 10525
+      },
+      "fragility": [
+        {
+          "path": "web/lib/docs/articles/taxes.ts",
+          "direct": 3491,
+          "transitive": 7034,
+          "total": 10525
+        },
+        {
+          "path": "web/app/(app)/admin/customization/FormDesigner-duplicate.test.ts",
+          "direct": 3471,
+          "transitive": 7016,
+          "total": 10487
+        },
+        {
+          "path": "web/lib/customization/resolve.ts",
+          "direct": 3026,
+          "transitive": 7025,
+          "total": 10051
+        }
+      ]
+    },
+    {
+      "at": "2026-09-23T14:34:29.439Z",
+      "sha": "53d098f1d0796ad711b83d8c77b859cf914f77d1",
+      "pr": null,
+      "actor": "braedonsaunders",
+      "files": 7664,
+      "functions": 24398,
+      "loc": 1779297,
+      "languages": 15,
+      "topLanguages": [
+        {
+          "ext": "ts",
+          "pct": 69,
+          "lines": 1227788
+        },
+        {
+          "ext": "json",
+          "pct": 13,
+          "lines": 227300
+        },
+        {
+          "ext": "tsx",
+          "pct": 11,
+          "lines": 202149
+        },
+        {
+          "ext": "sql",
+          "pct": 5,
+          "lines": 88834
+        },
+        {
+          "ext": "mjs",
+          "pct": 1,
+          "lines": 22902
+        }
+      ],
+      "dead": 145,
+      "deadPct": 0.6,
+      "circular": 1,
+      "godObjects": 1,
+      "avgCoupling": 9.6,
+      "securityIssues": 875,
+      "patterns": 10,
+      "duplicates": 337,
+      "layerViolations": 15991,
+      "connections": 73454,
+      "avgFnLines": 15.7,
+      "longestFn": 16,
+      "testFiles": 2981,
+      "testRatio": 38.9,
+      "topFolders": [
+        {
+          "name": "web",
+          "count": 4854
+        },
+        {
+          "name": "engine",
+          "count": 2033
+        },
+        {
+          "name": "schema",
+          "count": 402
+        },
+        {
+          "name": "packages",
+          "count": 169
+        },
+        {
+          "name": "scripts",
+          "count": 107
+        }
+      ],
+      "folders": 5,
+      "grade": "F",
+      "score": 58,
+      "topBlast": {
+        "path": "web/app/(app)/admin/customization/FormDesigner-duplicate.test.ts",
+        "direct": 3685,
+        "transitive": 7221,
+        "total": 10906
+      },
+      "fragility": [
+        {
+          "path": "web/app/(app)/admin/customization/FormDesigner-duplicate.test.ts",
+          "direct": 3685,
+          "transitive": 7221,
+          "total": 10906
+        },
+        {
+          "path": "web/lib/docs/articles/taxes.ts",
+          "direct": 3651,
+          "transitive": 7237,
+          "total": 10888
+        },
+        {
+          "path": "web/lib/customization/resolve.ts",
+          "direct": 3192,
+          "transitive": 7227,
+          "total": 10419
+        }
+      ]
+    },
+    {
+      "at": "2026-09-26T17:40:10.078Z",
+      "sha": "02dcb77fb0161bce4480adfe0584b4db86a40d6d",
+      "pr": null,
+      "actor": "braedonsaunders",
+      "files": 8727,
+      "functions": 29561,
+      "loc": 2045873,
+      "languages": 16,
+      "topLanguages": [
+        {
+          "ext": "ts",
+          "pct": 69,
+          "lines": 1411328
+        },
+        {
+          "ext": "tsx",
+          "pct": 12,
+          "lines": 255151
+        },
+        {
+          "ext": "json",
+          "pct": 12,
+          "lines": 239776
+        },
+        {
+          "ext": "sql",
+          "pct": 5,
+          "lines": 99118
+        },
+        {
+          "ext": "mjs",
+          "pct": 1,
+          "lines": 29845
+        }
+      ],
+      "dead": 190,
+      "deadPct": 0.6,
+      "circular": 1,
+      "godObjects": 1,
+      "avgCoupling": 8.9,
+      "securityIssues": 1053,
+      "patterns": 10,
+      "duplicates": 422,
+      "layerViolations": 16539,
+      "connections": 77611,
+      "avgFnLines": 15.7,
+      "longestFn": 16,
+      "testFiles": 3556,
+      "testRatio": 40.7,
+      "topFolders": [
+        {
+          "name": "web",
+          "count": 5348
+        },
+        {
+          "name": "engine",
+          "count": 2385
+        },
+        {
+          "name": "schema",
+          "count": 535
+        },
+        {
+          "name": "packages",
+          "count": 193
+        },
+        {
+          "name": "scripts",
+          "count": 168
+        }
+      ],
+      "folders": 5,
+      "grade": "D",
+      "score": 60,
+      "topBlast": {
+        "path": "web/lib/docs/articles/taxes.ts",
+        "direct": 4453,
+        "transitive": 8150,
+        "total": 12603
+      },
+      "fragility": [
+        {
+          "path": "web/lib/docs/articles/taxes.ts",
+          "direct": 4453,
+          "transitive": 8150,
+          "total": 12603
+        },
+        {
+          "path": "scripts/compare-schema-catalogs.mjs",
+          "direct": 3192,
+          "transitive": 7998,
+          "total": 11190
+        },
+        {
+          "path": "web/components/assistant/assistant-app.test.tsx",
+          "direct": 1792,
+          "transitive": 8073,
+          "total": 9865
+        }
+      ]
+    },
+    {
+      "at": "2026-09-26T18:41:40.627Z",
+      "sha": "ce7e75364f482eec719e0a4f17ab154a8a9170dd",
+      "pr": null,
+      "actor": "braedonsaunders",
+      "files": 8727,
+      "functions": 29561,
+      "loc": 2045877,
+      "languages": 16,
+      "topLanguages": [
+        {
+          "ext": "ts",
+          "pct": 69,
+          "lines": 1411332
+        },
+        {
+          "ext": "tsx",
+          "pct": 12,
+          "lines": 255151
+        },
+        {
+          "ext": "json",
+          "pct": 12,
+          "lines": 239776
+        },
+        {
+          "ext": "sql",
+          "pct": 5,
+          "lines": 99118
+        },
+        {
+          "ext": "mjs",
+          "pct": 1,
+          "lines": 29845
+        }
+      ],
+      "dead": 190,
+      "deadPct": 0.6,
+      "circular": 1,
+      "godObjects": 1,
+      "avgCoupling": 8.9,
+      "securityIssues": 1053,
+      "patterns": 10,
+      "duplicates": 422,
+      "layerViolations": 16539,
+      "connections": 77611,
+      "avgFnLines": 15.7,
+      "longestFn": 16,
+      "testFiles": 3556,
+      "testRatio": 40.7,
+      "topFolders": [
+        {
+          "name": "web",
+          "count": 5348
+        },
+        {
+          "name": "engine",
+          "count": 2385
+        },
+        {
+          "name": "schema",
+          "count": 535
+        },
+        {
+          "name": "packages",
+          "count": 193
+        },
+        {
+          "name": "scripts",
+          "count": 168
+        }
+      ],
+      "folders": 5,
+      "grade": "D",
+      "score": 60,
+      "topBlast": {
+        "path": "web/lib/docs/articles/taxes.ts",
+        "direct": 4453,
+        "transitive": 8150,
+        "total": 12603
+      },
+      "fragility": [
+        {
+          "path": "web/lib/docs/articles/taxes.ts",
+          "direct": 4453,
+          "transitive": 8150,
+          "total": 12603
+        },
+        {
+          "path": "scripts/compare-schema-catalogs.mjs",
+          "direct": 3192,
+          "transitive": 7998,
+          "total": 11190
+        },
+        {
+          "path": "web/components/assistant/assistant-app.test.tsx",
+          "direct": 1792,
+          "transitive": 8073,
+          "total": 9865
+        }
+      ]
+    },
+    {
+      "at": "2026-09-26T19:50:56.703Z",
+      "sha": "080fcdc0289a08b653175e7410f85a0b052eda8e",
+      "pr": null,
+      "actor": "braedonsaunders",
+      "files": 8733,
+      "functions": 29565,
+      "loc": 2046476,
+      "languages": 16,
+      "topLanguages": [
+        {
+          "ext": "ts",
+          "pct": 69,
+          "lines": 1411576
+        },
+        {
+          "ext": "tsx",
+          "pct": 12,
+          "lines": 255149
+        },
+        {
+          "ext": "json",
+          "pct": 12,
+          "lines": 239782
+        },
+        {
+          "ext": "sql",
+          "pct": 5,
+          "lines": 99119
+        },
+        {
+          "ext": "mjs",
+          "pct": 1,
+          "lines": 30194
+        }
+      ],
+      "dead": 190,
+      "deadPct": 0.6,
+      "circular": 1,
+      "godObjects": 1,
+      "avgCoupling": 8.9,
+      "securityIssues": 1053,
+      "patterns": 10,
+      "duplicates": 422,
+      "layerViolations": 16535,
+      "connections": 77568,
+      "avgFnLines": 15.7,
+      "longestFn": 16,
+      "testFiles": 3557,
+      "testRatio": 40.7,
+      "topFolders": [
+        {
+          "name": "web",
+          "count": 5348
+        },
+        {
+          "name": "engine",
+          "count": 2385
+        },
+        {
+          "name": "schema",
+          "count": 535
+        },
+        {
+          "name": "packages",
+          "count": 193
+        },
+        {
+          "name": "scripts",
+          "count": 174
+        }
+      ],
+      "folders": 5,
+      "grade": "D",
+      "score": 60,
+      "topBlast": {
+        "path": "web/lib/docs/articles/taxes.ts",
+        "direct": 4453,
+        "transitive": 8150,
+        "total": 12603
+      },
+      "fragility": [
+        {
+          "path": "web/lib/docs/articles/taxes.ts",
+          "direct": 4453,
+          "transitive": 8150,
+          "total": 12603
+        },
+        {
+          "path": "scripts/compare-schema-catalogs.mjs",
+          "direct": 3194,
+          "transitive": 7998,
+          "total": 11192
+        },
+        {
+          "path": "web/components/assistant/assistant-app.test.tsx",
+          "direct": 1796,
+          "transitive": 8073,
+          "total": 9869
+        }
+      ]
+    },
+    {
+      "at": "2026-09-26T20:03:14.801Z",
+      "sha": "305cf9126fba8a44575ec37a01ce856bbb5f0255",
+      "pr": null,
+      "actor": "braedonsaunders",
+      "files": 8734,
+      "functions": 29571,
+      "loc": 2046666,
+      "languages": 16,
+      "topLanguages": [
+        {
+          "ext": "ts",
+          "pct": 69,
+          "lines": 1411576
+        },
+        {
+          "ext": "tsx",
+          "pct": 12,
+          "lines": 255149
+        },
+        {
+          "ext": "json",
+          "pct": 12,
+          "lines": 239784
+        },
+        {
+          "ext": "sql",
+          "pct": 5,
+          "lines": 99119
+        },
+        {
+          "ext": "mjs",
+          "pct": 1,
+          "lines": 30382
+        }
+      ],
+      "dead": 190,
+      "deadPct": 0.6,
+      "circular": 1,
+      "godObjects": 1,
+      "avgCoupling": 8.9,
+      "securityIssues": 1053,
+      "patterns": 10,
+      "duplicates": 422,
+      "layerViolations": 16535,
+      "connections": 77579,
+      "avgFnLines": 15.7,
+      "longestFn": 16,
+      "testFiles": 3557,
+      "testRatio": 40.7,
+      "topFolders": [
+        {
+          "name": "web",
+          "count": 5348
+        },
+        {
+          "name": "engine",
+          "count": 2385
+        },
+        {
+          "name": "schema",
+          "count": 535
+        },
+        {
+          "name": "packages",
+          "count": 193
+        },
+        {
+          "name": "scripts",
+          "count": 175
+        }
+      ],
+      "folders": 5,
+      "grade": "D",
+      "score": 60,
+      "topBlast": {
+        "path": "web/lib/docs/articles/taxes.ts",
+        "direct": 4454,
+        "transitive": 8151,
+        "total": 12605
+      },
+      "fragility": [
+        {
+          "path": "web/lib/docs/articles/taxes.ts",
+          "direct": 4454,
+          "transitive": 8151,
+          "total": 12605
+        },
+        {
+          "path": "scripts/compare-schema-catalogs.mjs",
+          "direct": 3194,
+          "transitive": 7999,
+          "total": 11193
+        },
+        {
+          "path": "web/components/assistant/assistant-app.test.tsx",
+          "direct": 1796,
+          "transitive": 8074,
+          "total": 9870
+        }
+      ]
+    },
+    {
+      "at": "2026-09-27T01:05:00.893Z",
+      "sha": "691b2c1d251685e30cf5c0298fe80f7c3fa76ab1",
+      "pr": null,
+      "actor": "braedonsaunders",
+      "files": 8716,
+      "functions": 29452,
+      "loc": 2015063,
+      "languages": 16,
+      "topLanguages": [
+        {
+          "ext": "ts",
+          "pct": 69,
+          "lines": 1386802
+        },
+        {
+          "ext": "tsx",
+          "pct": 12,
+          "lines": 249624
+        },
+        {
+          "ext": "json",
+          "pct": 12,
+          "lines": 239913
+        },
+        {
+          "ext": "sql",
+          "pct": 5,
+          "lines": 97681
+        },
+        {
+          "ext": "mjs",
+          "pct": 2,
+          "lines": 30317
+        }
+      ],
+      "dead": 174,
+      "deadPct": 0.6,
+      "circular": 1,
+      "godObjects": 1,
+      "avgCoupling": 9.2,
+      "securityIssues": 1051,
+      "patterns": 10,
+      "duplicates": 395,
+      "layerViolations": 19642,
+      "connections": 79945,
+      "avgFnLines": 15.7,
+      "longestFn": 16,
+      "testFiles": 3564,
+      "testRatio": 40.9,
+      "topFolders": [
+        {
+          "name": "web",
+          "count": 5351
+        },
+        {
+          "name": "engine",
+          "count": 2371
+        },
+        {
+          "name": "schema",
+          "count": 509
+        },
+        {
+          "name": "packages",
+          "count": 192
+        },
+        {
+          "name": "scripts",
+          "count": 192
+        }
+      ],
+      "folders": 5,
+      "grade": "F",
+      "score": 59,
+      "topBlast": {
+        "path": "web/lib/docs/articles/taxes.ts",
+        "direct": 4351,
+        "transitive": 8141,
+        "total": 12492
+      },
+      "fragility": [
+        {
+          "path": "web/lib/docs/articles/taxes.ts",
+          "direct": 4351,
+          "transitive": 8141,
+          "total": 12492
+        },
+        {
+          "path": "scripts/compare-schema-catalogs.mjs",
+          "direct": 3202,
+          "transitive": 8040,
+          "total": 11242
+        },
+        {
+          "path": "engine/src/testing/hrm-harness.ts",
+          "direct": 2312,
+          "transitive": 8118,
+          "total": 10430
+        }
+      ]
+    },
+    {
+      "at": "2026-09-27T04:35:32.635Z",
+      "sha": "b2c5f8ee06ddd42beaaf338ffc0be748c4ae3763",
+      "pr": null,
+      "actor": "braedonsaunders",
+      "files": 8716,
+      "functions": 29452,
+      "loc": 2015073,
+      "languages": 16,
+      "topLanguages": [
+        {
+          "ext": "ts",
+          "pct": 69,
+          "lines": 1386808
+        },
+        {
+          "ext": "tsx",
+          "pct": 12,
+          "lines": 249624
+        },
+        {
+          "ext": "json",
+          "pct": 12,
+          "lines": 239913
+        },
+        {
+          "ext": "sql",
+          "pct": 5,
+          "lines": 97681
+        },
+        {
+          "ext": "mjs",
+          "pct": 2,
+          "lines": 30317
+        }
+      ],
+      "dead": 174,
+      "deadPct": 0.6,
+      "circular": 1,
+      "godObjects": 1,
+      "avgCoupling": 9.2,
+      "securityIssues": 1051,
+      "patterns": 10,
+      "duplicates": 395,
+      "layerViolations": 19642,
+      "connections": 79945,
+      "avgFnLines": 15.7,
+      "longestFn": 16,
+      "testFiles": 3564,
+      "testRatio": 40.9,
+      "topFolders": [
+        {
+          "name": "web",
+          "count": 5351
+        },
+        {
+          "name": "engine",
+          "count": 2371
+        },
+        {
+          "name": "schema",
+          "count": 509
+        },
+        {
+          "name": "packages",
+          "count": 192
+        },
+        {
+          "name": "scripts",
+          "count": 192
+        }
+      ],
+      "folders": 5,
+      "grade": "F",
+      "score": 59,
+      "topBlast": {
+        "path": "web/lib/docs/articles/taxes.ts",
+        "direct": 4351,
+        "transitive": 8141,
+        "total": 12492
+      },
+      "fragility": [
+        {
+          "path": "web/lib/docs/articles/taxes.ts",
+          "direct": 4351,
+          "transitive": 8141,
+          "total": 12492
+        },
+        {
+          "path": "scripts/compare-schema-catalogs.mjs",
+          "direct": 3202,
+          "transitive": 8040,
+          "total": 11242
+        },
+        {
+          "path": "engine/src/testing/hrm-harness.ts",
+          "direct": 2312,
+          "transitive": 8118,
+          "total": 10430
+        }
+      ]
+    },
+    {
+      "at": "2026-09-27T04:53:56.838Z",
+      "sha": "626a1f2190b9845427271313321d7087e1838a4b",
+      "pr": null,
+      "actor": "braedonsaunders",
+      "files": 8716,
+      "functions": 29452,
+      "loc": 2015073,
+      "languages": 16,
+      "topLanguages": [
+        {
+          "ext": "ts",
+          "pct": 69,
+          "lines": 1386808
+        },
+        {
+          "ext": "tsx",
+          "pct": 12,
+          "lines": 249624
+        },
+        {
+          "ext": "json",
+          "pct": 12,
+          "lines": 239913
+        },
+        {
+          "ext": "sql",
+          "pct": 5,
+          "lines": 97681
+        },
+        {
+          "ext": "mjs",
+          "pct": 2,
+          "lines": 30317
+        }
+      ],
+      "dead": 174,
+      "deadPct": 0.6,
+      "circular": 1,
+      "godObjects": 1,
+      "avgCoupling": 9.2,
+      "securityIssues": 1051,
+      "patterns": 10,
+      "duplicates": 395,
+      "layerViolations": 19642,
+      "connections": 79945,
+      "avgFnLines": 15.7,
+      "longestFn": 16,
+      "testFiles": 3564,
+      "testRatio": 40.9,
+      "topFolders": [
+        {
+          "name": "web",
+          "count": 5351
+        },
+        {
+          "name": "engine",
+          "count": 2371
+        },
+        {
+          "name": "schema",
+          "count": 509
+        },
+        {
+          "name": "packages",
+          "count": 192
+        },
+        {
+          "name": "scripts",
+          "count": 192
+        }
+      ],
+      "folders": 5,
+      "grade": "F",
+      "score": 59,
+      "topBlast": {
+        "path": "web/lib/docs/articles/taxes.ts",
+        "direct": 4351,
+        "transitive": 8141,
+        "total": 12492
+      },
+      "fragility": [
+        {
+          "path": "web/lib/docs/articles/taxes.ts",
+          "direct": 4351,
+          "transitive": 8141,
+          "total": 12492
+        },
+        {
+          "path": "scripts/compare-schema-catalogs.mjs",
+          "direct": 3202,
+          "transitive": 8040,
+          "total": 11242
+        },
+        {
+          "path": "engine/src/testing/hrm-harness.ts",
+          "direct": 2312,
+          "transitive": 8118,
+          "total": 10430
+        }
+      ]
+    },
+    {
+      "at": "2026-09-27T13:42:25.634Z",
+      "sha": "b7bd1a9a67ab3b0a9afde9619c798a27cb45664f",
+      "pr": null,
+      "actor": "braedonsaunders",
+      "files": 8747,
+      "functions": 29957,
+      "loc": 2035223,
+      "languages": 16,
+      "topLanguages": [
+        {
+          "ext": "ts",
+          "pct": 69,
+          "lines": 1397605
+        },
+        {
+          "ext": "tsx",
+          "pct": 12,
+          "lines": 251977
+        },
+        {
+          "ext": "json",
+          "pct": 12,
+          "lines": 243962
+        },
+        {
+          "ext": "sql",
+          "pct": 5,
+          "lines": 101626
+        },
+        {
+          "ext": "mjs",
+          "pct": 1,
+          "lines": 29228
+        }
+      ],
+      "dead": 178,
+      "deadPct": 0.6,
+      "circular": 1,
+      "godObjects": 1,
+      "avgCoupling": 8.9,
+      "securityIssues": 1078,
+      "patterns": 10,
+      "duplicates": 391,
+      "layerViolations": 17487,
+      "connections": 78006,
+      "avgFnLines": 15.7,
+      "longestFn": 16,
+      "testFiles": 3425,
+      "testRatio": 39.2,
+      "topFolders": [
+        {
+          "name": "web",
+          "count": 5416
+        },
+        {
+          "name": "engine",
+          "count": 2313
+        },
+        {
+          "name": "schema",
+          "count": 528
+        },
+        {
+          "name": "packages",
+          "count": 196
+        },
+        {
+          "name": "scripts",
+          "count": 192
+        }
+      ],
+      "folders": 5,
+      "grade": "D",
+      "score": 60,
+      "topBlast": {
+        "path": "web/lib/docs/articles/taxes.ts",
+        "direct": 4405,
+        "transitive": 8134,
+        "total": 12539
+      },
+      "fragility": [
+        {
+          "path": "web/lib/docs/articles/taxes.ts",
+          "direct": 4405,
+          "transitive": 8134,
+          "total": 12539
+        },
+        {
+          "path": "scripts/compare-schema-catalogs.mjs",
+          "direct": 3100,
+          "transitive": 7998,
+          "total": 11098
+        },
+        {
+          "path": "web/components/assistant/assistant-app.test.tsx",
+          "direct": 1797,
+          "transitive": 8064,
+          "total": 9861
+        }
+      ]
+    },
+    {
+      "at": "2026-09-27T14:02:46.623Z",
+      "sha": "8c0f995f877aae4094f21d6a14a60bb1549b809d",
+      "pr": null,
+      "actor": "braedonsaunders",
+      "files": 8755,
+      "functions": 29878,
+      "loc": 2037127,
+      "languages": 16,
+      "topLanguages": [
+        {
+          "ext": "ts",
+          "pct": 69,
+          "lines": 1399421
+        },
+        {
+          "ext": "tsx",
+          "pct": 12,
+          "lines": 251977
+        },
+        {
+          "ext": "json",
+          "pct": 12,
+          "lines": 243866
+        },
+        {
+          "ext": "sql",
+          "pct": 5,
+          "lines": 101805
+        },
+        {
+          "ext": "mjs",
+          "pct": 1,
+          "lines": 29228
+        }
+      ],
+      "dead": 179,
+      "deadPct": 0.6,
+      "circular": 1,
+      "godObjects": 1,
+      "avgCoupling": 8.9,
+      "securityIssues": 1079,
+      "patterns": 10,
+      "duplicates": 393,
+      "layerViolations": 17240,
+      "connections": 77542,
+      "avgFnLines": 15.7,
+      "longestFn": 16,
+      "testFiles": 3428,
+      "testRatio": 39.2,
+      "topFolders": [
+        {
+          "name": "web",
+          "count": 5416
+        },
+        {
+          "name": "engine",
+          "count": 2320
+        },
+        {
+          "name": "schema",
+          "count": 529
+        },
+        {
+          "name": "packages",
+          "count": 196
+        },
+        {
+          "name": "scripts",
+          "count": 192
+        }
+      ],
+      "folders": 5,
+      "grade": "D",
+      "score": 60,
+      "topBlast": {
+        "path": "web/lib/docs/articles/taxes.ts",
+        "direct": 4371,
+        "transitive": 8141,
+        "total": 12512
+      },
+      "fragility": [
+        {
+          "path": "web/lib/docs/articles/taxes.ts",
+          "direct": 4371,
+          "transitive": 8141,
+          "total": 12512
+        },
+        {
+          "path": "scripts/compare-schema-catalogs.mjs",
+          "direct": 3100,
+          "transitive": 7998,
+          "total": 11098
+        },
+        {
+          "path": "web/components/assistant/assistant-app.test.tsx",
+          "direct": 1799,
+          "transitive": 8069,
+          "total": 9868
+        }
+      ]
+    },
+    {
+      "at": "2026-09-27T14:41:48.384Z",
+      "sha": "6773448c5256d0c0bb616d4f9a1a72765e1261e2",
+      "pr": null,
+      "actor": "braedonsaunders",
+      "files": 8768,
+      "functions": 29754,
+      "loc": 2039076,
+      "languages": 16,
+      "topLanguages": [
+        {
+          "ext": "ts",
+          "pct": 69,
+          "lines": 1401497
+        },
+        {
+          "ext": "tsx",
+          "pct": 12,
+          "lines": 251969
+        },
+        {
+          "ext": "json",
+          "pct": 12,
+          "lines": 243460
+        },
+        {
+          "ext": "sql",
+          "pct": 5,
+          "lines": 102079
+        },
+        {
+          "ext": "mjs",
+          "pct": 1,
+          "lines": 29241
+        }
+      ],
+      "dead": 181,
+      "deadPct": 0.6,
+      "circular": 1,
+      "godObjects": 1,
+      "avgCoupling": 8.8,
+      "securityIssues": 1081,
+      "patterns": 10,
+      "duplicates": 385,
+      "layerViolations": 16739,
+      "connections": 77434,
+      "avgFnLines": 15.7,
+      "longestFn": 16,
+      "testFiles": 3432,
+      "testRatio": 39.1,
+      "topFolders": [
+        {
+          "name": "web",
+          "count": 5417
+        },
+        {
+          "name": "engine",
+          "count": 2329
+        },
+        {
+          "name": "schema",
+          "count": 532
+        },
+        {
+          "name": "packages",
+          "count": 196
+        },
+        {
+          "name": "scripts",
+          "count": 192
+        }
+      ],
+      "folders": 5,
+      "grade": "D",
+      "score": 60,
+      "topBlast": {
+        "path": "web/lib/docs/articles/taxes.ts",
+        "direct": 4329,
+        "transitive": 8135,
+        "total": 12464
+      },
+      "fragility": [
+        {
+          "path": "web/lib/docs/articles/taxes.ts",
+          "direct": 4329,
+          "transitive": 8135,
+          "total": 12464
+        },
+        {
+          "path": "scripts/compare-schema-catalogs.mjs",
+          "direct": 3104,
+          "transitive": 8014,
+          "total": 11118
+        },
+        {
+          "path": "web/components/assistant/assistant-app.test.tsx",
+          "direct": 1802,
+          "transitive": 8062,
+          "total": 9864
+        }
+      ]
+    },
+    {
+      "at": "2026-09-27T17:51:06.486Z",
+      "sha": "458da40d029d5a25601d93e65a2a7e4e4acfceba",
+      "pr": null,
+      "actor": "braedonsaunders",
+      "files": 8774,
+      "functions": 29759,
+      "loc": 2039145,
+      "languages": 16,
+      "topLanguages": [
+        {
+          "ext": "ts",
+          "pct": 69,
+          "lines": 1401434
+        },
+        {
+          "ext": "tsx",
+          "pct": 12,
+          "lines": 252081
+        },
+        {
+          "ext": "json",
+          "pct": 12,
+          "lines": 243460
+        },
+        {
+          "ext": "sql",
+          "pct": 5,
+          "lines": 102079
+        },
+        {
+          "ext": "mjs",
+          "pct": 1,
+          "lines": 29252
+        }
+      ],
+      "dead": 180,
+      "deadPct": 0.6,
+      "circular": 1,
+      "godObjects": 1,
+      "avgCoupling": 8.8,
+      "securityIssues": 1081,
+      "patterns": 10,
+      "duplicates": 385,
+      "layerViolations": 16637,
+      "connections": 76789,
+      "avgFnLines": 15.7,
+      "longestFn": 16,
+      "testFiles": 3433,
+      "testRatio": 39.1,
+      "topFolders": [
+        {
+          "name": "web",
+          "count": 5423
+        },
+        {
+          "name": "engine",
+          "count": 2329
+        },
+        {
+          "name": "schema",
+          "count": 532
+        },
+        {
+          "name": "packages",
+          "count": 196
+        },
+        {
+          "name": "scripts",
+          "count": 192
+        }
+      ],
+      "folders": 5,
+      "grade": "D",
+      "score": 60,
+      "topBlast": {
+        "path": "web/lib/docs/articles/taxes.ts",
+        "direct": 4331,
+        "transitive": 8135,
+        "total": 12466
+      },
+      "fragility": [
+        {
+          "path": "web/lib/docs/articles/taxes.ts",
+          "direct": 4331,
+          "transitive": 8135,
+          "total": 12466
+        },
+        {
+          "path": "scripts/compare-schema-catalogs.mjs",
+          "direct": 3105,
+          "transitive": 8011,
+          "total": 11116
+        },
+        {
+          "path": "web/components/assistant/assistant-app.test.tsx",
+          "direct": 1800,
+          "transitive": 8061,
+          "total": 9861
+        }
+      ]
+    },
+    {
+      "at": "2026-09-28T01:45:13.079Z",
+      "sha": "63dca4848a6a42363aa4a629fdf8bd6f70b0cede",
+      "pr": null,
+      "actor": "braedonsaunders",
+      "files": 8907,
+      "functions": 29908,
+      "loc": 2071136,
+      "languages": 16,
+      "topLanguages": [
+        {
+          "ext": "ts",
+          "pct": 69,
+          "lines": 1424132
+        },
+        {
+          "ext": "tsx",
+          "pct": 12,
+          "lines": 256255
+        },
+        {
+          "ext": "json",
+          "pct": 12,
+          "lines": 247344
+        },
+        {
+          "ext": "sql",
+          "pct": 5,
+          "lines": 102655
+        },
+        {
+          "ext": "mjs",
+          "pct": 1,
+          "lines": 29911
+        }
+      ],
+      "dead": 181,
+      "deadPct": 0.6,
+      "circular": 1,
+      "godObjects": 1,
+      "avgCoupling": 8.7,
+      "securityIssues": 1099,
+      "patterns": 10,
+      "duplicates": 395,
+      "layerViolations": 15274,
+      "connections": 77101,
+      "avgFnLines": 15.8,
+      "longestFn": 16,
+      "testFiles": 3452,
+      "testRatio": 38.8,
+      "topFolders": [
+        {
+          "name": "web",
+          "count": 5519
+        },
+        {
+          "name": "engine",
+          "count": 2353
+        },
+        {
+          "name": "schema",
+          "count": 540
+        },
+        {
+          "name": "packages",
+          "count": 197
+        },
+        {
+          "name": "scripts",
+          "count": 196
+        }
+      ],
+      "folders": 5,
+      "grade": "D",
+      "score": 60,
+      "topBlast": {
+        "path": "web/lib/docs/articles/taxes.ts",
+        "direct": 4323,
+        "transitive": 8257,
+        "total": 12580
+      },
+      "fragility": [
+        {
+          "path": "web/lib/docs/articles/taxes.ts",
+          "direct": 4323,
+          "transitive": 8257,
+          "total": 12580
+        },
+        {
+          "path": "scripts/compare-schema-catalogs.mjs",
+          "direct": 3119,
+          "transitive": 8136,
+          "total": 11255
+        },
+        {
+          "path": "web/components/assistant/assistant-app.test.tsx",
+          "direct": 1821,
+          "transitive": 8179,
+          "total": 10000
+        }
+      ]
+    },
+    {
+      "at": "2026-09-28T02:09:08.112Z",
+      "sha": "4cc22d252780394c5a518a9a1c67570c18e76347",
+      "pr": null,
+      "actor": "braedonsaunders",
+      "files": 8925,
+      "functions": 29946,
+      "loc": 2075032,
+      "languages": 16,
+      "topLanguages": [
+        {
+          "ext": "ts",
+          "pct": 69,
+          "lines": 1427363
+        },
+        {
+          "ext": "tsx",
+          "pct": 12,
+          "lines": 256412
+        },
+        {
+          "ext": "json",
+          "pct": 12,
+          "lines": 247460
+        },
+        {
+          "ext": "sql",
+          "pct": 5,
+          "lines": 103047
+        },
+        {
+          "ext": "mjs",
+          "pct": 1,
+          "lines": 29911
+        }
+      ],
+      "dead": 181,
+      "deadPct": 0.6,
+      "circular": 1,
+      "godObjects": 1,
+      "avgCoupling": 8.7,
+      "securityIssues": 1103,
+      "patterns": 10,
+      "duplicates": 396,
+      "layerViolations": 15310,
+      "connections": 77320,
+      "avgFnLines": 15.8,
+      "longestFn": 16,
+      "testFiles": 3457,
+      "testRatio": 38.7,
+      "topFolders": [
+        {
+          "name": "web",
+          "count": 5527
+        },
+        {
+          "name": "engine",
+          "count": 2359
+        },
+        {
+          "name": "schema",
+          "count": 544
+        },
+        {
+          "name": "packages",
+          "count": 197
+        },
+        {
+          "name": "scripts",
+          "count": 196
+        }
+      ],
+      "folders": 5,
+      "grade": "D",
+      "score": 60,
+      "topBlast": {
+        "path": "web/lib/docs/articles/taxes.ts",
+        "direct": 4331,
+        "transitive": 8275,
+        "total": 12606
+      },
+      "fragility": [
+        {
+          "path": "web/lib/docs/articles/taxes.ts",
+          "direct": 4331,
+          "transitive": 8275,
+          "total": 12606
+        },
+        {
+          "path": "scripts/compare-schema-catalogs.mjs",
+          "direct": 3124,
+          "transitive": 8155,
+          "total": 11279
+        },
+        {
+          "path": "web/components/assistant/assistant-app.test.tsx",
+          "direct": 1824,
+          "transitive": 8197,
+          "total": 10021
+        }
+      ]
+    },
+    {
+      "at": "2026-09-28T02:32:05.542Z",
+      "sha": "a0030f79e5270ead5bd1860f89f529db937b456f",
+      "pr": null,
+      "actor": "braedonsaunders",
+      "files": 8984,
+      "functions": 30054,
+      "loc": 2082156,
+      "languages": 16,
+      "topLanguages": [
+        {
+          "ext": "ts",
+          "pct": 69,
+          "lines": 1432677
+        },
+        {
+          "ext": "tsx",
+          "pct": 12,
+          "lines": 257404
+        },
+        {
+          "ext": "json",
+          "pct": 12,
+          "lines": 248176
+        },
+        {
+          "ext": "sql",
+          "pct": 5,
+          "lines": 103149
+        },
+        {
+          "ext": "mjs",
+          "pct": 1,
+          "lines": 29911
+        }
+      ],
+      "dead": 181,
+      "deadPct": 0.6,
+      "circular": 1,
+      "godObjects": 1,
+      "avgCoupling": 8.7,
+      "securityIssues": 1111,
+      "patterns": 10,
+      "duplicates": 396,
+      "layerViolations": 15421,
+      "connections": 77757,
+      "avgFnLines": 15.8,
+      "longestFn": 16,
+      "testFiles": 3464,
+      "testRatio": 38.6,
+      "topFolders": [
+        {
+          "name": "web",
+          "count": 5573
+        },
+        {
+          "name": "engine",
+          "count": 2368
+        },
+        {
+          "name": "schema",
+          "count": 546
+        },
+        {
+          "name": "packages",
+          "count": 199
+        },
+        {
+          "name": "scripts",
+          "count": 196
+        }
+      ],
+      "folders": 5,
+      "grade": "D",
+      "score": 60,
+      "topBlast": {
+        "path": "web/lib/docs/articles/taxes.ts",
+        "direct": 4349,
+        "transitive": 8332,
+        "total": 12681
+      },
+      "fragility": [
+        {
+          "path": "web/lib/docs/articles/taxes.ts",
+          "direct": 4349,
+          "transitive": 8332,
+          "total": 12681
+        },
+        {
+          "path": "scripts/compare-schema-catalogs.mjs",
+          "direct": 3132,
+          "transitive": 8211,
+          "total": 11343
+        },
+        {
+          "path": "web/components/assistant/assistant-app.test.tsx",
+          "direct": 1830,
+          "transitive": 8254,
+          "total": 10084
+        }
+      ]
+    },
+    {
+      "at": "2026-09-28T02:49:26.133Z",
+      "sha": "23f943d434d779657611722a064f6ec51d394347",
+      "pr": null,
+      "actor": "braedonsaunders",
+      "files": 8984,
+      "functions": 30054,
+      "loc": 2082245,
+      "languages": 16,
+      "topLanguages": [
+        {
+          "ext": "ts",
+          "pct": 69,
+          "lines": 1432750
+        },
+        {
+          "ext": "tsx",
+          "pct": 12,
+          "lines": 257404
+        },
+        {
+          "ext": "json",
+          "pct": 12,
+          "lines": 248176
+        },
+        {
+          "ext": "sql",
+          "pct": 5,
+          "lines": 103149
+        },
+        {
+          "ext": "mjs",
+          "pct": 1,
+          "lines": 29927
+        }
+      ],
+      "dead": 181,
+      "deadPct": 0.6,
+      "circular": 1,
+      "godObjects": 1,
+      "avgCoupling": 8.7,
+      "securityIssues": 1111,
+      "patterns": 10,
+      "duplicates": 395,
+      "layerViolations": 15421,
+      "connections": 77756,
+      "avgFnLines": 15.8,
+      "longestFn": 16,
+      "testFiles": 3464,
+      "testRatio": 38.6,
+      "topFolders": [
+        {
+          "name": "web",
+          "count": 5573
+        },
+        {
+          "name": "engine",
+          "count": 2368
+        },
+        {
+          "name": "schema",
+          "count": 546
+        },
+        {
+          "name": "packages",
+          "count": 199
+        },
+        {
+          "name": "scripts",
+          "count": 196
+        }
+      ],
+      "folders": 5,
+      "grade": "D",
+      "score": 60,
+      "topBlast": {
+        "path": "web/lib/docs/articles/taxes.ts",
+        "direct": 4349,
+        "transitive": 8332,
+        "total": 12681
+      },
+      "fragility": [
+        {
+          "path": "web/lib/docs/articles/taxes.ts",
+          "direct": 4349,
+          "transitive": 8332,
+          "total": 12681
+        },
+        {
+          "path": "scripts/compare-schema-catalogs.mjs",
+          "direct": 3132,
+          "transitive": 8211,
+          "total": 11343
+        },
+        {
+          "path": "web/components/assistant/assistant-app.test.tsx",
+          "direct": 1830,
+          "transitive": 8254,
+          "total": 10084
+        }
+      ]
+    },
+    {
+      "at": "2026-09-28T03:28:38.337Z",
+      "sha": "9409ecba0b7c31dedf1c4369cfadfd201025d42f",
+      "pr": null,
+      "actor": "braedonsaunders",
+      "files": 8984,
+      "functions": 30054,
+      "loc": 2082317,
+      "languages": 16,
+      "topLanguages": [
+        {
+          "ext": "ts",
+          "pct": 69,
+          "lines": 1432823
+        },
+        {
+          "ext": "tsx",
+          "pct": 12,
+          "lines": 257404
+        },
+        {
+          "ext": "json",
+          "pct": 12,
+          "lines": 248175
+        },
+        {
+          "ext": "sql",
+          "pct": 5,
+          "lines": 103149
+        },
+        {
+          "ext": "mjs",
+          "pct": 1,
+          "lines": 29927
+        }
+      ],
+      "dead": 181,
+      "deadPct": 0.6,
+      "circular": 1,
+      "godObjects": 1,
+      "avgCoupling": 8.7,
+      "securityIssues": 1111,
+      "patterns": 10,
+      "duplicates": 395,
+      "layerViolations": 15421,
+      "connections": 77758,
+      "avgFnLines": 15.8,
+      "longestFn": 16,
+      "testFiles": 3464,
+      "testRatio": 38.6,
+      "topFolders": [
+        {
+          "name": "web",
+          "count": 5573
+        },
+        {
+          "name": "engine",
+          "count": 2368
+        },
+        {
+          "name": "schema",
+          "count": 546
+        },
+        {
+          "name": "packages",
+          "count": 199
+        },
+        {
+          "name": "scripts",
+          "count": 196
+        }
+      ],
+      "folders": 5,
+      "grade": "D",
+      "score": 60,
+      "topBlast": {
+        "path": "web/lib/docs/articles/taxes.ts",
+        "direct": 4349,
+        "transitive": 8332,
+        "total": 12681
+      },
+      "fragility": [
+        {
+          "path": "web/lib/docs/articles/taxes.ts",
+          "direct": 4349,
+          "transitive": 8332,
+          "total": 12681
+        },
+        {
+          "path": "scripts/compare-schema-catalogs.mjs",
+          "direct": 3132,
+          "transitive": 8211,
+          "total": 11343
+        },
+        {
+          "path": "web/components/assistant/assistant-app.test.tsx",
+          "direct": 1830,
+          "transitive": 8254,
+          "total": 10084
+        }
+      ]
+    },
+    {
+      "at": "2026-09-29T02:24:23.106Z",
+      "sha": "c510971ce34341974e7b3b5126c006abba3fb604",
+      "pr": null,
+      "actor": "braedonsaunders",
+      "files": 8984,
+      "functions": 30054,
+      "loc": 2082307,
+      "languages": 16,
+      "topLanguages": [
+        {
+          "ext": "ts",
+          "pct": 69,
+          "lines": 1432823
+        },
+        {
+          "ext": "tsx",
+          "pct": 12,
+          "lines": 257404
+        },
+        {
+          "ext": "json",
+          "pct": 12,
+          "lines": 248175
+        },
+        {
+          "ext": "sql",
+          "pct": 5,
+          "lines": 103149
+        },
+        {
+          "ext": "mjs",
+          "pct": 1,
+          "lines": 29917
+        }
+      ],
+      "dead": 181,
+      "deadPct": 0.6,
+      "circular": 1,
+      "godObjects": 1,
+      "avgCoupling": 8.7,
+      "securityIssues": 1111,
+      "patterns": 10,
+      "duplicates": 395,
+      "layerViolations": 15421,
+      "connections": 77758,
+      "avgFnLines": 15.8,
+      "longestFn": 16,
+      "testFiles": 3464,
+      "testRatio": 38.6,
+      "topFolders": [
+        {
+          "name": "web",
+          "count": 5573
+        },
+        {
+          "name": "engine",
+          "count": 2368
+        },
+        {
+          "name": "schema",
+          "count": 546
+        },
+        {
+          "name": "packages",
+          "count": 199
+        },
+        {
+          "name": "scripts",
+          "count": 196
+        }
+      ],
+      "folders": 5,
+      "grade": "D",
+      "score": 60,
+      "topBlast": {
+        "path": "web/lib/docs/articles/taxes.ts",
+        "direct": 4349,
+        "transitive": 8332,
+        "total": 12681
+      },
+      "fragility": [
+        {
+          "path": "web/lib/docs/articles/taxes.ts",
+          "direct": 4349,
+          "transitive": 8332,
+          "total": 12681
+        },
+        {
+          "path": "scripts/compare-schema-catalogs.mjs",
+          "direct": 3132,
+          "transitive": 8211,
+          "total": 11343
+        },
+        {
+          "path": "web/components/assistant/assistant-app.test.tsx",
+          "direct": 1830,
+          "transitive": 8254,
+          "total": 10084
+        }
+      ]
+    },
+    {
+      "at": "2026-09-29T18:24:55.799Z",
+      "sha": "2c420659bb58eff946c0f813aaad2aea607cd91f",
+      "pr": null,
+      "actor": "braedonsaunders",
+      "files": 8925,
+      "functions": 30392,
+      "loc": 2118521,
+      "languages": 16,
+      "topLanguages": [
+        {
+          "ext": "ts",
+          "pct": 69,
+          "lines": 1457121
+        },
+        {
+          "ext": "tsx",
+          "pct": 12,
+          "lines": 261271
+        },
+        {
+          "ext": "json",
+          "pct": 12,
+          "lines": 252897
+        },
+        {
+          "ext": "sql",
+          "pct": 5,
+          "lines": 104662
+        },
+        {
+          "ext": "mjs",
+          "pct": 1,
+          "lines": 31641
+        }
+      ],
+      "dead": 184,
+      "deadPct": 0.6,
+      "circular": 1,
+      "godObjects": 1,
+      "avgCoupling": 8.7,
+      "securityIssues": 1114,
+      "patterns": 10,
+      "duplicates": 391,
+      "layerViolations": 15305,
+      "connections": 77958,
+      "avgFnLines": 15.7,
+      "longestFn": 16,
+      "testFiles": 3325,
+      "testRatio": 37.3,
+      "topFolders": [
+        {
+          "name": "web",
+          "count": 5490
+        },
+        {
+          "name": "engine",
+          "count": 2379
+        },
+        {
+          "name": "schema",
+          "count": 555
+        },
+        {
+          "name": "packages",
+          "count": 200
+        },
+        {
+          "name": "scripts",
+          "count": 199
+        }
+      ],
+      "folders": 5,
+      "grade": "D",
+      "score": 60,
+      "topBlast": {
+        "path": "web/lib/docs/articles/taxes.ts",
+        "direct": 4347,
+        "transitive": 8269,
+        "total": 12616
+      },
+      "fragility": [
+        {
+          "path": "web/lib/docs/articles/taxes.ts",
+          "direct": 4347,
+          "transitive": 8269,
+          "total": 12616
+        },
+        {
+          "path": "scripts/compare-schema-catalogs.mjs",
+          "direct": 3003,
+          "transitive": 8149,
+          "total": 11152
+        },
+        {
+          "path": "web/components/assistant/assistant-app.test.tsx",
+          "direct": 1853,
+          "transitive": 8191,
+          "total": 10044
+        }
+      ]
+    },
+    {
+      "at": "2026-09-29T19:53:01.199Z",
+      "sha": "cb0eb2d1d2ca28b66d2f4c1fe6fdfd274367214b",
+      "pr": null,
+      "actor": "braedonsaunders",
+      "files": 8925,
+      "functions": 30402,
+      "loc": 2118986,
+      "languages": 16,
+      "topLanguages": [
+        {
+          "ext": "ts",
+          "pct": 69,
+          "lines": 1457213
+        },
+        {
+          "ext": "tsx",
+          "pct": 12,
+          "lines": 261271
+        },
+        {
+          "ext": "json",
+          "pct": 12,
+          "lines": 252901
+        },
+        {
+          "ext": "sql",
+          "pct": 5,
+          "lines": 104662
+        },
+        {
+          "ext": "mjs",
+          "pct": 2,
+          "lines": 31983
+        }
+      ],
+      "dead": 184,
+      "deadPct": 0.6,
+      "circular": 1,
+      "godObjects": 1,
+      "avgCoupling": 8.7,
+      "securityIssues": 1115,
+      "patterns": 10,
+      "duplicates": 391,
+      "layerViolations": 15305,
+      "connections": 77975,
+      "avgFnLines": 15.7,
+      "longestFn": 16,
+      "testFiles": 3325,
+      "testRatio": 37.3,
+      "topFolders": [
+        {
+          "name": "web",
+          "count": 5490
+        },
+        {
+          "name": "engine",
+          "count": 2379
+        },
+        {
+          "name": "schema",
+          "count": 555
+        },
+        {
+          "name": "packages",
+          "count": 200
+        },
+        {
+          "name": "scripts",
+          "count": 199
+        }
+      ],
+      "folders": 5,
+      "grade": "D",
+      "score": 60,
+      "topBlast": {
+        "path": "web/lib/docs/articles/taxes.ts",
+        "direct": 4347,
+        "transitive": 8269,
+        "total": 12616
+      },
+      "fragility": [
+        {
+          "path": "web/lib/docs/articles/taxes.ts",
+          "direct": 4347,
+          "transitive": 8269,
+          "total": 12616
+        },
+        {
+          "path": "scripts/compare-schema-catalogs.mjs",
+          "direct": 3004,
+          "transitive": 8149,
+          "total": 11153
+        },
+        {
+          "path": "web/components/assistant/assistant-app.test.tsx",
+          "direct": 1854,
+          "transitive": 8191,
+          "total": 10045
+        }
+      ]
+    },
+    {
+      "at": "2026-09-29T20:21:02.300Z",
+      "sha": "00e72c08a77f20b3357f4726fad4c0e8bcf271e8",
+      "pr": null,
+      "actor": "braedonsaunders",
+      "files": 8925,
+      "functions": 30402,
+      "loc": 2118990,
+      "languages": 16,
+      "topLanguages": [
+        {
+          "ext": "ts",
+          "pct": 69,
+          "lines": 1457215
+        },
+        {
+          "ext": "tsx",
+          "pct": 12,
+          "lines": 261271
+        },
+        {
+          "ext": "json",
+          "pct": 12,
+          "lines": 252901
+        },
+        {
+          "ext": "sql",
+          "pct": 5,
+          "lines": 104662
+        },
+        {
+          "ext": "mjs",
+          "pct": 2,
+          "lines": 31983
+        }
+      ],
+      "dead": 184,
+      "deadPct": 0.6,
+      "circular": 1,
+      "godObjects": 1,
+      "avgCoupling": 8.7,
+      "securityIssues": 1115,
+      "patterns": 10,
+      "duplicates": 391,
+      "layerViolations": 15305,
+      "connections": 77975,
+      "avgFnLines": 15.7,
+      "longestFn": 16,
+      "testFiles": 3325,
+      "testRatio": 37.3,
+      "topFolders": [
+        {
+          "name": "web",
+          "count": 5490
+        },
+        {
+          "name": "engine",
+          "count": 2379
+        },
+        {
+          "name": "schema",
+          "count": 555
+        },
+        {
+          "name": "packages",
+          "count": 200
+        },
+        {
+          "name": "scripts",
+          "count": 199
+        }
+      ],
+      "folders": 5,
+      "grade": "D",
+      "score": 60,
+      "topBlast": {
+        "path": "web/lib/docs/articles/taxes.ts",
+        "direct": 4347,
+        "transitive": 8269,
+        "total": 12616
+      },
+      "fragility": [
+        {
+          "path": "web/lib/docs/articles/taxes.ts",
+          "direct": 4347,
+          "transitive": 8269,
+          "total": 12616
+        },
+        {
+          "path": "scripts/compare-schema-catalogs.mjs",
+          "direct": 3004,
+          "transitive": 8149,
+          "total": 11153
+        },
+        {
+          "path": "web/components/assistant/assistant-app.test.tsx",
+          "direct": 1854,
+          "transitive": 8191,
+          "total": 10045
+        }
+      ]
+    },
+    {
+      "at": "2026-09-29T21:07:11.239Z",
+      "sha": "edd4973c9f74bf1958baef60f198a3cc4300173b",
+      "pr": null,
+      "actor": "braedonsaunders",
+      "files": 8926,
+      "functions": 30402,
+      "loc": 2119004,
+      "languages": 16,
+      "topLanguages": [
+        {
+          "ext": "ts",
+          "pct": 69,
+          "lines": 1457215
+        },
+        {
+          "ext": "tsx",
+          "pct": 12,
+          "lines": 261271
+        },
+        {
+          "ext": "json",
+          "pct": 12,
+          "lines": 252901
+        },
+        {
+          "ext": "sql",
+          "pct": 5,
+          "lines": 104662
+        },
+        {
+          "ext": "mjs",
+          "pct": 2,
+          "lines": 31994
+        }
+      ],
+      "dead": 184,
+      "deadPct": 0.6,
+      "circular": 1,
+      "godObjects": 1,
+      "avgCoupling": 8.7,
+      "securityIssues": 1115,
+      "patterns": 10,
+      "duplicates": 391,
+      "layerViolations": 15305,
+      "connections": 77976,
+      "avgFnLines": 15.7,
+      "longestFn": 16,
+      "testFiles": 3326,
+      "testRatio": 37.3,
+      "topFolders": [
+        {
+          "name": "web",
+          "count": 5490
+        },
+        {
+          "name": "engine",
+          "count": 2379
+        },
+        {
+          "name": "schema",
+          "count": 555
+        },
+        {
+          "name": "packages",
+          "count": 200
+        },
+        {
+          "name": "scripts",
+          "count": 200
+        }
+      ],
+      "folders": 5,
+      "grade": "D",
+      "score": 60,
+      "topBlast": {
+        "path": "web/lib/docs/articles/taxes.ts",
+        "direct": 4347,
+        "transitive": 8270,
+        "total": 12617
+      },
+      "fragility": [
+        {
+          "path": "web/lib/docs/articles/taxes.ts",
+          "direct": 4347,
+          "transitive": 8270,
+          "total": 12617
+        },
+        {
+          "path": "scripts/compare-schema-catalogs.mjs",
+          "direct": 3005,
+          "transitive": 8150,
+          "total": 11155
+        },
+        {
+          "path": "web/components/assistant/assistant-app.test.tsx",
+          "direct": 1854,
+          "transitive": 8192,
+          "total": 10046
+        }
+      ]
+    }
+  ]
+}

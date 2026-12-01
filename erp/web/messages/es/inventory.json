@@ -1,0 +1,379 @@
+{
+  "list": {
+    "title": "Inventario",
+    "description": "Valuación de existencias y movimientos — costeo PEPS, promedio o estándar.",
+    "searchPlaceholder": "Buscar artículos o ubicaciones…",
+    "emptyTitle": "Aún no hay inventario",
+    "emptyDescription": "Configura el perfil de costeo de un artículo en Configuración y luego recibe stock.",
+    "newButton": "Nuevo movimiento",
+    "view": "Vista"
+  },
+  "receive": {
+    "action": "Recibir contra orden de compra",
+    "title": "Recibir contra una orden de compra",
+    "empty": "No hay órdenes de compra pendientes de recepción.",
+    "openLines": "{count} líneas por recibir"
+  },
+  "view": {
+    "onhand": "Existencias",
+    "movements": "Movimientos",
+    "locations": "Ubicaciones",
+    "bom": "Lista de materiales",
+    "counts": "Conteos",
+    "planning": "Planificación"
+  },
+  "bom": {
+    "columns": {
+      "effectiveFrom": "Vigente desde",
+      "effectiveTo": "Vigente hasta",
+      "operationSeq": "Secuencia de operación",
+      "scrapPct": "% de merma",
+      "isByproduct": "Tipo de línea",
+      "outputCostWeight": "Peso relativo del costo",
+      "effectiveRequirement": "Efectiva por unidad"
+    },
+    "values": {
+      "component": "Componente",
+      "byproduct": "Subproducto",
+      "jointOutput": "Coproducto"
+    },
+    "refusals": {
+      "effectivityOverlap": "El componente {component} tiene períodos de vigencia superpuestos {windows}. Ajusta las fechas o usa una operación o designación de subproducto distinta cuando corresponda.",
+      "invalidDate": "Introduce una fecha real con el formato AAAA-MM-DD.",
+      "invalidRange": "La fecha de fin debe ser posterior a la fecha de inicio.",
+      "invalidScrap": "El porcentaje de merma debe ser un decimal exacto desde 0 y menor que 100.",
+      "invalidOperation": "La secuencia de operación debe ser un número entero positivo.",
+      "manufacturingDisabled": "Activa Fabricación en Configuración de la empresa → Funciones para editar operaciones y subproductos."
+    },
+    "jointOutputNote": "Los coproductos comparten el costo de producción según su cantidad y peso relativo por unidad base. El producto principal tiene peso 1. Los subproductos conservan su tratamiento separado por valor neto realizable.",
+    "help": {
+      "scrapPct": "Suma este porcentaje a la cantidad por unidad. Déjelo en 0 si la cantidad ya incluye las pérdidas.",
+      "effectiveRequirement": "La necesidad para una unidad del artículo padre: cantidad × (1 + % de merma). Las órdenes de trabajo usan el mismo cálculo."
+    }
+  },
+  "labels": {
+    "item": "Artículo",
+    "location": "Ubicación",
+    "quantity": "Cantidad",
+    "avgCost": "Costo prom.",
+    "value": "Valor",
+    "date": "Fecha",
+    "kind": "Tipo",
+    "unitCost": "Costo unitario"
+  },
+  "kind": {
+    "receipt": "Recepción",
+    "issue": "Salida",
+    "transfer_out": "Traslado saliente",
+    "transfer_in": "Traslado entrante",
+    "adjustment": "Ajuste",
+    "count": "Conteo",
+    "assembly_build": "Ensamblaje",
+    "assembly_consume": "Consumo de ensamblaje",
+    "return": "Devolución",
+    "assembly_disassembly": "Desmontaje de ensamblaje",
+    "assembly_recovery": "Componente recuperado"
+  },
+  "drawer": {
+    "postingDate": "Fecha de contabilización",
+    "title": "Movimiento de inventario",
+    "post": "Contabilizar",
+    "action": "Acción",
+    "actions": {
+      "receive": "Recibir",
+      "issue": "Salida",
+      "adjust": "Ajustar",
+      "transfer": "Trasladar",
+      "build": "Ensamblar",
+      "landed": "Costo de importación",
+      "disassemble": "Desmontar existencias",
+      "reverse": "Revertir movimiento"
+    },
+    "hint": {
+      "receive": "Agregar stock al costo (DR inventario / CR contrapartida).",
+      "issue": "Retirar stock a costo de ventas (DR costo de ventas / CR inventario).",
+      "adjust": "Corregir la cantidad en existencia contra la cuenta de ajuste.",
+      "transfer": "Mover stock entre dos ubicaciones a su costo registrado.",
+      "build": "Consumir componentes según la lista de materiales y producir el artículo terminado al costo.",
+      "landed": "Capitalizar flete/aranceles sobre las capas en existencia de un artículo.",
+      "disassemble": "Recupere componentes de una fabricación registrada. La recuperación utiliza la lista de materiales y la evidencia de costes originales; los desechos y otras diferencias de coste se contabilizan en la cuenta de ajuste o variación configurada.",
+      "reverse": "Añada una reversión controlada. Todos los movimientos de una operación de ensamblaje se revierten conjuntamente; revierta primero las operaciones posteriores."
+    },
+    "selectItem": "Seleccionar un artículo",
+    "selectLocation": "Seleccionar una ubicación",
+    "selectAccount": "Seleccionar una cuenta",
+    "quantityDelta": "Cantidad (+/-)",
+    "offsetAccount": "Cuenta de contrapartida",
+    "offsetHint": "La cuenta acreditada por la recepción (tránsito / GRNI / saldo inicial).",
+    "memoPlaceholder": "Nota opcional",
+    "missingFields": "Artículo, ubicación y cantidad son obligatorios",
+    "failed": "Falló el movimiento",
+    "posted": "Movimiento contabilizado ({value})",
+    "fromLocation": "Ubicación origen",
+    "toLocation": "Ubicación destino",
+    "assemblyItem": "Artículo ensamblado",
+    "amount": "Importe",
+    "freightAccount": "Cuenta de flete / aranceles",
+    "freightHint": "La cuenta donde está el flete; se traslada al inventario.",
+    "basis": "Base de asignación",
+    "bases": {
+      "value": "Por valor",
+      "quantity": "Por cantidad"
+    },
+    "sourceMovement": "Movimiento fuente",
+    "selectSourceMovement": "Buscar por artículo, ubicación, fecha o identificador de movimiento",
+    "loadMovementsFailed": "No se pudieron cargar los movimientos fuente",
+    "moreMovements": "Cargar más movimientos fuente",
+    "movementReason": "Motivo de esta operación",
+    "reversed": "Operación de inventario revertida"
+  },
+  "advanced": {
+    "errors": {
+      "failed": "Fallido"
+    },
+    "toasts": {
+      "saved": "Guardado"
+    },
+    "transfers": {
+      "newOrder": "Nueva orden de traslado",
+      "from": "De",
+      "to": "A",
+      "item": "Artículo",
+      "qty": "Cant.",
+      "inTransitAccount": "Cuenta de tránsito (reemplazo opcional)",
+      "useControlAccount": "Usar cuenta de control",
+      "createDraft": "Crear borrador",
+      "help": "El envío contabiliza DR tránsito / CR inventario. La recepción liquida el tránsito en destino. Define controlAccounts.inventoryInTransit si no hay reemplazo.",
+      "table": {
+        "number": "Número",
+        "fromTo": "De → A",
+        "status": "Estado",
+        "ordered": "Ordenado"
+      },
+      "ship": "Enviar",
+      "receive": "Recibir",
+      "noneYet": "Aún no hay órdenes de traslado."
+    },
+    "landed": {
+      "newVoucher": "Vale de flete y aranceles multirrecepción",
+      "amount": "Monto",
+      "basis": "Base",
+      "basisValue": "Por valor",
+      "basisQuantity": "Por cantidad",
+      "basisWeight": "Por peso",
+      "freightAccount": "Cuenta de flete",
+      "targetItem": "Artículo destino",
+      "location": "Ubicación",
+      "addTarget": "Añadir destino",
+      "remove": "quitar",
+      "postVoucher": "Contabilizar vale",
+      "table": {
+        "number": "Número",
+        "date": "Fecha",
+        "basis": "Base",
+        "amount": "Monto",
+        "status": "Estado"
+      },
+      "noneYet": "Aún no hay vales de flete y aranceles.",
+      "reverse": {
+        "openButton": "Revertir vale de flete y aranceles",
+        "title": "Revertir vale de flete y aranceles",
+        "description": "El vale original, las distribuciones y el diario permanecen intactos. Un diario de reversión revierte el mayor, y las distribuciones negativas revierten las capas.",
+        "voucher": "Vale",
+        "selectVoucher": "Seleccionar un vale contabilizado",
+        "nonePosted": "No hay vales de flete y aranceles contabilizados.",
+        "voucherRequired": "Se requiere un vale contabilizado",
+        "reversalDate": "Fecha de reversión",
+        "reason": "Motivo",
+        "reasonPlaceholder": "Por qué debe revertirse este vale (5-500 caracteres)",
+        "reasonLength": "El motivo de la reversión debe tener entre 5 y 500 caracteres",
+        "reverse": "Revertir vale",
+        "reversed": "Vale de flete y aranceles revertido",
+        "alreadyReversed": "Ese vale ya fue revertido",
+        "reverseFailed": "La reversión del vale falló",
+        "loadFailed": "No se pudieron cargar los vales de flete y aranceles"
+      }
+    },
+    "lots": {
+      "lotNumber": "Número de lote",
+      "openRecallReport": "Abrir informe de retiro",
+      "table": {
+        "lot": "Lote",
+        "item": "Artículo",
+        "expiry": "Vencimiento"
+      },
+      "noneYet": "Aún no hay lotes; reciba stock con número de lote."
+    }
+  },
+  "counts": {
+    "title": "Conteos cíclicos",
+    "description": "Inventario físico mediante conteos — fotografía existencias, cuenta, revisa y contabiliza las diferencias como ajustes de inventario.",
+    "newButton": "Nuevo conteo",
+    "empty": "Aún no hay conteos. Abre uno para fotografiar existencias y empezar a contar.",
+    "emptyViewer": "Aún no hay conteos. Los conteos los abre alguien con acceso de contabilización de inventario; pídale que abra el primero.",
+    "failed": "Error en la solicitud de conteo",
+    "created": "Conteo abierto",
+    "creating": "Abriendo…",
+    "updated": "Conteo actualizado",
+    "columns": {
+      "date": "Fecha de conteo",
+      "location": "Ubicación",
+      "status": "Estado",
+      "progress": "Avance",
+      "variance": "Discrepancias",
+      "memo": "Nota",
+      "item": "Artículo",
+      "stockLocation": "Ubicación de stock",
+      "lot": "Lote",
+      "expected": "Previsto",
+      "counted": "Contado",
+      "movement": "Ajuste",
+      "foundUnitCost": "Costo unitario encontrado"
+    },
+    "statusNames": {
+      "draft": "Borrador",
+      "counting": "En conteo",
+      "review": "En revisión",
+      "posted": "Contabilizado",
+      "cancelled": "Cancelado"
+    },
+    "actions": {
+      "start": "Iniciar conteo",
+      "submit": "Enviar a revisión",
+      "post": "Contabilizar ajustes",
+      "return": "Volver al conteo",
+      "cancel": "Cancelar conteo",
+      "record": "Registrar conteo",
+      "save": "Guardar",
+      "recount": "Recontar",
+      "recountHint": "Volver a fotografiar lo previsto desde las existencias actuales y borrar lo contado",
+      "setDate": "Fijar fecha",
+      "close": "Cerrar"
+    },
+    "create": {
+      "title": "Nuevo conteo cíclico",
+      "submit": "Abrir conteo",
+      "location": "Ubicación de negocio",
+      "subsidiary": "Filial propietaria",
+      "selectLocation": "Elige ubicación…",
+      "selectSubsidiary": "Elige filial…",
+      "selectItem": "Elige artículo…",
+      "selectStockLocation": "Elige ubicación de stock…",
+      "selectLot": "Lote (si se gestiona)…",
+      "missingFields": "Elige ubicación, filial, fecha y al menos una línea.",
+      "lineMissingItem": "Línea {line}: elige un artículo.",
+      "lineMissingStockLocation": "Línea {line}: elige una ubicación de stock.",
+      "noStockLocations": "Esta ubicación aún no tiene ubicaciones de stock.",
+      "manageStockLocations": "Configurar ubicaciones de stock",
+      "needsCosting": "{count, plural, one {# artículo activo no tiene} other {# artículos activos no tienen}} perfil de costeo y aún no se puede contar. Agregue el perfil en el registro del artículo.",
+      "openItems": "Abrir artículos",
+      "needsCostingNoGrant": "Necesita acceso de gestión de artículos para agregar perfiles de costeo.",
+      "lines": "Líneas a contar",
+      "addLine": "Añadir línea",
+      "removeLine": "Quitar"
+    },
+    "detail": {
+      "title": "Conteo de existencias",
+      "loading": "Cargando conteo…",
+      "noLines": "Sin líneas en este conteo.",
+      "postedBadge": "Contabilizado",
+      "unpostedBadge": "Sin contabilizar"
+    },
+    "list": {
+      "showMore": "Mostrar más ({loaded} de {total})",
+      "loadingMore": "Cargando…"
+    },
+    "secondCount": "Guardar segundo conteo",
+    "recordedQuantity": "Registrado: {quantity}",
+    "observationContext": "Contexto de la observación de {item} (opcional)",
+    "observationContextHint": "Fuente o método de esta observación",
+    "secondReason": "Observación del segundo conteo",
+    "secondReasonHint": "El segundo conteo difiere del primero. Explique la diferencia (al menos 5 caracteres) para registrarla con este conteo.",
+    "secondNotRecorded": "No registrado. Un segundo conteo que difiere del primero necesita su motivo (al menos {minLength} caracteres) antes de guardarse."
+  },
+  "create": {
+    "subsidiary": "Filial propietaria",
+    "selectSubsidiary": "Elige filial…"
+  },
+  "controls": {
+    "holds": "Bloqueos de existencias",
+    "cycles": "Calendario de conteos",
+    "consignment": "Existencias en consignación",
+    "layers": "Capas de costo",
+    "consumptions": "Salidas de capas",
+    "action": "Operación",
+    "hold": "Bloquear",
+    "release": "Liberar",
+    "reasonRequired": "Indique el motivo del bloqueo o de la liberación (5–500 caracteres).",
+    "identifier": "Identificador",
+    "lot": "Lote",
+    "serial": "Número de serie",
+    "held": "Bloqueado",
+    "newLot": "Nuevo lote",
+    "newSerial": "Nuevo número de serie",
+    "expiry": "Fecha de vencimiento",
+    "expiryOptional": "Opcional. Introduzca AAAA-MM-DD o cancele para dejar el vencimiento sin definir.",
+    "loadFailed": "No se pudo cargar la información del inventario.",
+    "saveFailed": "No se pudo guardar la operación de inventario.",
+    "retry": "Reintentar",
+    "empty": "No hay registros de inventario coincidentes.",
+    "search": "Buscar inventario",
+    "records": "{count} registros",
+    "previous": "Anterior",
+    "next": "Siguiente",
+    "includeClosed": "Incluir capas consumidas",
+    "configurePolicies": "Configurar políticas de conteo cíclico",
+    "newReceipt": "Nueva recepción en consignación",
+    "custodyOperation": "Operación de consignación",
+    "take_ownership": "Adquirir la propiedad",
+    "transfer": "Trasladar existencias en custodia",
+    "return": "Devolver al propietario",
+    "entity": "Entidad jurídica",
+    "destination": "Ubicación de destino",
+    "custodyLocation": "Ubicación de consignación",
+    "offset": "Cuenta de contrapartida de adquisición",
+    "save": "Guardar",
+    "columns": {
+      "item": "Artículo",
+      "kind": "Tipo",
+      "identifier": "Identificador",
+      "expiry": "Vencimiento",
+      "reason": "Motivo",
+      "location": "Ubicación",
+      "ownership": "Tipo de propiedad",
+      "owner": "Propietario",
+      "quantity": "Cantidad",
+      "lot": "Lote",
+      "serial": "Número de serie",
+      "date": "Fecha",
+      "class": "Clase ABC",
+      "interval": "Intervalo (días)",
+      "tolerance": "Tolerancia de diferencia",
+      "last_count": "Último conteo",
+      "due_on": "Fecha prevista",
+      "status": "Estado",
+      "received": "Recibido",
+      "remaining": "Restante",
+      "unit_cost": "Costo unitario",
+      "value": "Valor en libros",
+      "source_kind": "Origen",
+      "document": "Recepción o salida",
+      "journal_entry_id": "Asiento contable",
+      "original_cost": "Costo original",
+      "entity": "Entidad jurídica",
+      "source_movement_id": "Movimiento de origen",
+      "source_memo": "Referencia de origen",
+      "movement_id": "Movimiento de salida"
+    },
+    "statuses": {
+      "configuration_required": "Se requiere una política",
+      "due": "Conteo pendiente",
+      "scheduled": "Conteo programado"
+    },
+    "ownership": {
+      "owned": "Propiedad de la empresa",
+      "vendor": "Propiedad del proveedor",
+      "customer": "Propiedad del cliente"
+    }
+  }
+}

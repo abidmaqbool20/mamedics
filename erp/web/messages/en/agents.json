@@ -1,0 +1,131 @@
+{
+  "metaTitle": "Agents",
+  "title": "Agents",
+  "description": "Every background-agent finding in one ranked inbox — triage, apply proposals, and start the day informed.",
+  "configure": "Configure agents",
+  "search": "Search findings…",
+  "facets": {
+    "pack": "Pack",
+    "severity": "Severity",
+    "status": "Status",
+    "subsidiary": "Subsidiary",
+    "proposal": "Proposal",
+    "all": "All",
+    "withProposal": "With proposal",
+    "unresolved": "No subsidiary link",
+    "assignment": "Assignment",
+    "assignedToMe": "Assigned to me",
+    "unassigned": "Unassigned",
+    "overdue": "Overdue",
+    "since": "Since"
+  },
+  "subsidiaryHelp": "Subsidiary resolves through account-linked findings; every other finding buckets as unresolved.",
+  "lastVisit": "New since {date}",
+  "lastVisitLoadFailed": "Could not load new findings.",
+  "markSeen": "Mark seen",
+  "triage": {
+    "hint": "j/k move · Enter opens · x selects · a applies (drawer) · d dismisses (drawer) · s parks in review",
+    "selected": "{count, plural, one {# selected} other {# selected}}",
+    "review": "Start review",
+    "resolve": "Resolve",
+    "bulkPartial": "Applied {applied} — {failed} refused",
+    "clear": "Clear"
+  },
+  "empty": {
+    "title": "Inbox zero",
+    "description": "No findings match these filters.",
+    "action": "Clear filters"
+  },
+  "proposal": {
+    "badge": "Proposal"
+  },
+  "tabs": {
+    "ariaLabel": "Agent workbench sections",
+    "inbox": "Inbox",
+    "proposals": "Proposals",
+    "briefing": "Briefing",
+    "activity": "Activity"
+  },
+  "briefing": {
+    "title": "Morning briefing",
+    "generate": "Generate briefing",
+    "generating": "Generating…",
+    "send": "Send as email",
+    "sent": "Briefing sent.",
+    "sendFailed": "Email couldn't be queued.",
+    "empty": "No briefing yet today.",
+    "noAi": "Briefing needs a configured AI model.",
+    "generatedAt": "Generated {date}",
+    "errors": {
+      "failed": "Couldn't complete that action.",
+      "ai_not_configured": "AI isn't configured for this organization.",
+      "briefing_empty": "The model returned an empty briefing.",
+      "briefing_failed": "Briefing generation failed.",
+      "no_briefing": "There's no briefing to send yet.",
+      "invalid_action": "Unknown action."
+    }
+  },
+  "lane": {
+    "emptyTitle": "No proposals",
+    "emptyDescription": "No findings carry a proposed command right now."
+  },
+  "drawer": {
+    "askAboutThis": "Ask about this",
+    "askAboutThisHint": "Open chat with this finding's evidence attached",
+    "assignment": {
+      "title": "Assignment",
+      "unassigned": "Unassigned — pick an owner or team below.",
+      "owner": "Owner",
+      "team": "Team",
+      "nobody": "Nobody",
+      "noTeam": "No team",
+      "roles": {
+        "accountant": "Accountant",
+        "administrator": "Administrator",
+        "approver": "Approver",
+        "controller": "Controller",
+        "salesManager": "Sales Manager",
+        "salesRepresentative": "Sales Representative",
+        "viewer": "Viewer",
+        "production": "Production",
+        "buyer": "Buyer",
+        "cashier": "Cashier",
+        "projectCoordinator": "Project Coordinator",
+        "serviceDispatcher": "Service Dispatcher",
+        "fieldTechnician": "Field Technician"
+      },
+      "due": "Due",
+      "overdue": "Overdue",
+      "save": "Save",
+      "clear": "Clear",
+      "saved": "Assignment updated.",
+      "saveFailed": "Couldn't update the assignment."
+    },
+    "notes": {
+      "title": "Notes",
+      "empty": "No notes yet.",
+      "placeholder": "Add a note…",
+      "add": "Add note",
+      "added": "Note added.",
+      "addFailed": "Couldn't add the note."
+    }
+  },
+  "assignment": {
+    "unassigned": "Unassigned"
+  },
+  "since": {
+    "day": "Last 24 hours",
+    "week": "Last 7 days"
+  },
+  "columns": {
+    "age": "Age",
+    "due": "Due"
+  },
+  "kpis": {
+    "open": "Open findings",
+    "proposals": "Proposals awaiting",
+    "overdue": "Overdue assignments",
+    "lastRun": "Last run",
+    "never": "Never"
+  }
+}

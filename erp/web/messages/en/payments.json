@@ -1,0 +1,347 @@
+{
+  "page": {
+    "title": "Payments",
+    "description": "Manage payment activity and bank runs from selection through settlement.",
+    "newPayment": "New payment",
+    "newRun": "New payment run",
+    "tabs": {
+      "payments": "Payments",
+      "runs": "Payment runs"
+    }
+  },
+  "setup": {
+    "title": "Save a payment method",
+    "intro": "Save a payment method for {party} with {org}.",
+    "providerLine": "Secure setup via {provider}.",
+    "noChargeToday": "No charge happens today. Future invoices can be collected from this method automatically.",
+    "singleUse": "This link works once — if you leave before finishing, ask the sender for a fresh link.",
+    "continue": "Continue to {provider}",
+    "continueFailed": "The setup could not be started. Check your connection and try again, or ask the sender for a new link.",
+    "alreadySaved": "This payment method is already saved.",
+    "alreadySavedDetail": "{brand} ending in {last4} is on file. There is nothing left to do — you can close this window.",
+    "alreadySavedNoDetail": "Your payment method is on file. There is nothing left to do — you can close this window.",
+    "invalidTitle": "This setup link is not valid.",
+    "invalidDetail": "The link may have expired or already been used. Ask the sender for a fresh link.",
+    "withdrawnTitle": "This setup link was withdrawn.",
+    "withdrawnDetail": "Ask the sender for a fresh link to save a payment method.",
+    "savedTitle": "Payment method saved",
+    "savedDetail": "{brand} ending in {last4} is now on file with {org}. Future invoices can be collected automatically. You can close this window.",
+    "savedNoDetail": "Your payment method is now on file with {org}. Future invoices can be collected automatically. You can close this window."
+  },
+  "list": {
+    "searchPlaceholder": "{side, select, ap {Search payments, vendors, refs…} other {Search payments, customers, refs…}}",
+    "newLabel": "{side, select, ap {New payment} other {New customer payment}}",
+    "columns": {
+      "document": "{side, select, ap {Payment} other {Customer payment}}",
+      "payment": "Payment",
+      "bankAccount": "Bank account",
+      "ref": "Ref"
+    },
+    "empty": {
+      "title": "{side, select, ap {No payments yet} other {No customer payments yet}}",
+      "description": "{side, select, ap {Record the first vendor payment to start settling open bills.} other {Record the first customer payment to start settling open invoices.}}"
+    }
+  },
+  "newButton": {
+    "createDraftFailed": "Could not create a draft"
+  },
+  "drawer": {
+    "draftHint": "Draft — changes save automatically.",
+    "viewGlImpact": "View GL impact",
+    "postBlocked": {
+      "noParty": "{side, select, ap {Choose a vendor} other {Choose a customer}}",
+      "noBankAccount": "{side, select, ap {Choose a paying account} other {Choose a deposit account}}",
+      "invalidRows": "Fix the application rows before posting",
+      "noAllocations": "{side, select, ap {Apply the payment to at least one bill} other {Apply the receipt to at least one invoice, or enter the amount received}}",
+      "generic": "Complete the payment details before posting"
+    },
+    "postAction": "{side, select, ap {Pay & post} other {Receive & post}}",
+    "bankAccount": "Bank account",
+    "selectPartyPlaceholder": "{side, select, ap {Select vendor…} other {Select customer…}}",
+    "selectBankAccountPlaceholder": "Select bank account…",
+    "referencePlaceholder": "Cheque / EFT ref…",
+    "openItems": "{side, select, ap {Open bills} other {Open invoices}}",
+    "amountReceived": "Amount received",
+    "receivedShort": "Amount received is less than the amounts applied — raise it or reduce the applications.",
+    "receivedOnAccount": "{amount} {currency} received beyond the applications stays on account as a customer credit.",
+    "autoApply": "Auto-apply",
+    "reservedByRun": "Reserved by payment run {runNumber}",
+    "openItemAccount": "Account {account}",
+    "otherControlAccount": "On another account — settle it in a separate payment",
+    "autoApplyFailed": "Could not suggest an application",
+    "autoApplyNone": "No open items match this amount",
+    "autoApplyDone": "Applied to {count, plural, one {# item} other {# items}} ({strategy})",
+    "autoApplyStrategy": {
+      "reference": "by reference",
+      "exact": "exact match",
+      "fifo": "oldest first",
+      "none": "none"
+    },
+    "selectPartyHint": "{side, select, ap {Select a vendor to list their open items.} other {Select a customer to list their open items.}}",
+    "loadingOpenItems": "Loading open items…",
+    "noOpenItems": "{side, select, ap {No open bills for this vendor.} other {No open invoices for this customer.}}",
+    "columns": {
+      "apply": "Apply",
+      "document": "Document",
+      "due": "Due",
+      "original": "Original",
+      "appliedToDate": "Applied to date",
+      "open": "Open",
+      "appliedOn": "Applied on",
+      "applied": "Applied",
+      "rateEvidence": "Rate evidence"
+    },
+    "targetAmount": "Apply ({currency})",
+    "sourceAmount": "Payment amount ({currency})",
+    "settlementRate": "Rate: {target} per {source}",
+    "rateReferencePlaceholder": "Bank advice or contract reference…",
+    "rateSource": { "manual": "Manual rate", "contractual": "Contractual rate", "provider": "Tenant FX rate" },
+    "applyAriaLabel": "Apply to {document}",
+    "invalidAllocation": "Amounts must be positive, within the open balance, and cross-foot exactly through the evidenced settlement rate.",
+    "appliedTo": "Applied to",
+    "voidedNote": "This payment was voided; its posting was reversed.",
+    "noLiveApplications": "No live applications.",
+    "kind": {
+      "vendorBill": "Bill",
+      "customerInvoice": "Invoice",
+      "expenseReport": "Expense report",
+      "journal": "Journal",
+      "entry": "Entry"
+    },
+    "saveState": {
+      "saved": "All changes saved",
+      "error": "Save failed — fix and retry",
+      "dirty": "Unsaved changes…"
+    },
+    "applyingSummary": "{count, plural, one {Applying # item} other {Applying # items}} · <total>Total {amount}</total>",
+    "totalAmount": "Total {amount}",
+    "toasts": {
+      "loadOpenItemsFailed": "Could not load open items",
+      "autosaveFailed": "Autosave failed",
+      "postFailed": "Posting failed",
+      "posted": "{side, select, ap {Payment posted and applied} other {Customer payment posted and applied}}"
+    },
+    "deleteConfirmTitle": "Delete this payment?",
+    "deleteConfirmBody": "This permanently deletes the draft payment. This cannot be undone.",
+    "deleteConfirmAction": "Delete",
+    "deleted": "Payment deleted",
+    "deleteFailed": "Delete failed"
+  },
+  "eft": {
+    "notConfiguredTitle": "EFT origination is not configured",
+    "notConfiguredListDescription": "Payment runs can still be assembled, but bank-file export is disabled until an administrator completes EFT origination setup. Missing fields: {missing}.",
+    "notConfiguredDrawerDescription": "Bank-file export is disabled until an administrator completes EFT origination setup. Missing fields: {missing}."
+  },
+  "configuration": {
+    "notConfiguredTitle": "Payment setup is incomplete",
+    "notConfiguredDescription": "Create a funding profile in <setup>Payments & Banking setup</setup> before assembling a payment run.",
+    "collectionsNotConfiguredTitle": "Direct-debit setup is incomplete",
+    "collectionsNotConfiguredDescription": "Create a debit bank profile and mandates in <setup>Payments & Banking setup</setup> before assembling a collection run.",
+    "runNotReadyTitle": "This payment run is not ready",
+    "runNotReadyDescription": "Complete the profile configuration before generating a file. Missing or invalid: {missing}."
+  },
+  "runBuilder": {
+    "title": "New payment run",
+    "description": "Choose the funding account and bills, then create a draft run for review.",
+    "collectionTitle": "New direct-debit run",
+    "collectionDescription": "Choose the collection profile and open invoices, then create a draft run for review.",
+    "noOpenBills": "No posted bills with an open balance match.",
+    "noOpenInvoices": "No posted invoices with an open balance match.",
+    "selectAllAriaLabel": "Select all bills on this page",
+    "selectAriaLabel": "Select {document}",
+    "columns": {
+      "bill": "Bill",
+      "invoice": "Invoice",
+      "due": "Due",
+      "ref": "Ref",
+      "bankDetails": "Bank details",
+      "mandate": "Debit mandate",
+      "openBalance": "Open balance"
+    },
+    "bankApproved": "on file",
+    "bankMissing": "missing",
+    "bankPending": "awaiting approval",
+    "bankUndated": "no approval date",
+    "bankPendingHint": "These bank details are awaiting approval. Approve them in the approvals centre before paying this vendor.",
+    "bankUndatedHint": "These bank details are marked approved but have no approval date, so payment runs cannot use them. Open the vendor's bank details and save them again to re-approve.",
+    "bankMissingHint": "This vendor has no approved bank account. Add one under the vendor's bank details, then approve it.",
+    "mandateActive": "active",
+    "mandateMissing": "missing",
+    "payFromBankAccount": "Payment bank profile",
+    "selectBankAccountPlaceholder": "Select a payment profile…",
+    "noBankAccounts": "No active payment profiles",
+    "fundsDate": "Funds date",
+    "captureDiscounts": "Capture available early-payment discounts",
+    "applyCredits": "Apply available vendor credits",
+    "selectedForPayment": "Selected for payment",
+    "selectedForCollection": "Selected for collection",
+    "selectionSummary": "{count, plural, one {# bill} other {# bills}} · <total>{amount}</total>",
+    "collectionSummary": "{count, plural, one {# invoice} other {# invoices}} · <total>{amount}</total>",
+    "createRun": "Create payment run",
+    "createCollectionRun": "Create collection run",
+    "toasts": {
+      "createFailed": "Could not create the payment run",
+      "created": "Payment run {number} created"
+    }
+  },
+  "runs": {
+    "collectionRunsHeading": "Direct-debit runs",
+    "collectionDescription": "Approve, generate, deliver, post, and settle customer collection files.",
+    "openInvoicesHeading": "Open invoices",
+    "openInvoicesDescription": "Review open invoices and debit-mandate readiness before selection.",
+    "invoicesSearchPlaceholder": "Search invoices or customers…",
+    "openBillsHeading": "Open bills to pay",
+    "openBillsDescription": "Select bills across vendors; each vendor becomes one payment instruction.",
+    "billsSearchPlaceholder": "Search bills, vendors, refs…",
+    "runsHeading": "Payment runs",
+    "description": "Review drafts, export bank files, and confirm posted payments.",
+    "searchPlaceholder": "Search runs or bank accounts…",
+    "noRunsYet": "No payment runs yet. Create the first run when bills are ready to pay.",
+    "noCollectionRunsYet": "No direct-debit runs yet. Create the first run when authorized invoices are ready to collect.",
+    "columns": {
+      "run": "Run",
+      "bankAccount": "Bank account",
+      "method": "Method",
+      "fundsDate": "Funds date",
+      "payments": "Payments"
+    },
+    "method": {
+      "eft": "EFT",
+      "ach": "ACH",
+      "sepa": "SEPA",
+      "wire": "Wire",
+      "cheque": "Cheque",
+      "direct_debit": "Direct debit",
+      "positive_pay": "Positive Pay",
+      "custom": "Custom"
+    },
+    "status": {
+      "confirmed": "Confirmed",
+      "generated": "File generated",
+      "delivered": "Delivered",
+      "settled": "Settled",
+      "returned": "Returned",
+      "partially_failed": "Partially failed",
+      "rejected": "Rejected",
+      "rolled_back": "Rolled back"
+    }
+  },
+  "runDrawer": {
+    "descriptionEft": "Payment run from {bank}",
+    "descriptionEftWithDate": "Payment run from {bank} · funds {date}",
+    "bankAccountFallback": "bank account",
+    "cancelRun": "Cancel run",
+    "downloadFile": "Download file",
+    "downloadBlockedTitle": "Resolve the profile and bank-detail issues first",
+    "submitRun": "Submit run",
+    "generateFile": "Generate file",
+    "reprocess": "Reprocess",
+    "resolveDelivered": "Confirm bank receipt",
+    "resolveApproved": "Release for re-delivery",
+    "rollback": "Roll back",
+    "postPayments": "Post payments",
+    "paymentsSummary": "{count, plural, one {# payment} other {# payments}} · <total>Total {amount}</total>",
+    "payeesMissingBankDetails": "Counterparties with invalid bank details",
+    "filesTitle": "Payment files",
+    "sourcesTitle": "Source transactions",
+    "instructionsTitle": "Payment instructions",
+    "searchInstructions": "Search instructions…",
+    "activityTitle": "Recent activity",
+    "systemActor": "System",
+    "adjustments": "Discount {discount} · credit {credit}",
+    "reason": "Reason",
+    "reasonRequired": "Enter a reason. It is retained in the payment audit trail.",
+    "bankAttestationHelp": "This run's file was delivered to the bank. Rolling back releases its bills for payment again, so first confirm with the bank that the file was not and will not be processed.",
+    "bankAttestationLabel": "Type {runNumber} to attest that the bank did not process the delivered file",
+    "recordOutcome": "Record outcome",
+    "outcome": { "title": "Bank outcome", "description": "Record settlement or a return for {payee}.", "status": "Outcome", "settled": "Settled", "returned": "Returned", "rejected": "Rejected by bank", "effectiveOn": "Effective date", "bankReference": "Bank reference", "returnCode": "Return code", "returnReason": "Return reason", "reversalWarning": "A return or rejection reverses the posted payment and reopens the affected bills." },
+    "columns": {
+      "payee": "Payee",
+      "payment": "Payment",
+      "bankDetails": "Bank details"
+    },
+    "bankApproved": "on file",
+    "instructionStatus": {
+      "pending": "pending",
+      "approved": "approved",
+      "generated": "generated",
+      "sent": "sent",
+      "settled": "settled",
+      "returned": "returned",
+      "rejected": "rejected",
+      "failed": "failed",
+      "reversed": "reversed",
+      "cancelled": "cancelled"
+    },
+    "fileStatus": { "generated": "generated", "pending_approval": "pending approval", "approved": "approved", "rejected": "rejected", "delivered": "delivered", "superseded": "superseded", "voided": "voided", "delivering": "delivering", "delivery_uncertain": "delivery uncertain" },
+    "events": {
+      "run_created": "Payment run created", "run_submitted": "Payment run submitted", "run_approved": "Payment run approved", "run_rejected": "Payment run rejected",
+      "file_generated": "Payment file generated", "file_reprocessed": "Payment file reprocessed", "file_approved": "Payment file approved", "file_rejected": "Payment file rejected",
+      "file_downloaded": "Payment file downloaded", "file_delivered_sftp": "Payment file delivered by SFTP", "run_rolled_back": "Payment run rolled back",
+      "run_posting_started": "Payment run posting started", "run_posting_completed": "Payment run posted",
+      "run_posting_failed": "Payment run posting failed", "run_posting_recovered": "Payment run posting recovered",
+      "run_cancelled": "Payment run cancelled",
+      "file_delivery_failed": "Payment file delivery failed",
+      "instruction_sent": "Payment sent", "instruction_settled": "Payment settled", "instruction_returned": "Payment returned", "instruction_rejected": "Payment rejected"
+    },
+    "eventsDetail": {
+      "postingOutcome": "{posted} sent · {failed} failed · {pending} still pending"
+    },
+    "confirmPost": "{count, plural, one {Post # payment} other {Post # payments}} totalling {total} to the ledger and apply them to the selected bills?",
+    "toasts": {
+      "postFailed": "Posting failed",
+      "postedWithFailures": "{count} posted; failed: {failures}",
+      "posted": "{count, plural, one {# payment posted and applied} other {# payments posted and applied}}",
+      "cancelFailed": "Could not cancel the run",
+      "cancelled": "Run cancelled",
+      "deliverFailed": "Could not deliver the file",
+      "delivered": "Delivered to {path}"
+      ,"actionFailed": "The payment action failed"
+      ,"submittedForApproval": "Payment run submitted for approval"
+      ,"submittedApproved": "Payment run submitted and approved; no approval flow applies"
+      ,"fileGenerated": "Payment file generated"
+      ,"fileReprocessed": "Payment file reprocessed"
+      ,"deliveryResolved": "Delivery resolution recorded"
+      ,"rolledBack": "Payment run rolled back"
+      ,"outcomeFailed": "Could not record the bank outcome"
+      ,"outcomeSaved": "Bank outcome recorded"
+    },
+    "deliverSftp": "Deliver to SFTP",
+    "deliverHint": "Deliver this run's payment file to a bank or partner's SFTP folder for them to fetch.",
+    "sftpServer": "SFTP login",
+    "noSftpServers": "No SFTP logins yet. Add one in Setup → SFTP."
+  },
+  "invoiceWriteOff": {
+    "title": "Write off balance",
+    "start": "Write off",
+    "hint": "Posts a credit memo that debits the write-off account and settles the open balance. No cash moves. Voiding that credit memo reopens the balance.",
+    "open": "{amount} open",
+    "amount": "Write-off amount",
+    "amountExpected": "an amount",
+    "date": "Write-off date",
+    "reason": "Reason",
+    "reasonPlaceholder": "Why the balance is uncollectible",
+    "reasonRequired": "A write-off needs a reason: state why the balance is uncollectible.",
+    "aboveOpen": "The write-off cannot exceed the open balance of {amount}.",
+    "submit": "Post write-off",
+    "failed": "Could not write off the invoice"
+  },
+  "creditApplications": {
+    "title": "Credit applications",
+    "remaining": "{amount} remaining",
+    "apply": "Apply to open items",
+    "confirmApply": "Apply credit",
+    "release": "Release",
+    "document": "Document",
+    "openAmount": "Open",
+    "applyAmount": "Apply",
+    "appliedOn": "Applied on",
+    "noOpenItems": "This party has no open items to apply the credit to.",
+    "nothingSelected": "Enter an amount on at least one open item.",
+    "applyFailed": "Could not apply the credit",
+    "releaseFailed": "Could not release the application",
+    "unappliedCreditTitle": "Unapplied credit",
+    "prepaymentTitle": "Vendor prepayment",
+    "unappliedRemaining": "{amount} unapplied"
+  }
+}

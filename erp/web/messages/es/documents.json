@@ -1,0 +1,303 @@
+{
+  "withholdingLine": {
+    "treatment": "Tratamiento de retención",
+    "fromItem": "Del artículo",
+    "labour": "Mano de obra",
+    "materials": "Materiales",
+    "excluded": "Excluido",
+    "directCost": "Coste directo de materiales",
+    "directCostHelp": "Indique el coste directo de materiales del subcontratista en la moneda de la factura, respaldado por recibos o una estimación. Excluya el margen. Introduzca cero si ningún coste directo cumple los requisitos; la clasificación del artículo no proporciona este coste.",
+    "splitRefusal": "Corrija los costes directos de materiales antes de dividir o combinar líneas."
+  },
+  "list": {
+    "metaTitle": "Documentos",
+    "title": "Gestor de documentos",
+    "description": "Explora, sube y administra los documentos de tu organización.",
+    "searchPlaceholder": "Buscar archivos y carpetas…",
+    "allFiles": "Todos los archivos",
+    "rootFolder": "Gestor de documentos",
+    "systemAttachments": "Adjuntos",
+    "empty": {
+      "title": "No hay archivos en esta carpeta",
+      "description": "Sube archivos o crea una carpeta para comenzar.",
+      "allTitle": "Aún no hay archivos",
+      "allDescription": "Sube tu primer archivo para empezar a usar el gestor de documentos."
+    },
+    "folderRow": "Carpeta",
+    "linkNotFound": "No se pudo abrir el archivo o la carpeta solicitados. Es posible que el enlace esté obsoleto o se haya compartido sin acceso."
+  },
+  "systemFolders": {
+    "apCapture": "Captura de compras"
+  },
+  "columns": {
+    "name": "Nombre",
+    "size": "Tamaño",
+    "modified": "Modificado",
+    "createdBy": "Creado por",
+    "type": "Tipo",
+    "location": "Ubicación"
+  },
+  "folderTree": {
+    "expand": "Expandir",
+    "collapse": "Contraer",
+    "label": "Lista de carpetas"
+  },
+  "actions": {
+    "newFolder": "Nueva carpeta",
+    "upload": "Subir",
+    "download": "Descargar",
+    "rename": "Renombrar",
+    "move": "Mover",
+    "replace": "Reemplazar",
+    "delete": "Eliminar",
+    "attachExisting": "Adjuntar existente",
+    "detach": "Desvincular"
+  },
+  "folder": {
+    "create": {
+      "title": "Nueva carpeta",
+      "description": "Crea una carpeta para organizar tus archivos.",
+      "nameLabel": "Nombre de la carpeta",
+      "namePlaceholder": "Nombre de la carpeta",
+      "parentLabel": "Carpeta principal",
+      "submit": "Crear carpeta"
+    },
+    "tabs": {
+      "details": "Detalles",
+      "sharing": "Uso compartido",
+      "activity": "Actividad"
+    },
+    "edit": {
+      "title": "Editar carpeta",
+      "nameLabel": "Nombre de la carpeta",
+      "parentLabel": "Carpeta principal",
+      "private": "Carpeta privada",
+      "privateHint": "Solo tú y los administradores pueden ver esta carpeta.",
+      "inactive": "Inactiva",
+      "inactiveHint": "Ocultar esta carpeta de las listas.",
+      "save": "Guardar"
+    },
+    "delete": {
+      "title": "¿Eliminar esta carpeta?",
+      "body": "Todos los archivos de esta carpeta se eliminarán permanentemente. Esta acción no se puede deshacer."
+    },
+    "downloadZip": "Descargar como ZIP",
+    "systemNoDelete": "Las carpetas del sistema no se pueden eliminar ni renombrar.",
+    "subfolderCount": "{count, plural, one {# carpeta} other {# carpetas}}",
+    "fileCount": "{count, plural, one {# archivo} other {# archivos}}",
+    "deleteBlocked": "Esta carpeta contiene archivos vinculados a registros y no se puede eliminar."
+  },
+  "file": {
+    "drawer": {
+      "title": "Detalles del archivo",
+      "tabs": {
+        "preview": "Vista previa",
+        "details": "Detalles",
+        "sharing": "Uso compartido",
+        "activity": "Actividad"
+      },
+      "name": "Nombre",
+      "folder": "Carpeta",
+      "type": "Tipo",
+      "size": "Tamaño",
+      "created": "Creado",
+      "createdBy": "Creado por",
+      "modified": "Modificado",
+      "modifiedBy": "Modificado por",
+      "versions": "Versiones",
+      "version": "Versión {number}",
+      "current": "actual",
+      "noVersions": "No hay versiones anteriores.",
+      "moveTo": "Mover a la carpeta",
+      "replaceTitle": "Reemplazar archivo",
+      "replaceBody": "Sube una nueva versión de este archivo. La versión anterior se conservará en el historial de versiones.",
+      "attachedTo": "Vinculado a registros",
+      "notAttached": "No vinculado a ningún registro.",
+      "delete": {
+        "title": "¿Eliminar este archivo?",
+        "body": "El archivo se eliminará permanentemente del gestor de documentos y se desvinculará de todos los registros. Esta acción no se puede deshacer."
+      }
+    },
+    "preview": {
+      "title": "Vista previa",
+      "loading": "Cargando archivo…",
+      "loadFailed": "No se pudo cargar el contenido de este archivo.",
+      "tooLarge": "Este archivo es demasiado grande para previsualizarlo aquí.",
+      "unsupported": "Este tipo de archivo no se puede previsualizar. Descárgalo para abrirlo."
+    }
+  },
+  "upload": {
+    "dropFiles": "Suelta archivos aquí o <browse>examina</browse>",
+    "acceptHint": "PDF, imágenes, CSV, XLSX, DOCX, TXT · hasta 25 MB",
+    "tooLarge": "{name} supera el límite de 25 MB",
+    "uploading": "{count, plural, one {Subiendo # archivo…} other {Subiendo # archivos…}}",
+    "selectFolder": "Selecciona una carpeta de destino…",
+    "noFolderHint": "Las subidas necesitan un destino: elija primero una carpeta en la lista de carpetas.",
+    "selectFolderAction": "Seleccionar carpeta"
+  },
+  "attach": {
+    "title": "Adjuntar archivo",
+    "description": "Adjunta un archivo del gestor de documentos a este registro.",
+    "searchPlaceholder": "Buscar archivos…",
+    "empty": "No se encontraron archivos.",
+    "attachExisting": "Adjuntar archivo existente",
+    "uploadNew": "Subir archivo nuevo"
+  },
+  "share": {
+    "title": "Uso compartido",
+    "subtitle": "Todos en tu organización pueden ver {kind} de forma predeterminada. Otorga aquí a personas o roles acceso adicional (edición o administración); haz privada una carpeta en Detalles para restringir quién puede verla.",
+    "kindFolder": "esta carpeta",
+    "kindFile": "este archivo",
+    "noGrants": "Visible para todos en tu organización. Agrega personas o roles abajo para otorgar acceso de Editor o Administrador.",
+    "addPrincipal": "Agregar persona o rol",
+    "selectPrincipal": "Elige una persona o un rol…",
+    "usersGroup": "Personas",
+    "rolesGroup": "Roles",
+    "add": "Agregar",
+    "remove": "Quitar",
+    "you": "tú",
+    "inheritedHint": "El acceso a la carpeta lo heredan los archivos y subcarpetas que contiene.",
+    "tiers": {
+      "viewer": "Visor",
+      "editor": "Editor",
+      "manager": "Administrador",
+      "viewerHint": "Ver y descargar",
+      "editorHint": "Subir, renombrar, mover, reemplazar",
+      "managerHint": "Control total, incluidas la eliminación y el uso compartido"
+    }
+  },
+  "bulk": {
+    "selected": "{count, plural, one {# seleccionado} other {# seleccionados}}",
+    "download": "Descargar",
+    "delete": "Eliminar",
+    "clear": "Limpiar",
+    "selectAll": "Seleccionar todo",
+    "deleteConfirm": {
+      "title": "¿Mover los elementos seleccionados a la Papelera?",
+      "body": "Los archivos y carpetas seleccionados se moverán a la Papelera. Puedes restaurarlos más tarde."
+    },
+    "deleted": "{count} movidos a la Papelera",
+    "partialDeleted": "{done} movidos a la Papelera — {skipped} omitidos ({reasons})",
+    "deleteFailed": "No se pudo eliminar la selección",
+    "downloadFailed": "No se pudo descargar la selección",
+    "nothingDownloadable": "Selecciona archivos para descargar",
+    "tooManyFiles": "La descarga admite hasta {count} archivos. Reduce la selección.",
+    "selectionTooLarge": "Los archivos seleccionados superan el límite sin comprimir de 250 MB. Reduce la selección.",
+    "nothingAvailable": "Ninguno de los archivos seleccionados está disponible para descargar. Comprueba el acceso o elige otros archivos.",
+    "downloadForbidden": "No tienes permiso para descargar estos archivos. Solicita acceso a una persona administradora."
+  },
+  "trash": {
+    "title": "Papelera",
+    "link": "Papelera",
+    "description": "Archivos y carpetas eliminados. Restáuralos o elimínalos permanentemente.",
+    "empty": "La Papelera está vacía.",
+    "back": "Volver al gestor de documentos",
+    "restore": "Restaurar",
+    "deleteForever": "Eliminar permanentemente",
+    "purgeConfirm": {
+      "title": "¿Eliminar permanentemente?",
+      "body": "Este elemento y su contenido se eliminarán permanentemente. No se puede deshacer."
+    },
+    "folderLabel": "Carpeta",
+    "inLocation": "en {location}",
+    "restored": "Restaurado",
+    "restoreFailed": "No se pudo restaurar",
+    "purged": "Eliminado permanentemente",
+    "purgeFailed": "No se pudo eliminar",
+    "purgeRetained": "Este archivo se conserva como evidencia de un registro contabilizado y no se puede eliminar permanentemente.",
+    "purgeAttached": "Esta carpeta contiene archivos adjuntos a registros y no se puede eliminar permanentemente.",
+    "purgeSystem": "Las carpetas del sistema no se pueden eliminar permanentemente.",
+    "alreadyGone": "Este elemento ya no existe."
+  },
+  "activity": {
+    "title": "Actividad",
+    "empty": "Aún no hay actividad registrada.",
+    "loadFailed": "No se pudo cargar la actividad.",
+    "events": {
+      "create": "creado",
+      "upload": "subido",
+      "rename": "renombrado",
+      "move": "movido",
+      "replace": "subió una nueva versión",
+      "delete": "eliminado",
+      "restore": "restaurado",
+      "share": "compartido",
+      "unshare": "uso compartido eliminado"
+    }
+  },
+  "toasts": {
+    "shareUpdated": "Uso compartido actualizado",
+    "shareFailed": "No se pudo actualizar el uso compartido",
+    "shareRemoved": "Acceso eliminado",
+    "folderCreated": "Carpeta creada",
+    "folderCreateFailed": "No se pudo crear la carpeta",
+    "folderRenamed": "Carpeta renombrada",
+    "folderRenameFailed": "No se pudo renombrar la carpeta",
+    "folderMoved": "Carpeta movida",
+    "folderMoveFailed": "No se pudo mover la carpeta",
+    "folderDeleted": "Carpeta eliminada",
+    "folderDeleteFailed": "No se pudo eliminar la carpeta",
+    "fileRenamed": "Archivo renombrado",
+    "fileRenameFailed": "No se pudo renombrar el archivo",
+    "fileMoved": "Archivo movido",
+    "fileMoveFailed": "No se pudo mover el archivo",
+    "fileDeleted": "Archivo eliminado",
+    "fileDeleteFailed": "No se pudo eliminar el archivo",
+    "fileReplaced": "Nueva versión subida",
+    "fileReplaceFailed": "No se pudo subir la nueva versión",
+    "uploaded": "{name} subido",
+    "uploadFailed": "No se pudo subir {name}",
+    "attached": "Archivo adjuntado",
+    "attachFailed": "No se pudo adjuntar el archivo",
+    "detached": "Archivo desvinculado",
+    "detachFailed": "No se pudo desvincular el archivo",
+    "linkCopied": "Enlace copiado",
+    "linkCopyFailed": "No se pudo copiar el enlace"
+  },
+  "fileTypes": {
+    "pdf": "PDF",
+    "image": "Imagen",
+    "csv": "CSV",
+    "spreadsheet": "Hoja de cálculo",
+    "document": "Documento",
+    "text": "Texto",
+    "other": "Archivo"
+  },
+  "rowMenu": {
+    "open": "Abrir",
+    "openFolder": "Abrir carpeta",
+    "properties": "Propiedades",
+    "manageAccess": "Gestionar acceso",
+    "copyLink": "Copiar enlace"
+  },
+  "rename": {
+    "fileTitle": "Renombrar archivo",
+    "folderTitle": "Renombrar carpeta"
+  },
+  "explicitFx": {
+    "label": "Tipo de cambio",
+    "conversion": "1 {from} = {rate} {to} el {date}",
+    "unsaved": "Sin guardar",
+    "sourceLine": "Fuente: {source}",
+    "clearedUnsaved": "Tipos de cambio de la organización (sin guardar)",
+    "marketRates": "Tipos de cambio de la organización al contabilizar ({from} a {to})",
+    "staleStored": "Este tipo se registró para otra fecha de contabilización u otra entidad legal. Registre un tipo para el {date}, o use los tipos de cambio de la organización, antes de guardar.",
+    "stalePending": "Este tipo corresponde a otra fecha de contabilización u otra entidad legal distinta de la que tiene ahora el documento. Regístrelo de nuevo para el {date}.",
+    "record": "Registrar tipo",
+    "change": "Cambiar tipo",
+    "useMarketRates": "Usar tipos de cambio",
+    "keepRecorded": "Conservar el tipo registrado",
+    "entityChanged": "Guarde el cambio de entidad legal antes de registrar un tipo para ella.",
+    "currencyChanged": "Guarde el cambio de moneda antes de registrar un tipo para ella.",
+    "editorTitle": "Tipo de cambio explícito",
+    "editorDescription": "Convierte {from} a {to}, la moneda funcional de la entidad legal del documento, para el {date}.",
+    "rate": "Tipo (1 {from} en {to})",
+    "source": "Fuente",
+    "sourcePlaceholder": "Por ejemplo, la confirmación del banco",
+    "reason": "Motivo",
+    "reasonPlaceholder": "Por qué este documento usa este tipo",
+    "appliedOnSave": "El tipo se registra al guardar el documento.",
+    "cancel": "Cancelar",
+    "apply": "Aplicar"
+  }
+}

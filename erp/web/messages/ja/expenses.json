@@ -1,0 +1,234 @@
+{
+  "list": {
+    "title": "経費精算書",
+    "description": "従業員の経費精算書 — 下書き → 承認 → 従業員未払金に対して記帳。",
+    "searchPlaceholder": "精算書、従業員、メモを検索…",
+    "emptyTitle": "経費精算書はまだありません",
+    "emptyDescription": "最初の経費精算書を入力して精算ワークフローを開始します。",
+    "columns": {
+      "report": "精算書"
+    }
+  },
+  "actions": {
+    "newReport": "新規経費精算書",
+    "submitForApproval": "承認のために提出"
+  },
+  "drawer": {
+    "autosaveHint": "下書き — 変更は自動的に保存されます。",
+    "viewGlImpact": "総勘定元帳への影響を表示",
+    "reportDate": "精算書の日付",
+    "selectEmployeePlaceholder": "従業員を選択…",
+    "accountPlaceholder": "勘定…",
+    "lineMissingAccount": "明細 {line}: 勘定科目を選択してください。",
+    "noTax": "税なし",
+    "deleteTitle": "この経費精算書を削除しますか?",
+    "deleteDraftBody": "下書きの経費精算書を完全に削除します。この操作は取り消せません。",
+    "deletePostedBody": "経費精算書を完全に削除し、元帳への影響を取り消します。この操作は取り消せません。",
+    "recallTitle": "このレポートを編集しますか？",
+    "recallBodyPending": "編集すると、保留中の承認リクエストがキャンセルされ、レポートは下書きに戻ります。承認履歴は保持されます。",
+    "recallBodyApproved": "編集すると、この承認済みレポートは下書きとして再度開かれます。承認履歴は保持されます。",
+    "columns": {
+      "taxAmount": "税額"
+    },
+    "saveState": {
+      "saved": "すべての変更を保存しました",
+      "dirty": "未保存の変更…",
+      "error": "保存に失敗しました — 修正して再試行してください"
+    },
+    "totals": "小計 {subtotal} · 税 {tax} · <strong>合計 {total}</strong>",
+    "settlement": {
+      "label": "支払者",
+      "outOfPocket": "自費立替",
+      "companyPaid": "コーポレートカード",
+      "personal": "個人負担（精算対象外）"
+    },
+    "cardLabel": "コーポレートカード",
+    "cardPlaceholder": "カードを選択…",
+    "noCard": "カードなし",
+    "splits": "精算対象 {oop} · コーポレートカード {card} · 従業員負担 {personal}"
+  },
+  "toasts": {
+    "submitted": "承認のために提出しました",
+    "posted": "元帳に記帳しました",
+    "recalled": "下書きに戻しました",
+    "actionFailed": "アクションに失敗しました",
+    "autosaveFailed": "自動保存に失敗しました",
+    "deleted": "経費精算書を削除しました",
+    "deleteFailed": "削除に失敗しました",
+    "draftFailed": "下書きの経費精算書を作成できませんでした"
+  },
+  "dashboard": {
+    "title": "経費",
+    "description": "経費精算コントロールセンター — 承認パイプライン、従業員別・カテゴリ別の支出、経費支出のトレンド。",
+    "tabs": {
+      "overview": "概要",
+      "breakdown": "内訳"
+    },
+    "windowHint": "直近12か月",
+    "vitals": {
+      "pending": "承認待ち",
+      "pendingSub": "{count} 件",
+      "awaiting": "計上待ち",
+      "awaitingSub": "承認済み {count} 件",
+      "month": "今月の計上額",
+      "monthSub": "{count} 件",
+      "highSpenders": "高額支出者",
+      "highSpendersSub": "前期比 >20% 増",
+      "creep": "カテゴリ増加",
+      "creepSub": ">10% 増のカテゴリ"
+    },
+    "panels": {
+      "categories": "カテゴリ内訳",
+      "categoriesHint": "経費精算書 · 12か月",
+      "trend": "月次トレンド",
+      "trendHint": "経費精算 vs 仕入先請求書",
+      "queue": "承認キュー",
+      "queueHint": "古い順",
+      "queueEmpty": "承認待ちはありません。",
+      "spenders": "支出上位者",
+      "spendersHint": "前12か月比",
+      "categoryTable": "カテゴリ",
+      "categoryTableHint": "当期 vs 前12か月"
+    },
+    "table": {
+      "employee": "従業員",
+      "spend": "支出",
+      "reports": "件数",
+      "change": "増減",
+      "category": "カテゴリ",
+      "current": "当期",
+      "prior": "前期"
+    },
+    "series": {
+      "bills": "仕入先請求書",
+      "expenses": "経費精算書"
+    }
+  },
+  "receipts": {
+    "tab": "領収書",
+    "scan": "領収書をスキャン",
+    "dropHint": "領収書の写真またはPDFをここにドロップ",
+    "formats": "PDF、JPEG、PNG、TIFF(各20 MBまで)",
+    "chooseFiles": "ファイルを選択",
+    "notConfigured": "領収書のスキャンにはドキュメント取り込みサービスを使用しますが、無効または未設定です。",
+    "askAdmin": "管理者に「プラットフォーム → AI」でドキュメント取り込みを有効にするよう依頼してください。",
+    "configure": "ドキュメント取り込みを設定",
+    "notDraft": "領収書は、編集できる下書きのレポートにのみスキャンできます。",
+    "loading": "領収書を読み込み中…",
+    "loadFailed": "領収書を読み込めませんでした。",
+    "retryLoad": "再試行",
+    "empty": "スキャンした領収書はまだありません。",
+    "filesTitle": "領収書ファイル",
+    "dismiss": "閉じる",
+    "progress": {
+      "queued": "待機中",
+      "scanning": "領収書を読み取り中…",
+      "failed": "失敗"
+    },
+    "status": {
+      "extracting": "読み取り中",
+      "extracted": "確認待ち",
+      "failed": "失敗",
+      "confirmed": "確認済み",
+      "discarded": "破棄済み",
+      "interrupted": "中断"
+    },
+    "reading": "領収書を読み取っています…",
+    "retry": "再実行",
+    "discard": "破棄",
+    "discardTitle": "この領収書を破棄しますか?",
+    "discardBody": "明細の作成や重複判定の対象外になります。ファイルはレポートの添付ファイルに残り、そこで削除できます。",
+    "pending": "レポートの明細に追加しました。レポートを保存すると、この領収書が確定します。",
+    "confirmedLine": "明細 {line} として確定: {merchant}、{date}、{amount}",
+    "fields": {
+      "date": "取引日",
+      "merchant": "店舗",
+      "total": "合計",
+      "totalIn": "合計({currency})",
+      "tax": "税額",
+      "tip": "チップ",
+      "subtotal": "小計",
+      "currency": "通貨",
+      "taxCode": "税コード",
+      "account": "費用勘定",
+      "description": "摘要",
+      "taxIn": "税額（{currency}）"
+    },
+    "noTaxCode": "税コードなし",
+    "readAs": "領収書の読み取り値: {value}",
+    "readAsConfidence": "領収書の読み取り値: {value}(信頼度 {confidence}%)",
+    "useReading": "使用",
+    "matchedVendor": "一致した仕入先: {name}",
+    "clearVendor": "この仕入先ではない",
+    "suggested": {
+      "employee_history": "この従業員のこの店舗での前回の領収書からの候補: {account}",
+      "organization_history": "この店舗の前回の領収書からの候補: {account}",
+      "vendor_default": "仕入先の既定の費用勘定: {account}"
+    },
+    "useSuggestion": "候補を使用",
+    "requiredHint": "強調表示された項目を入力し、勘定を選択すると、この領収書を追加できます。",
+    "lineAmount": "明細金額 {amount}、税額 {tax}",
+    "lineAmountNoTax": "明細金額 {amount}",
+    "addToReport": "レポートに追加",
+    "previewAlt": "領収書 {name}",
+    "noPreview": "このファイル形式はプレビューできません。",
+    "openFile": "ファイルを開く",
+    "sourceColumn": "取得元",
+    "fromReceipt": "領収書から",
+    "issues": {
+      "requiredField": "{field}を領収書から読み取れませんでした。入力してください。",
+      "lowConfidence": "{field}の読み取りの信頼度が低いため、確認してください。",
+      "invalidDate": "日付「{value}」を1つの日付として読み取れませんでした。取引日を入力してください。",
+      "futureDate": "領収書の日付 {value} が今日より後です。",
+      "totalMismatch": "小計・税額・チップの合計は {expected} ですが、合計欄は {actual} です。",
+      "taxDetailMismatch": "税の内訳の合計は {expected} ですが、税額合計は {actual} です。",
+      "itemsMismatch": "品目の合計は {expected} ですが、小計は {actual} です。",
+      "nonPositiveTotal": "合計 {value} が正の金額ではありません。",
+      "amountOutOfRange": "{field}が大きすぎて記録できません。",
+      "currencyUnread": "領収書に通貨が記載されていません。金額が {currency} であることを確認してください。",
+      "currencyConflict": "領収書の金額に異なる通貨({actual})が含まれています。請求された通貨を確認してください。",
+      "invalidCurrency": "「{actual}」は有効な通貨コードではありません。",
+      "duplicateFile": "この領収書ファイルは {report} で既にスキャンされています。別の経費でなければ破棄してください。",
+      "duplicateReceipt": "同じ店舗・日付・合計の領収書が {report} に既にあります。別の経費でなければ破棄してください。",
+      "foreignCurrency": "この領収書は {actual} です。明細は日付の為替レート、または明細書で請求された {currency} 金額で {currency} に換算されます。",
+      "duplicateElsewhere": "同様の領収書が別の従業員の経費精算に既にあります。別の支出でない限り破棄してください。"
+    },
+    "toasts": {
+      "added": "領収書から明細を追加しました。確認してレポートを保存してください。",
+      "discarded": "領収書を破棄しました。",
+      "actionFailed": "領収書の操作に失敗しました。"
+    },
+    "foreignTitle": "{currency} で支払い、{reportCurrency} に換算"
+  },
+  "currency": {
+    "column": "通貨",
+    "edit": "編集",
+    "change": "他の通貨",
+    "panelTitle": "明細 {line} の通貨",
+    "remove": "{currency} を使用",
+    "done": "完了",
+    "amountIn": "金額（{currency}）",
+    "taxIn": "領収書の税額（{currency}）",
+    "taxHint": "空欄にすると税コードから {currency} で税額を計算します。",
+    "domestic": "この明細は精算書の通貨 {currency} です。",
+    "start": "他の通貨で入力",
+    "currency": "支払通貨",
+    "expenseDate": "経費日",
+    "method": "換算方法",
+    "methods": {
+      "rate_table": "日付の為替レート",
+      "billed_amount": "{currency} での請求額",
+      "override": "指定レート"
+    },
+    "billedAmount": "請求額（{currency}）",
+    "billedHint": "カードまたは銀行の明細書の金額です。為替レートはここから算出されます。",
+    "rate": "レート（1 {from} あたりの {to}）",
+    "reason": "レートの理由",
+    "reasonPlaceholder": "例：購入時の銀行の換算通知",
+    "converted": "1 {from} = {rate} {to} で {amount} に換算されます。",
+    "convertedWithTax": "1 {from} = {rate} {to} で {amount}（税額 {tax}）に換算されます。",
+    "conversionPending": "金額と換算方法を入力すると換算後の金額が表示されます。",
+    "rateSource": "{date} のレート（{rateType}）。",
+    "quoteFailed": "為替レートを読み込めませんでした。もう一度お試しください。"
+  }
+}

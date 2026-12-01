@@ -1,0 +1,185 @@
+{
+  "home": {
+    "title": "仓库",
+    "description": "仓库、待上架库存，以及与存货控制科目核对的在库金额。",
+    "vitals": {
+      "active": "启用中的仓库",
+      "suspended": "已暂停的仓库",
+      "staged": "待上架明细"
+    }
+  },
+  "status": {
+    "draft": "草稿",
+    "active": "启用",
+    "suspended": "已暂停",
+    "retired": "已停用"
+  },
+  "warehouses": {
+    "empty": "尚无仓库。创建一个仓库即可开始收货入库。",
+    "unassigned": "不属于任何仓库",
+    "actionsFor": "{code} 的操作",
+    "columns": {
+      "code": "编码",
+      "name": "名称",
+      "status": "状态",
+      "value": "在库金额",
+      "actions": "操作"
+    },
+    "availabilityFor": "{code} 的可用量"
+  },
+  "tieOut": {
+    "title": "按仓库的库存",
+    "hint": "各仓库的在库金额与存货控制科目已过账余额对照。",
+    "layers": "在库金额",
+    "control": "存货控制科目余额",
+    "difference": "差额",
+    "tiesOut": "一致"
+  },
+  "lifecycle": {
+    "reason": "原因",
+    "failed": "无法更改仓库状态。",
+    "activate": {
+      "action": "启用",
+      "done": "{code} 已启用。"
+    },
+    "suspend": {
+      "action": "暂停",
+      "title": "暂停 {code}",
+      "confirm": "暂停",
+      "done": "{code} 已暂停，不再接收入库。"
+    },
+    "retire": {
+      "action": "停用",
+      "title": "停用 {code}",
+      "confirm": "停用",
+      "done": "{code} 已停用。"
+    }
+  },
+  "putaway": {
+    "title": "待上架库存",
+    "hint": "暂存区中的库存。上架会将其移至上架规则选定的库位。",
+    "empty": "暂存区中没有待上架的库存。",
+    "action": "上架",
+    "failed": "无法上架该库存。",
+    "done": "{item} 已上架至 {bin}。",
+    "columns": {
+      "warehouse": "仓库",
+      "staging": "暂存区",
+      "item": "物料",
+      "quantity": "数量",
+      "action": "操作"
+    }
+  },
+  "create": {
+    "new": "新建仓库",
+    "title": "新建仓库",
+    "description": "仓库以草稿创建，启用前不接收库存。",
+    "save": "创建仓库",
+    "missing": "请输入编码和名称，并选择地点。",
+    "noLocations": "尚无业务地点。",
+    "createLocationLink": "在设置中创建地点",
+    "failed": "无法创建仓库。"
+  },
+  "fields": {
+    "code": "编码",
+    "name": "名称",
+    "location": "地点",
+    "chooseLocation": "选择地点",
+    "addressLine1": "地址行 1",
+    "addressLine2": "地址行 2",
+    "city": "城市",
+    "region": "省/地区",
+    "postalCode": "邮政编码",
+    "country": "国家代码"
+  },
+  "setup": {
+    "warehouses": "仓库详情",
+    "rules": "上架规则",
+    "carriers": "承运商"
+  },
+  "availability": {
+    "title": "可用量",
+    "description": "按物料列示的现有库存、已承诺给已下达销售订单的数量及可承诺数量。",
+    "hubDescription": "按仓库和法人实体列示各物料的现有、已承诺、可用数量及未分配需求。",
+    "note": "数量以各物料的基本单位表示。已承诺是这些库位上已下达销售订单行的未结数量；未分配是没有库存库位的订单行上的未结需求，任何库位都无法抵减。",
+    "search": "搜索物料",
+    "warehouse": "仓库",
+    "allLocations": "所有库位",
+    "empty": "此处没有库存物料有库存或未结需求。",
+    "columns": {
+      "item": "物料",
+      "unit": "单位",
+      "onHand": "现有",
+      "committed": "已承诺",
+      "available": "可用",
+      "unallocated": "未分配"
+    },
+    "releasable": {
+      "title": "可发放的欠交订单",
+      "note": "每个仓库的现有库存按订单日期、再按单据编号分配给其未结订单行。这只是建议：不会分配或预留任何库存。",
+      "empty": "没有可由现有库存满足的未结订单行。",
+      "orderLine": "{number} 第 {line} 行",
+      "columns": {
+        "order": "订单行",
+        "date": "订单日期",
+        "customer": "客户",
+        "open": "未结",
+        "releasable": "可发放"
+      }
+    }
+  },
+  "replenishment": {
+    "title": "补货",
+    "description": "各物料的预计供应与再订货点的比较，以及恢复其首选库存水平所需的数量。",
+    "hubDescription": "基于现有库存、已承诺需求和在途订购数量的补货建议，并附每行的依据。",
+    "note": "预计供应等于现有库存减去已承诺和未分配需求，加上已下达采购订单的未结数量。未设置两个水平的物料会列出，但不会建议补货。创建采购订单会生成供审核的草稿；不会自动下单。",
+    "search": "搜索物料",
+    "empty": "没有启用的库存物料。",
+    "selected": "{count, plural, =0 {未选择任何行} other {已选择 # 行}}",
+    "createOrders": "创建采购订单",
+    "memo": "补货建议",
+    "noVendor": "以下物料没有可下单的供应商：{items}。请取消选择，并在采购订单页面创建其采购订单。",
+    "refused": "发给 {vendor} 的采购订单被拒绝：{reason} {created, plural, =0 {未创建任何订单。} other {在此之前已创建 # 张订单；使用相同选择再次创建只会创建其余订单。}}",
+    "failed": "无法创建采购订单。",
+    "created": "{count, plural, other {已创建 # 张采购订单草稿。}}",
+    "columns": {
+      "item": "物料",
+      "unit": "单位",
+      "onHand": "现有",
+      "committed": "已承诺",
+      "unallocated": "未分配",
+      "onOrder": "在途订购",
+      "projected": "预计",
+      "reorderPoint": "再订货点",
+      "preferred": "首选水平",
+      "proposed": "建议数量",
+      "vendor": "最近供应商",
+      "status": "状态"
+    },
+    "status": {
+      "reorder": "需补货",
+      "covered": "已满足",
+      "no_reorder_point": "未设再订货点",
+      "points_inverted": "首选水平低于再订货点"
+    }
+  },
+  "supply": {
+    "hint": "{entity} 的库存状况。",
+    "stocked": "有库存的物料",
+    "short": "短缺",
+    "releasable": "可发放的行",
+    "openAvailability": "打开可用量",
+    "toReorder": "需补货",
+    "noPoints": "未设再订货点",
+    "onOrder": "在途订购物料",
+    "openReplenishment": "打开补货"
+  },
+  "fulfillment": {
+    "title": "订单履约",
+    "hint": "尚未完成的拣货单和发运单。",
+    "openPickLists": "未完成的拣货单",
+    "openPickListsHint": "尚未发运或作废",
+    "shipmentsToComplete": "待完成的发运单",
+    "shipmentsToCompleteHint": "等待指定承运商并完成的草稿"
+  }
+}

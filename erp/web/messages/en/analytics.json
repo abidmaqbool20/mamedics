@@ -1,0 +1,4582 @@
+{
+  "hub": {
+    "title": "Analytics",
+    "description": "Live intelligence for every part of your business. Build your own analytics workspace.",
+    "searchPlaceholder": "Search analytics…",
+    "noMatches": "No dashboards match your search.",
+    "planned": "Planned",
+    "groups": {
+      "profitability": "Profitability & performance",
+      "operations": "Cash & operations",
+      "relationships": "Customers & vendors",
+      "forensics": "Risk & forensics"
+    },
+    "cards": {
+      "financialHealthTitle": "Financial Health",
+      "financialHealthDesc": "Margin & ratio scorecard with a composite health score",
+      "trueCostTitle": "True Cost",
+      "trueCostDesc": "Overhead burden absorption and selling-rate builder",
+      "utilizationTitle": "Utilization",
+      "utilizationDesc": "Billable time, utilization and service-item profit",
+      "customerTitle": "Customer Intelligence",
+      "customerDesc": "Segmentation, lifetime value and customer profitability",
+      "vendorTitle": "Vendor Performance",
+      "vendorDesc": "Spend concentration, payment behavior and vendor scorecards",
+      "sentinelTitle": "Sentinel",
+      "sentinelDesc": "Forensic transaction integrity and anomaly detection",
+      "spendVelocityTitle": "Spend Velocity",
+      "spendVelocityDesc": "Spend acceleration, subscription creep and shadow IT",
+      "cashflowTitle": "Cash Flow",
+      "cashflowDesc": "Weekly cash forecast, runway and AP/AR aging",
+      "resourceCapacityTitle": "Resource capacity",
+      "resourceCapacityDesc": "Forecast staffing capacity, committed bookings and pipeline demand",
+      "receivablesTitle": "Receivables Intelligence",
+      "receivablesDesc": "Customer payment patterns, collection recovery and credit exposure"
+    },
+    "addAnalytics": "Add analytics",
+    "libraryTitle": "Your analytics library",
+    "libraryDescription": "Choose the dashboards shown on your landing page. These preferences belong to you; company features and access permissions still apply.",
+    "overviewTitle": "Your business, at a glance",
+    "visibleCount": "{visible} of {available} dashboards visible",
+    "personalLayout": "Personal workspace",
+    "all": "All analytics",
+    "browseGroups": "Analytics groups",
+    "refresh": "Refresh metrics",
+    "explore": "Explore",
+    "loading": "Loading live metrics…",
+    "loadError": "Metrics could not be loaded. Refresh metrics or open the dashboard to retry.",
+    "noneVisible": "No dashboards visible in this group. Add analytics to personalize your workspace.",
+    "saved": "Preferences saved",
+    "saving": "Saving preferences…",
+    "unsaved": "Changes are not saved",
+    "showAll": "Show all",
+    "retry": "Retry save",
+    "visible": "Visible",
+    "hidden": "Hidden",
+    "snapshot": "Current snapshot",
+    "reportRows": "Report rows",
+    "forecastWeeks": "{weeks}-week forecast",
+    "utilizationRate": "Billable utilization",
+    "riskScore": "Risk score",
+    "openForCurrency": "View report",
+    "currencyNotice": "Open the report for monetary amounts and their currency context.",
+    "base": "Base ERP",
+    "sections": {
+      "finance": "Financial performance",
+      "cash": "Cash & working capital",
+      "customers": "Customers & revenue",
+      "projects": "Projects & services",
+      "people": "People & payroll",
+      "supply": "Purchasing & commerce",
+      "industry": "Industry intelligence",
+      "risk": "Risk & controls"
+    },
+    "packs": {
+      "professional_services": "Professional services",
+      "engineering_architecture": "Engineering & architecture",
+      "accounting_firm": "Accounting firms",
+      "construction_contractor": "Construction",
+      "wholesale_distribution": "Distribution",
+      "manufacturing": "Manufacturing",
+      "it_software_saas": "Software & SaaS",
+      "property_management": "Property management",
+      "nonprofit": "Nonprofit"
+    },
+    "capabilities": {
+      "projects": "Projects",
+      "timeTracking": "Time tracking",
+      "allocations": "Allocations",
+      "crm": "CRM",
+      "resourcing": "Resourcing",
+      "payroll": "Payroll",
+      "fixedAssets": "Fixed assets",
+      "salesChannels": "Sales channels",
+      "storedValue": "Stored value",
+      "saasMetrics": "SaaS metrics",
+      "revenueRecognition": "Revenue recognition",
+      "manufacturing": "Manufacturing",
+      "propertyManagement": "Property management",
+      "grantManagement": "Grants",
+      "onlinePayments": "Online payments",
+      "autopay": "Automatic payments",
+      "salesManagement": "Sales management",
+      "subscriptionBilling": "Subscriptions",
+      "hrm": "Human resources"
+    },
+    "retryMetrics": "Retry unavailable metrics",
+    "statesShown": "Lifecycle states shown",
+    "calculatedAt": "As of {time}"
+  },
+  "preview": {
+    "busy": "Analytics metrics are still being calculated. Retry in a moment.",
+    "unavailable": "Analytics dashboard preview is unavailable"
+  },
+  "financialHealth": {
+    "title": "Financial Health",
+    "description": "Profitability, efficiency and operating ratios with a composite health score.",
+    "backToHub": "Analytics",
+    "tabs": {
+      "overview": "Overview",
+      "margin": "Margin",
+      "items": "Items",
+      "segments": "Segments",
+      "forecast": "Forecast",
+      "scenarios": "Scenarios",
+      "budget": "Budget",
+      "drivers": "Drivers",
+      "ratios": "Ratios",
+      "configuration": "Configuration"
+    },
+    "forecast": {
+      "domainCaveatTitle": "Projection leaves the metric's range",
+      "domainCaveat": "{metric} can't be negative, but the {model} projection crosses below zero starting {month} because the model carries the recent decline forward. Treat later periods as what the trend implies, not as attainable {metric}; the damped-trend ETS variant levels the decline off instead of extending it.",
+      "domainTableNote": "Periods from {month} onward project below zero, outside the range this metric can take.",
+      "domainGrowthNote": "Projected growth is computed from values outside {metric}'s range — see the caveat above.",
+      "title": "Multi-Metric Forecast",
+      "total": "{count}-period Total",
+      "monthN": "Period {count}",
+      "growth": "Projected Growth",
+      "detail": "Forecast Detail",
+      "table": {
+        "month": "Period",
+        "forecast": "Forecast",
+        "low": "Low",
+        "high": "High",
+        "conf": "Conf."
+      },
+      "settings": "Forecast Settings",
+      "field": {
+        "method": "Method",
+        "horizon": "Horizon",
+        "confidence": "Confidence",
+        "seasonality": "Seasonality",
+        "adjustment": "Adjustment"
+      },
+      "horizonMonths": "{count} periods",
+      "diagnostics": "Model Diagnostics",
+      "diag": {
+        "trend": "Trend",
+        "seasonality": "Seasonality",
+        "mape": "MAPE",
+        "rmse": "RMSE",
+        "r2": "R²"
+      },
+      "trend": {
+        "up": "Upward",
+        "down": "Downward",
+        "flat": "Flat"
+      },
+      "seasonDetected": "Detected ({period} periods)",
+      "seasonNone": "None",
+      "emptyTitle": "Not enough history",
+      "emptyDescription": "Forecasting needs at least 3 periods of activity in the selected period.",
+      "unknownLevel": "Unknown {field} “{level}” — valid values: {levels}.",
+      "noFuturePeriods": "The fiscal calendar declares no future periods, so the projection has no period names to show. Declare future periods in the fiscal calendar, then reopen the forecast.",
+      "shortFuturePeriods": "The fiscal calendar declares only {have} future periods, but the {need}-period horizon needs {need} names. Declare more future periods in the fiscal calendar.",
+      "shortHorizonHint": "Choose at most {have} periods in Forecast Settings.",
+      "declarePeriods": "Declare periods"
+    },
+    "scenarios": {
+      "kpi": {
+        "revenue": "Revenue",
+        "grossMargin": "Gross Margin",
+        "operatingIncome": "Operating Income",
+        "safetyMargin": "Safety Margin"
+      },
+      "baselineSub": "no baseline to compare",
+      "builder": "Scenario Builder",
+      "template": "Template",
+      "custom": "Custom Scenario",
+      "revenueGroup": "Revenue",
+      "costsGroup": "Costs",
+      "fields": {
+        "growth": "Growth %",
+        "price": "Price Δ %",
+        "cogs": "COGS Δ %",
+        "opex": "OpEx Δ %"
+      },
+      "reset": "Reset to baseline",
+      "impact": "Projected Impact",
+      "thresholds": "Key Thresholds",
+      "risk": "Risk Level",
+      "threshold": {
+        "breakeven": "Breakeven Revenue",
+        "safety": "Safety Margin",
+        "net": "Net Income"
+      },
+      "riskLevels": {
+        "low": "Low",
+        "moderate": "Moderate",
+        "high": "High",
+        "critical": "Critical",
+        "unknown": "Unknown"
+      },
+      "chart": {
+        "revenue": "Revenue",
+        "grossProfit": "Gross Profit",
+        "opIncome": "Op Income",
+        "netIncome": "Net Income",
+        "baseline": "Baseline",
+        "scenario": "Scenario"
+      },
+      "invalidInput": "{field} must be a plain number — the scenario is unavailable until it is fixed.",
+      "templates": {
+        "recession": "Recession",
+        "growth": "Growth Push",
+        "cost_cut": "Cost Cutting",
+        "price_war": "Price War",
+        "expansion": "Expansion",
+        "stagflation": "Stagflation"
+      }
+    },
+    "margin": {
+      "kpi": {
+        "grossMargin": "Gross Margin",
+        "operatingMargin": "Operating Margin",
+        "netMargin": "Net Margin",
+        "cogsRatio": "COGS Ratio"
+      },
+      "flow": "Margin Flow Analysis",
+      "flowHint": "Revenue → Net Income",
+      "summary": "Margin Summary",
+      "bridge": "YoY Margin Bridge",
+      "bridgeHint": "Volume = ΔRevenue × prior GM% · Rate = revenue × ΔGM% ({from} → {to})",
+      "bridgeNoPrior": "Needs revenue in the current and prior periods to split volume and rate effects.",
+      "bridgeNoCurrent": "Needs revenue in the current period to split volume and rate effects.",
+      "bridgeSteps": {
+        "prior": "Prior GM",
+        "volume": "Volume Effect",
+        "rate": "Rate Effect",
+        "current": "Current GM",
+        "residual": "Rounding residual"
+      },
+      "trends": "Margin Trends (12 periods)",
+      "series": {
+        "gross": "Gross",
+        "operating": "Operating"
+      },
+      "allocation": "Revenue Allocation",
+      "allocationNames": {
+        "cogs": "COGS",
+        "opex": "Operating Expenses",
+        "other": "Other Expense",
+        "net": "Net Income"
+      },
+      "noAllocation": "No allocation data."
+    },
+    "kpi": {
+      "revenue": "Revenue",
+      "grossProfit": "Gross Profit",
+      "grossMargin": "Gross Margin",
+      "operatingIncome": "Operating Income",
+      "breakeven": "Breakeven"
+    },
+    "kpiSub": {
+      "growth": "YoY {pct}",
+      "grossProfit": "GP: {amount}",
+      "opex": "OpEx: {amount}",
+      "noPriorYear": "No revenue in the same period last year",
+      "forPeriod": "Revenue needed this period",
+      "noBreakeven": "Needs a positive gross margin"
+    },
+    "score": {
+      "title": "Financial Health Score",
+      "overall": "Overall",
+      "excellent": "Excellent",
+      "good": "Good",
+      "average": "Average",
+      "needsWork": "Needs Work",
+      "notScored": "Nothing could be graded for this period yet.",
+      "unscored": "Not scored"
+    },
+    "categories": {
+      "profitability": "Profitability",
+      "efficiency": "Efficiency",
+      "operating": "Operations",
+      "liquidity": "Liquidity",
+      "solvency": "Solvency"
+    },
+    "subKpi": {
+      "roic": "ROIC",
+      "ebitdaMargin": "EBITDA Margin",
+      "opLeverage": "Op Leverage",
+      "rule40": "Rule of 40"
+    },
+    "subKpiSub": {
+      "returnOnCapital": "Return on Invested Capital",
+      "earningsMargin": "Earnings Margin",
+      "sensitivity": "Sensitivity",
+      "growthProfit": "Growth + Profit"
+    },
+    "gridHint": "Click any ratio for details",
+    "pnl": {
+      "title": "P&L Summary",
+      "lineItem": "Line Item",
+      "amount": "Amount",
+      "pctRevenue": "% Rev",
+      "revenue": "Revenue",
+      "cogs": "Cost of Goods Sold",
+      "grossProfit": "Gross Profit",
+      "opex": "Operating Expenses",
+      "excludeOtherIncome": "Exclude Other Income",
+      "operatingIncome": "Operating Income",
+      "otherIncome": "Other Income",
+      "otherExpense": "Other Expense",
+      "netIncome": "Net Income"
+    },
+    "budget": {
+      "measuredAgainst": "Measured against <strong>{name}</strong> (FY{year}, {status}) — budget lines over the selected range. Manage scenarios in <link>Budgets</link>.",
+      "totalBudget": "Total Budget",
+      "budgetedAccounts": "{count, plural, one {# budgeted account} other {# budgeted accounts}}",
+      "totalActual": "Total Actual",
+      "normalizedIncome": "income sign-normalized",
+      "overBudget": "Over Budget",
+      "onWatch": "{count} on watch",
+      "coverage": "Coverage",
+      "coverageSub": "accounts with a budget line",
+      "toleranceNote": "On Track: favorable or within ±{onTrack} of budget · Watch: within ±{watch} · Over (spend) / Under (revenue): beyond ±{watch}",
+      "tableTitle": "Budget vs Actual ({count})",
+      "search": "Search accounts…",
+      "csv": "CSV",
+      "all": "All",
+      "status": {
+        "on-track": "On Track",
+        "watch": "Watch",
+        "over": "Over",
+        "under": "Under",
+        "no-budget": "No Budget"
+      },
+      "columns": {
+        "account": "Account",
+        "type": "Type",
+        "budget": "Budget",
+        "actual": "Actual",
+        "progress": "Progress",
+        "variance": "Variance",
+        "variancePct": "Variance %",
+        "status": "Status"
+      },
+      "showing": "Showing {from}–{to} of {total} accounts",
+      "previous": "Previous",
+      "next": "Next",
+      "noBudgetTitle": "No formal budget for this period",
+      "noBudgetDescription": "Create and approve a budget scenario to see real account-level variance. This dashboard does not substitute synthetic benchmark targets.",
+      "createBudget": "Create a budget"
+    },
+    "findings": {
+      "operatingLoss": {
+        "title": "Operating loss",
+        "detail": "Operating income is {amount} — the business loses money before other items."
+      },
+      "gmCritical": {
+        "title": "Gross margin critically low",
+        "detail": "Gross margin is {actual}% — less than half the {target}% target."
+      },
+      "gmWellBelow": {
+        "title": "Gross margin well below target",
+        "detail": "Gross margin is {actual}% vs the {target}% target."
+      },
+      "gmBelow": {
+        "title": "Gross margin below target",
+        "detail": "Gross margin is {actual}% vs a {target}% benchmark."
+      },
+      "opmCritical": {
+        "title": "Operating margin critically low",
+        "detail": "Operating margin is {actual}% — less than half the {target}% target."
+      },
+      "opmBelow": {
+        "title": "Operating margin below target",
+        "detail": "Operating margin is {actual}% vs a {target}% benchmark."
+      },
+      "netLoss": {
+        "title": "Net loss for the period",
+        "detail": "Net income is {amount}."
+      },
+      "revFalling": {
+        "title": "Revenue falling sharply year-over-year",
+        "detail": "Revenue is down {pct}% vs the prior year."
+      },
+      "revDeclined": {
+        "title": "Revenue declined year-over-year",
+        "detail": "Revenue is down {pct}% vs the prior year."
+      },
+      "revTrendingDown": {
+        "title": "Revenue trending down",
+        "detail": "Revenue fell {pct}% across the last three active periods."
+      },
+      "marginCompression": {
+        "title": "Margin compression",
+        "detail": "Gross margin slid {pp}pp over the last three active periods."
+      },
+      "belowBreakeven": {
+        "title": "Below breakeven",
+        "detail": "Average period revenue is under the approximately {amount} breakeven."
+      },
+      "thinMargin": {
+        "title": "Thin safety margin",
+        "detail": "Only {pct}% of period revenue separates you from breakeven."
+      },
+      "heavyOverhead": {
+        "title": "Heavy overhead",
+        "detail": "Operating expenses are {pct}% of revenue (>40%)."
+      },
+      "healthyGM": {
+        "title": "Healthy gross margin",
+        "detail": "Direct-cost discipline is on track — protect pricing."
+      },
+      "trimOpex": {
+        "title": "Trim operating expense",
+        "detail": "Gross margin is fine; the gap to operating margin is overhead — review OpEx."
+      },
+      "posLeverage": {
+        "title": "Positive operating leverage",
+        "detail": "Operating income scales {x}× revenue — lean into growth."
+      },
+      "rule40": {
+        "title": "Passing the Rule of 40",
+        "detail": "Growth + margin = {n}."
+      },
+      "marginOutlier": {
+        "title": "Margin outlier in {month}",
+        "detail": "Gross margin {actual}% vs {avg}% average."
+      },
+      "revenueSpike": {
+        "title": "Revenue spike/dip in {month}",
+        "detail": "Revenue {amount} vs {avg} average."
+      }
+    },
+    "labels": {
+      "unassignedSegment": "Unassigned"
+    },
+    "ratios": {
+      "gross_margin": {
+        "label": "Gross Margin",
+        "formula": "Gross Profit / Revenue",
+        "desc": "Share of revenue left after the direct cost of delivery.",
+        "interpret": "Higher is better; typical levels vary widely by industry, so set a target that fits yours."
+      },
+      "operating_margin": {
+        "label": "Operating Margin",
+        "formula": "Operating Income / Revenue",
+        "desc": "Profitability from core operations, before interest and non-operating items.",
+        "interpret": "Higher is better; compare it with the target you set."
+      },
+      "ebitda_margin": {
+        "label": "EBITDA Margin",
+        "formula": "(Operating Income + Depreciation + Amortization) / Revenue",
+        "desc": "Operating profitability before non-cash charges and financing.",
+        "interpret": "Useful for comparing businesses with different capital structures; compare it with the target you set."
+      },
+      "net_margin": {
+        "label": "Net Profit Margin",
+        "formula": "Net Income / Revenue",
+        "desc": "Bottom-line profit as a share of revenue, after everything.",
+        "interpret": "Higher is better; compare it with the target you set."
+      },
+      "roa": {
+        "label": "Return on Assets",
+        "formula": "Net Income / Total Assets",
+        "desc": "How efficiently the asset base generates profit, annualized for part-year periods.",
+        "interpret": "Higher is better; compare it with the target you set."
+      },
+      "roe": {
+        "label": "Return on Equity",
+        "formula": "Net Income / Total Equity",
+        "desc": "Return generated on shareholders' equity, annualized for part-year periods. Not meaningful when equity is negative.",
+        "interpret": "Higher is better; compare it with the target you set."
+      },
+      "roic": {
+        "label": "Return on Invested Capital",
+        "formula": "NOPAT / Invested Capital",
+        "desc": "Return on all capital invested. NOPAT = operating income × (1 − tax rate), using the effective rate booked for the period or else the statutory rate from tax setup. Invested capital = equity + the interest-bearing debt you classify.",
+        "interpret": "Above your cost of capital creates value; compare it with the target you set."
+      },
+      "roce": {
+        "label": "Return on Capital Employed",
+        "formula": "Operating Income / (Total Assets − Current Liabilities)",
+        "desc": "Pre-tax operating return on the long-term capital employed in the business, annualized for part-year periods.",
+        "interpret": "Higher is better; compare it with the target you set."
+      },
+      "rev_per_employee": {
+        "label": "Revenue per Employee",
+        "formula": "Annualized Revenue / Period-end Headcount",
+        "desc": "Top-line productivity of the workforce.",
+        "interpret": "Benchmarks vary by industry, geography and currency; it is graded only against a target you set."
+      },
+      "gp_per_employee": {
+        "label": "Gross Profit per Employee",
+        "formula": "Annualized Gross Profit / Period-end Headcount",
+        "desc": "Value each employee contributes after direct costs.",
+        "interpret": "A cleaner productivity signal than revenue per head."
+      },
+      "asset_turnover": {
+        "label": "Asset Turnover",
+        "formula": "Revenue / Total Assets",
+        "desc": "Revenue generated per unit of assets, annualized for part-year periods.",
+        "interpret": "Above 1.0× means assets turn over more than once a year."
+      },
+      "cogs_ratio": {
+        "label": "COGS Ratio",
+        "formula": "COGS / Revenue",
+        "desc": "Direct cost of delivery as a share of revenue. Lower is better.",
+        "interpret": "The inverse of gross margin — keep it below your target."
+      },
+      "opex_ratio": {
+        "label": "OpEx Ratio",
+        "formula": "Operating Expenses / Revenue",
+        "desc": "Overhead as a share of revenue. Lower is better.",
+        "interpret": "Controlling this is the lever between gross and operating margin."
+      },
+      "operating_leverage": {
+        "label": "Operating Leverage",
+        "formula": "Δ Operating Income % / Δ Revenue %",
+        "desc": "How much operating income moves for a given revenue change.",
+        "interpret": "Above 1.0x means profits scale faster than revenue."
+      },
+      "interest_coverage": {
+        "label": "Interest Coverage",
+        "formula": "Operating Income / Interest Expense",
+        "desc": "How many times operating income covers the interest expense on the accounts you classify as interest.",
+        "interpret": "Higher is safer; compare it with the target you set and your lenders' covenants."
+      },
+      "rule_of_40": {
+        "label": "Rule of 40",
+        "formula": "Revenue Growth % + Operating Margin %",
+        "desc": "Balances growth against profitability in a single number.",
+        "interpret": "Trade growth for margin or vice versa; compare it with the target you set."
+      },
+      "current_ratio": {
+        "label": "Current Ratio",
+        "formula": "Current Assets / Current Liabilities",
+        "desc": "Short-term assets available for each unit of obligations due within a year.",
+        "interpret": "Below 1.0× means current obligations exceed current assets."
+      },
+      "quick_ratio": {
+        "label": "Quick Ratio",
+        "formula": "(Cash + Receivables) / Current Liabilities",
+        "desc": "Obligations due within a year covered by cash and receivables alone, without selling inventory.",
+        "interpret": "At or above 1.0× means near-term obligations are covered without inventory."
+      },
+      "working_capital": {
+        "label": "Working Capital",
+        "formula": "Current Assets − Current Liabilities",
+        "desc": "The short-term resources left after meeting obligations due within a year.",
+        "interpret": "Negative working capital means current obligations exceed current assets."
+      },
+      "debt_to_equity": {
+        "label": "Debt to Equity",
+        "formula": "Interest-bearing Debt / Total Equity",
+        "desc": "Financial leverage: borrowed money per unit of owners' equity, using the debt accounts you classify. Lower is safer.",
+        "interpret": "Lower is safer; compare it with the target you set and your lenders' covenants."
+      },
+      "liabilities_to_equity": {
+        "label": "Liabilities to Equity",
+        "formula": "Total Liabilities / Total Equity",
+        "desc": "Everything the business owes per unit of owners' equity. Lower is safer.",
+        "interpret": "Lower is safer; compare it with the target you set."
+      }
+    },
+    "ratioNotes": {
+      "noDA": "Fixed assets carry a balance but no depreciation or amortization was found for the period",
+      "noBalanceSheet": "No balance sheet data",
+      "noHeadcount": "No active employee records",
+      "noInterestExpense": "No interest expense",
+      "unavailable": "Data not available",
+      "perEmployees": "{revenue} / {count, plural, one {# employee} other {# employees}}",
+      "noRevenue": "No revenue in the period",
+      "noCurrentLiabilities": "No current liabilities at period end",
+      "noPriorComparison": "Needs revenue in the same period last year",
+      "equityNotPositive": "Equity is zero or negative",
+      "investedCapitalNotPositive": "Invested capital is zero or negative",
+      "debtNotClassified": "Choose your interest-bearing debt accounts in Financial Health → Configuration",
+      "interestNotClassified": "Choose your interest expense accounts in Financial Health → Configuration",
+      "noTaxRate": "No income tax is booked for the period and no income tax rate is set up — add one in Setup → Taxes → Income tax rates",
+      "mixedTaxRates": "The entities in view are taxed at different statutory rates; return on invested capital uses the effective rate once income tax is booked for the period",
+      "annualized": "annualized from {periodDays} of {yearDays} days",
+      "effectiveTaxRate": "effective tax rate {rate}",
+      "statutoryTaxRate": "statutory tax rate {rate}"
+    },
+    "config": {
+      "fields": {
+        "grossMarginTarget": {
+          "label": "Gross margin target (%)",
+          "help": "Benchmark for the Gross Margin grade"
+        },
+        "operatingMarginTarget": {
+          "label": "Operating margin target (%)",
+          "help": "Benchmark for the Operating Margin grade"
+        },
+        "ebitdaMarginTarget": {
+          "label": "EBITDA margin target (%)",
+          "help": "Benchmark for the EBITDA Margin grade"
+        },
+        "netMarginTarget": {
+          "label": "Net margin target (%)",
+          "help": "Bottom-line profitability benchmark"
+        },
+        "roaTarget": {
+          "label": "Return on assets target (%)",
+          "help": "Benchmark for the ROA grade (needs balance-sheet data)"
+        },
+        "roeTarget": {
+          "label": "Return on equity target (%)",
+          "help": "Benchmark for the ROE grade (needs balance-sheet data)"
+        },
+        "roicTarget": {
+          "label": "Return on invested capital target (%)",
+          "help": "Benchmark for the ROIC grade (needs balance-sheet data)"
+        },
+        "revenuePerEmployee": {
+          "label": "Revenue per employee target ({currency})",
+          "help": "Annual amount per employee; leave empty to show the ratio without a grade"
+        },
+        "gpPerEmployee": {
+          "label": "Gross profit per employee target ({currency})",
+          "help": "Annual amount per employee; leave empty to show the ratio without a grade"
+        },
+        "roceTarget": {
+          "label": "Return on capital employed target (%)",
+          "help": "Benchmark for the ROCE grade (needs balance-sheet data)"
+        },
+        "currentRatioTarget": {
+          "label": "Current ratio target (×)",
+          "help": "Current assets per unit of current liabilities that grades as on target"
+        },
+        "quickRatioTarget": {
+          "label": "Quick ratio target (×)",
+          "help": "Cash and receivables per unit of current liabilities that grades as on target"
+        },
+        "debtToEquityTarget": {
+          "label": "Debt to equity ceiling (×)",
+          "help": "Lower is better: at or below this grades as on target"
+        },
+        "liabilitiesToEquityTarget": {
+          "label": "Liabilities to equity ceiling (×)",
+          "help": "Lower is better: at or below this grades as on target"
+        },
+        "interestCoverageTarget": {
+          "label": "Interest coverage target (×)",
+          "help": "Times operating income should cover interest expense"
+        },
+        "assetTurnoverTarget": {
+          "label": "Asset turnover target (×)",
+          "help": "Annual revenue per unit of assets that grades as on target"
+        },
+        "cogsRatioTarget": {
+          "label": "Cost of sales ceiling (% of revenue)",
+          "help": "Lower is better: at or below this grades as on target"
+        },
+        "opexRatioTarget": {
+          "label": "Operating expense ceiling (% of revenue)",
+          "help": "Lower is better: at or below this grades as on target"
+        },
+        "operatingLeverageTarget": {
+          "label": "Operating leverage target (×)",
+          "help": "Growth in operating income per unit of revenue growth"
+        },
+        "ruleOf40Target": {
+          "label": "Rule of 40 target (points)",
+          "help": "Revenue growth % plus operating margin % that grades as on target"
+        },
+        "gradeDPercent": {
+          "label": "Grade D at (% of target)",
+          "help": "Achievement against target, inverted for lower-is-better ratios, needed for this grade; below grade D is F"
+        },
+        "gradeCPercent": {
+          "label": "Grade C at (% of target)",
+          "help": "Achievement against target, inverted for lower-is-better ratios, needed for this grade; below grade D is F"
+        },
+        "gradeBPercent": {
+          "label": "Grade B at (% of target)",
+          "help": "Achievement against target, inverted for lower-is-better ratios, needed for this grade; below grade D is F"
+        },
+        "gradeAPercent": {
+          "label": "Grade A at (% of target)",
+          "help": "Achievement against target, inverted for lower-is-better ratios, needed for this grade; below grade D is F"
+        },
+        "scoreAverage": {
+          "label": "“Average” score from",
+          "help": "Overall health score (0–100) needed for this label"
+        },
+        "scoreGood": {
+          "label": "“Good” score from",
+          "help": "Overall health score (0–100) needed for this label"
+        },
+        "scoreExcellent": {
+          "label": "“Excellent” score from",
+          "help": "Overall health score (0–100) needed for this label"
+        },
+        "insightCriticalPercent": {
+          "label": "Critical finding below (% of target)",
+          "help": "A margin below this share of its target is reported as critical"
+        },
+        "insightWarningPercent": {
+          "label": "Warning finding below (% of target)",
+          "help": "A margin below this share of its target is reported as well below target"
+        },
+        "revenueDeclineAlertPercent": {
+          "label": "Revenue decline alert (%)",
+          "help": "A fall against the same period last year beyond this is reported as falling revenue"
+        },
+        "revenueTrendAlertPercent": {
+          "label": "Three-period revenue trend alert (%)",
+          "help": "A fall across the last three periods with revenue beyond this is reported as trending down"
+        },
+        "marginCompressionPoints": {
+          "label": "Margin compression alert (points)",
+          "help": "A gross-margin drop across the last three periods beyond this many percentage points"
+        },
+        "breakevenSafetyPercent": {
+          "label": "Breakeven safety margin (%)",
+          "help": "Revenue within this share above breakeven is reported as a thin margin"
+        },
+        "breakevenComfortPercent": {
+          "label": "Comfortable safety margin (%)",
+          "help": "Revenue this far above breakeven reads as a comfortable margin"
+        },
+        "forecastMethod": {
+          "label": "Forecast method",
+          "help": "Statistical model behind the revenue projection"
+        },
+        "forecastHorizon": {
+          "label": "Forecast horizon",
+          "help": "Projected periods shown on opening the tab"
+        },
+        "forecastConfidence": {
+          "label": "Forecast confidence",
+          "help": "Confidence band level for the forecast range"
+        },
+        "forecastSeasonality": {
+          "label": "Forecast seasonality",
+          "help": "Seasonal cycle the model looks for"
+        },
+        "forecastAdjustment": {
+          "label": "Forecast adjustment",
+          "help": "Macro adjustment applied to every forecast period"
+        },
+        "forecastEtsAlpha": {
+          "label": "ETS smoothing (α)",
+          "help": "Weight of the latest observation"
+        },
+        "forecastEtsBeta": {
+          "label": "ETS trend (β)",
+          "help": "Weight of the latest trend change"
+        },
+        "forecastEtsGamma": {
+          "label": "ETS seasonality (γ)",
+          "help": "Weight of the latest seasonal change"
+        },
+        "forecastDampedPhi": {
+          "label": "Damped trend (φ)",
+          "help": "Trend decay per period; 1 is undamped"
+        },
+        "forecastMa1": {
+          "label": "ARIMA shock persistence",
+          "help": "How much of the last shock carries forward"
+        },
+        "forecastSeasonalityMinCorr": {
+          "label": "Seasonality threshold",
+          "help": "Minimum lag correlation that counts as seasonal"
+        },
+        "forecastSeasonalityMinPeriods": {
+          "label": "Seasonality history",
+          "help": "Fewest history points before auto-detection runs"
+        },
+        "budgetOnTrackPercent": {
+          "label": "Budget on-track tolerance (%)",
+          "help": "A variance within this share of budget reads as on track"
+        },
+        "budgetWatchPercent": {
+          "label": "Budget watch tolerance (%)",
+          "help": "A variance beyond on-track but within this share of budget reads as watch"
+        },
+        "segmentHhiWarning": {
+          "label": "Segment concentration warning (HHI)",
+          "help": "Revenue concentration at or above this index reads as moderately concentrated"
+        },
+        "segmentHhiCritical": {
+          "label": "Segment concentration critical (HHI)",
+          "help": "Revenue concentration at or above this index reads as highly concentrated"
+        },
+        "anomalySigma": {
+          "label": "Anomaly threshold (σ)",
+          "help": "Periods beyond this many standard deviations from the mean are reported as anomalies"
+        }
+      },
+      "groups": {
+        "profitability": "Profitability targets",
+        "liquiditySolvency": "Liquidity and solvency targets",
+        "efficiencyOperating": "Efficiency and operating targets",
+        "grading": "Grading and score bands",
+        "findings": "Finding thresholds",
+        "budget": "Budget tolerance",
+        "segments": "Segment concentration",
+        "model": "Forecast model"
+      },
+      "options": {
+        "forecastMethod": {
+          "ets": "Exponential Smoothing (ETS)",
+          "ets_damped": "ETS, damped trend",
+          "linear": "Linear Regression",
+          "seasonal": "Seasonal Decomposition",
+          "moving_avg": "Moving Average",
+          "arima": "ARIMA-style"
+        },
+        "forecastHorizon": {
+          "3": "3 periods",
+          "6": "6 periods",
+          "12": "12 periods",
+          "24": "24 periods"
+        },
+        "forecastSeasonality": {
+          "auto": "Auto-detect",
+          "none": "None",
+          "monthly": "Annual cycle",
+          "quarterly": "Quarterly cycle"
+        },
+        "forecastAdjustment": {
+          "neg10": "Recession (−10%)",
+          "neg05": "Pessimistic (−5%)",
+          "zero": "None",
+          "pos05": "Optimistic (+5%)",
+          "pos10": "High Growth (+10%)"
+        }
+      }
+    },
+    "ratioCard": {
+      "notAvailable": "N/A",
+      "ungraded": "No target",
+      "noTarget": "No target set — not graded",
+      "target": "Target: {target}",
+      "versusTarget": "vs {target} target",
+      "formula": "Formula",
+      "meaning": "What it means",
+      "interpretation": "Interpretation",
+      "thisPeriod": "This period"
+    },
+    "dupont": {
+      "title": "DuPont Analysis",
+      "hint": "ROE = Net Margin × Asset Turnover × Equity Multiplier",
+      "netMargin": "Net Margin",
+      "netMarginSub": "Net income ÷ revenue",
+      "assetTurnover": "Asset Turnover",
+      "assetTurnoverSub": "Annualized revenue ÷ total assets",
+      "equityMultiplier": "Equity Multiplier",
+      "equityMultiplierSub": "Total assets ÷ equity (leverage)",
+      "roe": "Return on Equity"
+    },
+    "grading": {
+      "title": "How grades are computed",
+      "body": "Each ratio is compared with its target. Achieving {a} of the target or more earns an A, {b} a B, {c} a C and {d} a D; below that is an F. For lower-is-better ratios (costs, leverage) the comparison is inverted. A ratio without a target, or without the data it needs, is shown but not graded.",
+      "labels": "The health score averages the graded categories: {excellent}+ reads Excellent, {good}+ Good, {average}+ Average, and below that Needs Work. Every one of these values is set in Thresholds."
+    },
+    "ratioInputs": {
+      "title": "Ratio inputs",
+      "hint": "Which accounts the leverage ratios read",
+      "notDecided": "Not chosen yet — the ratios that need this show why they are unavailable.",
+      "add": "Add an account…",
+      "remove": "Remove {account}",
+      "save": "Save",
+      "saved": "Saved — ratios recompute.",
+      "saveFailed": "The classification could not be saved.",
+      "loadFailed": "The classifications could not be loaded.",
+      "interest_expense": {
+        "title": "Interest expense",
+        "help": "Expense accounts that record interest on borrowings. Interest coverage divides operating income by their total.",
+        "none": "No interest expense accounts — interest coverage reads as not applicable.",
+        "confirmNone": "We have no interest expense"
+      },
+      "interest_bearing_debt": {
+        "title": "Interest-bearing debt",
+        "help": "Liability accounts holding loans, credit lines, bonds and other borrowings — current and long-term portions alike. Debt to equity and return on invested capital read their balances.",
+        "none": "No interest-bearing debt — debt to equity reads as zero.",
+        "confirmNone": "We carry no interest-bearing debt"
+      }
+    },
+    "overview": {
+      "trendRevenue": "Revenue Trend",
+      "revTab": "Revenue",
+      "marginTab": "Margins",
+      "series": {
+        "revenue": "Revenue",
+        "grossProfit": "Gross Profit",
+        "operatingIncome": "Operating Income",
+        "grossMargin": "Gross Margin",
+        "operatingMargin": "Operating Margin"
+      },
+      "trendMargin": "Margin Trend",
+      "trendOpinc": "Op Income Trend",
+      "trendOpMargin": "Op Margin",
+      "table": {
+        "item": "Line Item",
+        "current": "Current",
+        "prior": "Prior Year",
+        "change": "Change",
+        "changePct": "Change %"
+      },
+      "groups": {
+        "issues": "Issues",
+        "recs": "Recommendations",
+        "anomalies": "Anomalies"
+      },
+      "empty": "Nothing flagged.",
+      "severity": {
+        "critical": "Critical",
+        "warn": "Watch",
+        "anomaly": "Anomaly",
+        "info": "Info"
+      },
+      "pnlSummary": "P&L Summary"
+    },
+    "segments": {
+      "kpi": {
+        "revenue": "Revenue",
+        "operatingIncome": "Operating Income",
+        "bestMargin": "Best Margin",
+        "concentration": "Concentration"
+      },
+      "kpiSub": {
+        "rows": "{count, plural, =1 {1 segment} other {# segments}}"
+      },
+      "hhi": {
+        "high": "Concentrated",
+        "mid": "Moderate",
+        "low": "Unconcentrated"
+      },
+      "hhiValue": "HHI {value}",
+      "title": "Segment Performance",
+      "dim": {
+        "department": "By Department",
+        "class": "By Class",
+        "location": "By Location"
+      },
+      "table": {
+        "segment": "Segment",
+        "revenue": "Revenue",
+        "share": "Share",
+        "grossMargin": "Gross Margin",
+        "opMargin": "Op Margin",
+        "yoy": "YoY"
+      },
+      "empty": "No segment data.",
+      "chart": {
+        "revenueBy": "Revenue by Segment",
+        "marginsBy": "Margins by Segment",
+        "grossProfit": "Gross Profit",
+        "operatingIncome": "Operating Income"
+      }
+    },
+    "drivers": {
+      "kpi": {
+        "topRevenue": "Top Rev Driver",
+        "topCost": "Top Cost Driver",
+        "revNet": "Revenue Movement",
+        "costNet": "Cost Movement"
+      },
+      "kpiSub": {
+        "vsPrior": "vs prior year",
+        "net": "net YoY change"
+      },
+      "movers": "Top Movers (Abs)",
+      "revenueTitle": "Revenue Drivers",
+      "costTitle": "Cost Drivers",
+      "table": {
+        "driver": "Driver",
+        "current": "Current",
+        "change": "Change",
+        "changePct": "Change %",
+        "share": "Share of Δ"
+      },
+      "emptyRevenue": "No revenue drivers.",
+      "emptyCost": "No cost drivers."
+    },
+    "items": {
+      "kpi": {
+        "topGainer": "Largest Gainer",
+        "lines": "Revenue Lines",
+        "total": "Total Revenue",
+        "net": "Net Change"
+      },
+      "movers": "Top Movers (Abs)",
+      "detail": "Account Detail",
+      "table": {
+        "account": "Account",
+        "current": "Current",
+        "change": "Change",
+        "changePct": "Change %",
+        "share": "Share of Δ",
+        "prior": "Prior"
+      },
+      "empty": "No line items yet.",
+      "kpiSub": {
+        "lines": "income accounts",
+        "total": "current period",
+        "net": "vs prior year"
+      },
+      "gainers": "Top Gainers",
+      "decliners": "Top Decliners",
+      "none": "None."
+    }
+  },
+  "customer": {
+    "title": "Customer Intelligence",
+    "backToHub": "Analytics",
+    "tabs": {
+      "overview": "Overview",
+      "health": "Health Scores",
+      "segmentation": "Segmentation",
+      "lifetime": "Lifetime Value",
+      "churn": "Churn Risk",
+      "growth": "Growth",
+      "profitability": "Profitability",
+      "configuration": "Configuration"
+    },
+    "kpi": {
+      "totalCustomers": "Total Customers",
+      "champions": "Champions",
+      "projectedClv": "Projected CLV",
+      "atRisk": "At Risk",
+      "avgHealth": "Avg Health",
+      "excellent": "Excellent",
+      "warning": "Warning",
+      "critical": "Critical",
+      "totalProjectedClv": "Total Projected CLV",
+      "periodRevenue": "Period Revenue",
+      "totalInvoiced": "Total Invoiced",
+      "grossProfit": "Gross Profit",
+      "profitLeaks": "Profit Leaks",
+      "recencyRisk": "Recency Risk",
+      "highFriction": "High Friction",
+      "overdueOrders": "Overdue Orders",
+      "atRiskRevenue": "At Risk Revenue",
+      "yoyGrowth": "YoY Growth",
+      "avgMonthly": "Avg Monthly",
+      "medianMonthly": "Median Monthly",
+      "newCustomers": "New Customers",
+      "retentionRate": "Retention Rate",
+      "totalRevenue": "Total Revenue",
+      "totalCosts": "Total Costs",
+      "avgMargin": "Avg Margin"
+    },
+    "sub": {
+      "newInPeriod": "{count} new in period",
+      "rfmChampions": "RFM champions segment",
+      "threeYearProjection": "{years}-year projection",
+      "weightedRfm": "weighted R/F/M/payment",
+      "avgPerCustomer": "avg {amount} / customer",
+      "clvBase": "historical CLV base",
+      "marginPct": "{pct}% margin",
+      "highRevenueLowMargin": "≥{share}% of revenue, <{margin}% margin",
+      "highCriticalChurn": "high + critical churn",
+      "creditHeavy": "credit-heavy accounts",
+      "pastUsualCycle": "past their usual cycle",
+      "highCriticalAccounts": "high + critical accounts",
+      "last3moVsLy": "last 3mo vs same period LY",
+      "trend": "trend: {trend}",
+      "revenue": "revenue",
+      "invoiced": "gross billings in period",
+      "firstOrderInPeriod": "first order in period",
+      "activeLastMonths": "active in last {months} months",
+      "customersCount": "{count} customers",
+      "jobsCount": "{count} jobs",
+      "scoreHigh": "score ≥ {cutoff}",
+      "scoreMid": "score {low}–{high}",
+      "scoreLow": "score < {cutoff}",
+      "daysShort": "{days}d"
+    },
+    "drill": {
+      "invoicesRevenue": "{invoices} invoices · {revenue}"
+    },
+    "metrics": {
+      "avgValue": "Avg Value",
+      "retention": "Retention",
+      "paymentRate": "Payment Rate",
+      "avgDso": "Avg DSO",
+      "top10Share": "Top {pct}% Share",
+      "monthlyGrowth": "Monthly Growth"
+    },
+    "metricsSub": {
+      "perCustomer": "per customer",
+      "retentionProb": "avg retention probability",
+      "paidInFull": "invoices paid in full",
+      "daysToPay": "days to pay",
+      "noHistory": "no payment history yet",
+      "ofRevenue": "of revenue",
+      "avgMoM": "avg MoM (mature months)",
+      "noPaymentHistory": "No payment history yet",
+      "noRetentionData": "No customers in period"
+    },
+    "panels": {
+      "keyMetrics": "Key Metrics",
+      "topByRevenue": "Top Customers by Revenue",
+      "revenueByTier": "Revenue by CLV Tier",
+      "rfmSegments": "RFM Segments",
+      "insights": "Intelligence Insights",
+      "segmentPerformance": "Segment Performance",
+      "segmentMix": "Segment Mix",
+      "customersBySegment": "Customers by Segment ({count})",
+      "segmentCustomers": "{segment} ({count})",
+      "rfmHint": "R/F/M scores: 5 best, 1 worst — recency bands {good}/{warning}/{critical} days, frequency/monetary from 33rd/66th percentiles",
+      "tierDistribution": "CLV Tier Distribution",
+      "howClvProjected": "How CLV is projected",
+      "clvRanking": "Lifetime Value Ranking",
+      "frictionSignals": "Friction Signals",
+      "frictionHint": "Credits ×2 points (no return-authorization docs on this ledger, so returns are always 0)",
+      "overdueOrders": "Overdue Orders",
+      "overdueHint": "Days past each customer's own average order cycle",
+      "atRiskCustomers": "At-Risk Customers ({count})",
+      "atRiskHint": "Churn score: recency 0–{recMax} (>{highDays}d/>{medDays}d/>{lowDays}d) + cadence decline 0–{cadMax} ({highX}×/{lowX}× own average) + low engagement 0–{engMax} (≤{singleTxns}/≤{fewTxns} orders)",
+      "monthlyRevenueTrend": "Monthly Revenue Trend",
+      "cohortRetention": "Cohort Retention",
+      "cohortHint": "By first-order fiscal year · active = ordered in the last {months} months",
+      "monthlyDetails": "Monthly Details",
+      "monthlyDetailsHint": "MoM growth capped +{up}/−{down}%; '—' marks ramp-up from an immature month",
+      "customerProfitability": "Customer Profitability",
+      "profitabilityHint": "Click a customer to expand jobs · ⚠️ marks profit leaks (≥{share}% of revenue, <{margin}% margin)",
+      "scoringModel": "Scoring Model",
+      "scoringModelHint": "How the composite scores are built",
+      "dataSources": "Data Sources & Derivations",
+      "customerHealth": "Customer Health ({count})",
+      "customerHealthHint": "Weighted {recency}% recency · {frequency}% frequency · {monetary}% monetary · {payment}% payment, minus friction penalty",
+      "healthNoPaymentNote": "{count, plural, one {# customer} other {# customers}} scored without payment data"
+    },
+    "empty": {
+      "noSignals": "No notable signals for this period.",
+      "noFriction": "No credit-memo friction in this period.",
+      "noOverdue": "Nobody is past their usual ordering cycle.",
+      "noAtRisk": "No at-risk customers — retention looks healthy.",
+      "noProjectProfitability": "No project-tagged profitability for this period."
+    },
+    "table": {
+      "customer": "Customer",
+      "health": "Health",
+      "revenue": "Revenue",
+      "invoiced": "Invoiced",
+      "projectedClv": "Projected CLV",
+      "segment": "Segment",
+      "churn": "Churn",
+      "payment": "Payment",
+      "recommendation": "Recommendation",
+      "customers": "Customers",
+      "avgPerCustomer": "Avg / Customer",
+      "revShare": "Rev Share",
+      "r": "R",
+      "f": "F",
+      "m": "M",
+      "invoices": "Invoices",
+      "recency": "Recency",
+      "tier": "Tier",
+      "margin": "Margin",
+      "annualValue": "Annual Value",
+      "retention": "Retention",
+      "credits": "Credits",
+      "creditValue": "Credit Value",
+      "issueRate": "Issue Rate",
+      "level": "Level",
+      "avgCycle": "Avg Cycle",
+      "overdue": "Overdue",
+      "urgency": "Urgency",
+      "risk": "Risk",
+      "score": "Score",
+      "daysInactive": "Days Inactive",
+      "retentionProb": "Retention Prob.",
+      "riskFactors": "Risk Factors",
+      "cohort": "Cohort",
+      "active": "Active",
+      "avgLifetimeRev": "Avg Lifetime Rev",
+      "month": "Month",
+      "new": "New",
+      "txns": "Txns",
+      "mom": "MoM",
+      "customerJob": "Customer / Job",
+      "costs": "Costs",
+      "profit": "Profit"
+    },
+    "csv": {
+      "grade": "Grade",
+      "projectedClv": "Projected CLV",
+      "segment": "Segment",
+      "download": "Export CSV",
+      "churn": "Churn",
+      "payment": "Payment",
+      "recommendation": "Recommendation"
+    },
+    "groupBy": {
+      "none": "No grouping",
+      "segment": "By Segment",
+      "tier": "By CLV Tier",
+      "churn": "By Churn Risk",
+      "grade": "By Health Grade"
+    },
+    "groupSummary": "{count} customers · {revenue}",
+    "pager": {
+      "showing": "Showing {from}–{to} of {total}",
+      "prev": "Prev",
+      "next": "Next",
+      "nounCustomers": "customers"
+    },
+    "customersCount": "{count} customers",
+    "jobsCount": "{count} jobs",
+    "txnsCount": "{count} txns",
+    "lastActive": "Last: {days}",
+    "daysAgo": "{days} days ago",
+    "fakeChampionTitle": "High revenue, low margin — review pricing",
+    "fakeChampionTitleShort": "High revenue, low margin",
+    "tier": {
+      "platinum": "Platinum",
+      "gold": "Gold",
+      "silver": "Silver",
+      "bronze": "Bronze"
+    },
+    "recon": {
+      "title": "Revenue reconciliation",
+      "tax": "Sales tax in invoiced totals",
+      "credits": "Credit memos",
+      "deferred": "Deferred to future periods",
+      "recognized": "Recognized from prior billings",
+      "voids": "Void adjustments",
+      "other": "Other ledger postings"
+    },
+    "risk": {
+      "low": "Low",
+      "medium": "Medium",
+      "high": "High",
+      "critical": "Critical"
+    },
+    "segment": {
+      "champions": "Champions",
+      "loyal": "Loyal",
+      "potential": "Potential",
+      "new": "New",
+      "regular": "Regular",
+      "hibernating": "Hibernating",
+      "at-risk": "At Risk",
+      "lost": "Lost"
+    },
+    "segmentDesc": {
+      "champions": "Recent, frequent, high spend (R≥4 F≥4 M≥4)",
+      "loyal": "Consistent high spenders (R≥3 F≥3 M≥4)",
+      "potential": "Recent with solid value (R≥3 M≥3)",
+      "new": "Recent first-time buyers (R≥4 F≤2)",
+      "regular": "Moderate engagement",
+      "hibernating": "Valuable but inactive (R≤2 F≥3 M≥3)",
+      "at-risk": "Low recency and frequency (R≤2 F≤2)",
+      "lost": "Inactive, low value (R≤2 M≤2)"
+    },
+    "rec": {
+      "resolve-issues": "Resolve Issues",
+      "reactivate": "Reactivate",
+      "win-back": "Win Back",
+      "nurture": "Nurture",
+      "onboard": "Onboard",
+      "reprice": "Reprice",
+      "review": "Review",
+      "maintain": "Maintain"
+    },
+    "clvHow": {
+      "annualBold": "Annual value",
+      "annualTail": " = avg invoice × (invoices ÷ years active, floor {floorMonths} months). ",
+      "retentionBold": "Retention factor",
+      "retentionHead": " = {base}·e",
+      "retentionSup": "−days since last ÷ {decay}",
+      "retentionTail": ", clamped {min}–{max}%. ",
+      "clvBold": "Projected CLV",
+      "clvTail": " = annual value × {years} years × retention.\n",
+      "tiersNote": "Tiers rank by projected CLV: top {platinum}% Platinum, next {gold}% Gold, next {silver}% Silver, bottom {bronze}% Bronze."
+    },
+    "chart": {
+      "projectedClv": "Projected CLV"
+    },
+    "overdueBanner": {
+      "count": "{count} overdue invoices",
+      "rest": " in this period — collections risk can mask growth. Review the Churn Risk tab."
+    },
+    "margin": {
+      "excellent": "Excellent",
+      "good": "Good",
+      "fair": "Fair",
+      "low": "Low",
+      "loss": "Loss",
+      "profit": "Profit",
+      "noRevenue": "No revenue in period"
+    },
+    "profitTier": {
+      "high": "High",
+      "medium": "Medium",
+      "low": "Low",
+      "marginal": "Marginal",
+      "loss": "Loss"
+    },
+    "config": {
+      "fields": {
+        "churnCritical": {
+          "label": "Churn — critical (score)",
+          "help": "Composite churn score at or above this reads as critical risk"
+        },
+        "churnHigh": {
+          "label": "Churn — high (score)",
+          "help": "Composite churn score at or above this reads as high risk"
+        },
+        "churnMedium": {
+          "label": "Churn — medium (score)",
+          "help": "Composite churn score at or above this reads as medium risk"
+        },
+        "hhiWarning": {
+          "label": "Concentration warning (HHI)",
+          "help": "Herfindahl index at or above this flags a concentration warning"
+        },
+        "hhiCritical": {
+          "label": "Concentration critical (HHI)",
+          "help": "Herfindahl index at or above this flags critical concentration"
+        },
+        "clvYears": {
+          "label": "CLV horizon (years)",
+          "help": "Years of forward value in the lifetime-value projection"
+        },
+        "healthWeightRecency": {
+          "label": "Health — recency weight (%)",
+          "help": "Share of the health score from the recency sub-score"
+        },
+        "healthWeightFrequency": {
+          "label": "Health — frequency weight (%)",
+          "help": "Share of the health score from the frequency sub-score"
+        },
+        "healthWeightMonetary": {
+          "label": "Health — monetary weight (%)",
+          "help": "Share of the health score from the monetary sub-score"
+        },
+        "healthWeightPayment": {
+          "label": "Health — payment weight (%)",
+          "help": "Share of the health score from the payment sub-score"
+        },
+        "intelWeightChampions": {
+          "label": "Intelligence — champions weight (%)",
+          "help": "Share of the portfolio score from the champions share"
+        },
+        "intelWeightRetention": {
+          "label": "Intelligence — retention weight (%)",
+          "help": "Share of the portfolio score from average retention"
+        },
+        "intelWeightConcentration": {
+          "label": "Intelligence — concentration weight (%)",
+          "help": "Share of the portfolio score from concentration health"
+        },
+        "intelWeightPayment": {
+          "label": "Intelligence — payment weight (%)",
+          "help": "Share of the portfolio score from the payment rate"
+        },
+        "gradeAPlus": {
+          "label": "Grade — A+ from (score)",
+          "help": "Scores at or above this earn A+"
+        },
+        "gradeA": {
+          "label": "Grade — A from (score)",
+          "help": "Scores at or above this earn A"
+        },
+        "gradeB": {
+          "label": "Grade — B from (score)",
+          "help": "Scores at or above this earn B"
+        },
+        "gradeC": {
+          "label": "Grade — C from (score)",
+          "help": "Scores at or above this earn C"
+        },
+        "gradeD": {
+          "label": "Grade — D from (score)",
+          "help": "Scores at or above this earn D; below is F"
+        },
+        "recencyGoodDays": {
+          "label": "Recency — fresh within (days)",
+          "help": "Recency at or below this scores 5"
+        },
+        "recencyWarningDays": {
+          "label": "Recency — fading within (days)",
+          "help": "Recency at or below this scores 3"
+        },
+        "recencyCriticalDays": {
+          "label": "Recency — stale within (days)",
+          "help": "Recency at or below this scores 2; older scores 1"
+        },
+        "churnHighDays": {
+          "label": "Churn — long absence (days)",
+          "help": "Recency above this adds the critical inactivity points"
+        },
+        "churnMediumDays": {
+          "label": "Churn — absence (days)",
+          "help": "Recency above this adds the high inactivity points"
+        },
+        "churnInactiveLowDays": {
+          "label": "Churn — short absence (days)",
+          "help": "Recency above this adds the low inactivity points"
+        },
+        "churnInactiveCriticalPoints": {
+          "label": "Churn — long-absence points",
+          "help": "Points added for recency above the long-absence days"
+        },
+        "churnInactiveHighPoints": {
+          "label": "Churn — absence points",
+          "help": "Points added for recency above the absence days"
+        },
+        "churnInactiveLowPoints": {
+          "label": "Churn — short-absence points",
+          "help": "Points added for recency above the short-absence days"
+        },
+        "churnCadenceHighMultiple": {
+          "label": "Churn — broken cadence (x)",
+          "help": "Recency beyond this multiple of the usual cycle adds the high cadence points"
+        },
+        "churnCadenceLowMultiple": {
+          "label": "Churn — slow cadence (x)",
+          "help": "Recency beyond this multiple of the usual cycle adds the low cadence points"
+        },
+        "churnCadenceHighPoints": {
+          "label": "Churn — broken-cadence points",
+          "help": "Points added when recency exceeds the high cadence multiple"
+        },
+        "churnCadenceLowPoints": {
+          "label": "Churn — slow-cadence points",
+          "help": "Points added when recency exceeds the low cadence multiple"
+        },
+        "churnSingleMaxTxns": {
+          "label": "Churn — single order up to (orders)",
+          "help": "Order counts at or below this add the single-transaction points"
+        },
+        "churnFewMaxTxns": {
+          "label": "Churn — few orders up to (orders)",
+          "help": "Order counts at or below this add the low-frequency points"
+        },
+        "churnSinglePoints": {
+          "label": "Churn — single-transaction points",
+          "help": "Points added for single-transaction customers"
+        },
+        "churnFewPoints": {
+          "label": "Churn — low-frequency points",
+          "help": "Points added for low-frequency customers"
+        },
+        "clvMinYears": {
+          "label": "CLV — minimum tenure (years)",
+          "help": "Shorter tenures annualize as this many years"
+        },
+        "clvRetentionBase": {
+          "label": "CLV — retention base (%)",
+          "help": "Retention factor before recency decay, in percent"
+        },
+        "clvRetentionDecayDays": {
+          "label": "CLV — retention decay (days)",
+          "help": "Recency days dividing the retention exponent"
+        },
+        "clvRetentionMinPct": {
+          "label": "CLV — retention floor (%)",
+          "help": "Retention never reads below this percent"
+        },
+        "clvRetentionMaxPct": {
+          "label": "CLV — retention ceiling (%)",
+          "help": "Retention never reads above this percent"
+        },
+        "tierPlatinumPct": {
+          "label": "Tier — Platinum top (%)",
+          "help": "Share of ranked customers earning Platinum"
+        },
+        "tierGoldPct": {
+          "label": "Tier — Gold top (%)",
+          "help": "Share of ranked customers at or above Gold"
+        },
+        "tierSilverPct": {
+          "label": "Tier — Silver top (%)",
+          "help": "Share of ranked customers at or above Silver"
+        },
+        "concentrationCriticalShare": {
+          "label": "Concentration — critical from (%)",
+          "help": "Revenue shares at or above this read as critical concentration"
+        },
+        "concentrationHighShare": {
+          "label": "Concentration — high from (%)",
+          "help": "Revenue shares at or above this read as high concentration"
+        },
+        "concentrationMediumShare": {
+          "label": "Concentration — medium from (%)",
+          "help": "Revenue shares at or above this read as medium concentration"
+        },
+        "concentrationCoverageShare": {
+          "label": "Concentration — coverage (%)",
+          "help": "Cumulative revenue share counting toward the coverage customer count"
+        },
+        "topSharePct": {
+          "label": "Concentration — top slice (%)",
+          "help": "Top slice of customers (percent of count) in the headline concentration figure"
+        },
+        "concentrationHealthHigh": {
+          "label": "Concentration — high health (score)",
+          "help": "Intelligence points when concentration reads high"
+        },
+        "concentrationHealthModerate": {
+          "label": "Concentration — moderate health (score)",
+          "help": "Intelligence points when concentration reads moderate"
+        },
+        "concentrationHealthLow": {
+          "label": "Concentration — low health (score)",
+          "help": "Intelligence points when concentration reads low"
+        },
+        "velocityUrgencyHighMultiple": {
+          "label": "Velocity — highly urgent past (×)",
+          "help": "Overdue beyond this share of the order cycle reads as highly urgent"
+        },
+        "velocityDueSoonDays": {
+          "label": "Velocity — due soon (days)",
+          "help": "An order expected within this many days reads as due soon"
+        },
+        "frictionPointsPerCredit": {
+          "label": "Friction — points per credit",
+          "help": "Friction points added per credit memo"
+        },
+        "frictionPenaltyCritical": {
+          "label": "Friction — critical penalty",
+          "help": "Health points deducted at critical friction"
+        },
+        "frictionPenaltyHigh": {
+          "label": "Friction — high penalty",
+          "help": "Health points deducted at high friction"
+        },
+        "frictionPenaltyMedium": {
+          "label": "Friction — medium penalty",
+          "help": "Health points deducted at medium friction"
+        },
+        "frictionCriticalRate": {
+          "label": "Friction — critical from (%)",
+          "help": "Credit issue rates at or above this read as critical"
+        },
+        "frictionHighRate": {
+          "label": "Friction — high from (%)",
+          "help": "Credit issue rates at or above this read as high"
+        },
+        "frictionMediumRate": {
+          "label": "Friction — medium from (%)",
+          "help": "Credit issue rates at or above this read as medium"
+        },
+        "paymentDsoHighDays": {
+          "label": "Payment — slow DSO (days)",
+          "help": "Days-to-pay above this takes the high DSO penalty"
+        },
+        "paymentDsoHighPenalty": {
+          "label": "Payment — slow-DSO penalty",
+          "help": "Points deducted above the slow DSO band"
+        },
+        "paymentDsoMediumDays": {
+          "label": "Payment — late DSO (days)",
+          "help": "Days-to-pay above this takes the medium DSO penalty"
+        },
+        "paymentDsoMediumPenalty": {
+          "label": "Payment — late-DSO penalty",
+          "help": "Points deducted above the late DSO band"
+        },
+        "paymentDsoLowDays": {
+          "label": "Payment — tardy DSO (days)",
+          "help": "Days-to-pay above this takes the low DSO penalty"
+        },
+        "paymentDsoLowPenalty": {
+          "label": "Payment — tardy-DSO penalty",
+          "help": "Points deducted above the tardy DSO band"
+        },
+        "paymentOverduePerInvoice": {
+          "label": "Payment — points per overdue invoice",
+          "help": "Points deducted per overdue invoice"
+        },
+        "paymentOverdueCap": {
+          "label": "Payment — overdue penalty cap",
+          "help": "Maximum points deducted for overdue invoices"
+        },
+        "paymentRatingExcellent": {
+          "label": "Payment — excellent from (score)",
+          "help": "Payment scores at or above this rate as excellent"
+        },
+        "paymentRatingGood": {
+          "label": "Payment — good from (score)",
+          "help": "Payment scores at or above this rate as good"
+        },
+        "paymentRatingFair": {
+          "label": "Payment — fair from (score)",
+          "help": "Payment scores at or above this rate as fair; below is poor"
+        },
+        "profitHighMargin": {
+          "label": "Profit — high from (%)",
+          "help": "Margins at or above this tier as high"
+        },
+        "profitMediumMargin": {
+          "label": "Profit — medium from (%)",
+          "help": "Margins at or above this tier as medium"
+        },
+        "profitLowMargin": {
+          "label": "Profit — low from (%)",
+          "help": "Margins at or above this tier as low; at or above zero is marginal"
+        },
+        "profitLeakMarginTarget": {
+          "label": "Profit leak — margin below (%)",
+          "help": "Leak candidates earn margin below this target"
+        },
+        "profitLeakRevenueSharePct": {
+          "label": "Profit leak — revenue share (%)",
+          "help": "Leak candidates hold at least this share of period revenue"
+        },
+        "nurtureMinHealth": {
+          "label": "Nurture — health from (score)",
+          "help": "Nurture candidates score at or above this"
+        },
+        "nurtureClvPercentile": {
+          "label": "Nurture — CLV percentile",
+          "help": "Nurture candidates sit at or above this CLV percentile"
+        },
+        "growthMaturityFloorPct": {
+          "label": "Growth — maturity floor (%)",
+          "help": "Months below this share of median revenue read as ramp-up"
+        },
+        "growthMomCapUp": {
+          "label": "Growth — MoM cap up (%)",
+          "help": "Month-on-month growth never reads above this"
+        },
+        "growthMomCapDown": {
+          "label": "Growth — MoM cap down (%)",
+          "help": "Month-on-month decline never reads below minus this"
+        },
+        "growthTrendPct": {
+          "label": "Growth — trend band (%)",
+          "help": "Window comparisons beyond this read as growing or declining"
+        },
+        "growthTrendWindowMonths": {
+          "label": "Growth — trend window (months)",
+          "help": "Months per side when comparing the recent window against the prior one"
+        },
+        "yoyRecentMonths": {
+          "label": "Growth — year-on-year window (months)",
+          "help": "Recent months compared against the same months a year back"
+        },
+        "cohortActiveMonths": {
+          "label": "Cohorts — active within (months)",
+          "help": "A customer ordered within this many months counts as active"
+        },
+        "overdueInsightCount": {
+          "label": "Insight — overdue above (invoices)",
+          "help": "Overdue invoices above this raise the payments insight"
+        },
+        "frictionCriticalPoints": {
+          "label": "Friction — critical at (points)",
+          "help": "Credit point totals at or above this read as critical"
+        },
+        "frictionHighPoints": {
+          "label": "Friction — high at (points)",
+          "help": "Credit point totals at or above this read as high"
+        },
+        "frictionMediumPoints": {
+          "label": "Friction — medium at (points)",
+          "help": "Credit point totals at or above this read as medium"
+        }
+      },
+      "groups": {
+        "scores": "Scores & weights",
+        "grades": "Grade ladder",
+        "recency": "Recency bands",
+        "churn": "Churn & velocity",
+        "payment": "Payment timing",
+        "clv": "Lifetime value & tiers",
+        "concentration": "Concentration",
+        "friction": "Friction",
+        "profit": "Profitability",
+        "growth": "Growth, cohorts & insights"
+      }
+    },
+    "scoring": {
+      "healthWeights": {
+        "label": "Health weights",
+        "value": "Recency {recency}% · Frequency {frequency}% · Monetary {monetary}% · Payment {payment}%"
+      },
+      "frictionPenalty": {
+        "label": "Friction penalty",
+        "value": "Critical −{critical} · High −{high} · Medium −{medium}"
+      },
+      "rfmRecency": {
+        "label": "RFM recency thresholds",
+        "value": "≤{good}d → 5 · ≤{warning}d → 3 · ≤{critical}d → 2 · else 1"
+      },
+      "rfmFrequency": {
+        "label": "RFM frequency / monetary",
+        "value": "33rd & 66th percentile cuts → 1 / 3 / 5"
+      },
+      "clvRetention": {
+        "label": "CLV retention",
+        "value": "retention {base}·e^(−days/{decay}), clamped {min}–{max}%"
+      },
+      "clvTiers": {
+        "label": "CLV tiers",
+        "value": "Top {platinum}% Platinum · next {gold}% Gold · next {silver}% Silver · bottom {bronze}% Bronze"
+      },
+      "paymentScore": {
+        "label": "Payment score",
+        "value": "100 − {highPenalty} (DSO >{highDays}d) − {medPenalty} (>{medDays}d) − {lowPenalty} (>{lowDays}d) − min({cap}, overdue×{per})"
+      },
+      "healthGrades": {
+        "label": "Health grades",
+        "value": "A+ ≥{aPlus} · A ≥{a} · B ≥{b} · C ≥{c} · D ≥{d} · F below"
+      }
+    },
+    "sources": {
+      "revenueBold": "Revenue basis:",
+      "revenueTail": " recognized revenue — net income-account postings, the same ledger universe the P&L reads. Invoiced is gross billings; the customer drill reconciles the two.",
+      "recencyBold": "Recency:",
+      "recencyTail": " measured to today (or the period end when historical), never a future fiscal-year end.",
+      "frictionBold": "Friction:",
+      "frictionTail": " credit memos only — this ledger has no return-authorization documents, so the returns component is always 0.",
+      "paymentBold": "Payment behavior:",
+      "paymentTail": " paid = invoice fully applied; days-to-pay = final payment application date − invoice date; overdue = past due date and not fully applied.",
+      "newCustomersBold": "New customers:",
+      "newCustomersTail": " no earlier invoice or sales order, lifetime, before the month of first activity.",
+      "cohortsBold": "Cohorts:",
+      "cohortsTail": " lifetime invoice history grouped by first-order fiscal year; active = ordered within the last 6 months.",
+      "profitabilityBold": "Profitability:",
+      "profitabilityTail": " project-tagged GL lines rolled job → customer; customers without project-tagged activity show no margin (never estimated).",
+      "intelligenceBold": "Intelligence score:",
+      "intelligenceTail": " {champions}% champions share ({saturation}% of customers = max) + {retention}% avg retention probability + {concentration}% concentration health + {payment}% payment rate — score {score} ({grade})."
+    },
+    "insights": {
+      "churnInactive": "No activity in {days, plural, one {# day} other {# days}}",
+      "churnDeclining": "Declining engagement",
+      "churnBelowPattern": "Below typical purchase pattern",
+      "churnSingle": "Single transaction customer",
+      "churnLowFrequency": "Low transaction frequency",
+      "recMaintain": "Continue current engagement strategy",
+      "recFriction": "{count, plural, one {High friction: # credit — address issues immediately} other {High friction: # credits — address issues immediately}}",
+      "recOverdue": "{overdue, plural, one {# day} other {# days}} overdue for order (avg cycle: {cycle, plural, one {# day} other {# days}})",
+      "recWinBack": "At risk of churn — immediate outreach needed",
+      "recNurture": "High-value customer — prioritize relationship",
+      "recOnboard": "New customer — focus on successful onboarding",
+      "recReprice": "High revenue but low margin ({pct}%) — review pricing",
+      "recReview": "Low engagement — evaluate account strategy",
+      "scoreExcellent": "Excellent",
+      "scoreVeryGood": "Very Good",
+      "scoreGood": "Good",
+      "scoreFair": "Fair",
+      "scoreNeedsAttention": "Needs Attention",
+      "projectedClv": {
+        "title": "Projected Customer Value",
+        "message": "{amount} projected CLV over {years, plural, one {# year} other {# years}} from {count, plural, one {# customer} other {# customers}}"
+      },
+      "churnRisk": {
+        "title": "Churn Risk Alert",
+        "message": "{count, plural, one {# customer} other {# customers}} at high/critical churn risk representing {amount} revenue",
+        "action": "Initiate win-back campaigns for at-risk customers"
+      },
+      "champions": {
+        "title": "Champion Customers",
+        "message": "{count, plural, one {# champion customer} other {# champion customers}} generating {amount}",
+        "action": "Maintain VIP treatment and referral programs"
+      },
+      "concentration": {
+        "title": "Revenue Concentration Risk",
+        "message": "Top customer accounts for {share}% of revenue. HHI: {hhi}",
+        "action": "Diversify customer base to reduce dependency"
+      },
+      "declining": {
+        "title": "Declining Revenue Trend",
+        "message": "Average monthly growth of {growth}%",
+        "action": "Review customer acquisition and retention strategies"
+      },
+      "growing": {
+        "title": "Strong Growth Trajectory",
+        "message": "{growth}% average monthly growth with {count, plural, one {# new customer} other {# new customers}}"
+      },
+      "overdue": {
+        "title": "Overdue Invoices",
+        "message": "{count, plural, one {# overdue invoice requires} other {# overdue invoices require}} attention",
+        "action": "Review collections process and payment terms"
+      }
+    },
+    "labels": {
+      "unknownCustomer": "Unknown",
+      "untitledProject": "Untitled project"
+    },
+    "errors": {
+      "paymentStatsUnavailable": "Customer payment statistics did not load. Reload this dashboard to retry.",
+      "scoringWeightsInvalid": "Score weights {keys} sum to {actual}, not {total} — open Customer Intelligence → Configuration and correct them.",
+      "scoringWeightsUnreadable": "Score weights {keys} are not all numbers — open Customer Intelligence → Configuration and correct them.",
+      "intelligenceUnavailable": "No customer intelligence inputs are scored under the configured weights — open Configuration on this dashboard and correct them."
+    },
+    "rating": {
+      "excellent": "excellent",
+      "good": "good",
+      "fair": "fair",
+      "poor": "poor",
+      "unknown": "unknown"
+    },
+    "urgency": {
+      "critical": "critical",
+      "high": "high",
+      "medium": "medium",
+      "due-soon": "due soon",
+      "on-track": "on track"
+    },
+    "trend": {
+      "growing": "growing",
+      "declining": "declining",
+      "stable": "stable"
+    }
+  },
+  "vendor": {
+    "title": "Vendor Performance",
+    "backToHub": "Analytics",
+    "labels": {
+      "unknownVendor": "Unknown",
+      "unrated": "Unrated"
+    },
+    "tabs": {
+      "overview": "Overview",
+      "payment": "Payment Behavior",
+      "scorecard": "Scorecard",
+      "matrix": "Leverage Matrix",
+      "vendors": "Vendors",
+      "configuration": "Configuration"
+    },
+    "gauge": {
+      "diversified": "Diversified",
+      "balanced": "Balanced",
+      "concentrated": "Concentrated"
+    },
+    "kpi": {
+      "activeVendors": "Active Vendors",
+      "totalSpend": "Total Spend",
+      "onTimeRate": "On-Time Rate",
+      "top5Share": "Top 5 Share",
+      "topVendor": "Top Vendor",
+      "avgBill": "Avg Bill",
+      "hhi": "Concentration (HHI)",
+      "avgDaysToPay": "Avg Days to Pay",
+      "latePaidSpend": "Late-Paid Spend",
+      "vendorsPaid": "Vendors Paid"
+    },
+    "sub": {
+      "inPeriod": "in period",
+      "yoy": "YoY {pct}",
+      "onTimeBills": "bills paid by due date",
+      "top5Concentration": "spend concentration",
+      "billsCount": "{count} bills",
+      "perBill": "per bill",
+      "highlyConcentrated": "highly concentrated",
+      "moderate": "moderate",
+      "diversified": "diversified",
+      "fromBillToPayment": "from bill to payment",
+      "paidAfterDue": "paid after due date",
+      "withPaymentHistory": "with payment history"
+    },
+    "tier": {
+      "strategic": "Strategic",
+      "core": "Core",
+      "tactical": "Tactical",
+      "tail": "Tail"
+    },
+    "quadrant": {
+      "strategic": {
+        "label": "Strategic",
+        "desc": "High spend, reliable — partner & protect"
+      },
+      "commodity": {
+        "label": "Commodity",
+        "desc": "High spend, strained — renegotiate or dual-source"
+      },
+      "niche": {
+        "label": "Niche",
+        "desc": "Low spend, reliable — nurture"
+      },
+      "transactional": {
+        "label": "Transactional",
+        "desc": "Low spend, low engagement — automate / consolidate"
+      },
+      "unrated": {
+        "label": "Unrated",
+        "desc": "No payment history yet, or settled bills have no due date"
+      }
+    },
+    "chart": {
+      "spend": "Spend",
+      "xAxis": "Spend (log) →",
+      "yAxis": "On-time %",
+      "tooltipSpend": "Spend: {amount}",
+      "tooltipOnTime": "On-time: {pct}"
+    },
+    "info": {
+      "title": "Not measurable on this ledger:",
+      "body": "OTIF (on-time in-full delivery), lead-time reliability, purchase-price variance and maverick (off-PO) spend all require purchase-order → receipt → bill line linkage, which this data does not carry (no document links, no line-level items on bills). Payment behavior, concentration and relationship scorecards are computed from complete data."
+    },
+    "panels": {
+      "topBySpend": "Top Vendors by Spend",
+      "spendByTier": "Spend by Tier",
+      "spendTrend12mo": "Spend Trend (12mo)",
+      "paymentBehaviour": "Payment Behaviour by Vendor",
+      "mostLatePaid": "Most Late-Paid Vendors",
+      "scorecard": "Vendor Scorecard",
+      "scorecardHint": "Relationship value — spend significance, engagement & stability",
+      "leverageMatrix": "Leverage Matrix",
+      "leverageHint": "Spend (impact) × payment reliability (performance) — bubble size = spend",
+      "allVendors": "All Vendors ({count})"
+    },
+    "table": {
+      "vendor": "Vendor",
+      "spend": "Spend",
+      "paid": "Paid",
+      "avgDays": "Avg Days",
+      "onTime": "On-Time",
+      "lateSpend": "Late Spend",
+      "tier": "Tier",
+      "bills": "Bills",
+      "yoy": "YoY",
+      "score": "Score",
+      "grade": "Grade",
+      "share": "Share"
+    },
+    "csv": {
+      "sharePct": "Share %",
+      "onTimePct": "On-Time %",
+      "export": "CSV"
+    },
+    "days": "{days}d",
+    "empty": {
+      "noLatePaid": "No late-paid spend.",
+      "noSpend": "No vendor spend in this period."
+    },
+    "drill": {
+      "billsSpend": "{bills} bills · {spend} spend"
+    },
+    "config": {
+      "fields": {
+        "engagementCapBills": {
+          "label": "Engagement cap (bills)",
+          "help": "Bill count that earns the full engagement score"
+        },
+        "engagementMaxPoints": {
+          "label": "Engagement points",
+          "help": "Points for full engagement in the relationship score"
+        },
+        "stabilityMaxPoints": {
+          "label": "Stability points",
+          "help": "Points for perfectly stable spend in the relationship score"
+        },
+        "gradeA": {
+          "label": "Grade A cutoff",
+          "help": "Relationship score at or above this earns grade A"
+        },
+        "gradeB": {
+          "label": "Grade B cutoff",
+          "help": "Relationship score at or above this earns grade B"
+        },
+        "gradeC": {
+          "label": "Grade C cutoff",
+          "help": "Relationship score at or above this earns grade C"
+        },
+        "gradeD": {
+          "label": "Grade D cutoff",
+          "help": "Relationship score at or above this earns grade D"
+        },
+        "hhiCritical": {
+          "label": "HHI critical level",
+          "help": "Supplier concentration above this is highly concentrated"
+        },
+        "hhiWarning": {
+          "label": "HHI warning level",
+          "help": "Supplier concentration above this is moderately concentrated"
+        },
+        "highPerformanceScore": {
+          "label": "High-performance score",
+          "help": "Payment health at or above this counts as high performance in the leverage matrix"
+        },
+        "highSpendPercentile": {
+          "label": "High-spend percentile",
+          "help": "Spend at or above this percentile counts as high spend in the leverage matrix"
+        },
+        "neutralStabilityScore": {
+          "label": "Neutral stability score",
+          "help": "Stability score when there is no prior-period spend to compare"
+        },
+        "onTimeGoodRate": {
+          "label": "Good on-time rate (%)",
+          "help": "On-time payment at or above this reads as healthy"
+        },
+        "significanceCore": {
+          "label": "Core significance",
+          "help": "Scorecard points for vendors in the core tier"
+        },
+        "significanceStrategic": {
+          "label": "Strategic significance",
+          "help": "Scorecard points for vendors in the strategic tier"
+        },
+        "significanceTactical": {
+          "label": "Tactical significance",
+          "help": "Scorecard points for vendors in the tactical tier"
+        },
+        "significanceTail": {
+          "label": "Tail significance",
+          "help": "Scorecard points for vendors in the tail tier"
+        },
+        "slowPayDays": {
+          "label": "Slow payment (days)",
+          "help": "Average days to pay above this reads as slow"
+        },
+        "tierCorePct": {
+          "label": "Core tier (%)",
+          "help": "Vendors ranked up to this share of the vendor count form the core tier"
+        },
+        "tierStrategicPct": {
+          "label": "Strategic tier (%)",
+          "help": "Top-ranked vendors up to this share of the vendor count form the strategic tier"
+        },
+        "tierTacticalPct": {
+          "label": "Tactical tier (%)",
+          "help": "Vendors ranked up to this share of the vendor count form the tactical tier"
+        }
+      },
+      "groups": {
+        "grading": "Grading",
+        "tiers": "Tiers",
+        "scorecard": "Scorecard",
+        "concentration": "Concentration",
+        "paymentMarks": "Payment marks"
+      }
+    },
+    "payment": {
+      "undatedNote": "Excludes {count} bills with no due date or payment terms",
+      "noHistory": "No payment history yet"
+    },
+    "matrix": {
+      "unratedNoPaymentsNote": "{count, plural, one {# vendor has no payment history yet and is not plotted — settle bills to rate it} other {# vendors have no payment history yet and are not plotted — settle bills to rate them}}",
+      "unratedUndatedNote": "{count, plural, one {# vendor's settled bills have no due date and are not plotted — add due dates or payment terms to rate it} other {# vendors' settled bills have no due date and are not plotted — add due dates or payment terms to rate them}}"
+    }
+  },
+  "cashflow": {
+    "title": "Cash Flow",
+    "backToHub": "Analytics",
+    "asOf": "as of {date}",
+    "tabs": {
+      "overview": "Overview",
+      "category": "Category Analysis"
+    },
+    "kpi": {
+      "currentCash": "Current Cash",
+      "projectedEnd": "Projected End",
+      "lowestPoint": "Lowest Point",
+      "inflows": "Inflows",
+      "outflows": "Outflows",
+      "netSub": "{change} net"
+    },
+    "vitals": {
+      "burnRate": "Cash Burn Rate",
+      "burnHint": "Avg weekly outflow",
+      "burnBadge": "Weekly",
+      "arCoverage": "AR Coverage",
+      "arHint": "(Cash + AR) / AP",
+      "cashCycle": "Avg Days to Settle",
+      "cashCycleHint": "Collect / pay",
+      "netFlow": "Net Period Flow",
+      "netFlowHint": "Inflows − Outflows",
+      "runway": "Cash Runway",
+      "runwayCritical": "Critical",
+      "runwayCaution": "Caution",
+      "runwayHealthy": "Healthy",
+      "refusedNote": "Forecast excludes {names} — no forecast available, so vitals understate outflows."
+    },
+    "panels": {
+      "bridge": "Cash Flow Bridge",
+      "forecast": "Cash Position Forecast",
+      "ar": "Accounts Receivable",
+      "ap": "Accounts Payable",
+      "forecastCategories": "Forecast Categories",
+      "forecastCatHint": "Non-AR/AP flows configured in the Configuration tab",
+      "agingHint": "{amount} · {pct} current"
+    },
+    "series": {
+      "endingCash": "Ending cash"
+    },
+    "catTable": {
+      "category": "Category",
+      "method": "Method",
+      "logic": "Forecast Logic",
+      "perWeek": "Per Week (avg)",
+      "horizonTotal": "Horizon Total",
+      "unavailableCardThreshold": "Credit card category \"{name}\" has no payment history and no significant payment threshold — set one in the category editor so the forecast knows which payments count as the last payment",
+      "unavailableMissingRate": "No spot rate for {func}→{base} on or before {date} — add one in Setup → Exchange Rates so history translates",
+      "unavailableFormulaTax": "Formula category \"{name}\" has no usable income tax rate — set one at Setup → Taxes → Income tax rates so {TAX_RATE} can price."
+    },
+    "toggle": {
+      "outflowsAp": "Outflows (AP)",
+      "inflowsAr": "Inflows (AR)"
+    },
+    "footnote": {
+      "text": "Predicted {flow} over the {weeks}-week horizon, grouped by party. Each amount is scheduled into the week its collection/payment date is predicted.",
+      "flowAp": "payments to vendors",
+      "flowAr": "collections from customers"
+    },
+    "partyPanel": {
+      "byParty": "{side} by Party",
+      "payables": "Payables",
+      "receivables": "Receivables"
+    },
+    "partyTable": {
+      "party": "Party",
+      "items": "Items",
+      "amount": "Amount",
+      "share": "Share"
+    },
+    "footer": {
+      "pre": "Act on these numbers in the",
+      "cashCockpit": "Cash cockpit",
+      "mid": "(weekly drill + forecast config) and the",
+      "apCockpit": "AP cockpit",
+      "post": "(pay-run planner + selection rule)."
+    },
+    "horizon": {
+      "label": "Horizon",
+      "aria": "Forecast horizon",
+      "weeks": "{count, plural, one {# Week} other {# Weeks}}"
+    },
+    "config": {
+      "fields": {
+        "defaultHorizonWeeks": {
+          "label": "Default horizon (weeks)",
+          "help": "Weeks the Cash Flow dashboard, Banking cash page and home tiles forecast when no horizon is chosen"
+        },
+        "runwayCautionWeeks": {
+          "label": "Runway caution (weeks)",
+          "help": "A runway below this many weeks reads as caution instead of healthy"
+        },
+        "paymentHistoryMonths": {
+          "label": "Payment history (months)",
+          "help": "Trailing months of settled payments behind the collection and payment forecasts"
+        },
+        "settleBufferSigma": {
+          "label": "Settlement buffer (σ)",
+          "help": "Standard deviations added to a party's average days to settle"
+        },
+        "overduePushShortDays": {
+          "label": "Overdue push, short (days)",
+          "help": "Forward push for items overdue up to the mid threshold"
+        },
+        "overduePushMidDays": {
+          "label": "Overdue push, mid (days)",
+          "help": "Forward push for items overdue between the mid and long thresholds"
+        },
+        "overduePushLongDays": {
+          "label": "Overdue push, long (days)",
+          "help": "Forward push for items overdue beyond the long threshold"
+        },
+        "overdueMidThresholdDays": {
+          "label": "Overdue mid threshold (days)",
+          "help": "Overdue beyond this many days takes the mid push"
+        },
+        "overdueLongThresholdDays": {
+          "label": "Overdue long threshold (days)",
+          "help": "Overdue beyond this many days takes the long push"
+        },
+        "collectibilityHorizonDays": {
+          "label": "Collectability horizon (days)",
+          "help": "Receivables more than this many days past due are not projected as receipts; they are listed as not forecast"
+        },
+        "cardTrajectoryTolerance": {
+          "label": "Card trajectory tolerance",
+          "help": "Relative variance from the median payment within which the card trajectory rules"
+        },
+        "cardMedianBlendWeight": {
+          "label": "Card median blend weight",
+          "help": "Weight of the median payment when blending with the card trajectory (the trajectory takes the rest)"
+        },
+        "vendorOutlierSigma": {
+          "label": "Vendor outlier filter (σ)",
+          "help": "Payments further than this many deviations from the mean are excluded from the auto average"
+        },
+        "cardStatementCloseDays": {
+          "label": "Card statement close (days)",
+          "help": "Projected growth accrues to this many days after the last card payment"
+        },
+        "cardDefaultPayDay": {
+          "label": "Card payment day",
+          "help": "Day of month a card is assumed to pay when no history names one"
+        },
+        "cardStalePaymentDays": {
+          "label": "Card stale payment (days)",
+          "help": "Days since last payment reported when no significant card payment is seen"
+        }
+      },
+      "groups": {
+        "forecast": "Forecast scope",
+        "scheduling": "Pay scheduling",
+        "prediction": "Predicted-date model",
+        "cards": "Credit-card model"
+      }
+    },
+    "unplacedAr": "{count, plural, one {# invoice has} other {# invoices have}} no due date and no payment history · {total} not forecast.",
+    "unplacedAp": "{count, plural, one {# bill has} other {# bills have}} no due date and no payment history · {total} not forecast.",
+    "notForecastAr": "{count, plural, one {# receivable} other {# receivables}} more than {days} days past due · {total} not forecast as receipts."
+  },
+  "trueCost": {
+    "title": "True Cost",
+    "backToHub": "Analytics",
+    "configureInSetup": "Configure in Setup →",
+    "openReport": "Open report",
+    "openAnalytics": "Open analytics",
+    "scenarios": {
+      "hire": "Adding {count, plural, one {# employee} other {# employees}} at {util}% utilization adds {hours} monthly billable hours.",
+      "terminate": "Reducing {count, plural, one {# employee} other {# employees}} saves {savings} in overhead but loses {hours} billable hours.",
+      "winContract": "Winning contract adds {hours} monthly hours, spreading overhead across more volume.",
+      "loseContract": "Losing contract removes {hours} monthly hours, concentrating overhead on fewer hours.",
+      "costChange": "{direction, select, decrease {Reducing} other {Adding}} {amount} in overhead costs.",
+      "utilizationChange": "Changing utilization from {from}% to {to}% {direction, select, up {increases} other {decreases}} billable hours."
+    },
+    "labels": {
+      "timeCategory": "Non-Billable Time",
+      "unknownEmployee": "Unknown",
+      "defaultProfile": "Default",
+      "formulaError": "Invalid formula result",
+      "absorptionNoAccount": "No overhead application account is configured — set one in Setup → Overhead.",
+      "absorptionNoPostings": "The configured overhead application account has no applied postings in this period — approve project time for the period (approvals carry overhead), or carry earlier time with Backfill in Setup → Overhead Model.",
+      "absorptionNoCards": "No applied burden exists for this period — publish overhead rates in Setup → Overhead Model (Publish) so actual project hours price against the cards."
+    },
+    "refusals": {
+      "mixedUnits": "Cannot blend {formats} in one composite ({categories}) — give every included category the same rate format, or exclude the odd ones from the composite in Setup → Overhead Model.",
+      "cascadingNoLabor": "The cascading composite needs a labor rate, but the period has no costed labor and the profile sets no base labor rate — approve costed time for the period, or set a base labor rate in Setup → Overhead Model → Configuration.",
+      "cascadingNoLaborDept": "The cascading composite needs a labor rate for {dept}, but the period has no costed labor there and the profile sets no base labor rate — approve costed time for the period, or set a base labor rate in Setup → Overhead Model → Configuration.",
+      "perFteNoHours": "“{category}” uses Currency/FTE, but no annual FTE hours resolve — record annual hours on the employees’ labor cost rates, or weekly hours on their work schedules.",
+      "perFteNoHoursDept": "“{category}” uses Currency/FTE, but no annual FTE hours resolve for {dept} — record annual hours on that department’s labor cost rates, or weekly hours on their work schedules.",
+      "missingBase": "“{category}” cannot calculate {format}: its {base} base is missing or not positive — check the category’s allocation base and the period’s postings.",
+      "formulaReference": "“{category}” refers to {reference}, which resolves to nothing — correct the formula or derivation in Setup → Overhead Model → Configuration.",
+      "formulaNegative": "“{category}” evaluates to {amount}, and a burden category cannot be negative — correct the formula in Setup → Overhead Model → Configuration.",
+      "unreadableAmount": "“{category}” contains an unreadable stored amount — correct the category amount in Setup → Overhead Model → Configuration."
+    },
+    "formats": {
+      "perHour": "{amount}/hr",
+      "perFte": "{amount}/FTE",
+      "perUnit": "{amount}/unit"
+    },
+    "tabs": {
+      "overview": "Overview",
+      "categories": "Categories",
+      "matrix": "Matrix",
+      "absorption": "Absorption",
+      "selling": "Selling Rate",
+      "trends": "Trends",
+      "config": "Configuration"
+    },
+    "hero": {
+      "compositeRate": "Composite Rate",
+      "compositeSubDefault": "overhead ÷ billed hrs",
+      "vsPrior": "{arrow} {change} vs prior",
+      "totalOverhead": "Total Overhead",
+      "accountsCount": "{count, plural, one {# account} other {# accounts}}",
+      "overheadApplied": "Overhead Applied",
+      "recovered": "recovered",
+      "absorption": "Absorption",
+      "underAbsorbed": "▲ Under-absorbed",
+      "overAbsorbed": "Over-absorbed",
+      "billedHours": "Billed Hours",
+      "utilizationPct": "{pct} utilization",
+      "notAvailable": "Not available"
+    },
+    "summary": {
+      "compositeRate": "Composite Overhead Rate",
+      "periodBurden": "Period Burden",
+      "billedHours": "Billed Hours",
+      "categories": "Categories"
+    },
+    "actions": {
+      "unassigned": "Unassigned",
+      "manage": "Manage",
+      "viewFullMatrix": "View Full Matrix →",
+      "newCategory": "New category",
+      "reset": "Reset"
+    },
+    "cards": {
+      "typeExpense": "Expense",
+      "typeTime": "Time",
+      "typeCustom": "Custom",
+      "period": "Period",
+      "accounts": "Accounts",
+      "source": "Source",
+      "base": "Base",
+      "baseHours": "Hours",
+      "timesheets": "Timesheets",
+      "type": "Type"
+    },
+    "footer": {
+      "departments": "{count, plural, one {# Department} other {# Departments}}",
+      "employees": "{count, plural, one {# Employee} other {# Employees}}",
+      "hoursWorked": "{count, plural, one {# total hr worked} other {# total hrs worked}}"
+    },
+    "panels": {
+      "rateComposition": "Rate Composition",
+      "rateByDepartment": "Rate by Department",
+      "overheadCategories": "Overhead Categories",
+      "unassignedAccounts": "Unassigned Accounts",
+      "rateMatrix": "Overhead Rate Matrix",
+      "recoveryPlan": "Recovery Plan",
+      "sellingBuilder": "Selling Rate Builder",
+      "marginExplorer": "Margin Explorer",
+      "costBreakdown": "Cost Breakdown",
+      "compositeTrend": "Composite Rate Trend",
+      "biggestMovers": "Biggest Movers",
+      "deptScorecard": "Department Scorecard",
+      "compositeProfiles": "Composite & Profiles",
+      "modelAssumptions": "Model & Assumptions",
+      "howItWorks": "How the Rate Engine Works",
+      "customCategories": "Custom Categories"
+    },
+    "hints": {
+      "clickToInspect": "Click a category to inspect it, edit its rule, and manage its accounts",
+      "assignToCategory": "Assign to a category — pins override the auto-match rules",
+      "movers": "Category rate change, latest vs prior month",
+      "scorecard": "Ranked by composite burden rate (lower is leaner)",
+      "customTypes": "Manual, derived or formula-based categories"
+    },
+    "bases": {
+      "billed_hours": "Billed Hours",
+      "total_hours": "Total Hours",
+      "labor_dollars": "Labor Dollars",
+      "headcount": "Headcount",
+      "revenue": "Revenue",
+      "direct_cost": "Direct Cost",
+      "square_feet": "Square Feet",
+      "units": "Units Produced",
+      "custom": "Custom Metric",
+      "hoursFallback": "Hours"
+    },
+    "allocation": {
+      "title": "Allocation",
+      "base": "Base",
+      "method": "Method",
+      "rateFormat": "Rate format",
+      "includeInComposite": "Include in composite",
+      "rateFormula": "Rate = expense ÷ {base} ({method}) → {rate}",
+      "rateByDepartment": "Rate by department",
+      "simple": "Simple division",
+      "weighted": "Weighted",
+      "stepped": "Stepped/Tiered",
+      "perHour": "{currency}/Hour",
+      "percentLabor": "% of Labor",
+      "percentCost": "% of Cost",
+      "perFte": "{currency}/FTE",
+      "perUnit": "{currency}/Unit"
+    },
+    "drawer": {
+      "description": "{total} · {rateDisplay} · {base} base · {method}",
+      "definition": "Category definition",
+      "hide": "Hide",
+      "edit": "Edit",
+      "colourAria": "Category colour",
+      "namePlaceholder": "Category name",
+      "autoMatchRule": "Auto-match rule — account-name regex (case-insensitive). Pins override it.",
+      "patternPlaceholder": "rent|property tax|building",
+      "saving": "Saving…",
+      "save": "Save",
+      "computedBurden": "A computed burden category.",
+      "noteTime": "Computed natively from time entries — the labour cost of non-billable hours (Σ hours × cost rate), spread over billed hours so unbilled time is recovered on billable work.",
+      "noteManual": "A manually-entered category — its total is set directly in the Configuration tab.",
+      "noteDerived": "A derived category — its total is a percentage of another category.",
+      "noteFormula": "A formula category — its total is evaluated from a custom expression."
+    },
+    "accountsPanel": {
+      "included": "Included {count, plural, one {# account} other {# accounts}}",
+      "viewTransactions": "View transactions",
+      "pinned": "Pinned",
+      "rule": "Rule",
+      "unpin": "Unpin",
+      "unpinTitle": "Remove pin (fall back to rules)",
+      "moveTo": "Move to…",
+      "moveAria": "Move {name}",
+      "assignTo": "Assign to…",
+      "assignAria": "Assign {name}",
+      "addUnassigned": "Add unassigned accounts",
+      "add": "+ Add",
+      "noCategories": "No overhead categories yet. Categories are account groups in the `burden` dimension — create one, then assign these accounts to it."
+    },
+    "deptFlyout": {
+      "description": "Department burden breakdown · {billed, plural, one {# billed hr} other {# billed hrs}} ({total, plural, one {# total hr} other {# total hrs}})",
+      "colCategory": "Category",
+      "colExpense": "Expense",
+      "colRate": "Rate",
+      "composite": "Composite"
+    },
+    "cellFlyout": {
+      "description": "How this matrix cell is computed",
+      "expenseInDept": "Expense in dept",
+      "deptBilledHours": "Dept billed hours",
+      "rate": "Rate",
+      "expenseMath": "{direct} posted directly to {dept} + {allocated} allocated from untagged expense ({share} share by {base}), ÷ {billed, plural, one {# billed hour} other {# billed hours}}.",
+      "colAccount": "Account",
+      "colDeptTagged": "Dept-tagged",
+      "colAllocated": "Allocated",
+      "colTotal": "Total",
+      "colRateHr": "Rate / hr",
+      "timeMath": "Non-billable labour cost worked in {dept} (Σ hours × cost rate), divided by the department's {billed, plural, one {# billed hour} other {# billed hours}}.",
+      "otherMath": "{amount} allocated to {dept}, divided by its {billed, plural, one {# billed hour} other {# billed hours}}."
+    },
+    "presets": {
+      "full_rate": "100% Rate",
+      "full_hours": "100% Hours",
+      "full_cut": "100% Cut",
+      "balanced": "Balanced",
+      "rate_hours": "50/50",
+      "conservative": "Conservative"
+    },
+    "matrix": {
+      "belowAvg": "Below avg",
+      "average": "Average",
+      "aboveAvg": "Above avg",
+      "csv": "CSV",
+      "colOverall": "Overall",
+      "deptWithCurrency": "{name} ({currency}/hr)",
+      "overallWithCurrency": "Overall ({currency}/hr)",
+      "cellBase": "Hours",
+      "cellTitle": "{cat} × {dept} — click for the math",
+      "totalBurden": "Total Burden",
+      "footnote": "Click any cell for its accounts and rate math. Department-tagged expense stays with its department; untagged expense allocates by billed-hours share."
+    },
+    "absorption": {
+      "avgChargedRate": "Avg Charged Rate",
+      "breakEven": "Break-even: {rate}",
+      "gap": "The Gap",
+      "gapMath": "{hours, plural, one {# hr} other {# hrs}} × {depts, plural, one {# dept} other {# depts}}",
+      "gapPerHour": "Gap / Hour",
+      "perBilledHour": "per billed hour",
+      "fullyAbsorbed": "Overhead is fully absorbed for this period — no gap to model.",
+      "quickScenarios": "Quick scenarios:",
+      "leverRaiseLabel": "Raise Rates",
+      "leverRaiseDesc": "Recover via a billing-rate surcharge",
+      "leverHoursLabel": "More Billable Hours",
+      "leverHoursDesc": "Recover via added billable volume",
+      "leverCutLabel": "Cut Overhead",
+      "leverCutDesc": "Recover via cost reduction",
+      "leverUtilLabel": "Lift Utilization",
+      "leverUtilDesc": "Convert non-billable time to billable",
+      "suffixOfGap": "% of gap",
+      "suffixPpGained": "pp gained",
+      "impactRate": "+{value} on billed work",
+      "impactHours": "+{count, plural, one {# hr} other {# hrs}} at composite",
+      "impactCost": "−{value} of overhead",
+      "impactUtil": "{value} recovered",
+      "planRecovered": "Recovered",
+      "planRemainingGap": "Remaining Gap",
+      "planNewAbsorption": "New Absorption",
+      "planRateSurcharge": "Rate Surcharge",
+      "planExtraBillableHrs": "Extra Billable Hrs",
+      "gapCoverage": "Gap coverage",
+      "gapOf": "{amount} gap",
+      "timeline": "Recovery Timeline",
+      "monthShort": "{months}mo",
+      "monthCell": "M{n}",
+      "contributionByDept": "Gap contribution by department",
+      "hrsShort": "{count, plural, one {# hr} other {# hrs}}",
+      "pricedFromCards": "Priced from published standard rates — no applied postings exist for this period."
+    },
+    "selling": {
+      "sellingRate": "Selling Rate",
+      "costMultiple": "{multiple}× cost",
+      "totalCost": "Total Cost",
+      "costStack": "Labor + Overhead + Additional",
+      "profitPerHour": "Profit / Hour",
+      "per1kHours": "{money} per 1K hours",
+      "grossMargin": "Gross Margin",
+      "markupPct": "{markup} markup",
+      "directLabor": "Direct Labor",
+      "manualEntry": "Manual entry",
+      "weightedFrom": "Weighted from {count, plural, one {# employee} other {# employees}} ({min}–{max})",
+      "noMatchingEmployees": "No matching employees",
+      "labourSource": "Labour source",
+      "fromEmployees": "From Employees",
+      "manualEntryOption": "Manual Entry",
+      "departmentFilter": "Department filter",
+      "allDepts": "All Depts",
+      "labourClassFilter": "Labour class filter",
+      "allLabourClasses": "All Labour Classes",
+      "aggregation": "Aggregation",
+      "average": "Average",
+      "median": "Median",
+      "weighted": "Weighted",
+      "employeesCount": "{count, plural, one {# employee} other {# employees}}",
+      "perHour": "/hr",
+      "overheadBurden": "Overhead Burden",
+      "allDepartments": "All Departments",
+      "allDepartmentsRate": "All Departments ({rate})",
+      "manual": "Manual",
+      "overheadSource": "Overhead source",
+      "additionalCosts": "Additional Costs",
+      "gaFees": "G&A, fees, surcharges",
+      "defaultAdditionalName": "G&A",
+      "namePlaceholder": "Name",
+      "costBasis": "Cost basis",
+      "percentSubtotal": "% of Subtotal",
+      "flatPerHour": "{currency}/hr",
+      "addCostComponent": "+ Add Cost Component",
+      "removeCostComponent": "Remove {name}",
+      "unnamedCostComponent": "unnamed cost component",
+      "targetMargin": "Target Margin",
+      "marginMode": "Margin mode",
+      "margin": "Margin",
+      "markup": "Markup",
+      "segLabor": "Labor",
+      "segOverhead": "Overhead",
+      "segPlusCosts": "+Costs",
+      "segProfit": "Profit",
+      "legendAdditional": "Additional",
+      "rowLaborCost": "Labor Cost",
+      "rowOverheadCost": "Overhead Cost",
+      "rowAdditionalCosts": "Additional Costs",
+      "rowTotalCost": "Total Cost",
+      "rowProfitMargin": "Profit / Margin",
+      "bannerSubMargin": "{margin} gross margin",
+      "bannerSubMarkup": "{margin} markup on cost",
+      "overtime": "Overtime",
+      "doubleTime": "Double Time",
+      "presetHint": "Presets from your time types",
+      "presetTitle": "Use {name} ×{multiplier}",
+      "explorerTarget": "Target {mode}",
+      "markupPctLabel": "Markup %",
+      "per1kLabel": "Per 1K Hours"
+    },
+    "trends": {
+      "currentRate": "Current Rate",
+      "latestMonth": "latest month",
+      "monthChange": "Month Change",
+      "vsPriorMonth": "vs prior month",
+      "periodAverage": "Period Average",
+      "monthsCount": "{count, plural, one {# month} other {# months}}",
+      "range": "Range",
+      "monthlyComposite": "monthly composite",
+      "modeComposite": "Composite",
+      "modeByCategory": "By category",
+      "modeByDepartment": "By department",
+      "seriesComposite": "Composite Rate",
+      "seriesForecast": "Forecast",
+      "notEnoughHistory": "Not enough monthly history"
+    },
+    "config": {
+      "compositeMethod": "Composite method",
+      "methodSum": "Sum — add all category rates",
+      "methodWeighted": "Weighted — by expense volume",
+      "methodCascading": "Cascading — each layer wraps the running rate",
+      "valueSum": "Sum",
+      "valueWeighted": "Weighted",
+      "valueCascading": "Cascading",
+      "currentComposite": "Current composite: {rate}",
+      "activeProfile": "Active profile",
+      "newProfilePlaceholder": "New profile name",
+      "duplicateActive": "+ Duplicate active",
+      "profileNote": "A profile bundles the composite method, per-category allocation settings and custom categories.",
+      "itemMethod": "Composite method",
+      "itemCategories": "Overhead categories",
+      "itemCentres": "Overhead centres",
+      "itemBases": "Allocation bases",
+      "itemNonBillable": "Non-billable time",
+      "itemDirectLabour": "Direct labour",
+      "itemAbsorptionModel": "Absorption model",
+      "itemLabourRates": "Labour rates",
+      "categoryCount": "{count, number}",
+      "departmentCount": "{count, number}",
+      "noteMethod": "How category rates blend into the headline rate (sum / weighted / cascading)",
+      "noteCategories": "Account Groups (`burden` dimension) + the native Non-Billable Time category + any custom manual/derived/formula categories",
+      "noteCentres": "Departments with billed hours; dept-tagged expense stays, untagged allocates by hours share",
+      "basesValue": "{count, number} supported",
+      "noteBases": "Billed/total hours, labour $, headcount, revenue, direct cost — per category, plus manual sqft/units/custom",
+      "nonBillableIncluded": "Included",
+      "noteNonBillable": "Labour cost of non-billable hours (Σ hours × cost rate) is a native burden category, recovered on billed hours",
+      "directExcluded": "Excluded",
+      "noteDirect": "Billable wage/salary cost (cost_pool dimension) is direct, never burden; COGS is direct cost",
+      "glApplied": "GL applied",
+      "noteAbsorptionGl": "Applied postings on the configured overhead application account",
+      "labourRatesValue": "{count, plural, one {# employee} other {# employees}}",
+      "noteLabourRates": "Per-entry cost rates, {min}–{max}, weighted {weighted}",
+      "howIntro": "Every rate on this dashboard is computed live from your ledger:",
+      "howCategories": "Categories",
+      "howCategoriesBody": "Account Groups (`burden` dimension): rules auto-classify accounts, pins override — both editable in the category flyout.",
+      "howMatrix": "Rate matrix",
+      "howMatrixBody": "department-tagged GL expense ÷ department billed hours; every cell drills into its accounts and the math behind it.",
+      "howLabourRates": "Labour rates",
+      "howLabourRatesBody": "per-entry time-sheet cost rates, not a single employee master field.",
+      "howGapModeler": "Gap modeler",
+      "howGapModelerBody": "the four recovery levers work against the utilization-based gap; when the Overhead Burden GL account carries postings, absorption switches to actual applied amounts automatically.",
+      "baseLaborRate": "Base labor rate per hour",
+      "baseLaborRateHelp": "Fallback hourly rate when the period has no costed labor. Leave empty to refuse instead of assuming a rate.",
+      "baseLaborRatePlaceholder": "e.g. 45.00",
+      "baseLaborRateSave": "Save rate",
+      "groups": {
+        "performance": "Performance bands"
+      },
+      "fields": {
+        "matrixUnderperform": {
+          "label": "Matrix underperformance band (pp)",
+          "help": "Departments beyond this band from the average are highlighted"
+        }
+      }
+    },
+    "custom": {
+      "remove": "Remove",
+      "empty": "No custom categories — only account-group expense categories contribute.",
+      "typeManual": "Manual",
+      "typeDerived": "Derived",
+      "typeFormula": "Formula",
+      "fixedTotalPlaceholder": "Fixed total ({currency}, allocated by billed hours)",
+      "sourceCategory": "Source category…",
+      "pctOfSource": "% of source",
+      "formulaPlaceholder": "e.g. base.revenue * 0.03",
+      "add": "Add category",
+      "formulaHelpPre": "Formula supports arithmetic over ",
+      "formulaHelpAnd": " and "
+    },
+    "drill": {
+      "accountSub": "Account {number}"
+    },
+    "categories": {
+      "notInComposite": "Not in the composite",
+      "unratedNote": "Excludes {hours, number} unrated hours — cost rates are missing for that time."
+    }
+  },
+  "utilization": {
+    "title": "Utilization",
+    "alerts": {
+      "belowTarget": "Billable % below {target}% target",
+      "costSpike": "Non-billable cost spiked by {amount}",
+      "unratedHours": "Non-billable cost excludes {hours, number} unrated hours — record cost rates for that time."
+    },
+    "labels": {
+      "noTitle": "No Title",
+      "unknownName": "Unknown"
+    },
+    "metric": {
+      "percentBilled": "Billable percentage",
+      "nonBillableCost": "Non-billable cost",
+      "totalHours": "Total hours",
+      "billableHours": "Billable hours",
+      "nonBillableHours": "Non-billable hours",
+      "costPerDay": "Cost per calendar day"
+    },
+    "table": {
+      "metric": "Metric",
+      "currentRange": "Current range",
+      "priorRange": "Prior range",
+      "change": "Change",
+      "avgPct": "Average %",
+      "billable": "Billable",
+      "billablePct": "Billable %",
+      "cost": "Cost",
+      "customer": "Customer",
+      "date": "Date",
+      "department": "Department",
+      "employees": "Employees",
+      "hours": "Hours",
+      "jobTitle": "Job title",
+      "max": "Maximum",
+      "min": "Minimum",
+      "nonBill": "Non-billable",
+      "nonBillCost": "Non-billable cost",
+      "outliers": "Outliers",
+      "pctBilled": "Billable %",
+      "pctPrior": "Prior %",
+      "share": "Share",
+      "spread": "Spread",
+      "totalHrs": "Total hours"
+    },
+    "backToHub": "Analytics",
+    "tabs": {
+      "overview": "Overview",
+      "intelligence": "Intelligence",
+      "departments": "Departments",
+      "items": "Items",
+      "titles": "Titles",
+      "employees": "Employees",
+      "config": "Configuration"
+    },
+    "subTabs": {
+      "forecasting": "Forecasting",
+      "anomalies": "Anomalies",
+      "peers": "Peer Analysis",
+      "whatif": "What-If",
+      "treemap": "Treemap"
+    },
+    "gauge": {
+      "onTarget": "ON TARGET",
+      "nearTarget": "NEAR TARGET",
+      "belowTarget": "BELOW TARGET",
+      "atRisk": "AT RISK",
+      "targetPct": "target {target}%"
+    },
+    "entries": {
+      "title": "Time entries",
+      "peers": "vs {title} peers ({count})",
+      "thisVsPeer": "This employee {emp} · peer avg {peer}",
+      "count": "{count}{suffix} entries",
+      "hrs": "{hours} hrs",
+      "billableOf": "{pct} billable",
+      "pills": {
+        "entries": "Entries",
+        "byItem": "By Service Item",
+        "byEmployee": "By Employee",
+        "byCustomer": "By Customer"
+      },
+      "serviceItem": "Service Item",
+      "employee": "Employee",
+      "item": "Item",
+      "loadMore": "Load more",
+      "loaded": "Showing {loaded} of {total}"
+    },
+    "loading": "Loading…",
+    "error": {
+      "loadFailed": "Could not load entries."
+    },
+    "yes": "Yes",
+    "no": "No",
+    "none": "None",
+    "noTitle": "No Title",
+    "kpi": {
+      "nonBillableCost": "Non-Billable Cost",
+      "costPerDay": "Cost Per Calendar Day",
+      "totalHours": "Total Hours",
+      "billableHours": "Billable Hours",
+      "projectedBillablePct": "Projected Billable %",
+      "projectedNonBillCost": "Projected Non-Bill Cost",
+      "targetStatus": "Target Status",
+      "totalIssues": "Total Issues",
+      "suddenDrops": "Sudden Drops",
+      "overtimeNoValue": "Overtime No Value",
+      "titleDrift": "Title Drift",
+      "jobTitlesAnalyzed": "Job Titles Analyzed",
+      "titlesWithOutliers": "Titles with Outliers",
+      "avgSpread": "Avg Spread",
+      "target": "Target",
+      "opportunities": "Opportunities",
+      "serviceItems": "Service Items",
+      "avgBillablePct": "Avg Billable %",
+      "avgHoursItem": "Avg Hours/Item",
+      "aboveTarget": "Above Target",
+      "highestCost": "Highest Cost",
+      "jobTitles": "Job Titles",
+      "avgTeamSize": "Avg Team Size",
+      "bestTitle": "Best Title",
+      "needsAttention": "Needs Attention",
+      "employees": "Employees",
+      "avgHours": "Avg Hours",
+      "topPerformer": "Top Performer",
+      "belowTarget": "Below Target"
+    },
+    "sub": {
+      "totalForRange": "total for range",
+      "daysInRange": "{days} calendar days in range",
+      "recordedTime": "recorded time",
+      "revenueGenerating": "revenue generating",
+      "trendArrow": "{arrow} {trend}pp trend",
+      "trajectory": "{arrow} {amount} trajectory",
+      "targetPct": "target: {target}%",
+      "detectedAnomalies": "detected anomalies",
+      "dropNpp": "employees with >{pp}pp drop",
+      "highHoursLowBillable": "high hours, low billable",
+      "rolesTrendingDown": "roles trending down",
+      "withNPlus": "with {count}+ employees",
+      "performanceVariance": "performance variance",
+      "maxMinusMin": "max − min within title",
+      "billableThreshold": "billable threshold",
+      "improvementScenarios": "improvement scenarios",
+      "withActivity": "with activity",
+      "acrossItems": "across items",
+      "perServiceItem": "per service item",
+      "belowTargetCount": "{count} below target",
+      "uniqueRoles": "unique roles (labour class)",
+      "employeesPerTitle": "employees per title",
+      "qualified": "{count} qualified (≥{minHours}h)",
+      "hoursWeighted": "hours-weighted",
+      "perEmployee": "per employee",
+      "aboveNear": "{above} above, {near} near"
+    },
+    "panels": {
+      "efficiencySummary": "Efficiency Summary",
+      "hoursDistribution": "Hours Distribution",
+      "topDepartments": "Top Departments",
+      "topDepartmentsHint": "By non-billable cost",
+      "alerts": "Utilization Alerts",
+      "costHotspots": "Cost Hotspots",
+      "noBillableExpectation": "No Billable Expectation",
+      "forecastTrend": "Billable % Trend with Forecast",
+      "suddenDrop": "Sudden Drop",
+      "suddenDropHint": "Billable % dropped {pp}pp or more vs prior",
+      "overtimeHint": "Over scheduled hours, billable {gap}pp below target",
+      "overtimeUnscheduled": "{count} employees have no resolving schedule; overtime is unknown for them",
+      "titleDriftHint": "Roles where ALL employees trend down",
+      "peerComparison": "Peer Comparison by Job Title",
+      "peerHint": "Compare employees doing similar work",
+      "improvementOpportunities": "Improvement Opportunities",
+      "improvementHint": "Estimated savings from a five-point utilization improvement",
+      "reallocationIdeas": "Reallocation Ideas",
+      "hiringIntelligence": "Hiring Intelligence",
+      "treemap": "Utilization Treemap",
+      "treemapHint": "Size = hours · colour = billable % · click to drill",
+      "modelAssumptions": "Model & Assumptions",
+      "dataSources": "Data sources & derivations"
+    },
+    "tableLabel": "Table",
+    "chart": {
+      "billable": "Billable",
+      "nonBillable": "Non-Billable",
+      "historical": "Historical",
+      "forecast": "Forecast",
+      "target": "Target"
+    },
+    "unit": {
+      "hrs": "hrs",
+      "billable": "billable"
+    },
+    "hotspot": {
+      "mostExpensiveDept": "Most Expensive Dept",
+      "highestCostItem": "Highest Cost Item",
+      "lowestBilledEmp": "Lowest Billed Emp",
+      "others": "+ {count} other{count, plural, one {} other {s}}"
+    },
+    "noBillableNote": "departments with zero billable hours are excluded from company billable % and hotspots (overhead functions carry no billable expectation).",
+    "noBillExpectation": "No billable expectation",
+    "noBillExpShort": "no billable exp.",
+    "prior": "Prior: {pct}",
+    "forecast": {
+      "current": "Current",
+      "projected": "Projected",
+      "onTrack": "On Track",
+      "atRisk": "At Risk",
+      "methodologyBold": "Methodology:",
+      "methodology": " forecasts use linear regression on historical periods. Higher billable % naturally correlates with lower non-billable costs as the same hours shift from non-billable to billable work.",
+      "noCostBasis": "No cost basis for a projection"
+    },
+    "empty": {
+      "allWithinTarget": "All metrics within target.",
+      "noSuddenDrops": "No sudden drops detected",
+      "noIssues": "No issues detected",
+      "noDriftingTitles": "No drifting titles",
+      "noPeerTitles": "No titles with 2+ employees for comparison",
+      "noImprovements": "No improvement opportunities identified",
+      "noTimeTracked": "No time was tracked in this period, so utilization reads 0%. Log time on timesheets to measure it.",
+      "noTimeTrackedAction": "Open timesheets"
+    },
+    "empCount": "{count} emp",
+    "ppAvg": "{avg}pp avg",
+    "anomalyNote": "Anomaly detection excludes employees in no-billable-expectation departments.",
+    "peers": {
+      "outliersBold": "Outliers",
+      "outliersNote": " are employees whose billable % is more than 1.5 standard deviations from their title's average. High spread or outliers may indicate training gaps, workload imbalances, or role mismatches."
+    },
+    "whatif": {
+      "improve": "Improve “{title}” by 5%",
+      "improveDetail": "{count} employees currently at {pct}% avg",
+      "avgCostEmployee": "Avg Cost/Employee",
+      "nonBillableLabel": "non-billable",
+      "teamAvgBillable": "Current Team Avg Billable",
+      "avgHoursEmployee": "Avg Hours/Employee",
+      "costPerNonBillHour": "Cost per Non-Bill Hour",
+      "totalEmployees": "Total Employees",
+      "bestTitle": "Best Title",
+      "needsFocus": "Needs Focus"
+    },
+    "searchItems": "Search items…",
+    "searchEmployees": "Search employees…",
+    "itemsWithActivity": "{count} items with activity · click a row for entries",
+    "allDepartments": "All Departments",
+    "heatmap": "Heatmap",
+    "hide": "Hide",
+    "show": "Show",
+    "lowHoursCount": "{count} employees with <{minHours} hours",
+    "titles": {
+      "drawerDesc": "{count} employees · {billable} billable · {cost} non-billable cost"
+    },
+    "treemap": {
+      "clickDrill": "Click to drill down",
+      "sizeHours": "Size = hours worked",
+      "colourBillable": "Colour = billable %",
+      "breadcrumb": "Breadcrumb to navigate up"
+    },
+    "config": {
+      "priorRange": "Prior range",
+      "priorRangeNote": "Same duration immediately preceding the selected period",
+      "historyPeriods": "History periods",
+      "historyNote": "Rolling {months}-month periods feeding trend & forecast",
+      "fields": {
+        "targetBillable": {
+          "label": "Target billable %",
+          "help": "Company-wide utilization benchmark"
+        },
+        "costSpike": {
+          "label": "Cost spike alert ({currency})",
+          "help": "Alert when non-billable cost rises more than this vs the prior range"
+        },
+        "minHours": {
+          "label": "Minimum hours",
+          "help": "Employees below this are excluded from anomaly / peer analysis"
+        },
+        "reallocWarn": {
+          "label": "Warn below target by (pp)",
+          "help": "Departments this far below target donate staff in scenarios"
+        },
+        "reallocAction": {
+          "label": "Act below target by (pp)",
+          "help": "Staff below this line are suggested movers"
+        },
+        "watchBand": {
+          "label": "Watch below target by (pp)",
+          "help": "Amber band: this far below target reads as watch"
+        },
+        "warnBand": {
+          "label": "At-risk below target by (pp)",
+          "help": "Beyond this far below target reads as at risk"
+        },
+        "anomalyDrop": {
+          "label": "Sudden-drop threshold (pp)",
+          "help": "A period fall larger than this flags a sudden drop"
+        },
+        "overtimeGap": {
+          "label": "Overtime low-billable gap (pp)",
+          "help": "Scheduled overtime counts when billable trails target by this much"
+        },
+        "titleDrift": {
+          "label": "Title-drift threshold (pp)",
+          "help": "A role counts as drifting when its average fall exceeds this and all trend down"
+        },
+        "peerSigma": {
+          "label": "Peer outlier sensitivity (σ)",
+          "help": "A title-mate further than this many deviations from the mean is an outlier"
+        },
+        "peerSpreadWarn": {
+          "label": "Peer spread watch (pp)",
+          "help": "A title spread beyond this reads as watch"
+        },
+        "peerSpreadAction": {
+          "label": "Peer spread act (pp)",
+          "help": "A title spread beyond this reads as action"
+        },
+        "peerMin": {
+          "label": "Peer minimum headcount",
+          "help": "Titles with fewer employees are skipped in peer and drift analysis"
+        }
+      },
+      "groups": {
+        "targets": "Target",
+        "floors": "Floors and minimums",
+        "scenarioBands": "Scenario bands",
+        "anomalyBands": "Anomaly bands"
+      }
+    },
+    "sources": {
+      "intro": "Everything is computed live from ",
+      "timeEntries": "time entries",
+      "introTail": ":",
+      "billableBold": "Billable",
+      "billableItem": " — the entry's billable flag (every billable entry carries a project → customer).",
+      "nonBillCostBold": "Non-billable cost",
+      "nonBillCostItem": " — Σ hours × the entry's own cost rate on non-billable time.",
+      "jobTitleBold": "Job title",
+      "jobTitleMid": " — employees carry no title field, so a person's title is their ",
+      "dominantClass": "dominant labour class",
+      "jobTitleItem": " (the service item they log the most hours to, e.g. “MECH:Foreman”).",
+      "noBillItem": " — flag a department with no billable expectation on its department record to exclude it from company %, e.g. Overhead."
+    }
+  },
+  "spendVelocity": {
+    "title": "Spend Velocity",
+    "backToHub": "Analytics",
+    "tabs": {
+      "overview": "Overview",
+      "velocity": "Velocity",
+      "detectors": "Detectors",
+      "accounts": "Accounts",
+      "trends": "Trends",
+      "config": "Configuration"
+    },
+    "health": {
+      "healthy": "HEALTHY",
+      "watch": "WATCH",
+      "elevated": "ELEVATED",
+      "atRisk": "AT RISK",
+      "caption": "spend health"
+    },
+    "kpi": {
+      "totalSpend": "Total Spend",
+      "avgVelocity": "Avg Velocity",
+      "savingsPotential": "Savings Potential",
+      "alerts": "Alerts"
+    },
+    "sub": {
+      "accountsCount": "{count} accounts",
+      "acceleratingCount": "{count} accelerating",
+      "creepAndZombies": "from creep + zombies",
+      "noIssues": "no issues found",
+      "anomaliesCount": "{count} anomalies"
+    },
+    "trend": {
+      "accelerating": "Accelerating",
+      "high": "High",
+      "rising": "Rising",
+      "declining": "Declining",
+      "stable": "Stable",
+      "new": "New"
+    },
+    "scatter": {
+      "xAxis": "Velocity %",
+      "yAxis": "Accel",
+      "tooltipVelocity": "Velocity: {pct}",
+      "tooltipAccel": "Accel: {pct}",
+      "tooltipSpend": "Spend: {amount}"
+    },
+    "chart": {
+      "spend": "Spend",
+      "priorYear": "Prior Year"
+    },
+    "panels": {
+      "velocityVsAccel": "Velocity vs Acceleration",
+      "velocityVsAccelHint": "Velocity = monthly spend change · Acceleration = change in velocity · size = spend",
+      "top10BySpend": "Top 10 by Spend",
+      "monthlyTrend": "Monthly Trend",
+      "highestVelocity": "Highest Velocity Accounts",
+      "insights": "Insights",
+      "detectorSummary": "Detector Summary",
+      "accountVelocity": "Expense Account Velocity",
+      "vendorDrillDown": "Vendor Drill-Down",
+      "alertDetails": "Alert Details",
+      "deepAnalysis": "Account Deep Analysis",
+      "deepAnalysisHint": "{count} accounts · click a row for transactions",
+      "monthlySpendVelocity": "Monthly Spend Velocity",
+      "monthlySpendVelocityHint": "Current vs same month prior year",
+      "seasonalPatterns": "Seasonal Patterns",
+      "monthlySummary": "Monthly Summary",
+      "modelThresholds": "Model & Thresholds",
+      "severityModel": "Scoring model",
+      "dataSources": "Data sources"
+    },
+    "table": {
+      "account": "Account",
+      "spend": "Spend",
+      "velocity": "Velocity",
+      "trend": "Trend",
+      "vendor": "Vendor",
+      "billsExp": "Bills/Exp",
+      "accel": "Accel.",
+      "sparkline": "Sparkline",
+      "current": "Current",
+      "prior": "Prior",
+      "change": "Change",
+      "projected": "Projected",
+      "month": "Month",
+      "totalSpend": "Total Spend",
+      "priorYear": "Prior Year",
+      "yoyChange": "YoY Change",
+      "txns": "Txns",
+      "vendors": "Vendors",
+      "detector": "Detector",
+      "item": "Item",
+      "severity": "Severity",
+      "impact": "Impact",
+      "details": "Details"
+    },
+    "row": {
+      "txnsMonths": "{txns} txns · {months} months",
+      "txns": "{txns} txns"
+    },
+    "chips": {
+      "all": "All",
+      "increases": "↑ Increases",
+      "decreases": "↓ Decreases",
+      "highVel": "🔥 High Vel",
+      "new": "+ New"
+    },
+    "sort": {
+      "spend": "Sort: Spend",
+      "velocity": "Sort: Velocity",
+      "changePct": "Sort: Change %",
+      "accel": "Sort: Accel"
+    },
+    "period": {
+      "current": "Current Period",
+      "prior": "Prior Period",
+      "twoBack": "2 Periods Back",
+      "projectedNext": "Projected Next",
+      "basedOnTrend": "based on trend"
+    },
+    "searchPlaceholder": "Search accounts…",
+    "csv": {
+      "current": "Current",
+      "prior": "Prior",
+      "twoBack": "2 Back",
+      "changePct": "Change %",
+      "projected": "Projected",
+      "velocityPctMo": "Velocity %/mo",
+      "export": "CSV"
+    },
+    "newBadge": "NEW",
+    "detectors": {
+      "frog": {
+        "label": "Boiling Frog",
+        "sub": "annual impact",
+        "desc": "Silent cost creep"
+      },
+      "anomaly": {
+        "label": "Anomalies",
+        "sub": "critical",
+        "desc": "Statistical outliers (>{sigma}σ)"
+      },
+      "zombie": {
+        "label": "Zombies",
+        "sub": "annual cost",
+        "desc": "Unchanged recurring costs"
+      },
+      "fragmentation": {
+        "label": "Fragmentation",
+        "sub": "fragmented spend",
+        "desc": "Many small purchases"
+      },
+      "concentration": {
+        "label": "Concentration",
+        "sub": "top 5 share",
+        "desc": "Category over-reliance"
+      },
+      "cliff": {
+        "label": "Commit. Cliff",
+        "sub": "PO velocity",
+        "desc": "PO vs SO velocity gap",
+        "insufficientHistory": "Velocity not measurable"
+      },
+      "seasonal": {
+        "label": "Seasonal",
+        "sub": "off-pattern months",
+        "desc": "Off-pattern spending"
+      },
+      "shadow": {
+        "label": "Shadow IT",
+        "sub": "not available",
+        "desc": "Viral software adoption"
+      }
+    },
+    "details": {
+      "frog": "+{rate}/mo for {months} months",
+      "anomaly": "{sigma}σ from mean in {month}",
+      "zombie": "{amount}/mo unchanged for {months} months",
+      "concentration": "{share} of spend, {trend}",
+      "fragmentation": "{txns} txns/mo, avg {avg}",
+      "seasonal": "{sign}{deviation, number}% vs average month",
+      "cliffItem": "PO vs SO velocity",
+      "cliff": "gap {gap}, ratio {ratio}×",
+      "cliffNoVelocity": "ratio {ratio}× — velocities not measurable"
+    },
+    "severity": {
+      "critical": "Critical",
+      "high": "High",
+      "medium": "Medium",
+      "low": "Low"
+    },
+    "banner": {
+      "count": "{total} total alerts",
+      "rest": " across 8 detectors — click a card to filter"
+    },
+    "clearFilter": "Clear filter · {key}",
+    "empty": {
+      "noAnomalies": "No anomalies detected",
+      "noAlerts": "No alerts detected",
+      "forDetector": " for this detector",
+      "noSeasonal": "No significant seasonal patterns detected"
+    },
+    "shadowIt": {
+      "title": "Shadow IT",
+      "body": " is unavailable in openbooks: {reason}"
+    },
+    "deviationNote": "Monthly deviation from average",
+    "unit": {
+      "months": "{count, plural, one {# month} other {# months}}"
+    },
+    "config": {
+      "velocityThresholds": {
+        "label": "Velocity thresholds",
+        "note": "Rising / high monthly CAGR cutoffs"
+      },
+      "anomalyThreshold": {
+        "label": "Anomaly threshold",
+        "note": "Z-score for statistical outliers (critical at {critical}σ)"
+      },
+      "boilingFrog": {
+        "label": "Boiling frog",
+        "note": "Minimum months of small (<{stepCap, number}%) monotonic increases"
+      },
+      "zombieWindow": {
+        "label": "Zombie window",
+        "note": "Identical recurring vendor totals (<{maxDeviation, number}% deviation)"
+      },
+      "fragmentation": {
+        "label": "Fragmentation",
+        "note": "Transactions per month / avg transaction size",
+        "value": ">{txns}/mo & <{max}"
+      },
+      "velocityEngine": {
+        "label": "Velocity engine",
+        "value": "Monthly CAGR",
+        "note": "(end/start)^(1/periods) − 1 with {minBase} minimum base",
+        "noteUnset": "(end/start)^(1/periods) − 1 with no minimum base — every series scores from its first month"
+      },
+      "fields": {
+        "highVelocity": {
+          "label": "High velocity (%/mo)",
+          "help": "Monthly CAGR above this classifies as accelerating/high"
+        },
+        "mediumVelocity": {
+          "label": "Medium velocity (%/mo)",
+          "help": "Monthly CAGR above this classifies as rising"
+        },
+        "anomalySigma": {
+          "label": "Anomaly σ",
+          "help": "Months beyond this many standard deviations flag as anomalies"
+        },
+        "boilingFrogMonths": {
+          "label": "Boiling frog months",
+          "help": "Minimum months of sustained small increases"
+        },
+        "zombieMonths": {
+          "label": "Zombie months",
+          "help": "Identical monthly vendor totals for at least this many months"
+        },
+        "fragmentationTxns": {
+          "label": "Fragmentation txns/mo",
+          "help": "Monthly transaction count above this (below the size cap) flags fragmentation"
+        },
+        "fragmentationAvgSize": {
+          "label": "Fragmentation average size",
+          "help": "Average transaction size cap in {currency} for the fragmentation detector — empty means the detector is not configured"
+        },
+        "accelMild": {
+          "label": "Mild acceleration (%/mo)",
+          "help": "Acceleration above this reads as mild"
+        },
+        "accelStrong": {
+          "label": "Strong acceleration (%/mo)",
+          "help": "Acceleration above this reads as strong"
+        },
+        "accountFilterChange": {
+          "label": "Account filter change (%)",
+          "help": "Cutoff for the increases/decreases account filters"
+        },
+        "accountFilterHighVel": {
+          "label": "Account filter velocity (%/mo)",
+          "help": "Cutoff for the high-velocity account filter"
+        },
+        "alertBannerThreshold": {
+          "label": "Alert banner (count)",
+          "help": "Alert counts above this render the banner critical"
+        },
+        "anomalyCriticalOffset": {
+          "label": "Critical offset (σ)",
+          "help": "Anomalies beyond the threshold plus this are critical"
+        },
+        "boilingFrogCriticalCreep": {
+          "label": "Creep critical (%)",
+          "help": "Total creep above this is critical"
+        },
+        "boilingFrogMinIncrease": {
+          "label": "Creep minimum (%)",
+          "help": "Total creep at or above this flags a boiling-frog account"
+        },
+        "boilingFrogMonotonicRatio": {
+          "label": "Monotonic ratio (%)",
+          "help": "Share of creeping months needed to flag boiling frog"
+        },
+        "boilingFrogStepCap": {
+          "label": "Creep step cap (%)",
+          "help": "Only monthly increases up to this count as silent creep"
+        },
+        "boilingFrogWarningCreep": {
+          "label": "Creep warning (%)",
+          "help": "Total creep above this is a warning"
+        },
+        "categoryIncreaseThreshold": {
+          "label": "Category increase (%)",
+          "help": "Category growth above this feeds the increase total"
+        },
+        "cliffCriticalGap": {
+          "label": "Cliff critical gap (pp)",
+          "help": "PO/SO velocity gap above this is critical"
+        },
+        "cliffCriticalRatio": {
+          "label": "Cliff critical ratio",
+          "help": "PO/SO ratio above this is critical"
+        },
+        "cliffWarningGap": {
+          "label": "Cliff warning gap (pp)",
+          "help": "PO/SO velocity gap above this is a warning"
+        },
+        "cliffWarningRatio": {
+          "label": "Cliff warning ratio",
+          "help": "PO/SO ratio above this is a warning"
+        },
+        "concentrationHighShare": {
+          "label": "High share (%)",
+          "help": "Risk-account share above this is high severity"
+        },
+        "concentrationShareThreshold": {
+          "label": "Risk share (%)",
+          "help": "Accounts above this spend share with hot velocity are concentration risks"
+        },
+        "concentrationTop1Warning": {
+          "label": "Top-account warning (%)",
+          "help": "A top account above this share raises a concentration insight"
+        },
+        "fragmentationHighTxns": {
+          "label": "Fragmentation high (txns/mo)",
+          "help": "Monthly transactions above this are high severity"
+        },
+        "healthGradeA": {
+          "label": "Health grade A",
+          "help": "Health score at or above this earns grade A"
+        },
+        "healthGradeB": {
+          "label": "Health grade B",
+          "help": "Health score at or above this earns grade B"
+        },
+        "healthGradeC": {
+          "label": "Health grade C",
+          "help": "Health score at or above this earns grade C"
+        },
+        "healthGradeD": {
+          "label": "Health grade D",
+          "help": "Health score at or above this earns grade D"
+        },
+        "hhiCritical": {
+          "label": "HHI critical level",
+          "help": "Category concentration above this is concentrated"
+        },
+        "hhiWarning": {
+          "label": "HHI warning level",
+          "help": "Category concentration above this is moderate"
+        },
+        "highVelocityAlert": {
+          "label": "High-velocity alert (%/mo)",
+          "help": "Accounts above this velocity raise a growth insight"
+        },
+        "minBaseAmount": {
+          "label": "Minimum base",
+          "help": "Series below this amount in {currency} are skipped by the velocity engine — empty means no minimum, and the commitment cliff reports as not configured"
+        },
+        "opexRatioAlert": {
+          "label": "OpEx ratio alert (%)",
+          "help": "Operating expenses above this share of revenue raise an insight"
+        },
+        "projectionCapAccount": {
+          "label": "Projection cap, account (%)",
+          "help": "Per-account projection change is clamped to this"
+        },
+        "projectionCapTotal": {
+          "label": "Projection cap, total (%)",
+          "help": "Total projection change is clamped to this"
+        },
+        "savingsRatioCritical": {
+          "label": "Savings ratio, critical (%)",
+          "help": "Savings-to-spend ratio above this deducts critical points"
+        },
+        "savingsRatioHigh": {
+          "label": "Savings ratio, high (%)",
+          "help": "Savings-to-spend ratio above this deducts high points"
+        },
+        "savingsRatioLow": {
+          "label": "Savings ratio, low (%)",
+          "help": "Savings-to-spend ratio above this deducts low points"
+        },
+        "savingsRatioMedium": {
+          "label": "Savings ratio, medium (%)",
+          "help": "Savings-to-spend ratio above this deducts medium points"
+        },
+        "savingsRatioWatch": {
+          "label": "Savings ratio, watch (%)",
+          "help": "Savings-to-spend ratio above this deducts watch points"
+        },
+        "seasonalBand": {
+          "label": "Seasonal band (%)",
+          "help": "Monthly deviation beyond this marks a high or low season"
+        },
+        "seasonalCriticalDeviation": {
+          "label": "Seasonal critical (%)",
+          "help": "Absolute deviation above this is a high-severity seasonal alert"
+        },
+        "spenderIncreaseThreshold": {
+          "label": "Spender increase (%)",
+          "help": "Spender growth above this counts as a top riser"
+        },
+        "structuralTop1High": {
+          "label": "Top-share high (%)",
+          "help": "Top-account share above this adds high structural points"
+        },
+        "structuralTop1Low": {
+          "label": "Top-share low (%)",
+          "help": "Top-account share above this adds low structural points"
+        },
+        "structuralTop1Medium": {
+          "label": "Top-share medium (%)",
+          "help": "Top-account share above this adds medium structural points"
+        },
+        "topVendorsCount": {
+          "label": "Top vendors",
+          "help": "Vendors kept in the drill-down, ranked by spend"
+        },
+        "typeImbalanceGap": {
+          "label": "Type imbalance gap (pp)",
+          "help": "Bills/expenses velocity gap above this raises an insight"
+        },
+        "zombieCriticalMonths": {
+          "label": "Zombie critical (months)",
+          "help": "Unchanged subscriptions running this long are critical"
+        },
+        "zombieMaxDeviation": {
+          "label": "Zombie deviation (%)",
+          "help": "Largest variation around the mean that still reads as an unchanged subscription"
+        }
+      },
+      "unsetMinimum": "No minimum — every series is scored from its first month",
+      "groups": {
+        "growth": "Growth",
+        "anomalyDetection": "Anomaly detection",
+        "creepAndZombies": "Boiling frog & zombies",
+        "fragmentation": "Fragmentation",
+        "seasonal": "Seasonality",
+        "concentration": "Concentration",
+        "cliff": "Commitment cliff",
+        "projections": "Projections",
+        "insightTriggers": "Insight triggers",
+        "grading": "Grading",
+        "structuralBands": "Structural bands",
+        "savingsBands": "Savings bands"
+      }
+    },
+    "sources": {
+      "intro": "Spend = expense/COGS journal lines from the four spend document types:",
+      "li1Bold1": "Vendor bills, expense reports, checks",
+      "li1Mid": " add to spend; ",
+      "li1Bold2": "vendor credits",
+      "li1Tail": " net against it.",
+      "li2Bold": "Commitment cliff",
+      "li2Tail": " compares purchase-order vs sales-order monthly velocity.",
+      "li3Bold": "Revenue normalisation",
+      "li3Tail": " uses GL income for the OpEx ratio ({ratio, number}%).",
+      "li4Bold": "Shadow IT",
+      "li4Tail": " — unavailable: {reason}",
+      "outro": "Drill-downs fetch that account or vendor's full activity for the period on click (searchable, with monthly trend and breakdown); each row links to the real record in its native module."
+    },
+    "insights": {
+      "highGrowth": {
+        "title": "High Growth Expense Categories",
+        "message": "{count, plural, one {# expense account growing >{alertAt, number}%/month} other {# expense accounts growing >{alertAt, number}%/month}}",
+        "action": "Review spending policies for these categories"
+      },
+      "typeImbalance": {
+        "title": "Transaction Type Imbalance",
+        "fasterBills": "Bills",
+        "fasterExpenses": "Expense Reports",
+        "message": "{faster} growing {pct, number}% faster than other type",
+        "action": "Review approval workflows and spending controls"
+      },
+      "anomalies": {
+        "title": "Spending Anomalies Detected",
+        "message": "{count, plural, one {# critical anomaly requires investigation} other {# critical anomalies require investigation}}",
+        "action": "Review flagged transactions for errors or unauthorized spend"
+      },
+      "creep": {
+        "title": "Gradual Cost Creep Detected",
+        "message": "{count, plural, one {# account showing consistent increases} other {# accounts showing consistent increases}}",
+        "action": "Negotiate rates or find alternative solutions"
+      },
+      "concentration": {
+        "title": "High Spend Concentration",
+        "message": "Top expense category accounts for {pct, number}% of spend",
+        "action": "Review for cost optimization opportunities"
+      },
+      "zombies": {
+        "title": "Potential Unused Subscriptions",
+        "message": "{count, plural, one {# vendor with identical recurring charges ({amount}/year)} other {# vendors with identical recurring charges ({amount}/year)}}",
+        "action": "Review for usage — these may be auto-renewing unused services"
+      },
+      "fragmentation": {
+        "title": "Purchasing Fragmentation Detected",
+        "message": "{count, plural, one {# category with high transaction volume and low avg size} other {# categories with high transaction volume and low avg size}}",
+        "action": "Consider vendor consolidation or preferred supplier agreements"
+      },
+      "opexRatio": {
+        "title": "High OpEx to Revenue Ratio",
+        "message": "Operating expenses are {pct, number}% of revenue",
+        "action": "Review cost structure and identify efficiency opportunities"
+      },
+      "cliff": {
+        "title": "Purchase-Sales Velocity Imbalance",
+        "message": "PO velocity ({po, number}%/mo) exceeds SO velocity ({so, number}%/mo) by {gap, number}% — PO/SO ratio: {ratio}×",
+        "actionWithMonths": "Cash pressure risk in ~{months, plural, one {# period} other {# periods}}. Review purchase commitments.",
+        "actionBreached": "The ratio already breaches the target — pressure is now. Review purchase commitments immediately.",
+        "actionMonitor": "Monitor purchase velocity and align with sales pipeline.",
+        "messageNoVelocity": "PO/SO ratio is {ratio}× with no measurable velocities"
+      },
+      "seasonalHigh": "Higher spending typically occurs in {months}",
+      "seasonalLow": "Lower spending typically occurs in {months}",
+      "shadowItReason": "Expense-report lines carry no line-level merchant/vendor — only the expense account and a free-text description — so viral software adoption across employees cannot be traced.",
+      "fragmentationUnconfigured": "Set the fragmentation size cap in Spend Velocity → Configuration",
+      "annualizedUnknown": "Annualized figures need the report end inside a declared fiscal period",
+      "cliffUnconfigured": "Set the minimum base in Spend Velocity → Configuration",
+      "cliffNoSalesBase": "No sales-order spend in the window, so PO coverage is unknown"
+    },
+    "labels": {
+      "unknownParty": "Unknown",
+      "accountFallback": "Account {id}"
+    },
+    "model": {
+      "velocity": {
+        "label": "Velocity deductions",
+        "cap": "Deduction cap",
+        "unit": "Points per hot account",
+        "unitCap": "Cap per hot account"
+      },
+      "critical": {
+        "label": "Critical-issue deductions",
+        "cap": "Deduction cap",
+        "anomalyUnit": "Points per critical anomaly",
+        "anomalyCap": "Anomaly cap",
+        "frogUnit": "Points per critical boiling-frog account",
+        "frogCap": "Boiling-frog cap",
+        "zombieUnit": "Points per critical zombie subscription",
+        "zombieCap": "Zombie cap"
+      },
+      "warning": {
+        "label": "Warning deductions",
+        "cap": "Deduction cap",
+        "anomalyUnit": "Points per warning anomaly",
+        "anomalyCap": "Anomaly cap",
+        "frogUnit": "Points per warning boiling-frog account",
+        "frogCap": "Boiling-frog cap",
+        "zombieUnit": "Points per warning zombie subscription",
+        "zombieCap": "Zombie cap"
+      },
+      "structural": {
+        "label": "Structural-risk deductions",
+        "cap": "Deduction cap",
+        "top1HighPoints": "Top-share high points",
+        "top1MediumPoints": "Top-share medium points",
+        "top1LowPoints": "Top-share low points",
+        "fragmentationUnitWeight": "Points per fragmented category",
+        "fragmentationUnitCap": "Fragmentation cap",
+        "cliffCriticalPoints": "Critical cliff points",
+        "cliffWarningPoints": "Warning cliff points"
+      },
+      "savings": {
+        "label": "Savings-impact deductions",
+        "watchPoints": "Watch points",
+        "lowPoints": "Low points",
+        "mediumPoints": "Medium points",
+        "highPoints": "High points",
+        "criticalPoints": "Critical points"
+      }
+    }
+  },
+  "sentinel": {
+    "title": "Sentinel",
+    "backToHub": "Analytics",
+    "tabs": {
+      "overview": "Overview",
+      "benford": "Benford",
+      "analysis": "Analysis",
+      "detection": "Detection",
+      "vendors": "Vendors",
+      "audit": "Audit Trail",
+      "config": "Configuration"
+    },
+    "risk": {
+      "high": "HIGH RISK",
+      "elevated": "ELEVATED",
+      "moderate": "MODERATE",
+      "low": "LOW RISK",
+      "caption": "integrity risk",
+      "excludedNote": "Score excludes unconfigured inputs: {detectors}. Configure them in Sentinel → Configuration for full coverage."
+    },
+    "kind": {
+      "vendor_bill": "Bill",
+      "vendor_credit": "Credit",
+      "vendor_payment": "Payment",
+      "check": "Check",
+      "expense_report": "Expense",
+      "journal": "Journal",
+      "customer_credit": "Cust. Credit"
+    },
+    "flag": {
+      "duplicate": "Duplicate",
+      "weekend": "Weekend",
+      "rsf": "RSF",
+      "zscore": "Z-Score",
+      "trap": "99-Trap",
+      "sequential": "Sequential"
+    },
+    "banner": {
+      "pre": "Analyzed across your ",
+      "ledger": "complete ledger",
+      "stats": "{docs} documents · {amount} · {days} days · in {seconds}s — no caps or date-range limits."
+    },
+    "basis": {
+      "note": "Detection runs per transaction currency — a USD 100 bill is never compared with a CAD 100 bill. Consolidated amounts are in {currency}, each translated at its document-date rate."
+    },
+    "kpi": {
+      "flagged": "Flagged",
+      "duplicatePairs": "Duplicate Groups",
+      "benford": "Benford",
+      "shellSignals": "Shell Signals",
+      "amountsAnalyzed": "Amounts Analyzed",
+      "conformity": "Conformity",
+      "deviatingDigits": "Deviating Digits",
+      "digit1Share": "Digit 1 Share",
+      "anomalousPairs": "Anomalous Pairs",
+      "approvalLimitRisk": "Approval-Limit Risk",
+      "trapAmounts": "Trap Amounts",
+      "totalValue": "Total Value",
+      "endsIn": "Ends in {ending}",
+      "valueAtRisk": "Value at Risk",
+      "rule": "Rule",
+      "weekendDocuments": "Weekend Documents",
+      "saturday": "Saturday",
+      "sunday": "Sunday",
+      "signal": "Signal",
+      "auditEvents": "Audit Events",
+      "deletions": "Deletions",
+      "sensitiveChanges": "Sensitive Changes"
+    },
+    "sub": {
+      "atRisk": "{amount} at risk",
+      "twoD": "2D: {value}",
+      "ghostsSequential": "{ghosts} ghosts · {sequential} sequential",
+      "everyDocument": "every document, no caps",
+      "offExpected25": "Z-test outliers",
+      "expected301": "expected 30.1%",
+      "twoDigitPairs": "first-two-digit pairs",
+      "offExpected50": "Z-test outliers, n≥5",
+      "seeThresholdTrap": "see Threshold Trap",
+      "ending99": "ending 99 / 999 / 9999",
+      "limitGaming": "potential limit-gaming",
+      "allMatchingPairs": "one finding per group",
+      "sumPairAmounts": "excess copies at translated value",
+      "documents": "documents",
+      "higherRiskWeighting": "higher risk weighting",
+      "inPeriod": "in period",
+      "recordsRemoved": "records removed",
+      "bankingContactAddress": "banking / contact / address",
+      "madValue": "MAD {value}"
+    },
+    "yes": "Yes",
+    "no": "No",
+    "loading": "Loading…",
+    "error": {
+      "loadFailed": "Could not load transactions."
+    },
+    "chart": {
+      "observed": "Observed",
+      "expectedBenford": "Expected (Benford)",
+      "expected": "Expected"
+    },
+    "panels": {
+      "benfordFirstDigit": "Benford's Law — First Digit",
+      "benfordHint": "{amounts} amounts · MAD {mad} · {conformity}",
+      "highestRiskFlags": "Highest-Risk Flags",
+      "highestRiskHint": "Across all detectors · click a document to open it",
+      "topRiskAreas": "Top Risk Areas",
+      "detectorSummary": "Detector Summary",
+      "observedVsExpected": "Observed vs Expected Distribution",
+      "digitDetail": "Digit Detail",
+      "digitDetailHint": "Click a digit to see the transactions behind it",
+      "twoDigitDistribution": "First-Two-Digit Distribution (10–99)",
+      "anomalousPairs": "Anomalous Digit Pairs",
+      "thresholdTrapDocs": "Threshold-Trap Documents",
+      "rsfAnomalies": "RSF Anomalies ({count})",
+      "zscoreAnomalies": "Z-Score Anomalies ({count})",
+      "spendCalendar": "Spend Calendar",
+      "spendCalendarHint": "Daily spend intensity — weekend spikes and unusual clusters stand out",
+      "allFlaggedDocs": "All Flagged Documents (top {top} of {total})",
+      "potentialDuplicates": "Potential Duplicate Groups",
+      "duplicatesHint": "One finding per matching group — every member opens in its native module",
+      "weekendDated": "Weekend-Dated Documents (top 200 by amount)",
+      "sequentialRuns": "Sequential Invoice Runs",
+      "ghostMatches": "Ghost matches (top {top} of {total})",
+      "ghostVendors": "Ghost Vendors",
+      "vendorRiskRollup": "Vendor Risk Roll-Up",
+      "vendorRiskHint": "Parties ranked by flag severity across all detectors · click a row for that party's transactions",
+      "highRiskAudit": "High-Risk Audit Events",
+      "detectorThresholds": "Detector Thresholds",
+      "completeCoverage": "Complete coverage"
+    },
+    "table": {
+      "date": "Date",
+      "document": "Document",
+      "party": "Party",
+      "currency": "Currency",
+      "members": "Documents",
+      "span": "Span",
+      "amount": "Amount",
+      "flag": "Flag",
+      "reason": "Reason",
+      "risk": "Risk",
+      "digit": "Digit",
+      "digits": "Digits",
+      "count": "Count",
+      "deviation": "Deviation",
+      "vendor": "Vendor",
+      "secondLargest": "2nd Largest",
+      "partyAvg": "Party Avg",
+      "z": "Z",
+      "doc1": "Doc 1",
+      "doc2": "Doc 2",
+      "daysApart": "Days Apart",
+      "confidence": "Confidence",
+      "employee": "Employee",
+      "match": "Match",
+      "flags": "Flags",
+      "flaggedAmount": "Flagged Amount",
+      "flagTypes": "Flag Types",
+      "riskScore": "Risk Score",
+      "when": "When",
+      "table": "Table",
+      "action": "Action",
+      "change": "Change"
+    },
+    "csv": {
+      "kind": "Kind",
+      "label": "CSV"
+    },
+    "drill": {
+      "firstTwoDigits": "First two digits",
+      "leadingDigit": "Leading digit",
+      "documentsTotal": "{count} documents · {total}",
+      "top": "top {count}",
+      "noDocuments": "No documents lead with {digit}.",
+      "documentsCount": "{count} documents",
+      "loadFailed": "Failed to load drilldown"
+    },
+    "analysis": {
+      "rsfFull": "Relative Size Factor",
+      "calendar": "Calendar",
+      "rsfNote": " = amount ÷ the vendor's historical 2nd-largest transaction in the same currency ({months}-month baseline, computed in one window-function pass). RSF ≥ {threshold} means a transaction wildly out of scale for that vendor — a classic error/fraud signal.",
+      "zscoreWord": "Z-score",
+      "zscoreNote": " measures how many standard deviations a transaction sits from that vendor's own average in the same currency (per-vendor, per-currency baselines over {months} months, one aggregate pass). |z| ≥ {threshold} flags entity-specific outliers that global thresholds miss."
+    },
+    "duplicates": {
+      "ruleValue": "≤{days} days",
+      "ruleNote": "same vendor + kind + currency + amount + reference, ≥{min}",
+      "sameMemo": "same memo",
+      "sharedReference": "shared reference {reference}",
+      "spanDays": "{days}d"
+    },
+    "weekend": {
+      "signalValue": "Doc date",
+      "signalNote": "accounting date on Sat/Sun"
+    },
+    "sequential": {
+      "indicatorTitle": "Shell-company indicator:",
+      "indicatorNote1": " if a vendor's invoice numbers to you are perfectly sequential over weeks or months, you are likely their ",
+      "only": "only",
+      "indicatorNote2": " customer. Legitimate vendors have numbering gaps from invoicing others. Detected by scanning every vendor's reference numbers per currency for unbroken runs.",
+      "runTotal": " — total {total} ({first} → {last})",
+      "more": "+{count} more"
+    },
+    "ghost": {
+      "title": "Ghost vendors",
+      "note": "Two-phase matching across the full party registry: employee names against vendor names (role-verified employees only), and street addresses shared between a paid vendor and an employee (line 1 + postal code + country, script-preserving normalization). Point values are listed under Configuration → Scoring model.",
+      "matchName": "Name match",
+      "matchAddress": "Address match",
+      "matchBoth": "Name + address"
+    },
+    "detectors": {
+      "duplicates": "Duplicates",
+      "ghostVendors": "Ghost Vendors",
+      "auditEvents": "Audit Events",
+      "trap": "99-Trap",
+      "rsf": "RSF",
+      "zscore": "Z-Score",
+      "amountTiers": "Amount tiers"
+    },
+    "empty": {
+      "nothingFlagged": "Nothing flagged",
+      "noElevatedRisk": "No elevated risk areas",
+      "noSequential": "No gap-free sequential runs detected",
+      "noGhostMatches": "No vendor–employee name or address matches found",
+      "noAuditEvents": "No high-risk audit events in this period"
+    },
+    "auditNote": "Native audit log. Most records in this ledger were bulk-migrated, so change history begins at go-live — the trail grows as users work in openbooks.",
+    "trapNote": "Amounts just below a real approval limit (ending in 99, 999, or 9999) can indicate purchases engineered to stay under that limit. Limits come from the approval Flows; with no amount condition in Flows this check reports unavailable instead of risk. Traps always read the document amount in its own currency.",
+    "vendors": {
+      "drillSub": "{flags} flags · {amount} flagged"
+    },
+    "benford": {
+      "conforming": "Conforming",
+      "excellent": "Excellent",
+      "acceptable": "Acceptable",
+      "marginal": "Marginal",
+      "nonConforming": "Non-Conforming",
+      "firstDigit1D": "First Digit (1D)",
+      "firstTwoDigits2D": "First Two Digits (2D)",
+      "thresholdTrap": "Threshold Trap",
+      "insufficient": "Insufficient data"
+    },
+    "forensics": {
+      "unknownParty": "Unknown",
+      "benfordInsufficient": "Insufficient data ({total, plural, one {# transaction} other {# transactions}}). Need at least {minimum}.",
+      "benfordClose": "Transaction amounts closely follow Benford's Law — low manipulation risk.",
+      "benfordReasonable": "Transaction amounts reasonably follow Benford's Law.",
+      "benfordSomeDeviation": "Some deviation detected — warrants review.",
+      "benfordSignificant": "Significant deviation — possible manipulation.",
+      "trap": "Amount ends in {trap} (potential threshold avoidance)",
+      "weekendSunday": "Dated on Sunday",
+      "weekendSaturday": "Dated on Saturday",
+      "rsf": "{multiple}× larger than {vendor}'s historical 2nd largest ({currency})",
+      "zscore": "Z-score {z} vs {vendor} {currency} average ({n, plural, one {# transaction} other {# transactions}})",
+      "sequential": "{count, plural, one {# gap-free sequential {currency} invoice} other {# gap-free sequential {currency} invoices}} ({first}–{last}) over {days, plural, one {# day} other {# days}}{shell}",
+      "sequentialShell": " — possible shell company / sole customer",
+      "ghostBoth": "Vendor \"{vendor}\" matches employee \"{employee}\" by BOTH name and street address",
+      "ghostAddress": "Vendor \"{vendor}\" shares a street address with employee \"{employee}\"",
+      "ghostName": "Vendor \"{vendor}\" matches employee name \"{employee}\"",
+      "duplicateGroup": "{count, plural, one {# matching document} other {# matching documents}} — same vendor, kind, amount ({currency} {amount}){sharedRef} ({daysSpan, plural, one {# day} other {# days}} span): {others}",
+      "duplicateSharedRef": ", shared reference {reference}",
+      "auditEvent": "{actor} {verb} {table} {row}{fieldsFrag}",
+      "auditFields": " ({fields})",
+      "auditVerb": {
+        "created": "created",
+        "updated": "updated",
+        "deleted": "deleted"
+      },
+      "riskGhosts": {
+        "area": "Ghost Vendors",
+        "message": "{count, plural, one {# vendor} other {# vendors}} match employee names"
+      },
+      "riskSequential": {
+        "area": "Sequential Invoices",
+        "message": "{count, plural, one {# vendor} other {# vendors}} with gap-free invoice runs"
+      },
+      "riskDuplicates": {
+        "area": "Duplicate Payments",
+        "message": "{count, plural, one {# duplicate group} other {# duplicate groups}} (one finding per group)"
+      },
+      "riskTraps": {
+        "area": "Approval Limit Avoidance",
+        "message": "{count, plural, one {# amount} other {# amounts}} ending 99/999/9999"
+      },
+      "riskBenford": {
+        "area": "Benford Deviation",
+        "message": "First-digit distribution deviates significantly"
+      },
+      "trapUnavailable": "No approval amount limits in Flows — add a total-amount condition to a spend-subject flow in Flows. The Sentinel band only narrows the window around a real limit.",
+      "duplicateFloorUnset": "Set the duplicate minimum in Sentinel → Configuration.",
+      "rsfFloorUnset": "Set the relative-size baseline floor in Sentinel → Configuration.",
+      "zscoreFloorUnset": "Set the z-score noise floor in Sentinel → Configuration.",
+      "spotRateMissing": "No spot-rate coverage ({detail}) — import the missing daily rates through the exchange rate provider."
+    },
+    "config": {
+      "duplicatesNote": "Same vendor, kind, currency, amount and reference within the window; credits excluded; one finding per group",
+      "benfordConformity": "Benford conformity",
+      "benfordNote": "1D bands 0.006/0.012/0.015 · 2D bands 0.0012/0.0018/0.0022",
+      "rsfNote": "Amount ÷ vendor 2nd-largest over a {months}-month baseline ({floor} baseline floor)",
+      "zscoreNote": "Per-vendor mean/σ baseline, ≥{minTxns} transactions and σ > {sigma}",
+      "sequentialRuns": "Sequential runs",
+      "sequentialNote": "Gap-free vendor reference numbers; {days}+ day spans rank high risk",
+      "trapNote": "Just-below-round endings near a real approval limit from Flows, read per document currency",
+      "weekendNote": "Accounting document date (migrated data carries import timestamps, so system created-time is not meaningful here)",
+      "fields": {
+        "duplicateDays": {
+          "label": "Duplicate window (days)",
+          "help": "Same vendor, kind and amount within this many days flags a group"
+        },
+        "duplicateMinAmount": {
+          "label": "Duplicate minimum ({currency})",
+          "help": "Pairs below this translated amount are ignored. Empty means the duplicate check reports not configured."
+        },
+        "sequentialMinCount": {
+          "label": "Sequential run minimum",
+          "help": "Gap-free invoice-number runs need at least this many documents"
+        },
+        "sequentialMinDays": {
+          "label": "Sequential span (days)",
+          "help": "Runs spread over fewer days are treated as batch entry, not a flag"
+        },
+        "moderateRiskAmount": {
+          "label": "Moderate-risk amount ({currency})",
+          "help": "Translated document amounts at or above this score extra risk points"
+        },
+        "highRiskAmount": {
+          "label": "High-risk amount ({currency})",
+          "help": "Translated document amounts at or above this score high-risk points"
+        },
+        "criticalRiskAmount": {
+          "label": "Critical-risk amount ({currency})",
+          "help": "Translated document amounts at or above this score critical-risk points"
+        },
+        "aggregateHighAmount": {
+          "label": "High multi-document total ({currency})",
+          "help": "Translated multi-document totals at or above this score high-risk points"
+        },
+        "aggregateCriticalAmount": {
+          "label": "Critical multi-document total ({currency})",
+          "help": "Translated multi-document totals at or above this score critical-risk points"
+        },
+        "rsfBaselineFloor": {
+          "label": "Relative-size baseline floor ({currency})",
+          "help": "Vendors whose historical second-largest bill translates below this are skipped by the relative-size check"
+        },
+        "zscoreSigmaFloor": {
+          "label": "Z-score noise floor ({currency})",
+          "help": "Vendor histories whose spread translates below this are skipped by the z-score check"
+        },
+        "zscoreThreshold": {
+          "label": "Z-score threshold",
+          "help": "A bill flags when it stands this many standard deviations from its vendor average"
+        },
+        "zscoreMinBaseline": {
+          "label": "Z-score minimum history",
+          "help": "Vendors with fewer past bills than this are skipped by the z-score check"
+        },
+        "rsfThreshold": {
+          "label": "Relative-size threshold",
+          "help": "A bill flags when it reaches this multiple of its vendor’s historical second-largest bill"
+        },
+        "baselineMonths": {
+          "label": "Vendor history window (months)",
+          "help": "Past months the relative-size and z-score checks compare each bill against"
+        },
+        "sequentialHighRiskDays": {
+          "label": "Sequential high-risk span (days)",
+          "help": "Gap-free invoice runs spanning at least this long rank high risk"
+        },
+        "benfordMinSample": {
+          "label": "Benford minimum sample",
+          "help": "Currency slices with fewer bills than this report insufficient data and never score"
+        },
+        "trapBandPercent": {
+          "label": "Approval-limit band (%)",
+          "help": "A just-below-round amount flags only within this share under a real approval limit from Flows"
+        },
+        "duplicateAreaMin": {
+          "label": "Duplicate area minimum",
+          "help": "Duplicate findings below this count do not raise a top-risk area"
+        },
+        "ghostNameMinLength": {
+          "label": "Ghost-name minimum length",
+          "help": "Employee names shorter than this never match a vendor name"
+        },
+        "summaryFlaggedMedium": {
+          "label": "Medium flag volume",
+          "help": "Flagged documents at or above this count raise the summary risk by the medium step"
+        },
+        "summaryFlaggedHigh": {
+          "label": "High flag volume",
+          "help": "Flagged documents at or above this count raise the summary risk by the high step"
+        }
+      },
+      "rsfValue": "at least {threshold}×",
+      "zscoreValue": "|z| at least {threshold}",
+      "trapValue": "{band}% under a Flows limit",
+      "sequentialValue": "{count} refs · {days}+ days",
+      "duplicatesValue": "≤{days} days · ≥{floor}",
+      "duplicatesValueUnset": "≤{days} days · {unset}",
+      "unsetValue": "Not set",
+      "groups": {
+        "detection": "Detection thresholds",
+        "moneyFloors": "Money floors",
+        "scoringBands": "Scoring bands",
+        "modelParameters": "Model parameters"
+      }
+    },
+    "coverage": {
+      "intro": "Every check runs across your ",
+      "ledger": "complete ledger",
+      "introTail": " — no 30-day windows, no per-vendor shortcuts, no sampling. Nothing is skipped:",
+      "benfordBold": "Benford",
+      "benfordItem": " — flags amounts whose leading digits don’t follow natural spending patterns.",
+      "rszBold": "Relative size & z-score",
+      "rszItem": " — compares each transaction to that vendor’s own history to surface outliers.",
+      "sequentialItem": " — catches suspiciously unbroken sequences of vendor reference numbers.",
+      "duplicatesItem": " — groups transactions by vendor, kind, currency, amount and reference to catch repeated payments, one finding per group.",
+      "outro": "This period: {docs} documents ({amount}) across {days} days, analyzed in {seconds}s. Detail tables show the top matches per check; the counts and distributions always cover everything."
+    },
+    "detection": {
+      "allFlagged": "All flagged"
+    },
+    "scoring": {
+      "title": "Scoring model",
+      "note": "Fixed severity model: how each signal converts to 0–100 points. Detection thresholds above stay configurable.",
+      "bandsTitle": "Score bands",
+      "bandsNote": "Fixed method: a score means the same severity on the gauge, the tiles and this panel. Bands are not configuration.",
+      "trap": "Threshold traps",
+      "duplicate": "Duplicates",
+      "weekend": "Weekend postings",
+      "rsf": "Relative size",
+      "zscore": "Z-score",
+      "sequential": "Sequential runs",
+      "ghost": "Ghost vendors",
+      "vendor": "Vendor roll-up",
+      "summary": "Summary risk",
+      "base": "Base score: {points}",
+      "tierBump": "{tier} or more: +{points}",
+      "trapPattern": "{pattern} endings: +{points}",
+      "spanBump": "Within {days} days: +{points}",
+      "sharedReference": "Shared reference: +{points}",
+      "confShared": "Shared reference: {pct}",
+      "confSpan": "Within {days} days: {pct}",
+      "confOtherwise": "Otherwise: {pct}",
+      "sunday": "Sunday: +{points}",
+      "ratioBump": "Multiple ≥ {ratio}: +{points}",
+      "ratioOtherwise": "Threshold multiple: +{points}",
+      "zBump": "|z| ≥ {z}: +{points}",
+      "sequentialHighSpan": "High-risk span: +{points}",
+      "sequentialBaseSpan": "Shorter span: +{points}",
+      "perInvoice": "+{points} per invoice, capped at {cap}",
+      "tierOtherwise": "Otherwise: +{points}",
+      "perFlag": "+{points} per flag, capped at {cap}",
+      "perType": "+{points} per flag type",
+      "worstShare": "{pct} of the worst single flag",
+      "summaryVolume": "{count}+ flagged: +{points}",
+      "ghostAny": "Any ghost vendor: +{points}",
+      "sequentialAny": "Any sequential run: +{points}",
+      "benfordNonconforming": "Any nonconforming slice: +{points}",
+      "ghostRow": "{match}: +{points}"
+    },
+    "severity": {
+      "critical": "Critical",
+      "high": "High",
+      "medium": "Medium"
+    },
+    "auditAction": {
+      "delete": "Delete",
+      "update": "Update",
+      "insert": "Insert"
+    }
+  },
+  "entityDrawer": {
+    "descriptionCustomer": "Customer payment history",
+    "descriptionVendor": "Vendor payment history",
+    "loading": "Loading…",
+    "loadFailed": "Could not load history.",
+    "historyUnavailable": "History is unavailable (status {status}).",
+    "reliability": "Reliability",
+    "avgToCollect": "Avg to Collect",
+    "avgToPay": "Avg to Pay",
+    "daysValue": "{days}d",
+    "paymentsCount": "{count} payments · 12mo",
+    "openOverdue": "Open · {count} overdue",
+    "tabOpen": "Open items ({count})",
+    "tabPayments": "Payments ({count} · {currency})",
+    "emptyOpen": "No open items.",
+    "emptyPayments": "No payments recorded.",
+    "overdue": "overdue",
+    "pagerRange": "{from}–{to} of {total}",
+    "prevPage": "Previous page",
+    "nextPage": "Next page",
+    "viewStatement": "View statement",
+    "statementPdf": "PDF"
+  },
+  "cashWeek": {
+    "drawerDescription": "Net {net} · ending {ending}",
+    "netChange": "Net Change",
+    "coverageRatio": "Coverage Ratio",
+    "breakdown": {
+      "startingCash": "Starting Cash",
+      "safeApCapacity": "Safe AP Capacity",
+      "inflowAr": "Inflow (AR)",
+      "inflowOther": "Inflow (Other)",
+      "outflowAp": "Outflow (AP)",
+      "outCategory": "Out: {name}",
+      "deferredBacklog": "Deferred (Backlog)",
+      "netChange": "Net Change",
+      "endingCash": "Ending Cash"
+    },
+    "tabs": {
+      "arInflows": "AR Inflows",
+      "apOutflows": "AP Outflows",
+      "unavailable": "No forecast"
+    },
+    "search": {
+      "transactions": "Search {party} or document #…",
+      "customers": "customers",
+      "vendors": "vendors",
+      "sourceItems": "Search source items…"
+    },
+    "empty": {
+      "noMatches": "No matches for your search.",
+      "noneThisWeek": "No {side} predicted this week.",
+      "inflows": "inflows",
+      "outflows": "outflows",
+      "noSourceItems": "No source items behind this estimate."
+    },
+    "table": {
+      "id": "ID",
+      "customer": "Customer",
+      "vendor": "Vendor",
+      "predicted": "Predicted",
+      "method": "Method",
+      "status": "Status",
+      "amount": "Amount",
+      "entityDescription": "Entity / Description",
+      "date": "Date",
+      "type": "Type"
+    },
+    "paymentHistoryTitle": "Payment history & reliability",
+    "pagination": {
+      "showing": "Showing {from}–{to} of {total}"
+    },
+    "category": {
+      "thisWeek": "This Week",
+      "totalForecast": "Total Forecast",
+      "method": "Method",
+      "sourceItems": "Source Items",
+      "exportCsvTitle": "Export CSV",
+      "export": "Export"
+    },
+    "csvHeaders": {
+      "entityDescription": "Entity/Description",
+      "date": "Date",
+      "amount": "Amount",
+      "type": "Type"
+    },
+    "meta": {
+      "sourceTotal": "Source total",
+      "weeksUsed": "Weeks used",
+      "rawAverage": "Raw avg",
+      "adjustmentPct": "Adjustment %",
+      "finalAverage": "Weekly avg",
+      "monthlyMedian": "Monthly median",
+      "finalWeekly": "Weekly est",
+      "vendors": "Vendors",
+      "vendor": "Vendor",
+      "amount": "Amount",
+      "frequency": "Frequency",
+      "detectedPaymentDay": "Pays on day",
+      "medianPayment": "Median payment",
+      "avgPayment": "Avg payment",
+      "currentBalance": "Card balance",
+      "daysSinceLastPayment": "Days since paid",
+      "dailyBurnRate": "Daily burn",
+      "monthlySpendRate": "Monthly spend",
+      "paymentTrend": "Trend",
+      "monthsAnalyzed": "Months analyzed",
+      "accountsIncluded": "Accounts",
+      "nextPaymentDate": "Next payment",
+      "projectedGrowth": "Projected growth",
+      "samples": "Samples",
+      "interval": "Interval (days)",
+      "avgAmount": "Avg amount",
+      "bankAccounts": "Bank accounts",
+      "historyWeeks": "History weeks",
+      "currentWeekApplied": "Applied this week",
+      "memoKeywords": "Memo filter"
+    },
+    "actionBar": {
+      "summary": "{count} {kind} · {total}",
+      "bills": "bills",
+      "invoices": "invoices",
+      "buildPayRun": "Build pay run",
+      "buildCollectionRun": "Build collection run"
+    },
+    "methods": {
+      "history": "History",
+      "dueDate": "Due Date",
+      "average": "Average",
+      "pushed": "Pushed",
+      "deferredFrom": "deferred from {date}",
+      "pushedAssumption": "Overdue push: assumes overdue balances are collected on their forecast date",
+      "basisHistory": "Customer average {days} days to pay",
+      "basisAverage": "Organization average {days} days to pay",
+      "basisDueDate": "Due {date}",
+      "basisPushed": "{days} days overdue · forecast {date}"
+    },
+    "breakdownTypes": {
+      "scheduled": "Scheduled",
+      "sourceData": "Source Data",
+      "sourceMonth": "Source Month",
+      "historical": "Historical",
+      "projection": "Projection",
+      "bankRegister": "Bank Register",
+      "thisWeekApplied": "This Week (Applied)",
+      "formula": "Formula",
+      "info": "Info",
+      "note": "Note"
+    },
+    "overduePush": {
+      "assumption": "Assumes overdue balances are collected on their forecast date.",
+      "basis": "{count, plural, one {# invoice} other {# invoices}} aged {minDays}–{maxDays} days past due · {amount} in total",
+      "basisSameAge": "{count, plural, one {# invoice} other {# invoices}} aged {days} days past due · {amount} in total"
+    }
+  },
+  "categoryManager": {
+    "panelTitle": "Forecast Categories",
+    "panelHint": "Non-AR/AP cash flows — the engine's seven calculation methods",
+    "newCategory": "New category",
+    "editTitle": "Edit",
+    "remove": "Remove",
+    "empty": "No categories yet — AR/AP predictions are the only flows in the forecast.",
+    "methods": {
+      "gl_history_average": {
+        "label": "GL History Average",
+        "description": "Analyzes GL account postings over a defined period to calculate weekly averages"
+      },
+      "vendor_payment_history": {
+        "label": "Vendor Payment History",
+        "description": "Aggregates historical payments to vendors to project future spend"
+      },
+      "credit_card_cycle": {
+        "label": "Credit Card Cycle",
+        "description": "Tracks credit card liability + projected growth until payment date"
+      },
+      "manual_recurring": {
+        "label": "Manual Recurring",
+        "description": "Fixed amount at specified frequency (weekly, bi-weekly, monthly)"
+      },
+      "formula_expression": {
+        "label": "Formula Expression",
+        "description": "Custom formula using Excel-style syntax with forecast variables"
+      },
+      "vendor_recurring_average": {
+        "label": "Vendor Recurring (Auto)",
+        "description": "Auto-detects payment frequency and calculates run rate from vendor history"
+      },
+      "bank_register_history": {
+        "label": "Bank Register History",
+        "description": "Forecasts from actual bank account cash movements"
+      }
+    },
+    "days": {
+      "distributed": "Distributed",
+      "sunday": "Sunday",
+      "monday": "Monday",
+      "tuesday": "Tuesday",
+      "wednesday": "Wednesday",
+      "thursday": "Thursday",
+      "friday": "Friday",
+      "saturday": "Saturday"
+    },
+    "weeks": {
+      "distributed": "Distributed",
+      "1stWeek": "1st Week",
+      "2ndWeek": "2nd Week",
+      "3rdWeek": "3rd Week",
+      "4thWeek": "4th Week"
+    },
+    "formulaHelp": "Variables: {vars} · Functions: {funcs}",
+    "picker": {
+      "noMatches": "No matches.",
+      "selectedCount": "{count, plural, one {# selected} other {# selected}}"
+    },
+    "toasts": {
+      "savedRecomputing": "Saved — recomputing…",
+      "forbidden": "Saving requires the Setup permission.",
+      "saveFailed": "Save failed ({status})."
+    },
+    "form": {
+      "name": "Name",
+      "namePlaceholder": "Category name",
+      "type": "Type",
+      "typeOutflow": "Outflow (Expense/Payment)",
+      "typeInflow": "Inflow (Revenue/Collection)",
+      "calcMethod": "Calculation Method",
+      "glAccounts": "GL Accounts",
+      "expectedDay": "Expected Day",
+      "expectedWeek": "Expected Week",
+      "historyWeeks": "History Weeks",
+      "adjustmentPct": "Adjustment %",
+      "useNetAmount": "Use Net Amount (respect +/−)",
+      "vendors": "Vendors",
+      "historyMonths": "History Months",
+      "cardAccounts": "Credit Card Accounts",
+      "threshold": "Significant Payment Threshold ({code})",
+      "thresholdHelp": "0 = auto-detect (50% of the median payment)",
+      "amount": "Amount ({code})",
+      "frequency": "Frequency",
+      "frequencyPlaceholder": "Choose a frequency…",
+      "frequencyWeekly": "Weekly",
+      "frequencyBiweekly": "Bi-Weekly",
+      "frequencyMonthly": "Monthly",
+      "anchorDate": "Anchor Date",
+      "anchorDateHelp": "A known payment date the schedule repeats from — moving the forecast date never moves it.",
+      "subsidiaries": "Subsidiaries",
+      "subsidiariesHelp": "Restricted subsidiary views show this category only when attributed here — unattributed manual and formula categories hide there.",
+      "searchSubsidiaries": "Search subsidiaries…",
+      "formula": "Formula",
+      "bankAccounts": "Bank Accounts",
+      "memoKeywords": "Memo Keywords",
+      "memoKeywordsPlaceholder": "payroll, lease, hydro…",
+      "memoKeywordsHelp": "Comma-separated keywords to filter transactions (empty = all)",
+      "transfers": "Transfers",
+      "checksPayments": "Checks & Payments",
+      "journals": "Journals",
+      "saving": "Saving…",
+      "addCategory": "Add category",
+      "saveCategory": "Save category",
+      "cancel": "Cancel",
+      "searchAccounts": "Search accounts…",
+      "searchVendors": "Search vendors…",
+      "searchCardAccounts": "Search card accounts…",
+      "searchBankAccounts": "Search bank accounts…"
+    }
+  },
+  "charts": {
+    "history": "History",
+    "forecast": "Forecast",
+    "bridge": {
+      "start": "Start",
+      "inflows": "Inflows",
+      "outflows": "Outflows",
+      "projectedEnd": "Projected End"
+    },
+    "weekly": {
+      "endingCash": "Ending cash",
+      "lowest": "Lowest",
+      "in": "In",
+      "out": "Out",
+      "net": "Net",
+      "ending": "Ending"
+    }
+  },
+  "common": {
+    "monthsShort": {
+      "jan": "Jan",
+      "feb": "Feb",
+      "mar": "Mar",
+      "apr": "Apr",
+      "may": "May",
+      "jun": "Jun",
+      "jul": "Jul",
+      "aug": "Aug",
+      "sep": "Sep",
+      "oct": "Oct",
+      "nov": "Nov",
+      "dec": "Dec"
+    },
+    "monthYear": "{month} ''{yy}"
+  },
+  "configEditor": {
+    "title": "Thresholds",
+    "hint": "Per organization — every tab recomputes on save",
+    "default": "default {value}",
+    "notSet": "Not set",
+    "on": "On",
+    "off": "Off",
+    "save": "Save configuration",
+    "reset": "Reset to defaults",
+    "readOnly": "Read-only — changing these needs the Setup permission with full company scope.",
+    "saved": "Saved — recomputing…",
+    "conflict": "This configuration changed after you opened it — the latest values are shown; reapply your change and save again.",
+    "forbidden": "Saving requires the Setup permission.",
+    "saveFailed": "Save failed",
+    "loadFailed": "The thresholds could not be loaded."
+  },
+  "receivables": {
+    "title": "Receivables Intelligence",
+    "backToHub": "Back to Analytics",
+    "asOf": "As of {date}",
+    "grossBasis": "Before unapplied credits",
+    "weightedBasis": "Balance-weighted days past due",
+    "openCustomerBasis": "Customers with an open balance",
+    "documents": "Open documents: {count}",
+    "cohort": "Documents: {count} · Weighted days: {days}",
+    "topCustomers": "Top 12 by overdue exposure",
+    "unassigned": "Unassigned customer",
+    "customerShare": "{share} of gross receivables · {overdue} overdue",
+    "contractualBasis": "Contractual due dates, not predicted receipts",
+    "methodology": "Balances are reconstructed as of the selected period end, in {currency} at closing spot rates. Credits are shown separately. {terms} has no due date and ages from posting. The due ladder is contractual, not a collection forecast.",
+    "openReport": "Open Aging report",
+    "emptyTitle": "No open receivables",
+    "emptyBody": "No posted receivables remain open at this date within your legal-entity scope.",
+    "kpi": {
+      "outstanding": "Net receivables",
+      "overdue": "Gross overdue",
+      "overdueShare": "Overdue share",
+      "averageDays": "Average overdue days",
+      "gross": "Gross receivables",
+      "credits": "Unapplied credits",
+      "customers": "Customers with open items",
+      "severe": "90+ day exposure",
+      "top5": "Top-five concentration",
+      "attention": "Overdue needing attention",
+      "deteriorating": "Slower-paying customers",
+      "recovery": "Overdue cash recovery",
+      "onTime": "On-time cash share"
+    },
+    "panels": {
+      "aging": "Aging composition",
+      "balanceBridge": "Gross-to-net position",
+      "agingBalances": "Gross balance by age",
+      "agingCredits": "Credits by age",
+      "customerExposure": "Customer collection exposure",
+      "maturity": "Contractual due ladder",
+      "cumulative": "Cumulative gross balance due",
+      "behavior": "Payment timing distribution",
+      "behaviorTrend": "Payment behavior over time",
+      "paymentMap": "Exposure and payment deterioration",
+      "recoveryBridge": "Opening overdue recovery",
+      "cohortRecovery": "Recovery by opening delinquency",
+      "appliedCash": "Applied customer cash",
+      "delivery": "Reminder delivery",
+      "reminderCoverage": "Collection coverage",
+      "creditWatch": "Credit watch"
+    },
+    "tabs": {
+      "customers": "Customers",
+      "behavior": "Payment behavior",
+      "recovery": "Recovery",
+      "collections": "Collections",
+      "credit": "Credit exposure",
+      "configuration": "Configuration"
+    },
+    "aging": {
+      "0": "Current",
+      "1": "1–30 days",
+      "2": "31–60 days",
+      "3": "61–89 days",
+      "4": "90+ days"
+    },
+    "maturity": {
+      "0": "Past due",
+      "1": "Due in 0–7 days",
+      "2": "Due in 8–14 days",
+      "3": "Due in 15–30 days",
+      "4": "Due in 31–60 days",
+      "5": "Due in 61–90 days",
+      "6": "Due after 90 days"
+    },
+    "futurePeriod": "Choose a period beginning on or before the company’s business date.",
+    "search": "Search customers…",
+    "filter": "Collection signals",
+    "portfolio": "Customer portfolio",
+    "portfolioHint": "{count} customers with open receivables · prioritized by collection evidence",
+    "noCustomers": "No customers match",
+    "noCustomersHint": "Adjust the search or signal filter to explore the portfolio.",
+    "showing": "{from}–{to} of {total} customers",
+    "previous": "Previous page",
+    "next": "Next page",
+    "customerCount": "{count} customers",
+    "exposure": "{amount} overdue exposure",
+    "recovered": "{amount} cash recovered",
+    "behaviorWindow": "Cash-weighted · trailing {days} days",
+    "cashWeighted": "Weighted by applied cash",
+    "daysBeyondTerms": "Days beyond invoice terms",
+    "mapHint": "Customers shown on this page with sufficient comparable history",
+    "changeLabel": "Change in days beyond terms",
+    "baselineHint": "Recent {days} days versus preceding {days} days · minimum {count} invoices in each window",
+    "noOpening": "No opening overdue cohort",
+    "noOpeningHint": "No dated positive receivables were overdue when this period began.",
+    "fixedCohort": "Invoices overdue at period opening",
+    "openingOverdue": "Opening overdue",
+    "cashRecovered": "Cash recovered",
+    "otherChanges": "Other balance changes",
+    "stillOpen": "Still open",
+    "appliedCash": "Applied customer cash",
+    "appliedCashHint": "Posted cash applied to invoices within the selected period",
+    "deliveryHint": "Document delivery outcomes",
+    "reminderCoverage": "Overdue reminder coverage",
+    "coverageCount": "{sent} of {total} overdue invoices received a reminder",
+    "failedExposure": "Overdue with delivery issues",
+    "deliveryRemedy": "Review customer billing contacts and native reminder delivery failures.",
+    "coverageScope": "Coverage measures native reminders, not all customer contact. Queued and failed notices are not delivered. Other collection channels are not inferred.",
+    "deliveryCustomers": "Customer collection context",
+    "creditCurrentOnly": "Credit controls reflect current settings",
+    "creditCurrentHint": "Choose the current business date to review current credit limits and holds against current receivables. Historical credit policy is not inferred.",
+    "reviewCurrent": "Review current credit",
+    "creditHeld": "Customers on hold",
+    "creditExceeded": "Above configured limit",
+    "creditConfigured": "With configured limits",
+    "excess": "{amount} above limit",
+    "creditBasis": "Open AR plus unbilled order commitments",
+    "dataDate": "Exposure as of {date} · {currency}",
+    "openCustomer": "Open customer {name}",
+    "overdue": "Overdue",
+    "openExposure": "{amount} open receivables",
+    "paymentSparkline": "Observed payment timing trend",
+    "changeDays": "{days} days",
+    "insufficientHistory": "Insufficient comparison history",
+    "recentPayment": "Recent days beyond terms",
+    "baselinePayment": "Baseline days beyond terms",
+    "dayValue": "{days} days",
+    "observationCount": "Invoices observed: {recent} recent · {baseline} baseline",
+    "noFlags": "No collection attention flags",
+    "customerDocuments": "{count} open documents",
+    "customerCredits": "{amount} unapplied credits",
+    "creditLimit": "Limit {amount}",
+    "oldestDays": "Oldest {days} days overdue",
+    "recoveredOf": "{cash} recovered of {opening}",
+    "behavior": {
+      "0": "On time / early",
+      "1": "1–7 days late",
+      "2": "8–30 days late",
+      "3": "Over 30 days late"
+    },
+    "recoveryCohort": {
+      "0": "1–30 days overdue",
+      "1": "31–60 days overdue",
+      "2": "61–89 days overdue",
+      "3": "90+ days overdue"
+    },
+    "notice": {
+      "sent": "Sent",
+      "failed": "Failed",
+      "suppressed": "Suppressed",
+      "staged": "Queued"
+    },
+    "reasons": {
+      "deteriorating": "Worsening payment pattern",
+      "severe": "Severe delinquency",
+      "delivery": "Reminder delivery issue",
+      "terms": "Missing due dates",
+      "held": "Credit hold",
+      "credit": "Credit limit exceeded"
+    },
+    "signals": {
+      "all": "All customers",
+      "deteriorating": "Payment deteriorating",
+      "severe": "Severe delinquency",
+      "delivery": "Delivery issues",
+      "terms": "Missing due dates",
+      "held": "On credit hold"
+    },
+    "config": {
+      "baselineDays": {
+        "label": "Payment comparison window",
+        "help": "Days in each recent/baseline payment window."
+      },
+      "minObservations": {
+        "label": "Minimum invoice observations",
+        "help": "Invoices with dated cash applications required in each comparison window."
+      },
+      "deteriorationDays": {
+        "label": "Payment deterioration threshold",
+        "help": "Additional cash-weighted days beyond terms that flag deterioration."
+      },
+      "severeDays": {
+        "label": "Severe delinquency threshold",
+        "help": "Contractual days overdue that require collection attention."
+      },
+      "reminderDays": {
+        "label": "Reminder observation window",
+        "help": "Trailing days included in reminder delivery outcomes and coverage."
+      }
+    },
+    "headroom": "Credit headroom",
+    "lastNotice": "Latest reminder: {date}",
+    "historicalDelivery": "Historical views show delivered reminder evidence; past mutable failure states are unavailable.",
+    "noPaymentHistory": "No dated cash applications in this observation window.",
+    "noReminders": "No reminder delivery evidence in this window.",
+    "noComparableHistory": "Not enough comparable customer payment history to plot."
+  },
+  "spotlight": {
+    "billedShare": "{pct} billed",
+    "changeVsPrior": "Change vs prior period",
+    "customersOverdue": "{count, plural, one {# customer} other {# customers}} needing attention",
+    "days": "{days} days",
+    "empty": "Nothing to show for this period.",
+    "findings": "Findings",
+    "grade": "Grade {grade}",
+    "grossMarginTrend": "Gross Margin Trend",
+    "hours": "{hours} hrs",
+    "noFindings": "No findings for this period.",
+    "oldestDays": "Oldest item {days, plural, one {# day} other {# days}}",
+    "openingOverdue": "Opening overdue",
+    "otherChanges": "Other changes",
+    "outstanding": "Outstanding",
+    "points": "{points} pts",
+    "recovered": "Recovered",
+    "revenueAndOperatingIncome": "Revenue & Operating Income",
+    "revenueTrend": "Revenue Trend",
+    "spendByGrade": "Spend by Scorecard Grade",
+    "spendHealth": "Spend Health",
+    "stillOverdue": "Still overdue",
+    "utilizationTrend": "Billable % Trend",
+    "weeks": "{weeks} wks",
+    "yoy": "YoY {pct}"
+  }
+}

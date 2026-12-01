@@ -1,0 +1,4308 @@
+{
+  "hub": {
+    "title": "报表",
+    "description": "报表根据总账实时计算得出，绝非缓存快照。",
+    "savedViews": "已保存视图",
+    "cards": {
+      "pnlTitle": "利润表",
+      "pnlDescription": "本期损益，含比较期与明細",
+      "balanceSheetTitle": "资产负债表",
+      "balanceSheetDescription": "任意日期的财务状况，自动计算留存收益",
+      "trialBalanceTitle": "试算平衡表",
+      "trialBalanceDescription": "每个科目的借方、贷方与净余额",
+      "payablesTitle": "按供应商列示应付款",
+      "payablesDescription": "各往来方的未清应付款状况",
+      "receivablesTitle": "按客户列示应收款",
+      "receivablesDescription": "各往来方的未清应收款状况",
+      "agingTitle": "应收/应付账龄",
+      "agingDescription": "各往来方的未清项目余额，按逾期账龄分档",
+      "cashFlowTitle": "现金流量表",
+      "cashFlowDescription": "直接法——经营、投资与筹资活动，与银行资金变动勾稽",
+      "generalLedgerTitle": "总账",
+      "generalLedgerDescription": "各科目的已过账活动及累计余额",
+      "journalTitle": "日记账",
+      "journalDescription": "每笔已过账分录及其分录行——按时间顺序记录的原始分录簿",
+      "registersTitle": "应收/应付明细簿",
+      "registersDescription": "按客户和供应商列示的交易明细簿及累计余额",
+      "budgetTitle": "预算与实际对比",
+      "budgetDescription": "按科目将实际数与预算方案对比，含差异金额与百分比",
+      "projectProfitabilityTitle": "项目盈利能力",
+      "projectProfitabilityDescription": "按项目列示收入、成本与利润（含已审批工时）",
+      "ordersTitle": "订单管线",
+      "ordersDescription": "未清报价单、销售订单与采购订单——数量、金额与转化情况",
+      "cashFlowIndirectTitle": "现金流量（间接法）",
+      "cashFlowIndirectDescription": "间接法 — 净利润调节至经营现金流，附营运资本明细",
+      "payrollDescription": "基于工资条的内置工资报表——工资数据需要工资权限。",
+      "hrmDescription": "基于雇佣记录的内置人力报表，需要 HRM 雇佣权限。",
+      "builtInDescription": "统一报表目录中的内置运营报表。",
+      "resourcingUtilizationTitle": "利用率预测",
+      "resourcingUtilizationDescription": "预测可计费利用率与每周净产能的关系。",
+      "resourcingBenchTitle": "闲置产能",
+      "resourcingBenchDescription": "没有硬性预订的每周产能。",
+      "resourcingCapacityDemandTitle": "产能与需求",
+      "resourcingCapacityDemandDescription": "比较净产能与指定人员、通用及加权销售管道需求。",
+      "resourcingEngagementTitle": "项目预测",
+      "resourcingEngagementDescription": "按月份和币种预测工时、收入、人工成本和利润。",
+      "projectBudgetVsActualTitle": "项目预算与实际",
+      "projectBudgetVsActualDescription": "按任务对比原始预算、当前预算与实际工时和成本。",
+      "necPreparationTitle": "1099-NEC 准备",
+      "necPreparationDescription": "按申报年度现金制供应商付款（分项）。",
+      "statementsTitle": "客户对账单",
+      "statementsDescription": "选择客户以打开其对账单 — 该期间的未结项、回款和账龄。",
+      "statementBatchesTitle": "对账单批量发送",
+      "statementBatchesDescription": "向所有有余额的客户发送对账单，并跟踪每批直至送达。",
+      "intercompanyReconciliationTitle": "公司间对账",
+      "intercompanyReconciliationDescription": "按币种显示每对法人双方账簿中的公司间余额，以及待核对的差额。",
+      "bookDifferencesTitle": "账簿差异",
+      "bookDifferencesDescription": "主账簿各科目与辅助账簿并列，并显示差异",
+      "statisticalJournalTitle": "统计分录",
+      "statisticalJournalDescription": "本期间没有记录。",
+      "glAuditNumbersTitle": "总账审计编号",
+      "glAuditNumbersDescription": "必须先关闭该实体的总账期间。现有编号和已过账分录将保留。"
+    },
+    "groups": {
+      "financial": "财务报表",
+      "ledger": "总账",
+      "receivablesPayables": "应收与应付",
+      "budgeting": "预算编制",
+      "custom": "自定义与已保存",
+      "projects": "项目",
+      "orders": "销售与订单",
+      "payroll": "工资",
+      "hrm": "人力资源",
+      "crm": "客户关系管理",
+      "inventory": "库存",
+      "allocations": "分配",
+      "aiGovernance": "AI 治理",
+      "other": "其他报表",
+      "resourcing": "资源规划",
+      "fixedAssets": "固定资产",
+      "service": "现场服务"
+    },
+    "customStudio": {
+      "title": "自定义报表构建器",
+      "description": "基于总账构建、保存并安排您自己的报表"
+    },
+    "searchPlaceholder": "搜索报表…",
+    "noMatches": "没有与您搜索匹配的报表。",
+    "all": "全部报表",
+    "browseGroups": "报表分组",
+    "reportCount": "{count, plural, one {# 份报表} other {# 份报表}}"
+  },
+  "baseCurrency": {
+    "title": "尚未设置本位币",
+    "description": "金额报表将每一行折算为公司本位币。请先在公司设置中进行设置 — 现有数据将保留。",
+    "action": "打开公司设置"
+  },
+  "statement": {
+    "sectionTotal": "{section}合计",
+    "other": "其他",
+    "otherTotal": "其他合计",
+    "accumulatedEarnings": "累计收益（计算得出）",
+    "retainedEarningsPrior": "留存收益（以前年度）",
+    "currentYearEarnings": "本年净利润",
+    "translationAdjustment": "累计外币折算调整",
+    "historicalEvidenceBlockedTitle": "需要历史出资凭证",
+    "historicalEvidenceBlockedAction": "查看分录来源",
+    "ratesBlockedTitle": "合并汇率尚未推导",
+    "ratesBlockedAction": "在期间结账中推导汇率",
+    "currencyBasisBlockedTitle": "此视图包含多种货币"
+  },
+  "saveView": {
+    "namePrompt": "为此视图命名：",
+    "save": "保存视图",
+    "savedToast": "已保存“{name}”",
+    "saveFailed": "无法保存此视图"
+  },
+  "dimensionFilter": {
+    "departmentAria": "部门筛选",
+    "allDepartments": "所有部门",
+    "projectAria": "项目筛选",
+    "allProjects": "所有项目"
+  },
+  "filterBar": {
+    "period": "会计期间",
+    "subsidiary": "子公司",
+    "asOf": "截至",
+    "from": "自",
+    "to": "至",
+    "apply": "应用",
+    "customer": "客户",
+    "allCustomers": "所有客户",
+    "breakout": "分列",
+    "breakoutNone": "合计",
+    "breakoutOpts": {
+      "department": "部门",
+      "project": "项目",
+      "location": "地点",
+      "class": "类别",
+      "month": "月",
+      "quarter": "季度"
+    },
+    "compare": "比较",
+    "compareNone": "无",
+    "comparePriorPeriod": "上期",
+    "comparePriorYear": "上年同期",
+    "basis": "基础",
+    "basisAccrual": "权责发生制",
+    "basisCash": "收付实现制",
+    "department": "部门筛选",
+    "project": "项目筛选",
+    "location": "地点筛选",
+    "class": "类别筛选",
+    "allDepartments": "所有部门",
+    "allProjects": "所有项目",
+    "allLocations": "所有地点",
+    "allClasses": "所有类别",
+    "allSegment": "所有{name}",
+    "scale": "单位",
+    "scaleActual": "实际值",
+    "scaleThousands": "千",
+    "scaleMillions": "百万",
+    "showZeros": "显示零值",
+    "truncated": "为保持报表可读性，部分分列已隐藏。",
+    "options": "选项",
+    "expandAll": "全部展开",
+    "collapseAll": "全部折叠",
+    "expandSection": "展开{section}",
+    "collapseSection": "折叠{section}",
+    "payPeriods": "发薪期",
+    "fiscalPeriods": "会计期间"
+  },
+  "balanceSheet": {
+    "title": "资产负债表",
+    "asOf": "截至 {date}",
+    "assets": "资产",
+    "liabilities": "负债",
+    "equity": "所有者权益",
+    "equation": "资产 = 负债 + 权益",
+    "balanced": "已平衡",
+    "offBy": "相差 {amount}",
+    "liabilitiesAndEquity": "负债和所有者权益合计"
+  },
+  "pnl": {
+    "title": "利润表",
+    "dateRange": "{from} → {to}",
+    "vsPriorYear": "与上年同期对比",
+    "revenue": "收入",
+    "grossProfit": "毛利",
+    "netIncome": "净利润",
+    "costOfGoodsSold": "销售成本",
+    "expenses": "费用",
+    "totalRevenue": "收入合计",
+    "columns": {
+      "current": "本期",
+      "priorYear": "上年同期",
+      "delta": "Δ",
+      "deltaPct": "Δ%"
+    }
+  },
+  "trialBalance": {
+    "title": "试算平衡表",
+    "description": "截至 {date} · {count, plural, one {# 个有活动的科目} other {# 个有活动的科目}}",
+    "columns": {
+      "debits": "借方",
+      "credits": "贷方"
+    },
+    "totals": "合计"
+  },
+  "partners": {
+    "payablesTitle": "按供应商列示应付款",
+    "receivablesTitle": "按客户列示应收款",
+    "description": "根据未清项目总账行列示各往来方的净头寸。",
+    "payables": "应付款",
+    "receivables": "应收款",
+    "searchPlaceholder": "搜索往来方…",
+    "totalOutstanding": "未清合计",
+    "partiesWithBalance": "有余额的往来方",
+    "columns": {
+      "outstanding": "未清",
+      "glLines": "总账行数"
+    },
+    "noPartyOnLines": "（行上无往来方）",
+    "noPartyDrillLabel": "无往来方的统制科目明细"
+  },
+  "statementsPicker": {
+    "title": "客户对账单",
+    "searchPlaceholder": "搜索客户…",
+    "columnCustomer": "客户",
+    "columnBalance": "未结余颍",
+    "periodRange": "{from} → {to}",
+    "periodDefault": "当前期间",
+    "emptyTitle": "没有有余额的客户",
+    "emptyHint": "过账一张应收发票后将显示在此处。",
+    "sendAction": "发送对账单"
+  },
+  "statementBatch": {
+    "title": "发送对账单",
+    "sendsTitle": "对账单批量发送",
+    "periodRange": "{from} → {to}",
+    "periodDefault": "截至今日的余额",
+    "overdueAll": "全部余额",
+    "overdueOnly": "仅逾期",
+    "currencyLabel": "币种",
+    "currencyAll": "全部币种",
+    "columnCustomer": "客户",
+    "columnBalance": "余额",
+    "columnOverdue": "逾期",
+    "columnEmail": "对账单邮箱",
+    "columnCreated": "创建时间",
+    "columnPeriod": "期间",
+    "columnRecipients": "收件人",
+    "columnSent": "已发送",
+    "columnFailed": "失败",
+    "columnSkipped": "已跳过",
+    "columnStatus": "状态",
+    "columnError": "错误",
+    "summaryReady": "{count} 可发送 · {skipped} 无邮箱",
+    "sendButton": "发送对账单",
+    "sending": "发送中…",
+    "viewBatches": "查看批次",
+    "emptyTitle": "没有有余额的客户",
+    "emptyHint": "过账一张应收发票后将显示在此处。",
+    "sendsEmptyTitle": "暂无发送批次",
+    "sendsEmptyHint": "从对账单报表发送后，每批都会显示在这里。",
+    "exclusionsTitle": "未登记邮箱",
+    "exclusionFix": "添加邮箱",
+    "notAllowed": "发送对账单需要应收发送权限——请管理员将其添加到您的角色。",
+    "periodInputError": "对账单期间无效。请更正日期：“开始”必须早于或等于“结束”，且两者均须使用 YYYY-MM-DD 格式。",
+    "statusQueued": "排队中",
+    "statusSending": "发送中",
+    "statusDone": "完成",
+    "statusSent": "已发送",
+    "statusFailed": "失败",
+    "statusSkipped": "已跳过",
+    "retryButton": "重试失败",
+    "retrying": "重试中…"
+  },
+  "necPreparation": {
+    "cashBasisNotice": "现金制：{year}年实际支付的款项，而非开票金额。卡付款除外。",
+    "searchPlaceholder": "搜索供应商",
+    "columnThreshold": "阈值",
+    "columnPayments": "付款",
+    "columnNotes": "备注",
+    "columnCardPaid": "卡付款（已除外）",
+    "columnDate": "日期",
+    "columnNumber": "单号",
+    "columnCash": "已付",
+    "totalLabel": "NEC 应申报总额",
+    "cardTotalLabel": "已除外的卡付款",
+    "thresholdReportable": "应申报",
+    "thresholdBelow": "低于阈值",
+    "cardExcluded": "卡付款{amount} — 已除外",
+    "paymentsTitle": "向{vendor}的付款",
+    "allVendors": "所有供应商",
+    "emptyTitle": "无应申报供应商",
+    "emptyDescription": "{year}年没有计入1099-NEC项的已过账供应商付款。",
+    "refusalTitle": "准备不可用",
+    "emptyVendorsDescription": "{year}这些已付款供应商缺少申报信息：{vendors}。请打开供应商档案进行标记或补全缺失信息。",
+    "emptyVendorAction": "打开供应商档案",
+    "emptyUnpostedDescription": "{year}有{count}笔供应商付款（{total}）尚未过账。过账后即可在此查看。",
+    "emptyPaymentsAction": "打开付款"
+  },
+  "aging": {
+    "receivablesTitle": "应收账龄",
+    "payablesTitle": "应付账龄",
+    "asOf": "截至 {date} 的未清项目",
+    "receivables": "应收款",
+    "payables": "应付款",
+    "noParty": "（无往来方）",
+    "noPartyNote": "未记录往来方——例如期初余额日记账。",
+    "empty": "截至该日期无未清项目。",
+    "columns": {
+      "total": "合计",
+      "due": "到期",
+      "age": "账龄（天）",
+      "bucket": "分档",
+      "currency": "币种",
+      "txnOpen": "未清（交易币种）",
+      "ageBasisDate": "账龄基准日期",
+      "ageBasisSource": "账龄基准"
+    },
+    "buckets": {
+      "current": "未逾期",
+      "b1": "1–30",
+      "b2": "31–60",
+      "b3": "61–90",
+      "b4": "90+"
+    },
+    "summary": "汇总",
+    "detail": "明细",
+    "fromBase": "从基准币种",
+    "fromTransaction": "从交易币种",
+    "inCurrency": "以{currency}计",
+    "currency": "币种",
+    "convertFrom": "换算来源",
+    "baseOption": "基准币种",
+    "transactionOption": "交易币种",
+    "controlEntries": {
+      "label": "无未清项目的控制账户分录",
+      "hint": "记入控制账户、但没有对应发票、账单或贷项通知单的分录",
+      "more": "另有 {count} 条"
+    },
+    "dateSources": {
+      "due_date": "到期日",
+      "posting_date": "过账日期",
+      "document_date": "单据日期"
+    }
+  },
+  "cashFlow": {
+    "title": "现金流量表",
+    "dateRange": "{from} → {to}",
+    "openingCash": "期初现金",
+    "closingCash": "期末现金",
+    "netChange": "现金净变动",
+    "fxEffect": "汇率变动对现金的影响",
+    "empty": "本期间内无现金变动。",
+    "sections": {
+      "operating": "经营活动",
+      "investing": "投资活动",
+      "financing": "筹资活动"
+    },
+    "subtotal": "{section}产生的现金净额",
+    "reconciliation": "期初 + 净变动 = 期末",
+    "reconciled": "已勾稽",
+    "offBy": "相差 {amount}"
+  },
+  "cashFlowIndirect": {
+    "title": "现金流量表（间接法）",
+    "dateRange": "{from} → {to}",
+    "openingCash": "期初现金",
+    "closingCash": "期末现金",
+    "netChange": "现金净变动",
+    "empty": "本期间内无现金变动。",
+    "netIncome": "净利润",
+    "adjustmentsHeader": "将净利润调节为经营活动现金净流量的调整项目",
+    "wcHeader": "经营性营运资本的变动",
+    "sections": {
+      "operating": "经营活动",
+      "investing": "投资活动",
+      "financing": "筹资活动"
+    },
+    "adjustments": {
+      "depreciation": "折旧与摊销",
+      "disposal": "资产处置（收益）损失",
+      "unrealizedFx": "未实现汇兑（收益）损失"
+    },
+    "subtotals": {
+      "operating": "经营活动产生的现金流量净额",
+      "investing": "投资活动产生的现金流量净额",
+      "financing": "筹资活动产生的现金流量净额"
+    },
+    "fxEffect": "汇率变动对现金的影响",
+    "reconciliation": "期初 + 净变动 = 期末",
+    "reconciled": "已勾稽",
+    "offBy": "相差 {amount}"
+  },
+  "custom": {
+    "kind": {
+      "builtIn": "内置",
+      "custom": "自定义"
+    },
+    "running": "运行中…",
+    "list": {
+      "title": "自定义报表",
+      "description": "基于总账构建、保存、运行并安排报表——明细行或分组汇总，含筛选、分列与度量。",
+      "searchPlaceholder": "搜索报表…",
+      "kindFilterLabel": "类型",
+      "emptyTitle": "尚无报表",
+      "emptyDescription": "构建您的第一张自定义报表以开始使用。",
+      "columns": {
+        "report": "报表",
+        "kind": "类型"
+      },
+      "summarySummarize": "{source}的汇总 · {groups, plural, one {# 个分组} other {# 个分组}}，{measures, plural, one {# 个度量} other {# 个度量}}",
+      "summaryRows": "{source}明细 · {columns, plural, one {# 列} other {# 列}}"
+    },
+    "actions": {
+      "run": "运行",
+      "clone": "克隆",
+      "loadFailed": "无法加载报表",
+      "cloneFailed": "无法克隆报表",
+      "cloned": "报表已克隆",
+      "copyName": "{name}（副本）",
+      "deleteConfirm": "删除此报表？其排程和运行历史也将一并删除。",
+      "deleteFailed": "无法删除报表",
+      "deleted": "报表已删除"
+    },
+    "newButton": {
+      "label": "新建报表",
+      "untitledName": "未命名报表",
+      "createFailed": "无法创建报表"
+    },
+    "filterTree": {
+      "match": "匹配",
+      "allOfFollowing": "以下全部条件",
+      "anyOfFollowing": "以下任一条件",
+      "noConditions": "无条件——报表返回所有行。",
+      "addCondition": "条件",
+      "addGroup": "分组",
+      "noValue": "（无值）",
+      "valuePlaceholder": "值",
+      "listPlaceholder": "以逗号分隔的多个值",
+      "moneyValue": "金额 {index}",
+      "addMoneyValue": "添加金额",
+      "removeMoneyValue": "移除金额 {index}",
+      "removeConditionAria": "移除条件"
+    },
+    "resultView": {
+      "noRows": "没有与此报表匹配的行。"
+    },
+    "builder": {
+      "namePlaceholder": "报表名称",
+      "nameRequired": "输入报表名称以保存。",
+      "descriptionPlaceholder": "描述（可选）",
+      "allChangesSaved": "所有更改已保存",
+      "unsavedChanges": "有未保存的更改…",
+      "runAndSchedule": "运行与排程",
+      "source": "数据源",
+      "sourceSearchPlaceholder": "搜索报表数据源…",
+      "mode": "模式",
+      "detailRows": "明细行",
+      "summarize": "汇总",
+      "sortBy": "排序依据",
+      "sortDefault": "默认",
+      "direction": "方向",
+      "descending": "降序",
+      "ascending": "升序",
+      "rowLimit": "行数上限",
+      "rowLimitHint": "完整运行使用此行数限制。实时预览显示前 {previewRows} 行。",
+      "pageSetup": {
+        "title": "PDF 页面设置",
+        "hint": "控制此报表打印为 PDF 的方式（纸张、方向、密度、页边距）。",
+        "paper": "纸张大小",
+        "paperLetter": "Letter",
+        "paperA4": "A4",
+        "paperLegal": "Legal",
+        "orientation": "方向",
+        "landscape": "横向",
+        "portrait": "纵向",
+        "density": "密度",
+        "densityStandard": "标准",
+        "densityCompact": "紧凑（每页更多行）",
+        "marginMm": "页边距（毫米）",
+        "showSummary": "显示摘要栏"
+      },
+      "livePreview": "实时预览",
+      "previewFailed": "预览失败",
+      "runningPreview": "正在运行预览…",
+      "previewEmptyHint": "调整报表以查看实时预览。",
+      "columns": "列",
+      "sectionBy": "分节依据（可选）",
+      "noSections": "无分节",
+      "sectionByHint": "按此列将明细行归入带标题的各节。",
+      "groupBy": "分组依据",
+      "noGroupsHint": "无分组——度量汇总为单一总计。",
+      "measures": "度量",
+      "noBin": "不分组",
+      "removeGroupAria": "移除分组",
+      "removeMeasureAria": "移除度量",
+      "addMeasure": "添加度量",
+      "addFormula": "添加公式",
+      "measureLabel": "度量标签",
+      "filterThisMeasure": "筛选此度量",
+      "formulaExpression": "公式表达式",
+      "formulaOperandKind": "操作数类型",
+      "formulaOperandMeasure": "度量",
+      "formulaOperandConstant": "常量",
+      "formulaOperandOperation": "运算",
+      "formulaOperator": "运算符",
+      "formulaAdd": "加法",
+      "formulaSubtract": "减法",
+      "formulaMultiply": "乘法",
+      "formulaDivide": "除法",
+      "formulaFormat": "格式",
+      "formulaUndefinedLabel": "未定义结果标签",
+      "formulaGuards": "未定义条件",
+      "addFormulaGuard": "添加条件",
+      "formulaGuardMeasure": "条件度量",
+      "formulaGuardWhen": "当值为",
+      "formulaGuardZero": "零",
+      "formulaGuardNull": "空值",
+      "formulaGuardLabel": "说明",
+      "removeFormulaGuardAria": "移除条件",
+      "bin": {
+        "day": "按天",
+        "week": "按周",
+        "month": "按月",
+        "quarter": "按季度",
+        "year": "按年",
+        "fiscal_period": "按会计期间",
+        "fiscal_quarter": "按会计季度",
+        "fiscal_year": "按会计年度"
+      },
+      "agg": {
+        "count": "行数计数",
+        "countDistinct": "去重计数",
+        "sum": "求和",
+        "avg": "平均值",
+        "min": "最小值",
+        "max": "最大值"
+      },
+      "running": "运行中…",
+      "selectedColumns": "已选列",
+      "columnPickerHint": "搜索此数据源提供的所有字段，包括关联记录和稳定标识符。",
+      "columnSearchPlaceholder": "搜索列…",
+      "useDefaults": "默认值",
+      "selectAll": "全选",
+      "clearAll": "清除",
+      "noColumnsMatch": "没有可用列与此搜索匹配。",
+      "fieldGroups": {
+        "record": "记录字段",
+        "related": "关联和连接字段",
+        "identifiers": "标识符"
+      },
+      "addColumn": "添加列",
+      "labelOverridePlaceholder": "重命名…",
+      "moveUpAria": "上移",
+      "moveDownAria": "下移",
+      "removeColumnAria": "移除列",
+      "thenBy": "然后按",
+      "addSortLevel": "添加排序层级",
+      "removeSortAria": "移除排序层级",
+      "noColumnsSelected": "未选择任何列——请至少添加一列。",
+      "tabs": {
+        "source": "数据源",
+        "columns": "列",
+        "grouping": "分组",
+        "sorting": "排序",
+        "filter": "筛选",
+        "format": "格式"
+      }
+    },
+    "runner": {
+      "downloadCsv": "下载 CSV",
+      "downloadPdf": "下载 PDF",
+      "downloadXlsx": "下载 Excel",
+      "runNow": "立即运行",
+      "runFailed": "报表运行失败",
+      "runFailedHelp": "无法运行报表。请重试；如果问题仍然存在，请联系管理员。",
+      "runComplete": "报表运行完成",
+      "emptyHint": "运行报表以在此查看结果。运行结果会保存并可下载为 CSV。",
+      "scheduledDelivery": "定时投递",
+      "recentRuns": "最近运行",
+      "columns": {
+        "trigger": "触发方式",
+        "rows": "行数",
+        "finished": "完成时间",
+        "delivery": "投递"
+      },
+      "status": {
+        "succeeded": "成功",
+        "running": "运行中",
+        "queued": "排队中",
+        "failed": "失败"
+      },
+      "trigger": {
+        "manual": "手动",
+        "scheduled": "定时"
+      },
+      "deliveryEvidence": "已发送 {sent}/{total} · 失败 {failed} · 已阻止 {suppressed}",
+      "pdf": "PDF 凭证",
+      "csv": "CSV"
+    },
+    "nl": {
+      "title": "询问报表",
+      "description": "用日常语言提问 — 助手起草经验证的定义，您在构建器中预览并另存为视图。",
+      "placeholder": "例如第三季度各部门人数",
+      "ask": "提问",
+      "draftsTitle": "您的草稿",
+      "empty": "暂无草稿 — 请在上方提问并保存助手的草稿。",
+      "question": "问题",
+      "entity": "实体",
+      "status": "状态",
+      "created": "创建于",
+      "saveAsView": "另存为视图",
+      "discard": "舍弃",
+      "failed": "无法加载草稿。",
+      "statuses": {
+        "drafted": "草稿",
+        "saved": "已保存",
+        "discarded": "已舍弃"
+      }
+    }
+  },
+  "schedule": {
+    "updateFailed": "更新失败",
+    "paused": "排程已暂停",
+    "resumed": "排程已恢复",
+    "deleteConfirm": "删除此排程？",
+    "deleted": "排程已删除",
+    "noScheduleYet": "尚无投递排程。",
+    "addOneHint": "添加一个排程以按周期通过电子邮件发送此报表。",
+    "pausedBadge": "已暂停",
+    "pause": "暂停",
+    "resume": "恢复",
+    "deleteAria": "删除排程",
+    "recipientsTo": "发送至 {emails}",
+    "noRecipients": "未设置收件人",
+    "nextRun": "下次运行 {time}",
+    "addSchedule": "添加排程",
+    "cadence": "频率",
+    "cadences": {
+      "daily": "每日",
+      "weekly": "每周",
+      "monthly": "每月"
+    },
+    "dayOfWeek": "星期几",
+    "weekdays": {
+      "sunday": "星期日",
+      "monday": "星期一",
+      "tuesday": "星期二",
+      "wednesday": "星期三",
+      "thursday": "星期四",
+      "friday": "星期五",
+      "saturday": "星期六"
+    },
+    "dayOfMonth": "每月几日",
+    "time": "时间",
+    "timezone": "时区",
+    "recipients": "收件人",
+    "recipientsPlaceholder": "finance@example.com, cfo@example.com",
+    "recipientsHint": "以逗号分隔的电子邮件地址。投递任务将排队交由工作进程处理（见下文）。",
+    "saveSchedule": "保存排程",
+    "saved": "排程已保存",
+    "saveFailed": "无法保存排程",
+    "describe": {
+      "daily": "每日 {time}（{zone}）",
+      "weekly": "每周{day} {time}（{zone}）",
+      "monthly": "每月 {dayOfMonth} 日 {time}（{zone}）",
+      "weekdays": {
+        "sun": "星期日",
+        "mon": "星期一",
+        "tue": "星期二",
+        "wed": "星期三",
+        "thu": "星期四",
+        "fri": "星期五",
+        "sat": "星期六"
+      }
+    },
+    "drawerDescription": "按计划通过邮件发送此报表。计划将使用创建时保存的筛选条件运行。",
+    "loading": "正在加载计划…"
+  },
+  "catalog": {
+    "entities": {
+      "equity_compensation_run_lines": {
+        "label": "股权激励计提明细",
+        "description": "已过账的股权激励明细：累计确认成本及每次过账的变动。"
+      },
+      "equity_securities_register": {
+        "label": "权益证券登记簿",
+        "description": "截至基准日发行的每项证券，及其条款、当日状态和数量。"
+      },
+      "equity_cap_table_positions": {
+        "label": "股权结构表持仓变动",
+        "description": "股票凭证、授予或计划池持仓的每次变动（拆股重述并折算为普通股）。"
+      },
+      "ledger_lines": {
+        "label": "总账行",
+        "description": "每条分录行及其分录、科目、往来方和维度——完整的总账明细，含已过账或草稿。"
+      },
+      "documents": {
+        "label": "交易",
+        "description": "每笔交易——应付账单、发票、贷记、付款、费用报销单、支票、卡消费、日记账、订单和报价单。筛选类型以聚焦于一种或多种类型。"
+      },
+      "parties": {
+        "label": "往来方",
+        "description": "客户、供应商和员工——每个往来方一行，含其角色标识和员工明细。"
+      },
+      "accounts": {
+        "label": "科目",
+        "description": "会计科目表——编号、名称、类型和过账标识。"
+      },
+      "transaction_lines": {
+        "label": "交易行",
+        "description": "跨所有类型的行级交易明细——项目、科目、数量、金额、开票状态和维度。"
+      },
+      "promotion_performance": {
+        "label": "促销效果",
+        "description": "各促销产生的折扣行，含折扣金额及关联的毛收入和净收入，按期间和促销划分。"
+      },
+      "journal_entries": {
+        "label": "日记账分录",
+        "description": "日记账分录抬头——编号、过账日期、状态、来源和备注。"
+      },
+      "items": {
+        "label": "项目",
+        "description": "项目与服务目录——服务、库存、人工、费用和折扣，含费率和科目。"
+      },
+      "inventory_lot_movements": {
+        "label": "库存批次变动",
+        "description": "与批次关联的每笔库存变动——包括物料、到期日、数量、库位、源单据和往来方，用于召回和追溯。"
+      },
+      "projects": {
+        "label": "项目",
+        "description": "项目/工程——状态、客户、开票方式、进度和采购订单号。"
+      },
+      "timesheets": {
+        "label": "工时记录",
+        "description": "工时表条目——员工、日期、工时、可计费状态、项目和审批状态。"
+      },
+      "timesheet_weeks": {
+        "label": "工时表周",
+        "description": "每周工时表、提交和审批日期，以及总工时。"
+      },
+      "field_clock_events": {
+        "label": "外勤打卡",
+        "description": "移动端和考勤机的打卡操作 — 谁、何时、围栏判定，以及配对如何计价。仅含判定标志；原始坐标需要人事雇用权限。"
+      },
+      "field_clock_coordinates": {
+        "label": "打卡坐标",
+        "description": "每次打卡的原始坐标 — 工人位置，仅有人事雇用权限才可见。其他人的判定标志在外勤打卡中。"
+      },
+      "crew_time_batches": {
+        "label": "班组批次",
+        "description": "工头按项目按日提交的班组批次 — 各审批阶段的状态、工时和人数。"
+      },
+      "fixed_assets": {
+        "label": "固定资产",
+        "description": "固定资产台账——状态、购置、成本、保管人和维度。"
+      },
+      "tax_codes": {
+        "label": "税码",
+        "description": "税码——辖区、范围和可抵扣性。"
+      },
+      "pay_stubs": {
+        "label": "工资条",
+        "description": "每位员工每个发薪批次一行 — 应发合计、法定扣缴、实发工资和雇主成本。需要薪酬权限。"
+      },
+      "pay_stub_lines": {
+        "label": "工资条明细",
+        "description": "按薪酬项目细分的工资数据 — 工资条上的每个所得、扣除或雇主供应项目为一行，含工时、费率、金额和年初至今累计。需要薪酬权限。"
+      },
+      "payroll_parallel_findings": {
+        "label": "并行运行比对结果",
+        "description": "与原供应商并行运行，逐格比对：对每位员工和每个薪酬项目，原工资系统支付金额、本系统计算金额及差异。需要薪酬权限。"
+      },
+      "equipment": {
+        "label": "设备",
+        "description": "自有与租用设备 — 标识信息、产能、用于计费的收费品目和费率表，以及每台设备的成本与回收情况。"
+      },
+      "entitlement_balances": {
+        "label": "福利余额",
+        "description": "每位员工每个支付账户一行 — 年假、存休、福利冲抵，并显示余额、生效上限和剩余额度。需要薪酬权限。"
+      },
+      "entitlement_service_milestones": {
+        "label": "服务年限里程碑",
+        "description": "每位员工何时达到基于服务年限的福利档位，以及当前生效的档位。需要薪酬权限。"
+      },
+      "allocation_runs": {
+        "label": "分摊运行",
+        "description": "每次期间分摊计算或过账一行 — 规则、版本、期间、账簿、来源总额、已分摊额、残差及状态。需要分摊权限。"
+      },
+      "allocation_lineage": {
+        "label": "分摊溯源",
+        "description": "将每个分摊行追溯至规则版本、来源期间、科目及维度，并列示动因份额与金额。需要分摊权限。"
+      },
+      "crm_opportunities": {
+        "label": "商机",
+        "description": "包含阶段、关单日期、金额、概率及负责人的销售商机信息。"
+      },
+      "crm_opportunity_lines": {
+        "label": "商机明细",
+        "description": "销售商机中的产品和服务行，包含数量、单价、金额、成本及品类关联。"
+      },
+      "crm_account_profiles": {
+        "label": "CRM账户与线索",
+        "description": "包含生命周期阶段、资格评估、行业分类及销售区域的客户画像。"
+      },
+      "crm_activities": {
+        "label": "CRM跟进活动",
+        "description": "涵盖任务、通话、日程、邮件与跟进笔记的客户互动记录。"
+      },
+      "hrm_headcount": {
+        "label": "人员数量",
+        "description": "每个雇主子公司和部门一行：报表截止日期在职的雇用，以及来自生效主要岗位分配的全职当量合计。需要人力资源雇用权限。"
+      },
+      "hrm_employment_history": {
+        "label": "雇用历史",
+        "description": "每个雇用版本一行：人员、雇主、状态、生效与记录时间戳，以及关闭证据的原因。需要人力资源雇用权限。"
+      },
+      "hrm_change_requests": {
+        "label": "变更申请",
+        "description": "每条雇用变更申请一行：状态、类型、雇用、申请人、提交与决定时间戳、绑定的审批流程和修订绑定。需要人力资源雇用权限。"
+      },
+      "hrm_positions": {
+        "label": "职位",
+        "description": "报表日期每个已设立职位一行：编码、标题、状态、部门、雇主以及计划 FTE、已拨款 FTE 和已填补 FTE。需要人力资源职位权限。"
+      },
+      "hrm_processes": {
+        "label": "流程清单",
+        "description": "每个流程清单步骤一行 — 流程类型与状态、员工、模板、步骤负责人、到期日、凭证类型，以及步骤状态及其凭证。需要 HRM 流程权限。"
+      },
+      "hrm_leave_absences": {
+        "label": "休假缺勤",
+        "description": "每个缺勤日一行——人员、雇主、当时部门、休假类型和小时。冲销为单独行；求和为净额。需要休假权限。"
+      },
+      "hrm_requisitions": {
+        "label": "招聘需求",
+        "description": "每个空缺一行: 编号、标题、状态、雇主、部门、岗位以及计划数与已入职数。需要招聘权限。"
+      },
+      "hrm_applications": {
+        "label": "应聘",
+        "description": "每位候选人一行: 漏斗阶段及填补用时。联系方式从不出现,仅显示姓名。需要招聘权限。"
+      },
+      "hrm_reviews": {
+        "label": "评审",
+        "description": "每次绩效评审一行 — 周期与期间、员工、类型、状态，以及作者评分与校准后评分。仅HR：运行者持有绩效权限，未共享评审不会离开HR范围。"
+      },
+      "hrm_goals": {
+        "label": "目标",
+        "description": "每个绩效目标一行 — 员工、标题、状态、进度和截止日期。"
+      },
+      "hrm_turnover": {
+        "label": "流失",
+        "description": "每位离职者一行 — 人员、终止日期、在职天数、离职原因，以及离职记录中的自愿与惋惜标志。按终止月份和部门分组得到期间×部门离职表；比率来自留任面板。"
+      },
+      "hrm_benefit_enrollments": {
+        "label": "福利参保",
+        "description": "每次参保一行 — 参保人、雇主、参保时部门、计划与保障档次、状态及按期存储金额。需要福利权限。"
+      },
+      "automations": {
+        "label": "自动化",
+        "description": "每个自动化配方一行 — 触发器类型、状态、版本和上次运行。需要自动化权限。"
+      },
+      "automation_runs": {
+        "label": "自动化运行",
+        "description": "每次触发一行 — 执行版本、主体、状态、步骤和错误。需要自动化权限。"
+      },
+      "hrm_action_reasons": {
+        "label": "操作原因",
+        "description": "每个HR操作的原因代码一行 — 变更申请的词汇表。需要HR雇佣权限。"
+      },
+      "hrm_rate_schedule_lines": {
+        "label": "工资表",
+        "description": "每个工资表、分类和生效日期一行：可确定的基本工资、现金津贴、可抵免部分和加班倍率。"
+      },
+      "hrm_per_diem_entries": {
+        "label": "每日津贴",
+        "description": "每个雇佣关系、项目和日期一行：已计算的津贴和差旅费及其状态。"
+      },
+      "hrm_comp_class_split": {
+        "label": "类别拆分",
+        "description": "优先级规则及其保险类别：哪个类别为每小时定价及其每100费率。"
+      },
+      "hrm_certified_runs": {
+        "label": "认证运行",
+        "description": "按项目和周的认证工资运行：冻结数据含格式文件和修订链接。"
+      },
+      "hrm_compliance_findings": {
+        "label": "发现项",
+        "description": "按种类的追加式运行前标记：比例违规、缺少工资标准、未解决类别。"
+      },
+      "hrm_pay_bands": {
+        "label": "薪酬带宽",
+        "description": "按岗位级别、法律实体、币种和生效日期查看最低、目标及最高薪酬。"
+      },
+      "hrm_comp_cycle_lines": {
+        "label": "调薪明细",
+        "description": "每个决定一行：人员、雇主、冻结标准、提议与状态。"
+      },
+      "hrm_headcount_plan_lines": {
+        "label": "规划明细",
+        "description": "每个计划变动一行：规划、类型、标题、FTE、测算成本与状态。"
+      },
+      "hrm_pay_gap_snapshots": {
+        "label": "差距快照",
+        "description": "每个快照×类别一行：级别、人数、差距与标记。"
+      },
+      "hrm_qualifications": {
+        "label": "资格",
+        "description": "每项持有的认证或许可证一行 — 持有人、雇主、类型与类别、签发与到期，以及带验证的存储状态。"
+      },
+      "hrm_qualification_alerts": {
+        "label": "资格提醒",
+        "description": "每个认证续期提醒一行 — 持有人、类型、到期、触发的提前天数计划以及是否已发送。"
+      },
+      "hrm_one_on_ones": {
+        "label": "一对一会议",
+        "description": "每次一对一会议一行 — 经理、下属、计划与实际日期以及状态。需要人力资源绩效权限。"
+      },
+      "hrm_feedback": {
+        "label": "反馈",
+        "description": "每条表扬、反馈或请求一行 — 对象、类型、可见范围和记录日期。需要人力资源绩效权限。"
+      },
+      "hrm_calibration_entries": {
+        "label": "校准记录",
+        "description": "每条已校准评估一行 — 会议、员工、建议评级与校准评级、潜力以及决定人。需要人力资源绩效权限。"
+      },
+      "hrm_talent_reviews": {
+        "label": "人才盘点",
+        "description": "每次人才盘点一行 — 员工、绩效与潜力、流失影响与风险以及晋升准备度。需要人力资源绩效权限。"
+      },
+      "hrm_documents": {
+        "label": "人力资源文档",
+        "description": "每个 HR 文档一行——标题、声明类别、生命周期状态、发送/完成/到期和法定保留。"
+      },
+      "hrm_document_signers": {
+        "label": "文档签署人",
+        "description": "每个有序签署人一行——文档、顺序、角色和状态。"
+      },
+      "hrm_retention_actions": {
+        "label": "保留操作",
+        "description": "每个保留操作一行——文档、类别、到期日、最终操作、执行和法定保留阻止。"
+      },
+      "hrm_survey_results": {
+        "label": "调查结果",
+        "description": "每个调查一行——类型、匿名等级、状态、邀请数与回答数、截止日期。"
+      },
+      "hrm_org_chart": {
+        "label": "组织架构图",
+        "description": "报告日期每个在职雇佣一行——姓名、职位、部门和直线经理。"
+      },
+      "hrm_interview_slots": {
+        "description": "每个提议、预定或婉拒的面试时段一行，含时段与形式。联系方式与预定令牌绝不外流。",
+        "label": "面试时段"
+      },
+      "hrm_offers": {
+        "description": "每封录用函一行，含业务状态、签署状态与版本。金额、函件与签署证据绝不外流。",
+        "label": "录用函"
+      },
+      "hrm_pool_members": {
+        "description": "每位人才库成员一行：人才库、姓名与加入日期。仅姓名，无联系方式。",
+        "label": "库成员"
+      },
+      "hrm_postings": {
+        "description": "每个招聘渠道发布一行，含状态、申请数与结果回传数，用于衡量各渠道效果。",
+        "label": "渠道发布"
+      },
+      "hrm_retention_runs": {
+        "description": "每条保留规则每次执行一行，含匿名化、删除与延长数。",
+        "label": "保留执行"
+      },
+      "hrm_scorecards": {
+        "description": "每次面试一行，含小组评价汇总：已提交数、人数与总体分布。评价人明细绝不外流。",
+        "label": "评价汇总"
+      },
+      "payroll_anomaly_flags": {
+        "label": "薪资异常标记",
+        "description": "每个确定性运行前检查一行：类型、级别、状态、期间、雇佣关系及说明。"
+      },
+      "ai_decisions": {
+        "label": "AI 决策",
+        "description": "每个 AI 辅助答复一行：能力、对象、引用来源、无 PII 摘要及结果。从不输出摘要与提示。"
+      },
+      "ai_capabilities": {
+        "label": "AI 能力",
+        "description": "每项能力一行：自主性上限、评审人、提示、启用状态及上次评审。"
+      },
+      "backorders": {
+        "label": "欠交订单",
+        "description": "已批准销售订单中仍欠客户的库存行 — 每行的订购、已履行、已取消和未交数量，以及客户、物料和库存库位。"
+      },
+      "saas_metrics_subscriptions": {
+        "label": "SaaS订阅指标",
+        "description": "按月列示订阅变动，并显示客户和计划名称。"
+      },
+      "saas_metrics_facts": {
+        "label": "SaaS月度事实",
+        "description": "按法律实体汇总的月度可加总数据，包括收入口径。"
+      },
+      "saas_metrics_cohorts": {
+        "label": "SaaS客户群组",
+        "description": "按订阅群组列示月度客户数和MRR水平。"
+      },
+      "deferred_revenue_runoff": {
+        "label": "递延收入未来摊销",
+        "description": "按月份、递延科目、账簿和币种列示尚未过账的未来收入确认。"
+      },
+      "fund_ledger_lines": {
+        "label": "基金总账明细",
+        "description": "包含基金代码、基金名称和限制类别的已过账日记账明细。"
+      },
+      "functional_ledger_lines": {
+        "label": "功能总账明细",
+        "description": "包含部门和项目有效功能的已过账费用明细。"
+      },
+      "grant_pipeline": {
+        "label": "资助项目管线",
+        "description": "资助、赞助方、期间、状态和关联基金分类。"
+      },
+      "usage_billing_lines": {
+        "label": "用量计费明细",
+        "description": "列出已计价的用量发票行，并提供计价运行、计划版本、计量器、源记录哈希、期间及承诺窗口的追踪信息。"
+      },
+      "resourcing_utilization": {
+        "label": "利用率预测",
+        "description": "预测可计费利用率与每周净产能的关系。"
+      },
+      "resourcing_bench": {
+        "label": "闲置产能",
+        "description": "没有硬性预订的每周产能。"
+      },
+      "resourcing_capacity_demand": {
+        "label": "产能与需求",
+        "description": "比较净产能与指定人员、通用及加权销售管道需求。"
+      },
+      "resourcing_engagement": {
+        "label": "项目预测",
+        "description": "按月份和币种预测工时、收入、人工成本和利润。"
+      },
+      "sales_evidence": {
+        "label": "销售凭证",
+        "description": "不可更改的已归属销售积分和冲销，包括历史归属缺口。"
+      },
+      "sales_quota_attainment": {
+        "label": "销售配额达成",
+        "description": "配额版本、生命周期、员工或团队目标，以及目标货币下不可更改销售凭证的实际值。"
+      },
+      "cash_tenders": {
+        "label": "现销支付手段",
+        "description": "现销款项如何结算 — 每个支付手段一行，含方式、结算账户或储值卡及金额 — 按期间、方式和账户。"
+      },
+      "hrm_benefit_payroll_inputs": {
+        "label": "福利工资输入",
+        "description": "每月保障金额、员工扣款、雇主供款及对应的工资批次。"
+      },
+      "hrm_benefit_awards": {
+        "label": "福利奖励与支付",
+        "description": "员工计划奖励、审批证据、交付凭据及工资输入追溯。"
+      },
+      "contract_balances": {
+        "label": "合同余额",
+        "description": "主账簿中各收入合同的已开票、已确认与净头寸——合同资产与合同负债。"
+      },
+      "remaining_performance_obligations": {
+        "label": "剩余履约义务",
+        "description": "主账簿中按义务和月份列示的尚待确认交易价格及预计时间 (ASC 606-10-50-13)。"
+      },
+      "contract_cost_rollforward": {
+        "label": "合同成本调节表",
+        "description": "每项合同成本资产的已资本化、已摊销、已减值金额与期末余额。"
+      },
+      "contract_cost_postings": {
+        "label": "合同成本过账",
+        "description": "来自带标记总账的按期间列示的资本化、摊销与减值分录。"
+      },
+      "billing_import_reconciliation": {
+        "label": "账单导入对账",
+        "description": "按导入记录对账:月度 MRR 来源与 OpenBooks 对比、按客户的应收账款余额，以及阻止切换的差异。"
+      },
+      "shipment_labels": {
+        "label": "配送面单",
+        "description": "已购买的承运商面单，含实时成本、追踪状态及成本分录。"
+      },
+      "shipping_adjustments": {
+        "label": "承运商调账",
+        "description": "购买后适用的账单更正，含原因及入账状态。"
+      },
+      "stored_value_movements": {
+        "label": "储值变动",
+        "description": "每条储值台账一行——发行、兑换、调整、过期和余值确认，含方案、脱敏卡号、客户和账户余额。按方案和月份分组，编制负债变动表。"
+      },
+      "stored_value_balances": {
+        "label": "储值余额",
+        "description": "每个储值账户一行，含未清余额、客户地区和最近活动。按状态筛选，按地区和活动月份分组，复核无人认领款项。"
+      },
+      "pos_sessions": {
+        "label": "收银班次",
+        "description": "每个收银台钱箱班次一行，包含销售、退款、期初备用金、预期现金、清点现金和长短款。筛选已关班的班次即为 Z 报表历史。"
+      },
+      "pos_transactions": {
+        "label": "收银销售与退款",
+        "description": "每笔收银销售或退款一行，包含小票、收银台、班次、收银员和客户。按收银台或收银员分组即可查看各收银台和各收银员的销售额。"
+      },
+      "demand_forecast_accuracy": {
+        "label": "预测准确率",
+        "description": "按物料类别将历史需求预测与实际消耗对比评分: 已评分周数、平均绝对百分比误差与偏差。"
+      },
+      "channel_sales": {
+        "label": "渠道销售",
+        "description": "按渠道、日期、商品、库位和收款方式统计的网店订单 — 每个订单行一行，含过账状态和单据。"
+      },
+      "order_economics": {
+        "label": "订单毛利",
+        "description": "按渠道订单明细存储的贡献毛利数据，毛利以公式度量表示。"
+      },
+      "collection_recovery": {
+        "label": "催收回收",
+        "description": "自动催收引擎扣款的每张发票占一行 — 尝试次数、首次拒付类别、后续位置是否收回及收回途径、收回天数。按拒付类别和服务商分组查看回收率。"
+      },
+      "payout_reconciliation": {
+        "label": "付款核对",
+        "description": "将每笔付款拆分为结算明细，附带关联凭证、银行到账和在途计提——每行一条明细，含付款状态与差额。"
+      },
+      "manufacturing_work_orders": {
+        "label": "生产工单",
+        "description": "按子公司划分的生产工单生命周期。统计的是工单数量，而非不同计量单位的产量合计。"
+      },
+      "managed_property_portfolio": {
+        "label": "管理物业",
+        "description": "当前物业组合的生命周期，仅涵盖用户获准访问的法律实体。"
+      },
+      "prepaid_amortization_plan": {
+        "label": "预付费用摊销计划",
+        "description": "按月份、科目和摊销计划列示预付费用的计划及已摊销期间。"
+      },
+      "prepaid_amortization_reconciliation": {
+        "label": "预付费用对账",
+        "description": "将总账中递延科目的变动与其摊销计划并列，并列示截至某日的差额。"
+      },
+      "fixed_asset_register": {
+        "label": "按账簿列示的固定资产登记簿",
+        "description": "所有启用账簿中的每项固定资产（包括在建工程和组成部分资产），列示状态、上级资产、成本、累计折旧及当前账面价值。"
+      },
+      "fixed_asset_rollforward": {
+        "label": "固定资产变动表",
+        "description": "按资产和账簿列示的月末成本与累计折旧：期初、增加、转移、处置、在建工程转入、折旧、重新计量和期末。按账簿和类别汇总即可得到变动表。"
+      },
+      "fixed_asset_depreciation_forecast": {
+        "label": "折旧预测",
+        "description": "根据每项资产的当前折旧计划，按资产、账簿和期间列示尚未过账的计划折旧。"
+      },
+      "asset_proposals": {
+        "label": "资产建议",
+        "description": "建议资本化的已过账采购明细行，列示其来源、供应商、科目、规则、金额和处理决定。"
+      },
+      "asset_maintenance_due": {
+        "label": "资产维护到期",
+        "description": "启用的维护计划及其下次到期日和计量读数、最新读数，以及在报表日期是否为已计划、到期或逾期。"
+      },
+      "asset_insured_values": {
+        "label": "保险价值与净账面价值对比",
+        "description": "在报表日期由有效保险单承保的每项资产，列示其保险价值和重置价值与主账簿账面价值的对比及差额。"
+      },
+      "asset_cip_costs": {
+        "label": "在建工程成本",
+        "description": "关联到在建工程记录的每条总账明细行（账单、日记账和项目成本），列示其记录、科目、项目和金额，用于核对明细账与在建工程科目。"
+      },
+      "customer_rebate_accruals": {
+        "label": "客户返利计提",
+        "description": "以追加方式保留已获得返利、追溯分档调整和分录来源。"
+      },
+      "customer_rebate_claims": {
+        "label": "客户返利申领",
+        "description": "已获得申领、租户 Flows 审批及原生结算凭据。"
+      },
+      "vendor_rebate_accruals": {
+        "label": "供应商返利计提",
+        "description": "以追加方式保留已获得返利、追溯分档调整和分录来源。"
+      },
+      "vendor_rebate_claims": {
+        "label": "供应商返利申领",
+        "description": "已获得申领、租户 Flows 审批及原生结算凭据。"
+      },
+      "service_jobs_by_status": {
+        "label": "按状态统计的服务工单",
+        "description": "每个服务工单一行，包含状态、优先级、计费方式和客户。未结工单显示截至报表日期的账龄天数及账龄区间；已完成工单显示所用天数。"
+      },
+      "service_technician_utilization": {
+        "label": "技术员利用率",
+        "description": "每位技术员每天一行：按有效派工预约计算的服务上门预约工时，与在服务上门中记录的人工工时对比。"
+      },
+      "service_first_time_fix": {
+        "label": "首次修复",
+        "description": "每个已完成且不属于周期性协议的服务工单一行：已完成和无法完成的服务上门次数，以及该工单是否在首次上门时修复（恰好一次已完成上门且没有无法完成的上门）。"
+      },
+      "service_quote_win_rate": {
+        "label": "服务报价",
+        "description": "每份已发送的服务报价一行，包含决定、报价金额和接受金额（含所选附加项和税费），以报价币种计。"
+      },
+      "service_revenue_per_job": {
+        "label": "每个服务工单的收入",
+        "description": "每个已完成服务工单一行，包含为其开票的已过账发票的收入（税前）和金额，以工单币种计。"
+      }
+    },
+    "columns": {
+      "equity_compensation_run_lines": {
+        "through_date": "计提截止日",
+        "security_number": "证券",
+        "security_kind": "类型",
+        "holder": "持有人",
+        "share_class": "股份类别",
+        "plan": "计划",
+        "subsidiary": "子公司",
+        "currency": "币种",
+        "cumulative": "累计确认",
+        "previous": "此前已过账",
+        "period": "本次过账",
+        "run_id": "计提 (ID)",
+        "security_id": "证券 (ID)",
+        "journal_entry_id": "日记账分录 (ID)"
+      },
+      "equity_securities_register": {
+        "issue_date": "发行日期",
+        "security_number": "证券",
+        "security_kind": "类型",
+        "holder": "持有人",
+        "share_class": "股份类别",
+        "plan": "计划",
+        "round": "融资轮次",
+        "subsidiary": "子公司",
+        "status": "状态",
+        "quantity_issued": "发行数量",
+        "quantity_outstanding": "流通数量",
+        "price_per_share": "每股价格",
+        "currency": "币种",
+        "consideration": "对价",
+        "fair_value_per_unit": "每单位公允价值",
+        "voided": "已作废",
+        "security_id": "证券 (ID)",
+        "journal_entry_id": "发行分录 (ID)"
+      },
+      "equity_cap_table_positions": {
+        "effective_on": "生效日期",
+        "share_class": "股份类别",
+        "class_kind": "类别类型",
+        "position_kind": "持仓类型",
+        "holder": "持有人",
+        "security_number": "证券",
+        "security_kind": "证券类型",
+        "plan_pool": "计划池",
+        "subsidiary": "子公司",
+        "outstanding": "流通股数",
+        "as_converted_outstanding": "流通股（折算后）",
+        "awards_outstanding": "未行权授予",
+        "pool_available": "计划池可用（折算后）",
+        "fully_diluted": "完全稀释",
+        "shares_delta": "股数变动",
+        "as_converted_delta": "折算后变动",
+        "security_id": "证券 (ID)",
+        "plan_id": "计划 (ID)",
+        "holder_party_id": "持有人 (ID)",
+        "movement_id": "变动 (ID)"
+      },
+      "ledger_lines": {
+        "posting_date": "过账日期",
+        "entry_number": "分录号",
+        "entry_status": "分录状态",
+        "origin": "来源",
+        "account_number": "科目编号",
+        "account_name": "科目",
+        "account_type": "科目类型",
+        "party_name": "往来方",
+        "department": "部门",
+        "project": "项目",
+        "location": "地点",
+        "class": "类别",
+        "memo": "备注",
+        "amount": "金额（本位币）",
+        "debit": "借方",
+        "credit": "贷方",
+        "currency": "货币",
+        "txn_amount": "金额（交易币）",
+        "quantity": "数量",
+        "unit": "单位",
+        "due_date": "到期日",
+        "is_open_item": "未清项目",
+        "open_amount": "未清金额（本位币）",
+        "has_open_balance": "有未清余额",
+        "reconciled_at": "对账时间",
+        "entry_id": "分录（ID）",
+        "account_id": "科目（ID）",
+        "party_id": "往来方（ID）",
+        "equipment": "设备",
+        "base_currency": "记账本位币",
+        "book": "会计账簿",
+        "book_code": "账簿代码",
+        "book_id": "账簿ID"
+      },
+      "documents": {
+        "kind": "类型",
+        "document_number": "单据号",
+        "party_name": "往来方",
+        "document_date": "单据日期",
+        "posting_date": "过账日期",
+        "due_date": "到期日",
+        "status": "状态",
+        "currency": "货币",
+        "subtotal": "小计",
+        "tax_total": "税额",
+        "total": "合计",
+        "reference_number": "参考号",
+        "billing_method": "开票方式",
+        "payment_hold_reason": "付款暂停",
+        "expected_pay_date": "预计付款日",
+        "department": "部门",
+        "project": "项目",
+        "memo": "备注",
+        "created_at": "创建时间",
+        "id": "交易（ID）",
+        "party_id": "往来方（ID）",
+        "is_final_invoice": "最终发票",
+        "location": "地点",
+        "class": "类别"
+      },
+      "parties": {
+        "display_name": "名称",
+        "legal_name": "法定名称",
+        "kind": "种类",
+        "short_code": "简码",
+        "email": "电子邮件",
+        "phone": "电话",
+        "is_active": "启用",
+        "is_customer": "客户",
+        "is_vendor": "供应商",
+        "is_employee": "员工",
+        "employee_number": "员工编号",
+        "hired_on": "入职日期",
+        "terminated_on": "离职日期",
+        "created_at": "创建时间",
+        "id": "往来方（ID）"
+      },
+      "accounts": {
+        "number": "科目编号",
+        "name": "名称",
+        "type": "类型",
+        "description": "描述",
+        "is_summary": "汇总",
+        "is_active": "启用",
+        "reconcilable": "可对账",
+        "currency_restriction": "货币限制",
+        "created_at": "创建时间",
+        "id": "科目（ID）",
+        "parent_id": "上级（ID）"
+      },
+      "transaction_lines": {
+        "kind": "类型",
+        "document_number": "单据号",
+        "document_date": "单据日期",
+        "status": "状态",
+        "party_name": "往来方",
+        "party_id": "往来方（ID）",
+        "line_number": "行号",
+        "item_name": "项目",
+        "family_code": "系列编码",
+        "family_name": "系列",
+        "account_number": "科目编号",
+        "account_name": "科目",
+        "description": "描述",
+        "quantity": "数量",
+        "unit": "单位",
+        "unit_price": "单价",
+        "amount": "金额",
+        "tax_amount": "税额",
+        "is_billable": "可计费",
+        "quantity_fulfilled": "已履行数量",
+        "quantity_billed": "已开票数量",
+        "employee_name": "员工",
+        "department": "部门",
+        "project": "项目",
+        "location": "地点",
+        "class": "类别",
+        "created_at": "创建时间",
+        "id": "行（ID）",
+        "document_id": "交易（ID）",
+        "equipment": "设备",
+        "cost_rate": "成本费率",
+        "bill_rate": "计费费率",
+        "cost_amount": "成本金额",
+        "bill_amount": "计费金额",
+        "currency": "货币"
+      },
+      "promotion_performance": {
+        "promotion_code": "促销代码",
+        "promotion_name": "促销",
+        "promotion_kind": "促销类型",
+        "document_date": "单据日期",
+        "document_number": "单据",
+        "document_kind": "单据类型",
+        "customer": "客户",
+        "currency": "货币",
+        "discount_given": "折扣金额",
+        "attached_gross": "关联毛收入",
+        "attached_net": "关联净收入"
+      },
+      "journal_entries": {
+        "entry_number": "分录号",
+        "posting_date": "过账日期",
+        "status": "状态",
+        "origin": "来源",
+        "memo": "备注",
+        "created_at": "创建时间",
+        "id": "分录（ID）",
+        "source_document_id": "源交易（ID）",
+        "book": "会计账簿",
+        "book_code": "账簿代码",
+        "book_id": "账簿ID"
+      },
+      "items": {
+        "code": "编码",
+        "name": "名称",
+        "kind": "类型",
+        "category": "类别",
+        "default_rate": "默认费率",
+        "unit": "单位",
+        "family_code": "系列编码",
+        "family_name": "系列",
+        "option_values": "选项值",
+        "income_account": "收入科目",
+        "expense_account": "费用科目",
+        "show_on_timesheet": "显示于工时表",
+        "is_active": "启用",
+        "created_at": "创建时间",
+        "id": "项目（ID）",
+        "default_cost": "默认成本",
+        "description": "描述",
+        "recovery_account": "成本回收科目"
+      },
+      "inventory_lot_movements": {
+        "lot_number": "批次号",
+        "expires_on": "到期日",
+        "item": "物料",
+        "item_code": "物料编码",
+        "item_name": "物料名称",
+        "family_code": "系列编码",
+        "family_name": "系列",
+        "movement_kind": "变动类型",
+        "kind": "变动类型",
+        "moved_at": "变动日期",
+        "quantity": "数量",
+        "unit_cost": "单位成本",
+        "total_value": "总价值",
+        "location": "库位",
+        "location_code": "库存库位",
+        "status": "过账状态",
+        "document_number": "单据号",
+        "party_name": "往来方",
+        "document_party_id": "往来方（ID）",
+        "document_date": "交易日期",
+        "memo": "备注",
+        "reversal_reason": "冲销原因",
+        "movement_id": "变动（ID）",
+        "lot_id": "批次（ID）",
+        "item_id": "物料（ID）",
+        "document_id": "交易（ID）",
+        "document_kind": "单据类型",
+        "stock_location_id": "库存库位（ID）",
+        "document_line_id": "交易行（ID）",
+        "journal_entry_id": "分录（ID）",
+        "transaction_entry_id": "交易分录（ID）",
+        "paired_movement_id": "配对变动（ID）",
+        "reverses_movement_id": "被冲销变动（ID）"
+      },
+      "projects": {
+        "code": "编码",
+        "name": "名称",
+        "status": "状态",
+        "customer_name": "客户",
+        "manager_name": "经理",
+        "billing_method": "开票方式",
+        "customer_po_number": "客户采购订单号",
+        "starts_on": "开始日期",
+        "ends_on": "结束日期",
+        "is_active": "启用",
+        "created_at": "创建时间",
+        "id": "项目（ID）",
+        "project_type": "项目类型"
+      },
+      "timesheets": {
+        "employee_name": "员工",
+        "worked_on": "工作日期",
+        "hours": "工时",
+        "status": "状态",
+        "is_billable": "可计费",
+        "project": "项目",
+        "item_name": "服务项目",
+        "department": "部门",
+        "memo": "备注",
+        "created_at": "创建时间",
+        "equipment_unit": "设备单元",
+        "equipment_hours": "设备工时",
+        "cost_code_ref": "成本代码",
+        "id": "工时记录（ID）"
+      },
+      "timesheet_weeks": {
+        "employee_name": "员工",
+        "week_start": "周开始",
+        "week_end": "周结束",
+        "status": "状态",
+        "total_hours": "总工时",
+        "billable_hours": "可计费工时",
+        "submitted_by": "提交人",
+        "submitted_at": "提交时间",
+        "approved_by": "批准人",
+        "approved_at": "批准时间",
+        "rejection_reason": "拒绝原因",
+        "id": "周 (id)"
+      },
+      "field_clock_events": {
+        "employee_name": "员工",
+        "kind": "操作",
+        "occurred_at": "设备时间",
+        "project": "项目",
+        "cost_code_ref": "成本代码",
+        "geo_check": "地理围栏",
+        "accuracy_m": "定位精度（米）",
+        "source": "来源",
+        "status": "状态",
+        "auto_closed": "自动关闭",
+        "has_photo": "已附照片",
+        "id": "打卡（ID）"
+      },
+      "field_clock_coordinates": {
+        "employee_name": "员工",
+        "occurred_at": "设备时间",
+        "latitude": "纬度",
+        "longitude": "经度",
+        "accuracy_m": "定位精度（米）",
+        "id": "打卡（ID）"
+      },
+      "crew_time_batches": {
+        "foreman_name": "工头",
+        "project": "项目",
+        "worked_on": "工作日期",
+        "status": "状态",
+        "total_hours": "总工时",
+        "worker_count": "工人",
+        "line_count": "明细行",
+        "submitted_at": "提交时间",
+        "id": "班组批次（ID）"
+      },
+      "fixed_assets": {
+        "asset_number": "资产编号",
+        "name": "名称",
+        "status": "状态",
+        "category": "类别",
+        "acquired_on": "购置日期",
+        "in_service_on": "投入使用日期",
+        "acquisition_cost": "购置成本",
+        "remaining_cost": "剩余成本（主账簿）",
+        "carrying_value": "账面价值（主账簿）",
+        "accumulated_depreciation": "累计折旧（主账簿）",
+        "salvage_value": "残值",
+        "serial_number": "序列号",
+        "custodian_name": "保管人",
+        "project": "项目",
+        "department": "部门",
+        "created_at": "创建时间",
+        "id": "资产（ID）"
+      },
+      "tax_codes": {
+        "code": "编码",
+        "name": "名称",
+        "country": "国家/地区",
+        "region": "地区",
+        "applies_to": "适用于",
+        "recoverable_percent": "可抵扣百分比",
+        "is_active": "启用",
+        "id": "税码（ID）"
+      },
+      "pay_stubs": {
+        "employee": "员工",
+        "run_number": "发薪批次号",
+        "schedule": "排程",
+        "pay_date": "发薪日",
+        "period_start": "期间开始",
+        "period_end": "期间结束",
+        "tax_year": "税务年度",
+        "province": "省 / 州",
+        "run_status": "运行状态",
+        "paid": "已支付",
+        "gross": "应发工资",
+        "cpp_fica": "CPP / FICA（员工部分）",
+        "ei": "EI（员工部分）",
+        "income_tax": "所得税",
+        "net_pay": "实发工资",
+        "employer_cost": "雇主成本",
+        "vacation_accrued": "已计提年假",
+        "pensionable": "养老保险缴费基数",
+        "insurable": "受保收入",
+        "currency": "薪资币种"
+      },
+      "pay_stub_lines": {
+        "employee": "员工",
+        "run_number": "发薪批次号",
+        "schedule": "排程",
+        "pay_date": "发薪日",
+        "period_start": "期间开始",
+        "period_end": "期间结束",
+        "run_status": "运行状态",
+        "component": "薪酬项目",
+        "component_code": "薪酬项目代码",
+        "line_description": "行说明",
+        "line_kind": "类型",
+        "hours": "工时",
+        "rate": "费率",
+        "amount": "金额",
+        "ytd_amount": "年初至今金额",
+        "project": "项目",
+        "department": "部门",
+        "tax_year": "税务年度",
+        "province": "省 / 州",
+        "stub_id": "工资条（ID）",
+        "component_id": "薪酬项目（ID）"
+      },
+      "payroll_parallel_findings": {
+        "employee": "员工",
+        "register": "原登记册",
+        "provider": "原供应商",
+        "run_number": "发薪批次号",
+        "pay_date": "发薪日",
+        "period_start": "期间开始",
+        "period_end": "期间结束",
+        "component": "薪酬项目",
+        "slot": "薪酬项目键",
+        "line_kind": "类型",
+        "classification": "结果",
+        "prior_amount": "原系统",
+        "our_amount": "本系统",
+        "difference": "差异",
+        "tolerance_applied": "允许容差",
+        "source_column": "来源列",
+        "comparison_status": "比对结论",
+        "employees_compared": "已比对员工数",
+        "employees_prior": "原登记册员工数",
+        "employees_ours": "本系统员工数",
+        "unmapped_column_count": "未映射的来源列数",
+        "blocked_reason": "未比对原因",
+        "compared_at": "比对时间",
+        "run_status": "运行状态",
+        "comparison_id": "比对（ID）",
+        "employee_id": "员工（ID）"
+      },
+      "entitlement_balances": {
+        "employee": "员工",
+        "employee_id": "员工（ID）",
+        "employer": "法定雇主",
+        "employment_id": "雇佣关系（ID）",
+        "plan": "福利计划",
+        "plan_code": "福利计划代码",
+        "plan_id": "福利计划（ID）",
+        "unit": "单位",
+        "direction": "方向",
+        "balance": "余额",
+        "owed_to_employer": "应还雇主",
+        "max_balance": "最大余额",
+        "notify_balance": "通知阈值",
+        "headroom": "距上限余量",
+        "limit_scope": "上限设定层级",
+        "limit_state": "上限状态",
+        "liability_account": "负债科目",
+        "last_movement_date": "最近变动",
+        "movement_count": "变动次数",
+        "job_title": "职位",
+        "trade": "工种",
+        "department": "部门"
+      },
+      "entitlement_service_milestones": {
+        "employee": "员工",
+        "employee_id": "员工（ID）",
+        "plan_id": "福利计划（ID）",
+        "component_id": "薪酬项目（ID）",
+        "milestone": "里程碑",
+        "milestone_kind": "里程碑类型",
+        "milestone_date": "里程碑日期",
+        "after_months": "服务满若干月后",
+        "after_years": "服务满若干年后",
+        "accrual_value": "计提值",
+        "tier_active": "生效档位",
+        "eligible": "符合资格",
+        "hired_on": "入职日期",
+        "terminated_on": "离职日期",
+        "job_title": "职位",
+        "department": "部门"
+      },
+      "equipment": {
+        "id": "设备（ID）",
+        "name": "名称",
+        "description": "描述",
+        "unit_number": "设备编号",
+        "serial_number": "序列号",
+        "fixed_asset_number": "固定资产编号",
+        "status": "状态",
+        "subsidiary": "实体",
+        "capacity_quantity": "产能",
+        "capacity_unit": "产能单位",
+        "charge_item": "收费品目",
+        "rate_book": "费率表",
+        "acquired_on": "购置日期",
+        "in_service_on": "投入使用日",
+        "purchase_price": "购买价格",
+        "depreciation": "折旧",
+        "usage": "用量",
+        "cost_recovery": "成本回收",
+        "billable_value": "可计费价值",
+        "billed_revenue": "已开票收入",
+        "created_at": "创建时间"
+      },
+      "allocation_runs": {
+        "rule_name": "规则",
+        "rule_key": "规则键",
+        "rule_mode": "规则模式",
+        "version_no": "版本号",
+        "period": "期间",
+        "period_start": "期间开始",
+        "period_end": "期间结束",
+        "book": "会计账簿",
+        "book_id": "会计账簿（ID）",
+        "subsidiary": "实体",
+        "status": "状态",
+        "trigger_kind": "触发方式",
+        "source_total": "来源总额",
+        "allocated_total": "已分摊额",
+        "residual": "残差",
+        "started_at": "开始时间",
+        "run_id": "运行（ID）"
+      },
+      "allocation_lineage": {
+        "rule_name": "规则",
+        "mode": "模式",
+        "period": "期间",
+        "book": "会计账簿",
+        "account_number": "科目编号",
+        "account_name": "科目",
+        "department": "部门",
+        "location": "地点",
+        "class": "类别",
+        "project": "项目",
+        "share": "份额",
+        "driver_value": "动因值",
+        "amount": "金额",
+        "residual": "残差",
+        "created_at": "创建时间"
+      },
+      "crm_opportunities": {
+        "opportunity_number": "商机编号",
+        "title": "商机标题",
+        "party_name": "客户账户",
+        "contact_name": "主要联系人",
+        "owner_name": "所有人",
+        "sales_team_name": "销售团队",
+        "lead_source_name": "线索来源",
+        "status_name": "阶段",
+        "status_key": "阶段标识",
+        "is_closed": "已关闭",
+        "is_won": "已赢单",
+        "forecast_category": "预测类别",
+        "probability": "成交概率 (%)",
+        "currency": "币种",
+        "projected_amount": "预计金额",
+        "weighted_amount": "加权金额",
+        "range_low": "预期下限",
+        "range_high": "预期上限",
+        "expected_close_date": "预计关单日期",
+        "next_step": "下一步计划",
+        "win_loss_reason": "赢单/输单原因",
+        "description": "说明",
+        "subsidiary": "附属公司",
+        "department": "部门",
+        "location": "地点",
+        "class": "分类",
+        "created_at": "创建时间",
+        "id": "ID",
+        "party_id": "客户实体 (ID)"
+      },
+      "crm_opportunity_lines": {
+        "opportunity_number": "商机编号",
+        "opportunity_title": "商机标题",
+        "line_number": "行号",
+        "item_name": "商品或服务",
+        "item_code": "物料编码",
+        "description": "说明",
+        "quantity": "数量",
+        "unit": "单位",
+        "unit_price": "单价",
+        "amount": "金额",
+        "unit_cost": "单位成本",
+        "cost_amount": "成本金额",
+        "gross_profit": "毛利润",
+        "probability": "成交概率 (%)",
+        "expected_amount": "期望金额",
+        "party_name": "客户账户",
+        "owner_name": "所有人",
+        "status_name": "阶段",
+        "expected_close_date": "预计关单日期",
+        "currency": "币种",
+        "created_at": "创建时间",
+        "id": "ID",
+        "opportunity_id": "商机 (ID)"
+      },
+      "crm_account_profiles": {
+        "party_name": "客户账户",
+        "lifecycle_stage": "生命周期阶段",
+        "status_name": "阶段",
+        "is_qualified": "已认定合格",
+        "is_closed": "已关闭",
+        "owner_name": "所有人",
+        "territory_name": "销售区域",
+        "lead_source_name": "线索来源",
+        "industry": "行业",
+        "category": "类别",
+        "annual_revenue": "年营业额",
+        "employee_count": "员工规模",
+        "qualification_score": "资质评分",
+        "email": "电子邮箱",
+        "phone": "联系电话",
+        "website": "公司网站",
+        "subsidiary": "附属公司",
+        "next_action_at": "下次跟进时间",
+        "last_activity_at": "最后互动时间",
+        "qualified_at": "认定时间",
+        "converted_at": "转化时间",
+        "acquired_on": "建档日期",
+        "is_active": "已启用",
+        "created_at": "创建时间",
+        "id": "ID",
+        "party_id": "客户实体 (ID)"
+      },
+      "crm_activities": {
+        "kind": "类型",
+        "status": "状态",
+        "subject": "主题",
+        "priority": "优先级",
+        "owner_name": "所有人",
+        "assigned_name": "指派给",
+        "starts_at": "开始时间",
+        "ends_at": "结束时间",
+        "due_at": "截止时间",
+        "completed_at": "完成时间",
+        "duration_minutes": "时长 (分钟)",
+        "is_private": "私密活动",
+        "created_at": "创建时间",
+        "id": "ID"
+      },
+      "hrm_headcount": {
+        "subsidiary": "子公司",
+        "department": "部门",
+        "headcount": "人员数量",
+        "fte_total": "全职当量合计",
+        "subsidiary_id": "子公司（ID）",
+        "department_id": "部门（ID）"
+      },
+      "hrm_employment_history": {
+        "person": "人员",
+        "employer": "雇主",
+        "status": "状态",
+        "effective_from": "生效起始日",
+        "effective_to": "生效截止日",
+        "recorded_at": "记录时间",
+        "recorded_until": "记录截止时间",
+        "version_no": "版本",
+        "change_reason": "变更原因",
+        "employment_id": "雇用（ID）",
+        "worker_id": "人员（ID）"
+      },
+      "hrm_change_requests": {
+        "status": "状态",
+        "kind": "类型",
+        "employment": "雇用",
+        "employer": "雇主",
+        "requested_by": "申请人",
+        "submitted_at": "提交时间",
+        "decided_at": "决定时间",
+        "flow_run_id": "审批流程（ID）",
+        "request_revision": "申请修订",
+        "expected_employment_revision": "预期雇用修订",
+        "applied_at": "应用时间",
+        "reason": "原因",
+        "created_at": "创建时间",
+        "id": "申请（ID）",
+        "employment_id": "雇用（ID）",
+        "action": "操作",
+        "reason_code": "原因代码"
+      },
+      "hrm_positions": {
+        "code": "编码",
+        "title": "标题",
+        "status": "状态",
+        "employer": "雇主",
+        "department": "部门",
+        "planned_fte": "计划 FTE",
+        "funded_fte": "已拨款 FTE",
+        "filled_fte": "已填补 FTE",
+        "vacant_fte": "空缺 FTE",
+        "position_id": "职位（ID）"
+      },
+      "hrm_processes": {
+        "process_kind": "流程类型",
+        "process_status": "流程状态",
+        "effective_date": "生效日期",
+        "employee": "员工",
+        "employer": "雇主",
+        "template": "模板",
+        "step": "步骤",
+        "step_status": "步骤状态",
+        "owner": "负责人",
+        "due_on": "到期日",
+        "evidence": "凭证",
+        "done_at": "完成时间",
+        "skip_reason": "跳过原因",
+        "process_id": "流程（ID）",
+        "employment_id": "雇用（ID）"
+      },
+      "hrm_leave_absences": {
+        "on_date": "日期",
+        "person": "人员",
+        "employer": "雇主",
+        "department": "部门",
+        "leave_type": "休假类型",
+        "hours": "小时",
+        "source": "来源",
+        "employment_id": "雇佣 (ID)",
+        "id": "缺勤 (ID)"
+      },
+      "hrm_requisitions": {
+        "number": "编号",
+        "title": "标题",
+        "status": "状态",
+        "employer": "雇主",
+        "department": "部门",
+        "position": "岗位",
+        "headcount": "人数",
+        "filled_count": "已入职",
+        "opened_on": "开启",
+        "closed_on": "关闭",
+        "requisition_id": "需求 (ID)"
+      },
+      "hrm_applications": {
+        "requisition_number": "需求",
+        "candidate": "候选人",
+        "stage": "阶段",
+        "status": "状态",
+        "applied_on": "应聘日期",
+        "opened_on": "需求开启",
+        "hired_on": "入职日期",
+        "days_to_fill": "填补天数",
+        "application_id": "应聘 (ID)"
+      },
+      "hrm_reviews": {
+        "cycle": "周期",
+        "period_end_on": "期间结束",
+        "employee": "员工",
+        "employer": "雇主",
+        "kind": "类型",
+        "status": "状态",
+        "overall_rating": "评分",
+        "calibrated_rating": "校准后评分",
+        "employment_id": "雇佣 (id)",
+        "id": "评审 (id)"
+      },
+      "hrm_goals": {
+        "employee": "员工",
+        "employer": "雇主",
+        "title": "标题",
+        "status": "状态",
+        "progress": "进度",
+        "due_on": "截止日期",
+        "employment_id": "雇佣 (id)",
+        "id": "目标 (id)"
+      },
+      "hrm_turnover": {
+        "person": "人员",
+        "employer": "雇主",
+        "department": "部门",
+        "terminated_on": "终止日期",
+        "tenure_days": "在职天数",
+        "reason": "原因",
+        "voluntary": "自愿",
+        "regrettable": "惋惜",
+        "employment_id": "雇佣 (id)"
+      },
+      "hrm_benefit_enrollments": {
+        "effective_from": "生效自",
+        "person": "参保人",
+        "employer": "雇主",
+        "department": "部门",
+        "plan": "计划",
+        "plan_name": "计划名称",
+        "coverage": "保障档次",
+        "status": "状态",
+        "employee_amount": "个人金额",
+        "employer_amount": "公司金额",
+        "currency": "货币",
+        "effective_to": "生效至",
+        "employment_id": "雇佣（id）",
+        "id": "参保（id）"
+      },
+      "hrm_rate_schedule_lines": {
+        "schedule": "工资表",
+        "classification": "分类",
+        "base_rate": "基本工资",
+        "fringe_rate": "现金津贴",
+        "currency": "货币",
+        "effective_from": "生效日期"
+      },
+      "hrm_per_diem_entries": {
+        "worked_on": "日期",
+        "amount": "金额",
+        "currency": "货币",
+        "status": "状态",
+        "employment_id": "雇佣关系 (ID)"
+      },
+      "hrm_comp_class_split": {
+        "class": "类别",
+        "priority": "优先级",
+        "rate": "费率 / 100"
+      },
+      "hrm_certified_runs": {
+        "week_ending": "截至周",
+        "format_key": "格式",
+        "status": "状态",
+        "project_id": "项目 (ID)"
+      },
+      "hrm_compliance_findings": {
+        "kind": "类型",
+        "worked_on": "日期",
+        "status": "状态",
+        "project_id": "项目 (ID)"
+      },
+      "hrm_pay_bands": {
+        "level": "级别",
+        "family": "岗位族",
+        "employer": "雇主",
+        "currency": "币种",
+        "basis": "基准",
+        "min": "下限",
+        "target": "目标",
+        "max": "上限",
+        "effective_from": "生效日",
+        "effective_to": "终止日",
+        "id": "带宽 (id)"
+      },
+      "hrm_comp_cycle_lines": {
+        "cycle": "周期",
+        "person": "人员",
+        "employer": "雇主",
+        "current_rate": "现行标准",
+        "currency": "币种",
+        "compa_ratio": "比较比率",
+        "proposed_pct": "提议 %",
+        "proposed_rate": "提议标准",
+        "status": "状态",
+        "effective_on": "生效日",
+        "employment_id": "雇佣 (id)",
+        "id": "明细 (id)"
+      },
+      "hrm_headcount_plan_lines": {
+        "plan": "规划",
+        "kind": "类型",
+        "title": "标题",
+        "employer": "雇主",
+        "planned_fte": "计划FTE",
+        "start_on": "开始",
+        "est_annual_cost": "预计年成本",
+        "currency": "币种",
+        "status": "状态",
+        "id": "明细 (id)"
+      },
+      "hrm_pay_gap_snapshots": {
+        "as_of": "日期",
+        "employer": "雇主",
+        "level": "级别",
+        "count_a": "人数 A",
+        "count_b": "人数 B",
+        "mean_gap_pct": "平均差距 %",
+        "median_gap_pct": "中位差距 %",
+        "unexplained_gap_pct": "未解释差距 %",
+        "method": "方法",
+        "joint_assessment_due": "联合评估",
+        "id": "快照 (id)"
+      },
+      "hrm_qualifications": {
+        "employee": "员工",
+        "employer": "雇主",
+        "type_code": "类型代码",
+        "type_name": "类型",
+        "category": "类别",
+        "identifier": "许可证号",
+        "issued_on": "签发日期",
+        "expires_on": "到期日",
+        "status": "状态",
+        "verified_at": "验证时间",
+        "qualification_id": "资格（ID）",
+        "employment_id": "雇用（ID）"
+      },
+      "hrm_qualification_alerts": {
+        "employee": "员工",
+        "type_code": "类型代码",
+        "type_name": "类型",
+        "expires_on": "到期日",
+        "due_on": "到期日",
+        "lead_days": "提前天数",
+        "sent_at": "发送时间",
+        "channel": "渠道",
+        "alert_id": "提醒（ID）",
+        "qualification_id": "资格（ID）"
+      },
+      "automations": {
+        "name": "名称",
+        "status": "状态",
+        "trigger_kind": "触发器",
+        "version": "版本",
+        "priority": "优先级",
+        "last_run_at": "上次运行时间",
+        "error_message": "错误",
+        "created_at": "创建时间",
+        "id": "自动化 (ID)"
+      },
+      "automation_runs": {
+        "automation": "自动化",
+        "status": "状态",
+        "version": "版本",
+        "subject_kind": "对象类型",
+        "subject_id": "对象 (ID)",
+        "started_at": "开始时间",
+        "finished_at": "完成时间",
+        "error": "错误",
+        "created_at": "创建时间",
+        "id": "运行 (ID)"
+      },
+      "hrm_action_reasons": {
+        "action": "操作",
+        "reason_code": "代码",
+        "label": "标签",
+        "requires_comment": "需要备注",
+        "is_active": "启用",
+        "created_at": "创建时间",
+        "id": "原因 (ID)"
+      },
+      "hrm_one_on_ones": {
+        "scheduled_at": "计划时间",
+        "held_at": "实际时间",
+        "manager": "经理",
+        "report": "下属",
+        "employer": "雇主",
+        "status": "状态",
+        "id": "会议 (ID)"
+      },
+      "hrm_feedback": {
+        "recorded_at": "记录时间",
+        "employee": "员工",
+        "employer": "雇主",
+        "kind": "类型",
+        "visibility": "可见范围",
+        "id": "反馈 (ID)"
+      },
+      "hrm_calibration_entries": {
+        "session": "会议",
+        "employee": "员工",
+        "employer": "雇主",
+        "proposed_rating": "建议评级",
+        "calibrated_rating": "校准评级",
+        "potential_key": "潜力",
+        "decided_at": "决定时间",
+        "id": "记录 (ID)"
+      },
+      "hrm_talent_reviews": {
+        "reviewed_at": "评估时间",
+        "employee": "员工",
+        "employer": "雇主",
+        "performance_key": "绩效",
+        "potential_key": "潜力",
+        "impact_of_loss": "流失影响",
+        "risk_of_loss": "流失风险",
+        "id": "评估 (ID)"
+      },
+      "hrm_documents": {
+        "title": "标题",
+        "person": "人员",
+        "category": "类别",
+        "status": "状态",
+        "sent_at": "发送时间",
+        "completed_at": "完成时间",
+        "expires_at": "到期时间",
+        "legal_hold": "法定保留",
+        "document_id": "文档（ID）"
+      },
+      "hrm_document_signers": {
+        "document": "文档",
+        "ord": "顺序",
+        "role": "角色",
+        "status": "状态",
+        "signed_at": "签署时间",
+        "document_id": "文档（ID）"
+      },
+      "hrm_retention_actions": {
+        "document": "文档",
+        "category": "类别",
+        "due_on": "到期日",
+        "action": "操作",
+        "executed_at": "执行时间",
+        "blocked_reason": "阻止原因",
+        "document_id": "文档（ID）"
+      },
+      "hrm_survey_results": {
+        "name": "名称",
+        "kind": "类型",
+        "anonymity": "匿名度",
+        "status": "状态",
+        "invitations": "邀请数",
+        "responded": "回答数",
+        "closes_at": "截止时间",
+        "survey_id": "调查（ID）"
+      },
+      "hrm_org_chart": {
+        "employee": "员工",
+        "title": "职位",
+        "department": "部门",
+        "manager": "经理",
+        "employment_id": "雇佣（ID）"
+      },
+      "hrm_interview_slots": {
+        "booked_on": "已预定",
+        "candidate": "候选人",
+        "ends_at": "结束",
+        "kind": "形式",
+        "requisition": "需求",
+        "slot_id": "时段 (ID)",
+        "starts_at": "开始",
+        "timezone": "时区"
+      },
+      "hrm_offers": {
+        "candidate": "候选人",
+        "expires_on": "到期",
+        "job_title": "职位",
+        "offer_id": "录用函 (ID)",
+        "requisition": "需求",
+        "sent_on": "已发送",
+        "signature_status": "签署",
+        "signed_on": "已签署",
+        "status": "状态",
+        "version": "版本"
+      },
+      "hrm_pool_members": {
+        "added_on": "加入日期",
+        "candidate": "候选人",
+        "note": "备注",
+        "pool": "人才库"
+      },
+      "hrm_postings": {
+        "applies": "申请数",
+        "board": "渠道",
+        "closed_on": "关闭日期",
+        "dispositions": "结果回传数",
+        "posting_id": "发布 (ID)",
+        "published_on": "发布日期",
+        "requisition": "需求",
+        "status": "状态"
+      },
+      "hrm_retention_runs": {
+        "anonymized": "匿名化数",
+        "deleted": "删除数",
+        "extensions": "延长数",
+        "ran_at": "执行时间",
+        "rule": "规则",
+        "run_id": "执行 (ID)"
+      },
+      "hrm_scorecards": {
+        "candidate": "候选人",
+        "interview_id": "面试 (ID)",
+        "kind": "形式",
+        "no": "反对",
+        "panel": "面试官数",
+        "requisition": "需求",
+        "scheduled_on": "已安排",
+        "strong_no": "明确反对",
+        "strong_yes": "明确赞成",
+        "submitted": "已提交数",
+        "yes": "赞成"
+      },
+      "payroll_anomaly_flags": {
+        "kind": "类型",
+        "severity": "级别",
+        "status": "状态",
+        "pay_period_from": "期间自",
+        "pay_period_to": "期间至",
+        "employee": "员工",
+        "explanation": "说明",
+        "reason": "流转原因",
+        "resolved_at": "解决时间",
+        "flag_id": "标记（ID）",
+        "employment_id": "雇佣（ID）"
+      },
+      "ai_decisions": {
+        "recorded_at": "记录时间",
+        "capability": "能力",
+        "subject_kind": "对象类型",
+        "subject_id": "对象（ID）",
+        "summary": "摘要",
+        "outcome": "结果",
+        "reviewer_id": "评审人（ID）",
+        "reviewed_at": "评审时间",
+        "model": "模型",
+        "decision_id": "决策（ID）"
+      },
+      "ai_capabilities": {
+        "capability": "能力",
+        "name": "名称",
+        "purpose": "用途",
+        "autonomy": "自主性",
+        "reviewer": "评审人",
+        "notice_required": "需要提示",
+        "enabled": "已启用",
+        "last_reviewed_at": "上次评审",
+        "reviewed_by": "评审者"
+      },
+      "backorders": {
+        "document_number": "订单号",
+        "document_date": "订单日期",
+        "party_name": "客户",
+        "line_number": "行号",
+        "item_code": "物料编码",
+        "item_name": "物料",
+        "family_code": "系列编码",
+        "family_name": "系列",
+        "location_code": "库存库位",
+        "quantity": "订购数量",
+        "quantity_fulfilled": "已履行",
+        "quantity_cancelled": "已取消",
+        "open_quantity": "未交",
+        "document_kind": "交易类型",
+        "line_id": "订单行（ID）",
+        "document_id": "订单（ID）",
+        "item_id": "物料（ID）",
+        "transaction_entry_id": "交易分录（ID）"
+      },
+      "saas_metrics_subscriptions": {
+        "month": "月份",
+        "subsidiary": "子公司",
+        "reporting_currency": "报告货币",
+        "customer": "客户",
+        "plan": "计划",
+        "subscription_id": "订阅（ID）",
+        "cohort_month": "群组月份",
+        "movement": "变动",
+        "mrr_start": "期初MRR",
+        "mrr_end": "期末MRR",
+        "new_mrr": "新增MRR",
+        "expansion_mrr": "扩张MRR",
+        "contraction_mrr": "收缩MRR",
+        "churned_mrr": "流失MRR",
+        "reactivation_mrr": "重新激活MRR",
+        "recognized_revenue": "已确认收入",
+        "deferred_delta": "递延收入变动"
+      },
+      "saas_metrics_facts": {
+        "month": "月份",
+        "subsidiary": "子公司",
+        "reporting_currency": "报告货币",
+        "basis": "收入口径",
+        "mrr_start": "期初MRR",
+        "mrr_end": "期末MRR",
+        "new_mrr": "新增MRR",
+        "expansion_mrr": "扩张MRR",
+        "contraction_mrr": "收缩MRR",
+        "churned_mrr": "流失MRR",
+        "reactivation_mrr": "重新激活MRR",
+        "recognized_revenue": "已确认收入",
+        "deferred_delta": "递延收入变动",
+        "mrr_at_risk": "风险MRR",
+        "customers_start": "期初客户数",
+        "customers_end": "期末客户数",
+        "customers_new": "新增客户",
+        "customers_churned": "流失客户",
+        "customers_reactivated": "重新激活客户",
+        "gl_revenue": "总账收入",
+        "gl_cogs": "总账销售成本",
+        "bookings": "签约额",
+        "billings": "开票额",
+        "deferred_balance": "递延余额"
+      },
+      "saas_metrics_cohorts": {
+        "cohort_month": "群组月份",
+        "month": "月份",
+        "months_since_start": "开始后月数",
+        "subsidiary": "子公司",
+        "reporting_currency": "报告货币",
+        "start_mrr": "期初MRR",
+        "mrr": "群组MRR",
+        "start_customers": "期初客户数",
+        "customers": "群组客户数"
+      },
+      "deferred_revenue_runoff": {
+        "month": "月份",
+        "future_month": "未来月份",
+        "deferred_account": "递延科目",
+        "deferred_account_id": "递延科目（ID）",
+        "contract_number": "合同",
+        "book_id": "账簿（ID）",
+        "currency": "币种",
+        "amount": "计划确认额",
+        "schedule_status": "摊销计划状态",
+        "obligation_status": "履约义务状态",
+        "journal_entry_id": "日记账分录（ID）"
+      },
+      "fund_ledger_lines": {
+        "posting_date": "过账日期",
+        "entry_number": "分录号",
+        "entry_status": "分录状态",
+        "origin": "来源",
+        "account_number": "科目编号",
+        "account_name": "科目",
+        "account_type": "科目类型",
+        "party_name": "往来方",
+        "department": "部门",
+        "project": "项目",
+        "location": "地点",
+        "class": "类别",
+        "memo": "备注",
+        "amount": "金额（本位币）",
+        "debit": "借方",
+        "credit": "贷方",
+        "currency": "货币",
+        "txn_amount": "金额（交易币）",
+        "quantity": "数量",
+        "unit": "单位",
+        "due_date": "到期日",
+        "is_open_item": "未清项目",
+        "open_amount": "未清金额（本位币）",
+        "has_open_balance": "有未清余额",
+        "reconciled_at": "对账时间",
+        "entry_id": "分录（ID）",
+        "account_id": "科目（ID）",
+        "party_id": "往来方（ID）",
+        "equipment": "设备",
+        "base_currency": "记账本位币",
+        "book": "会计账簿",
+        "book_code": "账簿代码",
+        "book_id": "账簿ID",
+        "fund_id": "基金（ID）",
+        "fund_code": "基金代码",
+        "fund_name": "基金",
+        "restriction_class": "限制类别"
+      },
+      "functional_ledger_lines": {
+        "posting_date": "过账日期",
+        "entry_number": "分录号",
+        "entry_status": "分录状态",
+        "origin": "来源",
+        "account_number": "科目编号",
+        "account_name": "科目",
+        "account_type": "科目类型",
+        "party_name": "往来方",
+        "department": "部门",
+        "project": "项目",
+        "location": "地点",
+        "class": "类别",
+        "memo": "备注",
+        "amount": "金额（本位币）",
+        "debit": "借方",
+        "credit": "贷方",
+        "currency": "货币",
+        "txn_amount": "金额（交易币）",
+        "quantity": "数量",
+        "unit": "单位",
+        "due_date": "到期日",
+        "is_open_item": "未清项目",
+        "open_amount": "未清金额（本位币）",
+        "has_open_balance": "有未清余额",
+        "reconciled_at": "对账时间",
+        "entry_id": "分录（ID）",
+        "account_id": "科目（ID）",
+        "party_id": "往来方（ID）",
+        "equipment": "设备",
+        "base_currency": "记账本位币",
+        "book": "会计账簿",
+        "book_code": "账簿代码",
+        "book_id": "账簿ID",
+        "functional_category": "功能",
+        "program_key": "项目",
+        "mapping_status": "映射状态"
+      },
+      "grant_pipeline": {
+        "grant_code": "资助代码",
+        "grant_name": "资助",
+        "sponsor_name": "赞助方",
+        "sponsor_kind": "赞助方类型",
+        "determination": "认定",
+        "award_amount": "资助金额",
+        "period_from": "期间开始",
+        "period_to": "期间结束",
+        "status": "状态",
+        "fund_code": "基金代码",
+        "fund_name": "基金",
+        "restriction_class": "限制类别",
+        "base_currency": "本位币"
+      },
+      "usage_billing_lines": {
+        "document_number": "发票编号",
+        "document_date": "发票日期",
+        "status": "发票状态",
+        "party_name": "客户",
+        "line_number": "行号",
+        "currency": "币种",
+        "amount": "金额",
+        "run_id": "计价运行（ID）",
+        "plan_version_id": "计划版本（ID）",
+        "meter_id": "计量器（ID）",
+        "meter_key": "计量器键",
+        "kind": "计价类型",
+        "band_seq": "阶梯编号",
+        "quantity": "计价数量",
+        "unit_price": "计价单价",
+        "records_hash": "记录哈希",
+        "period_start": "用量期间开始",
+        "period_end": "用量期间结束",
+        "commit_window_start": "承诺窗口开始",
+        "commit_window_end": "承诺窗口结束",
+        "rated_total": "承诺前计价总额"
+      },
+      "resourcing_utilization": {
+        "week_start": "周开始日期",
+        "person": "人员",
+        "person_id": "人员键",
+        "department": "部门",
+        "job_title": "职务",
+        "capacity": "产能",
+        "net_capacity": "净产能",
+        "hard_billable": "硬性可计费工时",
+        "hard_non_billable": "硬性不可计费工时",
+        "soft_hours": "软性工时",
+        "unknown_capacity": "未知产能"
+      },
+      "resourcing_bench": {
+        "week_start": "周开始日期",
+        "department": "部门",
+        "job_title": "职务",
+        "person_id": "人员键",
+        "idle_net_capacity": "闲置净产能"
+      },
+      "resourcing_capacity_demand": {
+        "week_start": "周开始日期",
+        "department": "部门",
+        "job_title": "职务",
+        "person_id": "人员键",
+        "capacity": "产能",
+        "named_hard": "指定人员硬性工时",
+        "named_soft": "指定人员软性工时",
+        "generic_hard": "通用硬性工时",
+        "generic_soft": "通用软性工时",
+        "pipeline_demand": "加权销售管道工时",
+        "unknown_capacity": "未知产能"
+      },
+      "resourcing_engagement": {
+        "week_start": "周开始日期",
+        "project": "项目",
+        "customer": "客户",
+        "currency": "币种",
+        "department": "部门",
+        "job_title": "职务",
+        "hours": "工时",
+        "revenue": "预测收入",
+        "cost": "预测成本",
+        "unpriced_hours": "未定价可计费工时",
+        "unpriced_count": "未定价分配",
+        "uncosted_count": "未核算成本分配",
+        "month": "月份",
+        "bill_status": "计费状态",
+        "cost_status": "人工成本状态"
+      },
+      "sales_evidence": {
+        "id": "凭证键",
+        "source_id": "来源记录",
+        "source_kind": "来源类型",
+        "source_number": "来源编号",
+        "employee": "员工",
+        "employee_id": "员工（ID）",
+        "team": "团队",
+        "effective_date": "生效日期",
+        "metric": "衡量值",
+        "event_kind": "事件类型",
+        "currency": "币种",
+        "amount": "金额"
+      },
+      "sales_quota_attainment": {
+        "id": "配额（ID）",
+        "name": "配额",
+        "target": "目标",
+        "employee_id": "员工（ID）",
+        "sales_team_id": "团队（ID）",
+        "parent_quota_id": "上级配额",
+        "supersedes_id": "取代的配额",
+        "period_start": "期间开始",
+        "period_end": "期间结束",
+        "lifecycle": "生命周期",
+        "metric": "衡量值",
+        "currency": "币种",
+        "amount": "目标金额",
+        "actual": "实际",
+        "attainment": "达成率"
+      },
+      "cash_tenders": {
+        "document_date": "单据日期",
+        "document_number": "单据号",
+        "document_kind": "单据类型",
+        "document_status": "单据状态",
+        "customer": "客户",
+        "method": "方式",
+        "method_label": "方式说明",
+        "account": "账户",
+        "account_number": "科目编号",
+        "stored_value_last4": "储值卡后四位",
+        "currency": "币种",
+        "amount": "金额",
+        "reference": "参考号",
+        "external_ref": "服务商参考号"
+      },
+      "hrm_benefit_payroll_inputs": {
+        "coverage_from": "保障开始日期",
+        "coverage_to": "保障结束日期",
+        "person": "员工",
+        "employer": "法律实体",
+        "plan": "福利计划",
+        "kind": "输入类型",
+        "component": "工资组成项",
+        "amount": "保障金额",
+        "currency": "货币",
+        "status": "输入状态",
+        "payroll_run_id": "对应工资批次",
+        "id": "输入编号"
+      },
+      "hrm_benefit_awards": {
+        "period_from": "赚取开始日期",
+        "period_to": "赚取结束日期",
+        "person": "员工",
+        "employer": "法律实体",
+        "program": "计划",
+        "family": "计划类别",
+        "value": "奖励价值",
+        "currency": "货币",
+        "status": "奖励状态",
+        "approved_at": "审批时间",
+        "external_reference": "外部交付凭据",
+        "source_key": "来源凭据",
+        "id": "奖励编号",
+        "pay_run_document_id": "工资运行",
+        "pay_run_adjustment_id": "工资调整"
+      },
+      "contract_balances": {
+        "contract_number": "合同",
+        "customer": "客户",
+        "scope": "涵盖范围",
+        "status": "状态",
+        "currency": "币种",
+        "billed": "已开票",
+        "recognized": "已确认",
+        "remaining": "剩余",
+        "net": "净头寸",
+        "position": "头寸",
+        "starts_on": "开始日期",
+        "ends_on": "结束日期"
+      },
+      "remaining_performance_obligations": {
+        "contract_number": "合同",
+        "obligation": "履约义务",
+        "scope": "涵盖范围",
+        "month": "月份",
+        "timing_band": "时间",
+        "remaining": "剩余",
+        "currency": "币种",
+        "schedule_status": "计划状态",
+        "obligation_status": "义务状态",
+        "journal_entry_id": "分录 (ID)"
+      },
+      "contract_cost_rollforward": {
+        "id": "资产键",
+        "contract_number": "合同",
+        "customer": "客户",
+        "sales_rep": "销售员",
+        "cost_type": "成本类型",
+        "status": "状态",
+        "capitalized_on": "资本化日期",
+        "amort_start_on": "摊销起始",
+        "amort_end_on": "摊销截止",
+        "currency": "币种",
+        "capitalized": "已资本化",
+        "amortized": "已摊销",
+        "impaired": "已减值",
+        "closing": "期末余额"
+      },
+      "contract_cost_postings": {
+        "id": "资产键",
+        "period": "期间",
+        "posting_date": "过账日期",
+        "event": "事项",
+        "account": "科目",
+        "contract_number": "合同",
+        "currency": "币种",
+        "amount": "金额",
+        "entry_id": "日记账分录",
+        "asset_id": "资产键",
+        "book_id": "账簿ID"
+      },
+      "billing_import_reconciliation": {
+        "run_id": "导入记录 (ID)",
+        "provider": "平台",
+        "section": "部分",
+        "ref": "月份 / 客户 / 记录",
+        "source_major": "来源金额",
+        "openbooks_major": "OpenBooks 金额",
+        "diff_major": "差异",
+        "explanation": "说明"
+      },
+      "shipment_labels": {
+        "id": "面单 (ID)",
+        "shipment_number": "出货单号",
+        "order_number": "订单号",
+        "shipment_id": "出货 (ID)",
+        "account": "承运商账号",
+        "provider": "服务商",
+        "carrier": "承运商",
+        "service": "服务",
+        "tracking_number": "追踪单号",
+        "tracking_status": "追踪状态",
+        "status": "面单状态",
+        "amount": "面单成本",
+        "currency": "币种",
+        "purchased_at": "购买时间",
+        "purchased_date": "购买日期",
+        "voided_at": "作废时间",
+        "cost_entry_id": "成本分录 (ID)"
+      },
+      "shipping_adjustments": {
+        "id": "调账 (ID)",
+        "shipment_number": "出货单号",
+        "carrier": "承运商",
+        "service": "服务",
+        "kind": "原因",
+        "amount": "调账金额",
+        "currency": "币种",
+        "reason": "明细",
+        "status": "入账状态",
+        "occurred_at": "发生时间",
+        "entry_id": "调账分录 (ID)"
+      },
+      "stored_value_movements": {
+        "id": "分录键",
+        "program": "方案",
+        "program_kind": "方案类型",
+        "account_code": "账户",
+        "customer": "客户",
+        "kind": "变动类型",
+        "amount": "金额",
+        "balance_after": "变动后余额",
+        "currency": "币种",
+        "entered_on": "入账日期",
+        "reason": "原因",
+        "document_id": "单据键",
+        "functional_amount": "金额（记账本位币）",
+        "fx_rate": "汇率",
+        "base_currency": "记账本位币",
+        "subsidiary": "子公司"
+      },
+      "stored_value_balances": {
+        "account_code": "账户",
+        "customer": "客户",
+        "customer_region": "客户地区",
+        "program": "方案",
+        "program_kind": "方案类型",
+        "status": "状态",
+        "balance": "未清余额",
+        "currency": "币种",
+        "last_activity_on": "最近活动",
+        "expires_on": "到期日",
+        "inactivity_months": "方案休眠阈值（月）",
+        "functional_balance": "未清余额（记账本位币）",
+        "base_currency": "记账本位币",
+        "subsidiary": "子公司"
+      },
+      "pos_sessions": {
+        "id": "班次键",
+        "register_code": "收银台编码",
+        "register": "收银台",
+        "session_number": "班次",
+        "status": "状态",
+        "business_date": "营业日",
+        "opened_by": "开启人",
+        "closed_by": "关班人",
+        "opening_float": "期初备用金",
+        "sale_count": "销售笔数",
+        "sales_total": "销售合计",
+        "refund_count": "退款笔数",
+        "refunds_total": "退款合计",
+        "expected_cash": "预期现金",
+        "counted_cash": "清点现金",
+        "over_short": "长短款",
+        "currency": "币种",
+        "subsidiary": "子公司",
+        "close_note": "关班备注"
+      },
+      "pos_transactions": {
+        "id": "交易键",
+        "receipt_number": "小票",
+        "kind": "类型",
+        "document_status": "单据状态",
+        "business_date": "营业日",
+        "register_code": "收银台编码",
+        "register": "收银台",
+        "session_number": "班次",
+        "cashier": "收银员",
+        "customer": "客户",
+        "total": "合计",
+        "net_sales": "净销售额",
+        "cash_applied": "冲抵现金",
+        "change_given": "已找零",
+        "currency": "币种",
+        "subsidiary": "子公司",
+        "document_id": "单据键"
+      },
+      "demand_forecast_accuracy": {
+        "item_class": "物料类别",
+        "scored_weeks": "已评分周数",
+        "mape": "MAPE",
+        "bias": "偏差"
+      },
+      "channel_sales": {
+        "channel": "渠道",
+        "ordered_day": "下单日期",
+        "order_number": "订单",
+        "customer": "客户",
+        "currency": "货币",
+        "item": "商品",
+        "sku": "商品编码",
+        "quantity": "数量",
+        "unit_price": "单价",
+        "discount": "折扣",
+        "line_total": "行合计",
+        "tenders": "收款方式",
+        "location": "库位",
+        "posting_status": "过账状态",
+        "document_number": "单据"
+      },
+      "order_economics": {
+        "channel": "渠道",
+        "ordered_day": "订单日",
+        "order_number": "订单",
+        "customer": "客户",
+        "customer_cohort": "客户群体",
+        "region": "地区",
+        "country": "国家",
+        "sku": "商品编码",
+        "promotion": "促销",
+        "line": "订单明细",
+        "component": "成本组成",
+        "source": "成本来源",
+        "costing": "成本状态",
+        "currency": "货币",
+        "amount": "金额"
+      },
+      "collection_recovery": {
+        "invoice": "发票",
+        "customer": "客户",
+        "invoice_day": "开票日期",
+        "due_day": "到期日",
+        "currency": "币种",
+        "invoice_total": "发票总额",
+        "attempts": "尝试次数",
+        "failed_attempts": "失败尝试",
+        "first_decline_class": "首次拒付类别",
+        "provider": "服务商",
+        "recovered": "已收回",
+        "recovered_via": "收回途径",
+        "recovered_amount": "收回金额",
+        "recovered_day": "收回日期",
+        "days_to_recover": "收回天数",
+        "first_attempt_day": "首次尝试日期"
+      },
+      "payout_reconciliation": {
+        "provider": "支付机构",
+        "payout_ref": "付款",
+        "settlement_day": "结算日",
+        "batch_status": "批次状态",
+        "currency": "币种",
+        "line_number": "行号",
+        "line_kind": "类型",
+        "line_amount": "金额",
+        "match_status": "关联",
+        "document_number": "凭证号",
+        "deposit_status": "到账状态",
+        "deposit_total": "到账合计",
+        "gap": "差额",
+        "accrued_amount": "计提额"
+      },
+      "manufacturing_work_orders": {
+        "number": "工单编号",
+        "status": "状态",
+        "planned_start": "计划开始日期",
+        "planned_end": "计划结束日期"
+      },
+      "managed_property_portfolio": {
+        "code": "物业代码",
+        "name": "物业",
+        "status": "状态"
+      },
+      "prepaid_amortization_plan": {
+        "month": "月份",
+        "schedule_number": "摊销计划",
+        "schedule_status": "摊销计划状态",
+        "line_status": "期间状态",
+        "deferral_account": "递延科目",
+        "destination_account": "费用科目",
+        "subsidiary": "子公司",
+        "currency": "币种",
+        "amortized": "已摊销",
+        "scheduled": "计划摊销",
+        "schedule_id": "摊销计划（ID）",
+        "journal_entry_id": "日记账分录（ID）",
+        "book_id": "账簿ID"
+      },
+      "prepaid_amortization_reconciliation": {
+        "moved_on": "日期",
+        "deferral_account": "递延科目",
+        "subsidiary": "子公司",
+        "book": "账簿",
+        "currency": "币种",
+        "source": "来源",
+        "ledger": "总账",
+        "subledger": "摊销计划",
+        "difference": "差额",
+        "account_id": "科目ID",
+        "book_id": "账簿ID"
+      },
+      "fixed_asset_register": {
+        "book_id": "账簿键",
+        "book": "会计账簿",
+        "asset_number": "资产编号",
+        "name": "名称",
+        "status": "状态",
+        "category": "类别",
+        "parent_asset": "上级资产",
+        "subsidiary": "法人实体",
+        "base_currency": "本位币",
+        "acquired_on": "购置日期",
+        "in_service_on": "启用日期",
+        "cost": "成本",
+        "accumulated_depreciation": "累计折旧",
+        "carrying_value": "账面价值",
+        "id": "资产键"
+      },
+      "fixed_asset_rollforward": {
+        "book_id": "账簿键",
+        "book": "会计账簿",
+        "month": "月份",
+        "asset_number": "资产编号",
+        "name": "名称",
+        "status": "状态",
+        "category": "类别",
+        "subsidiary": "法人实体",
+        "base_currency": "本位币",
+        "cost_opening": "期初成本",
+        "additions": "增加",
+        "transfers": "转移及部分处置",
+        "disposals": "处置",
+        "capitalized": "在建工程转入",
+        "cost_closing": "期末成本",
+        "accumulated_opening": "期初累计折旧",
+        "depreciation": "折旧",
+        "remeasurement": "减值与重估",
+        "accumulated_other": "增加、转移及处置相关累计折旧",
+        "accumulated_closing": "期末累计折旧",
+        "asset_id": "资产键"
+      },
+      "fixed_asset_depreciation_forecast": {
+        "book_id": "账簿键",
+        "book": "会计账簿",
+        "period": "期间",
+        "period_ends_on": "期间截止日",
+        "asset_number": "资产编号",
+        "name": "名称",
+        "category": "类别",
+        "subsidiary": "法人实体",
+        "base_currency": "本位币",
+        "posted": "已过账",
+        "planned": "计划折旧",
+        "asset_id": "资产键"
+      },
+      "asset_proposals": {
+        "posting_date": "过账日期",
+        "source": "来源",
+        "description": "描述",
+        "vendor": "供应商",
+        "account": "科目",
+        "rule": "规则",
+        "status": "状态",
+        "subsidiary": "法人实体",
+        "base_currency": "本位币",
+        "amount": "金额",
+        "resolution_reason": "处理说明",
+        "id": "建议键"
+      },
+      "asset_maintenance_due": {
+        "asset_number": "资产编号",
+        "asset": "资产",
+        "task": "任务",
+        "vendor": "供应商",
+        "next_due_on": "下次到期日",
+        "next_due_usage": "下次到期计量读数",
+        "current_usage": "最新计量读数",
+        "usage_unit": "计量单位",
+        "standing": "状况",
+        "is_active": "启用",
+        "subsidiary": "法人实体",
+        "base_currency": "本位币",
+        "estimated_cost": "预计成本",
+        "id": "计划键"
+      },
+      "asset_insured_values": {
+        "policy_number": "保险单",
+        "insurer": "保险公司",
+        "coverage_ends_on": "保险终止日",
+        "asset_number": "资产编号",
+        "asset": "资产",
+        "subsidiary": "法人实体",
+        "base_currency": "本位币",
+        "insured_value": "保险价值",
+        "replacement_value": "重置价值",
+        "net_book_value": "净账面价值",
+        "gap": "保险价值减净账面价值",
+        "asset_id": "资产键"
+      },
+      "asset_cip_costs": {
+        "cip_number": "在建工程记录",
+        "cip_name": "在建工程名称",
+        "cip_status": "记录状态",
+        "account": "科目",
+        "entry_number": "日记账",
+        "posting_date": "过账日期",
+        "project": "项目",
+        "memo": "备注",
+        "link_status": "关联状态",
+        "subsidiary": "法人实体",
+        "base_currency": "本位币",
+        "amount": "金额",
+        "id": "成本键"
+      },
+      "customer_rebate_accruals": {
+        "id": "计提记录",
+        "agreement": "协议",
+        "counterparty": "交易对手",
+        "source_document": "来源交易",
+        "accrued_on": "计提日期",
+        "currency": "币种",
+        "earned": "已获得调整额",
+        "revision": "评估版本",
+        "journal_entry_id": "会计分录"
+      },
+      "customer_rebate_claims": {
+        "id": "申领记录",
+        "agreement": "协议",
+        "counterparty": "交易对手",
+        "cutoff_on": "累计截止日期",
+        "status": "状态",
+        "currency": "币种",
+        "amount": "申领金额",
+        "settlement_on": "结算日期",
+        "document_id": "结算单据"
+      },
+      "vendor_rebate_accruals": {
+        "id": "计提记录",
+        "agreement": "协议",
+        "counterparty": "交易对手",
+        "source_document": "来源交易",
+        "accrued_on": "计提日期",
+        "currency": "币种",
+        "earned": "已获得调整额",
+        "revision": "评估版本",
+        "journal_entry_id": "会计分录"
+      },
+      "vendor_rebate_claims": {
+        "id": "申领记录",
+        "agreement": "协议",
+        "counterparty": "交易对手",
+        "cutoff_on": "累计截止日期",
+        "status": "状态",
+        "currency": "币种",
+        "amount": "申领金额",
+        "settlement_on": "结算日期",
+        "document_id": "结算单据"
+      },
+      "service_jobs_by_status": {
+        "id": "工单键",
+        "job_number": "工单",
+        "title": "标题",
+        "status": "状态",
+        "priority": "优先级",
+        "billing_mode": "计费方式",
+        "customer": "客户",
+        "customer_id": "客户键",
+        "subsidiary": "子公司",
+        "recurring": "周期性协议",
+        "created_on": "开立日期",
+        "completed_on": "完成日期",
+        "age_days": "账龄（天）",
+        "age_bucket": "账龄区间",
+        "days_to_complete": "完成天数"
+      },
+      "service_technician_utilization": {
+        "work_date": "工作日期",
+        "technician": "技术员",
+        "technician_id": "技术员键",
+        "subsidiary": "子公司",
+        "booked_hours": "预约工时",
+        "worked_hours": "记录工时",
+        "booked_visits": "预约上门次数",
+        "worked_visits": "有记录工时的上门次数"
+      },
+      "service_first_time_fix": {
+        "id": "工单键",
+        "job_number": "工单",
+        "title": "标题",
+        "status": "状态",
+        "priority": "优先级",
+        "billing_mode": "计费方式",
+        "customer": "客户",
+        "customer_id": "客户键",
+        "subsidiary": "子公司",
+        "recurring": "周期性协议",
+        "created_on": "开立日期",
+        "completed_on": "完成日期",
+        "completed_visits": "已完成上门次数",
+        "unable_visits": "无法完成的上门次数",
+        "first_time_fix": "首次上门修复"
+      },
+      "service_quote_win_rate": {
+        "id": "报价键",
+        "quote_number": "报价单",
+        "status": "决定",
+        "sent_on": "发送日期",
+        "decided_on": "决定日期",
+        "customer": "客户",
+        "subsidiary": "子公司",
+        "request_number": "服务请求",
+        "job_number": "工单",
+        "currency": "币种",
+        "quoted_total": "报价金额",
+        "accepted_total": "接受金额",
+        "document_id": "报价单据键"
+      },
+      "service_revenue_per_job": {
+        "id": "工单键",
+        "job_number": "工单",
+        "title": "标题",
+        "status": "状态",
+        "priority": "优先级",
+        "billing_mode": "计费方式",
+        "customer": "客户",
+        "customer_id": "客户键",
+        "subsidiary": "子公司",
+        "recurring": "周期性协议",
+        "created_on": "开立日期",
+        "completed_on": "完成日期",
+        "currency": "币种",
+        "invoiced_revenue": "已开票收入",
+        "invoiced_total": "已开票金额",
+        "invoice_count": "已过账发票",
+        "other_currency_invoices": "其他币种发票"
+      }
+    },
+    "enumValues": {
+      "vendor_bill": "应付账单",
+      "vendor_credit": "供应商贷记",
+      "vendor_payment": "账单付款",
+      "customer_invoice": "发票",
+      "customer_credit": "贷记通知单",
+      "customer_payment": "客户付款",
+      "expense_report": "费用报销单",
+      "check": "支票",
+      "card_charge": "卡消费",
+      "card_refund": "卡退款",
+      "transfer": "转账",
+      "journal": "日记账",
+      "purchase_order": "采购订单",
+      "sales_order": "销售订单",
+      "quote": "报价单",
+      "draft": "草稿",
+      "pending_approval": "待审批",
+      "approved": "已审批",
+      "posted": "已过账",
+      "voided": "已作废",
+      "reversed": "已冲销",
+      "submitted": "已提交",
+      "rejected": "已拒绝",
+      "time_and_materials": "工时加材料",
+      "fixed_price": "固定价格",
+      "cost_plus": "成本加成",
+      "service": "服务",
+      "non_inventory": "非库存",
+      "inventory": "库存",
+      "assembly": "组装件",
+      "kit": "套件",
+      "other_charge": "其他费用",
+      "labor": "人工",
+      "absence": "缺勤",
+      "discount": "折扣",
+      "quoted": "已报价",
+      "awarded": "已中标",
+      "active": "进行中",
+      "substantially_complete": "基本完工",
+      "closed": "已关闭",
+      "cancelled": "已取消",
+      "in_service": "使用中",
+      "fully_depreciated": "已提足折旧",
+      "disposed": "已处置",
+      "written_off": "已核销",
+      "sales": "销售",
+      "purchases": "采购",
+      "both": "两者",
+      "true": "是",
+      "false": "否",
+      "earning": "应发",
+      "deduction": "扣除",
+      "employer_contribution": "雇主缴存",
+      "match": "完全匹配",
+      "within_tolerance": "容差范围内",
+      "difference": "差异",
+      "prior_only": "仅旧系统有",
+      "our_only": "仅本系统有",
+      "employee_prior_only": "本次核算缺失该员工",
+      "employee_our_only": "名册缺失该员工",
+      "unattributed": "任何组成部分均无法解释",
+      "clean": "已完全对平",
+      "clean_within_tolerance": "容差范围内已对平",
+      "differences": "待解决差异",
+      "no_comparable_data": "未比较任何数据",
+      "offered": "已录用",
+      "on_leave": "休假中",
+      "suspended": "停职",
+      "terminated": "已离职",
+      "withdrawn": "已撤回",
+      "applied": "已应用",
+      "hire": "录用",
+      "status_change": "状态变更",
+      "assignment_change": "岗位分配变更",
+      "termination": "离职",
+      "frozen": "已冻结",
+      "filled": "已填补",
+      "open": "开放中",
+      "planned": "已规划",
+      "position_assignment": "职位任命",
+      "valid": "有效",
+      "revoked": "已撤销",
+      "pending_verification": "待验证",
+      "inbox": "收件箱",
+      "email": "电子邮件",
+      "priced": "已定价",
+      "non_billable": "不可计费",
+      "no_bill_item": "未分配计费项目",
+      "no_bill_rate": "未找到计费费率",
+      "no_employee": "未分配人员",
+      "no_cost_rate": "未找到人工成本费率",
+      "no_cost_fx": "未找到成本换算即期汇率",
+      "pending": "待处理",
+      "summarized": "已入日报",
+      "exception": "需处理",
+      "excluded": "已排除",
+      "new": "新客户",
+      "returning": "回头客",
+      "unidentified": "未识别",
+      "net_revenue": "净营收",
+      "cogs": "销售成本",
+      "processor_fee": "支付手续费",
+      "shipping_label": "运单标签",
+      "marketplace_fee": "市场手续费",
+      "stored_value_funding": "储值出资",
+      "returns": "退货",
+      "restocking_fee": "重新入库收入",
+      "ad_spend": "广告开支",
+      "posting": "记账",
+      "fulfilment": "就运",
+      "label": "标签",
+      "payout": "结算",
+      "refund": "退款",
+      "sale": "销售",
+      "estimate": "估计",
+      "import": "导入",
+      "manual": "手动",
+      "settled": "已结算",
+      "estimated": "估计",
+      "hard": "硬拒付",
+      "soft": "软拒付",
+      "insufficient_funds": "余额不足",
+      "needs_authentication": "需要验证",
+      "primary": "首选方式",
+      "backup": "备用方式",
+      "construction": "在建工程",
+      "capitalized": "已资本化",
+      "accepted": "已接受",
+      "scheduled": "已计划",
+      "due": "到期",
+      "overdue": "逾期",
+      "linked": "已关联",
+      "unlinked": "未关联",
+      "completed": "已完成",
+      "low": "低",
+      "normal": "普通",
+      "high": "高",
+      "urgent": "紧急",
+      "per_job": "按工单开票",
+      "per_visit": "按上门开票",
+      "not_billable": "不计费",
+      "sent": "已发送",
+      "declined": "已拒绝",
+      "age_00_07": "0–7 天",
+      "age_08_30": "8–30 天",
+      "age_31_90": "31–90 天",
+      "age_91_plus": "超过 90 天"
+    },
+    "columnValues": {
+      "equity_compensation_run_lines": {
+        "security_kind": {
+          "option": "期权",
+          "rsu": "RSU"
+        }
+      },
+      "equity_securities_register": {
+        "security_kind": {
+          "share": "股票凭证",
+          "option": "期权",
+          "rsu": "RSU",
+          "warrant": "认股权证",
+          "safe": "SAFE",
+          "note": "可转换票据"
+        },
+        "status": {
+          "outstanding": "流通中",
+          "exercised": "已行权",
+          "settled": "已结算",
+          "converted": "已转换",
+          "transferred": "已转让",
+          "forfeited": "已没收",
+          "expired": "已到期",
+          "cancelled": "已取消",
+          "repurchased": "已回购",
+          "repaid": "已偿还",
+          "void": "已作废"
+        }
+      },
+      "equity_cap_table_positions": {
+        "class_kind": {
+          "common": "普通股",
+          "preferred": "优先股"
+        },
+        "position_kind": {
+          "share": "股份",
+          "award": "奖励",
+          "pool": "未分配期权池"
+        },
+        "security_kind": {
+          "share": "股票凭证",
+          "option": "期权",
+          "rsu": "RSU",
+          "warrant": "认股权证"
+        }
+      }
+    }
+  },
+  "operators": {
+    "eq": "等于",
+    "neq": "不等于",
+    "in": "是其中之一",
+    "not_in": "不是其中任一",
+    "gte": "在此日期当天或之后 / ≥",
+    "lte": "在此日期当天或之前 / ≤",
+    "is_null": "为空",
+    "is_not_null": "已设置",
+    "is_true": "为是",
+    "is_false": "为否",
+    "contains": "包含",
+    "between_days_ago": "在最近 N 天内",
+    "due_within_days": "在未来 N 天内到期",
+    "since_today": "是今天",
+    "this_week": "是本周",
+    "this_month": "是本月",
+    "this_year": "是今年",
+    "before_now": "已过期（逾期）",
+    "period_preset": "在会计期间内"
+  },
+  "aggs": {
+    "count": "计数",
+    "count_distinct": "去重计数",
+    "sum": "求和",
+    "avg": "平均值",
+    "min": "最小值",
+    "max": "最大值",
+    "latest": "最新",
+    "opening": "期初",
+    "closing": "期末",
+    "formula": "公式"
+  },
+  "formats": {
+    "ratio": "比率",
+    "percent": "百分比",
+    "money": "金额",
+    "number": "数字"
+  },
+  "run": {
+    "results": "结果",
+    "summary": "汇总",
+    "section": "{label}：{value}",
+    "rowCount": "{count, plural, one {# 行} other {# 行}}",
+    "groupCount": "{count, plural, one {# 个分组} other {# 个分组}}",
+    "summaryRows": "行数",
+    "summaryGroups": "分组",
+    "summarySource": "数据源",
+    "summaryTotal": "{measure}合计",
+    "undefinedFormula": "未定义 — 除数为零",
+    "notTotalled": "未汇总",
+    "none": "（无）",
+    "yes": "是",
+    "no": "否",
+    "measureOf": "{column}的{fn}",
+    "breakoutBy": "{column}（按{bin}）",
+    "bins": {
+      "day": "天",
+      "week": "周",
+      "month": "月",
+      "quarter": "季度",
+      "year": "年",
+      "fiscal_period": "会计期间",
+      "fiscal_quarter": "会计季度",
+      "fiscal_year": "会计年度"
+    },
+    "csvSection": "分节",
+    "exportTruncated": "共 {total} 行，仅显示前 {shown} 行 — 缩小期间或添加筛选条件以查看全部。",
+    "subtotal": "{level} — 小计",
+    "grandTotals": "总计"
+  },
+  "export": {
+    "pdf": "PDF",
+    "xlsx": "Excel",
+    "csv": "CSV",
+    "columns": {
+      "accountNumber": "科目编号",
+      "accountName": "科目",
+      "amount": "金额",
+      "balance": "余额",
+      "type": "类型",
+      "party": "往来方",
+      "latestDue": "最近到期"
+    },
+    "print": "打印",
+    "printFailed": "无法打开打印对话框",
+    "exported": "已导出 {filename}。",
+    "exportFailed": "无法导出 {format}。",
+    "exporting": "正在导出 {format}…",
+    "export": "导出",
+    "pageOf": "第 {page} 页，共 {total} 页"
+  },
+  "builtIns": {
+    "equity-stock-compensation-schedule": {
+      "name": "股权激励费用明细表",
+      "description": "根据已过账的计提，按期间和币种列示的已过账股权激励费用。"
+    },
+    "equity-cap-table": {
+      "name": "指定日期的股权结构表",
+      "description": "截至所选日期，按类别和持有人列示的流通股和完全稀释股份。"
+    },
+    "ap-aging-by-vendor": {
+      "name": "按供应商列示应付账龄",
+      "description": "按供应商和到期月份列示未清应付款余额。"
+    },
+    "open-ar-by-customer": {
+      "name": "按客户列示未清应收款",
+      "description": "按客户列示未清应收款余额。"
+    },
+    "gl-activity-by-account-fy": {
+      "name": "按科目列示总账活动",
+      "description": "本财年各科目净变动与行数。"
+    },
+    "expense-detail-by-department-fy": {
+      "name": "按部门列示费用明細",
+      "description": "本财年费用与销售成本行，按部门列示。"
+    },
+    "lot-recall": {
+      "name": "批次召回",
+      "description": "某批次的每笔变动——物料、库位、数量、到期日。"
+    },
+    "payroll-journal": {
+      "name": "工资日记账",
+      "description": "按员工列示审计明細——应发、扣除、金额与本年累计。"
+    },
+    "payroll-deductions-register": {
+      "name": "扣款与缴存登记簿",
+      "description": "按组成部分列示代扣与雇主缴存，含本年累计。"
+    },
+    "payroll-cost-by-department": {
+      "name": "部门工资成本",
+      "description": "按部门与组成部分类型列示工资金额。"
+    },
+    "payroll-employee-totals": {
+      "name": "员工合计（本年累计）",
+      "description": "按员工列示应发、税款、实发与雇主成本及计数。"
+    },
+    "payroll-parallel-run": {
+      "name": "并行核算对账",
+      "description": "将一个工资期间与原服务商比较，按结果分节。"
+    },
+    "payroll-parallel-run-totals": {
+      "name": "并行核算组成部分合计",
+      "description": "按组成部分比较原服务商总额与计算额及差异。"
+    },
+    "crm-pipeline-summary": {
+      "name": "按阶段汇总管道商机",
+      "description": "按阶段列示未结商机金额、数量与加权预期。"
+    },
+    "crm-forecast-by-owner": {
+      "name": "按负责人统计管道预测",
+      "description": "按负责人与类别列示预计与加权管道。"
+    },
+    "crm-win-loss-analysis": {
+      "name": "商机赢单与输单复盘",
+      "description": "按结果与原因列示已关单商机及合计。"
+    },
+    "crm-lead-conversion-funnel": {
+      "name": "线索阶段与来源概览",
+      "description": "按生命周期阶段、状态与来源列示客户。"
+    },
+    "headcount-statement": {
+      "name": "人员数量报表",
+      "description": "按子公司与部门列示人数与全职当量及合计。"
+    },
+    "mrr-movements": {
+      "name": "MRR变动",
+      "description": "本报告列示月度MRR变动、期初与期末余额及快速比率。"
+    },
+    "arr-summary": {
+      "name": "ARR汇总",
+      "description": "月度ARR为期末MRR的十二倍。"
+    },
+    "revenue-churn": {
+      "name": "收入与客户流失",
+      "description": "本报告按月比较流失的MRR和开票账户数与期初余额。"
+    },
+    "nrr-grr": {
+      "name": "净收入留存与毛收入留存",
+      "description": "本报告按月列示净收入留存率和毛收入留存率，并与期初MRR比较。"
+    },
+    "cohort-retention": {
+      "name": "队列留存",
+      "description": "本报告按队列和经过月数列示留存MRR和开票账户数。"
+    },
+    "arpa-ltv": {
+      "name": "ARPA与客户终身价值",
+      "description": "本报告列示近十二个月每个开票账户的平均收入、月度流失率、毛利率和生命周期价值。"
+    },
+    "gross-margin": {
+      "name": "毛利率",
+      "description": "本报告按月列示收入、收入成本和毛利率。"
+    },
+    "deferred-waterfall": {
+      "name": "递延收入摊销",
+      "description": "本报告按月、递延科目和币种列示有效递延收入的未来确认计划。"
+    },
+    "bookings-billings-revenue": {
+      "name": "签约额、账单额与收入",
+      "description": "本报告按月列示预订额、开票额和收入。"
+    },
+    "backorders": {
+      "name": "欠交订单",
+      "description": "销售订单待交库存：已订购、已履行、已取消和未交数量。"
+    },
+    "statement-of-financial-position": {
+      "name": "财务状况表",
+      "description": "按科目、基金、本位币和限制类别显示已过账余额。"
+    },
+    "statement-of-activities": {
+      "name": "活动报表",
+      "description": "按类别显示已过账收入、费用和总额限制解除。"
+    },
+    "functional-expense-matrix": {
+      "name": "功能费用矩阵",
+      "description": "按自然科目和功能显示已过账费用。"
+    },
+    "cash-flow-reconciliation": {
+      "name": "现金流调节表",
+      "description": "已过账现金变动及净资产调节。"
+    },
+    "grant-pipeline": {
+      "name": "资助项目管线",
+      "description": "资助、赞助方、期间、状态和基金分类。"
+    },
+    "usage-billing-detail": {
+      "name": "用量计费明细",
+      "description": "列出每条已计价的用量发票行，以及其计量器、计价运行、计划版本和源记录追踪信息。"
+    },
+    "analytics-project-portfolio": {
+      "name": "项目组合",
+      "description": "当前项目生命周期：进行中的工作、报价、已中标项目和已关闭项目。"
+    },
+    "analytics-asset-lifecycle": {
+      "name": "固定资产生命周期",
+      "description": "当前固定资产台账：使用中、已提足折旧、已处置和待启用的资产。"
+    },
+    "analytics-production": {
+      "name": "生产概览",
+      "description": "当前生产工单：已下达、进行中、暂停和已完成。"
+    },
+    "analytics-property-portfolio": {
+      "name": "物业组合",
+      "description": "当前管理物业组合：有效、停用、已出售的物业及物业总数。"
+    },
+    "analytics-grant-portfolio": {
+      "name": "补助金组合",
+      "description": "当前补助金生命周期：已获批、有效、已结项和草稿。需要非营利组织报表权限。"
+    },
+    "analytics-allocation-controls": {
+      "name": "分摊控制",
+      "description": "当前分摊批次控制：已过账批次、待审批、计算失败和批次总数。"
+    },
+    "analytics-payroll-reconciliation": {
+      "name": "薪资对账",
+      "description": "已保存的薪资比较结果：差异、完全匹配、容差内差异和未归属金额。统计的是比较单元格数量。"
+    },
+    "analytics-workforce-capacity": {
+      "name": "人员编制容量",
+      "description": "当前人员编制：计划、已落实经费、已配备和空缺的全职当量。"
+    },
+    "prepaid-expense-waterfall": {
+      "name": "预付费用瀑布表",
+      "description": "按月份、递延科目和币种列示的已摊销及计划摊销的预付费用。"
+    },
+    "prepaid-expense-reconciliation": {
+      "name": "预付费用对账",
+      "description": "按科目和账簿比较总账递延余额与摊销计划的未摊销余额。"
+    },
+    "register-z-report-history": {
+      "name": "收银 Z 报表历史",
+      "description": "已关班收银班次的销售、退款、预期现金、清点现金和长短款。"
+    },
+    "register-sales-by-register-and-cashier": {
+      "name": "按收银台和收银员的销售",
+      "description": "按收银台和收银员列示已过账的收银销售、退款和净销售额。"
+    },
+    "service-jobs-by-status": {
+      "name": "按状态和账龄统计的服务工单",
+      "description": "按状态、未结工单账龄和优先级统计服务工单，并显示平均账龄和最长账龄（天）。"
+    },
+    "service-technician-utilization": {
+      "name": "技术员利用率",
+      "description": "按技术员和周比较服务上门的预约工时与记录的人工工时。"
+    },
+    "service-first-time-fix": {
+      "name": "首次修复率",
+      "description": "按完成月份统计首次上门即修复的已完成服务工单。"
+    },
+    "service-quote-win-rate": {
+      "name": "服务报价成交率",
+      "description": "按月统计已发送、已接受和已拒绝的报价，并显示接受金额和成交率。"
+    },
+    "service-revenue-per-job": {
+      "name": "每个服务工单的收入",
+      "description": "按月份和币种统计已开票收入及每个已完成可计费工单的平均收入。"
+    },
+    "fixed-asset-register": {
+      "name": "按账簿列示的固定资产登记簿",
+      "description": "按状态、账簿和类别列示资产，包括在建工程。"
+    },
+    "fixed-asset-roll-forward": {
+      "name": "固定资产变动表",
+      "description": "按账簿列示资产成本的期初、增加、转移、处置和期末余额。"
+    },
+    "depreciation-roll-forward": {
+      "name": "累计折旧变动表",
+      "description": "按账簿列示累计折旧的期初、计提、重新计量、处置和期末余额。"
+    },
+    "depreciation-forecast": {
+      "name": "折旧预测",
+      "description": "按账簿和月份列示已计划但尚未过账的折旧。"
+    },
+    "asset-proposals-pending": {
+      "name": "待处理资产建议",
+      "description": "等待资本化决定的采购行。"
+    },
+    "asset-maintenance-due": {
+      "name": "资产维护到期",
+      "description": "截至报表日期已到期或逾期的维护计划。"
+    },
+    "insured-value-vs-net-book-value": {
+      "name": "保险价值与净账面价值对比",
+      "description": "列示受保资产的保险价值、净账面价值及两者差额。"
+    },
+    "construction-in-progress-costs": {
+      "name": "在建工程成本",
+      "description": "按记录和科目列示与在建工程关联的总账行。"
+    },
+    "sales-evidence": {
+      "name": "销售凭证",
+      "description": "不可变的已归属销售贷项及冲销，包括历史归属缺口。"
+    },
+    "sales-quota-attainment": {
+      "name": "销售配额达成",
+      "description": "基于不可变销售凭证，以目标币种列示配额版本与实际值。"
+    },
+    "promotion-performance": {
+      "name": "促销效果",
+      "description": "按期间和促销列示促销折扣及毛收入与净收入。"
+    },
+    "cash-tenders": {
+      "name": "现销支付手段",
+      "description": "销售时付款的结算方式：每种支付手段一行，按期间、方式和科目列示。"
+    },
+    "channel-sales": {
+      "name": "渠道销售",
+      "description": "按渠道、日期、物料、库位和支付手段列示店面订单行，含过账状态。"
+    },
+    "order-economics": {
+      "name": "订单毛利",
+      "description": "每个渠道订单行存储的边际贡献数据，毛利以公式度量呈现。"
+    },
+    "payout-reconciliation": {
+      "name": "付款核对",
+      "description": "将服务商付款按结算行列示，并与单据和银行存款匹配，显示差异。"
+    },
+    "customer-rebate-accruals": {
+      "name": "客户返利计提",
+      "description": "仅追加的已赚取返利、追溯性阶梯调整及日记账来源。"
+    },
+    "customer-rebate-claims": {
+      "name": "客户返利申领",
+      "description": "已获得申领、租户 Flows 审批及原生结算凭据。"
+    },
+    "vendor-rebate-accruals": {
+      "name": "供应商返利计提",
+      "description": "仅追加的已赚取返利、追溯性阶梯调整及日记账来源。"
+    },
+    "vendor-rebate-claims": {
+      "name": "供应商返利申领",
+      "description": "已获得申领、租户 Flows 审批及原生结算凭据。"
+    },
+    "contract-cost-rollforward": {
+      "name": "合同成本调节表",
+      "description": "按资产列示资本化合同成本：已摊销、已减值及期末账面金额。"
+    },
+    "contract-cost-postings": {
+      "name": "合同成本过账",
+      "description": "基于带标记的账簿分录，按期间列示资本化、摊销和减值行。"
+    },
+    "prepaid-amortization-plan": {
+      "name": "预付费用摊销计划",
+      "description": "按月份、科目和摊销计划列示预付费用的计划期间与已摊销期间。"
+    },
+    "prepaid-amortization-reconciliation": {
+      "name": "预付费用对账",
+      "description": "并列显示递延科目的账簿变动与摊销计划，以及截至某日的差异。"
+    },
+    "equity-compensation-run-lines": {
+      "name": "股权激励计提明细",
+      "description": "已过账的股权激励明细：累计确认成本及每次过账的变动。"
+    },
+    "equity-cap-table-positions": {
+      "name": "股权结构表持仓变动",
+      "description": "股票凭证、授予或计划池持仓的每次变动（拆股重述并折算为普通股）。"
+    },
+    "equity-securities-register": {
+      "name": "权益证券登记簿",
+      "description": "截至基准日发行的每项证券，及其条款、当日状态和数量。"
+    },
+    "billing-import-reconciliation": {
+      "name": "账单导入对账",
+      "description": "导入运行：按月的 MRR 与 OpenBooks 对比、按客户的未清应收款及切换阻碍项。"
+    },
+    "collection-recovery": {
+      "name": "催收回收",
+      "description": "每张自动扣款发票一行：尝试次数、首次拒付及回收路径。"
+    },
+    "collection-recovery-rate": {
+      "name": "催收回收率",
+      "description": "已回收的发票与收入，以及按拒付类别、服务商和月份的回收率。"
+    },
+    "stored-value-liability-roll-forward": {
+      "name": "储值负债变动表",
+      "description": "礼品卡与店铺积分的发行、兑换、过期和调整，以及期末负债。"
+    },
+    "stored-value-unclaimed-property": {
+      "name": "储值无人认领财产",
+      "description": "按客户地区列示礼品卡与店铺积分的未使用余额，用于无主财产审查。"
+    },
+    "order-margin-by-channel": {
+      "name": "按渠道的订单边际",
+      "description": "按渠道和月份列示边际贡献：CM1、CM2、CM3 及边际率。"
+    },
+    "order-margin-by-sku": {
+      "name": "按物料的订单边际",
+      "description": "按物料和渠道列示边际贡献，含相同的 CM1、CM2、CM3 层级。"
+    },
+    "demand-forecast-accuracy": {
+      "name": "预测准确率",
+      "description": "按物料类别列示预测误差：评分周数、MAPE 和偏差（正值表示预测偏高）。"
+    },
+    "payroll-register": {
+      "name": "工资登记簿",
+      "description": "本财年工资条：应发、代扣、实发和雇主成本。"
+    },
+    "payroll-cost-by-month": {
+      "name": "按月工资成本",
+      "description": "每月工资合计：应发、实发、税款和雇主成本。"
+    },
+    "entitlement-balances": {
+      "name": "福利余额",
+      "description": "按员工列示休假和福利余额及计划上限。"
+    },
+    "allocation-summary": {
+      "name": "分摊汇总",
+      "description": "按规则和期间列示汇集来源、已分摊合计及余额。"
+    },
+    "allocation-lineage": {
+      "name": "分摊溯源",
+      "description": "将已分摊行追溯至规则、来源、科目和比例。"
+    },
+    "entitlement-service-milestones": {
+      "name": "已达成服务年限里程碑",
+      "description": "本财年内会改变福利待遇的服务周年。"
+    },
+    "workforce-employment-history": {
+      "name": "雇用历史",
+      "description": "雇用版本：人员、状态、日期和原因。"
+    },
+    "workforce-change-requests": {
+      "name": "变更申请",
+      "description": "变更申请：状态、类型、申请人和决定。"
+    },
+    "workforce-positions": {
+      "name": "职位",
+      "description": "已设立职位：编码、名称、状态和 FTE。"
+    },
+    "workforce-processes": {
+      "name": "流程清单",
+      "description": "流程清单步骤：负责人、到期日和凭证。"
+    },
+    "workforce-leave-absences": {
+      "name": "休假缺勤",
+      "description": "缺勤天数：人员、假期类型和小时数。"
+    },
+    "workforce-requisitions": {
+      "name": "招聘需求",
+      "description": "空缺职位：名称、状态和已填补数量。"
+    },
+    "workforce-applications": {
+      "name": "应聘",
+      "description": "含漏斗阶段和到岗周期的应聘记录。"
+    },
+    "workforce-reviews": {
+      "name": "绩效评审",
+      "description": "绩效评审：评分与校准结果并列。"
+    },
+    "workforce-goals": {
+      "name": "目标",
+      "description": "绩效目标：状态、进度和到期日。"
+    },
+    "workforce-turnover": {
+      "name": "人员流失",
+      "description": "离职人员：任职时长、离职原因和标记。"
+    },
+    "workforce-benefit-enrollments": {
+      "name": "福利参保",
+      "description": "福利选择：计划、档次和金额。"
+    },
+    "workforce-pay-bands": {
+      "name": "薪酬带宽",
+      "description": "生效中的薪酬带宽：职级、适用范围及最小值、目标值、最大值。"
+    },
+    "workforce-comp-cycle-lines": {
+      "name": "调薪周期明细",
+      "description": "调薪决定：提案、指导标准和状态。"
+    },
+    "workforce-headcount-plan-lines": {
+      "name": "编制计划明细",
+      "description": "计划变动：FTE、成本和状态。"
+    },
+    "workforce-pay-gap-snapshots": {
+      "name": "薪酬差距快照",
+      "description": "按类别冻结的薪酬差距快照，仅含汇总数据。"
+    },
+    "workforce-automations": {
+      "name": "自动化",
+      "description": "自动化方案：触发条件、状态和最近运行。"
+    },
+    "workforce-automation-runs": {
+      "name": "自动化运行",
+      "description": "自动化触发记录：对象、状态和错误。"
+    },
+    "workforce-action-reasons": {
+      "name": "操作原因",
+      "description": "每项人事操作所归属的原因代码。"
+    },
+    "workforce-rate-schedule-lines": {
+      "name": "工资表明细",
+      "description": "工资表明细：基本工资、附加福利和倍数。"
+    },
+    "workforce-per-diem-entries": {
+      "name": "每日津贴",
+      "description": "按日列示的每日津贴与差旅金额及状态。"
+    },
+    "workforce-comp-class-split": {
+      "name": "工伤保险类别拆分",
+      "description": "按日列示按工伤保险类别计价的项目工时。"
+    },
+    "workforce-certified-runs": {
+      "name": "认证工资运行",
+      "description": "按项目和周列示的认证工资运行。"
+    },
+    "workforce-compliance-findings": {
+      "name": "合规发现项",
+      "description": "按类型列示的运行前标记及其生命周期状态。"
+    },
+    "workforce-qualifications": {
+      "name": "资质",
+      "description": "持有的认证：持有人、类型和到期日。"
+    },
+    "workforce-qualification-alerts": {
+      "name": "资质提醒",
+      "description": "认证续期提醒：已发送或待发送。"
+    },
+    "workforce-documents": {
+      "name": "人力资源文档",
+      "description": "人力资源文档：类别、状态和法律保留。"
+    },
+    "workforce-document-signers": {
+      "name": "文档签署人",
+      "description": "按顺序列示的文档签署人及各自状态。"
+    },
+    "workforce-retention-actions": {
+      "name": "保留操作",
+      "description": "保留操作：到期日、执行情况和阻止项。"
+    },
+    "workforce-survey-results": {
+      "name": "调查结果",
+      "description": "调查：回复数、状态和截止日期。"
+    },
+    "workforce-org-chart": {
+      "name": "组织架构图",
+      "description": "在职雇用关系：姓名、职位名称和上级。"
+    },
+    "workforce-one-on-ones": {
+      "name": "一对一会议",
+      "description": "一对一会议：计划与实际日期及状态。"
+    },
+    "workforce-feedback": {
+      "name": "反馈",
+      "description": "表扬、反馈和请求，含可见范围。"
+    },
+    "workforce-calibration-entries": {
+      "name": "校准记录",
+      "description": "已校准的评审：建议评分与最终评分并列。"
+    },
+    "workforce-talent-reviews": {
+      "name": "人才盘点",
+      "description": "人才盘点：绩效、潜力和风险。"
+    },
+    "workforce-scorecards": {
+      "name": "评价汇总",
+      "description": "含面试小组评价汇总的面试记录。"
+    },
+    "workforce-interview-slots": {
+      "name": "面试时段",
+      "description": "面试时段：时间窗口、类型和状态。"
+    },
+    "workforce-offers": {
+      "name": "录用函",
+      "description": "录用函：商务条款与签署状态。"
+    },
+    "workforce-postings": {
+      "name": "招聘渠道发布",
+      "description": "招聘网站发布：申请数与处理结果。"
+    },
+    "workforce-retention-runs": {
+      "name": "保留执行",
+      "description": "保留规则评估及结果计数。"
+    },
+    "workforce-pool-members": {
+      "name": "人才库成员",
+      "description": "人才库成员：所属人才库与加入日期。"
+    },
+    "workforce-payroll-anomaly-flags": {
+      "name": "薪资异常标记",
+      "description": "运行前工资与工时表检查的标记。"
+    },
+    "workforce-ai-decisions": {
+      "name": "AI 决策",
+      "description": "AI 辅助回答：对象、来源和结果。"
+    },
+    "workforce-ai-capabilities": {
+      "name": "AI 能力",
+      "description": "AI 能力：自主权上限和审核状态。"
+    },
+    "workforce-benefit-payroll-inputs": {
+      "name": "福利工资缴款",
+      "description": "按工资运行列示已计算的福利缴款、扣款和非现金福利。"
+    },
+    "workforce-benefit-awards": {
+      "name": "福利奖励与支付",
+      "description": "员工计划奖励，含审批凭证、发放引用及工资运行溯源。"
+    },
+    "shipment-labels": {
+      "name": "配送面单",
+      "description": "已购承运商面单的成本、物流跟踪状态和日记账；已作废的仍保留在列表中。"
+    },
+    "shipping-adjustments": {
+      "name": "承运商调账",
+      "description": "购买后承运商对重量、尺寸和地址的更正，含原因和状态。"
+    },
+    "shipping-cost-by-carrier": {
+      "name": "按承运商的运费成本",
+      "description": "按购买月份、承运商和服务列示已购面单成本及面单数量。"
+    }
+  },
+  "generalLedger": {
+    "title": "总账",
+    "empty": "本期间内无已过账活动。",
+    "truncated": "仅显示前 5,000 行——缩小期间范围或按科目筛选以查看全部内容。",
+    "opening": "期初余额",
+    "closing": "期末余额",
+    "columns": {
+      "date": "日期",
+      "entry": "分录",
+      "detail": "往来方 / 备注"
+    }
+  },
+  "journal": {
+    "title": "日记账",
+    "empty": "本期间内无已过账分录。",
+    "truncated": "仅显示前 4,000 行——缩小期间范围以查看全部内容。",
+    "otherOrigin": "其他",
+    "origins": {
+      "document": "凭证",
+      "manual": "手动",
+      "payroll": "工资",
+      "labor_burden": "劳务负担",
+      "depreciation": "折旧",
+      "disposal": "处置",
+      "revaluation": "重估",
+      "revenue_recognition": "收入确认",
+      "revenue_accrual": "未开票收入计提",
+      "inventory": "库存",
+      "lease": "租赁",
+      "allocation": "分摊",
+      "intercompany": "公司间",
+      "fx_settlement": "外汇结算",
+      "fx_revaluation": "外汇重估",
+      "translation": "货币折算",
+      "closing": "结账",
+      "migration": "迁移",
+      "tax_provision": "税项准备",
+      "pledge": "捐赠承诺",
+      "gift": "捐赠",
+      "grant": "资助",
+      "release": "解除用途限制",
+      "manufacturing": "生产制造",
+      "opening": "期初",
+      "book_opening": "账簿期初余额",
+      "expense_amortization": "费用摊销",
+      "account_merge": "科目合并",
+      "asset_capitalization": "资产资本化",
+      "equity": "股权"
+    },
+    "columns": {
+      "detail": "往来方 / 备注"
+    }
+  },
+  "registers": {
+    "arTitle": "应收明细簿",
+    "apTitle": "应付明细簿",
+    "receivables": "应收款",
+    "payables": "应付款",
+    "truncated": "仅显示前 4,000 行——缩小期间范围以查看全部内容。",
+    "empty": "本期间内无活动。",
+    "closing": "期末"
+  },
+  "budget": {
+    "title": "预算与实际对比",
+    "description": "按科目将实际总账活动与预算方案对比。",
+    "noScenarios": "尚无预算方案。创建一个以与实际数对比。",
+    "scenario": "方案",
+    "scenarioOption": "{name} · FY{year} · {status}",
+    "manage": "管理预算",
+    "actual": "实际",
+    "budget": "预算",
+    "variance": "差异",
+    "variancePct": "差异 %"
+  },
+  "statements": {
+    "title": "科目对账单",
+    "opening": "期初余额",
+    "agingAsOf": "截至 {date} 的账龄",
+    "closing": "期末余额"
+  },
+  "detail": {
+    "title": "交易明细",
+    "netTotal": "净合计",
+    "truncated": "仅显示前 2,000 行——缩小报表范围以查看全部内容。",
+    "empty": "此数值背后无交易。",
+    "backTo": "返回{report}"
+  },
+  "drillDrawer": {
+    "title": "支持记录",
+    "supporting": "构成所选报表数值的记录。",
+    "supportingCapped": "最多显示 10,000 条支持记录；结果有上限，可能不完整。",
+    "loadFailed": "无法加载支持记录。",
+    "recordLoadFailed": "无法打开交易。",
+    "reversalOf": "{entry}的冲销",
+    "hideVoidPairs": "隐藏作废分录对 ({count})",
+    "showVoidPairs": "显示作废分录对"
+  },
+  "flyout": {
+    "title": "日记账分录",
+    "openTransaction": "打开完整交易"
+  },
+  "projectProfitability": {
+    "title": "项目盈利能力",
+    "empty": "本期间内无项目活动。",
+    "emptyHint": "{period} 内没有过账到项目的记录。请记录工时、将账单和费用归属到项目，或选择更宽的时间范围。",
+    "searchPlaceholder": "搜索客户或项目…",
+    "noCustomer": "未分配客户",
+    "unassignedProject": "未分配",
+    "expandCustomer": "展开{customer}",
+    "collapseCustomer": "收起{customer}",
+    "projectScope": "项目",
+    "activeProjects": "活动项目",
+    "allProjects": "所有项目",
+    "columns": {
+      "customerJob": "客户 / 项目",
+      "project": "项目",
+      "customer": "客户",
+      "revenue": "收入",
+      "cogs": "销售成本",
+      "grossProfit": "毛利",
+      "expenses": "费用",
+      "net": "净利润",
+      "margin": "利润率",
+      "hours": "工时"
+    }
+  },
+  "orders": {
+    "title": "订单管线",
+    "description": "报价单、销售订单和采购订单的未清积压与转化情况。",
+    "columns": {
+      "type": "类型",
+      "open": "未清",
+      "openValue": "未清金额",
+      "converted": "已转化",
+      "convRate": "转化率",
+      "voided": "已作废"
+    },
+    "kinds": {
+      "quote": "报价单",
+      "sales_order": "销售订单",
+      "purchase_order": "采购订单"
+    },
+    "note": "转换通过交易关联进行跟踪；历史来源关联可能需要迁移。"
+  },
+  "earnedValue": {
+    "title": "挣值",
+    "description": "按项目和任务列示预算、完成百分比、挣值、实际成本和估算。",
+    "hubDescription": "按项目和任务列示完成百分比、CPI 和完工估算。",
+    "asOf": "截至 {date}",
+    "note": "实际成本为按任务归集的已批准人工及已过账成本单据；无任务的成本仅计入项目合计。完成百分比依次采用已完成数量、进度计划完成度、成本比例。",
+    "search": "搜索项目或任务…",
+    "allProjects": "所有活动项目",
+    "projectTotal": "项目合计",
+    "empty": "没有符合筛选条件且含任务的项目。",
+    "columns": {
+      "project": "项目",
+      "task": "任务",
+      "basis": "依据",
+      "percent": "完成百分比",
+      "bac": "预算 (BAC)",
+      "ev": "挣值 (EV)",
+      "ac": "实际 (AC)",
+      "cpi": "CPI",
+      "etc": "尚需 (ETC)",
+      "eac": "完工 (EAC)",
+      "vac": "偏差 (VAC)"
+    },
+    "basis": {
+      "quantity": "已完成数量",
+      "schedule": "进度计划完成度",
+      "cost": "成本比例",
+      "none": "未计量"
+    }
+  },
+  "projectBudget": {
+    "title": "项目预算与实际",
+    "description": "每项任务的原始（售出）预算、当前预算以及实际工时和成本，并列出与各预算的差异。",
+    "asOf": "截至 {date}",
+    "chooseProject": "选择项目",
+    "chooseProjectHint": "选择一个项目，将其预算与实际工时和成本进行比较。",
+    "unassigned": "未分配到任务",
+    "total": "合计",
+    "empty": "此项目尚无任务。",
+    "originalFromSource": "原始预算来自 {source}，于 {date} 记录。差异为预算减实际：负值表示超支。",
+    "originalFromWbs": "原始预算来自工作分解，于 {date} 记录。差异为预算减实际：负值表示超支。",
+    "noOriginal": "此项目尚未记录原始预算；请在其工作分解中设定基线。差异为预算减实际。",
+    "priceNote": "价格：原始 {original} · 当前 {current} · 截至目前已开票 {invoiced}。实际成本为按成本费率计的已批准工时加上已过账的项目成本。",
+    "columns": {
+      "project": "项目",
+      "task": "任务",
+      "originalHours": "原始工时",
+      "currentHours": "当前工时",
+      "actualHours": "实际工时",
+      "originalCost": "原始成本",
+      "currentCost": "当前成本",
+      "actualCost": "实际成本",
+      "varianceToOriginal": "与原始差异",
+      "varianceToCurrent": "与当前差异",
+      "originalPrice": "原始价格",
+      "currentPrice": "当前价格"
+    },
+    "summary": {
+      "originalPrice": "原始价格",
+      "currentPrice": "当前价格",
+      "invoicedToDate": "截至目前已开票"
+    }
+  },
+  "bookDifferences": {
+    "title": "账簿差异",
+    "asOf": "{primary} 与 {compare} 比较 · 截至 {date}",
+    "compareBook": "比较对象",
+    "empty": "两个账簿在所选范围内均无余额。",
+    "unavailableTitle": "没有可比较的账簿",
+    "setupBooks": "会计账簿",
+    "currencyNote": "主账簿以 {primary} 列示此视图，比较账簿以 {compare} 列示，因此不计算差异。",
+    "retainedEarningsPrior": "留存收益（以前年度）",
+    "columns": {
+      "accountNumber": "科目",
+      "accountName": "名称",
+      "primary": "{book}余额（{currency}）",
+      "compare": "{book}余额（{currency}）",
+      "difference": "差异"
+    }
+  },
+  "accountingContext": {
+    "label": "会计上下文",
+    "default": "子公司默认",
+    "base": "基础科目表",
+    "legend": "会计上下文：{context}；{marker} 表示按基础科目表编号和名称显示的科目",
+    "blockedTitle": "此会计上下文无法标注科目"
+  },
+  "journalMeasurements": {
+    "auditTitle": "总账审计编号",
+    "statisticalTitle": "统计分录",
+    "number": "审计编号",
+    "entry": "分录",
+    "date": "日期",
+    "entity": "法人实体",
+    "period": "期间",
+    "book": "账簿",
+    "account": "科目",
+    "quantity": "数量",
+    "unit": "单位",
+    "department": "部门",
+    "empty": "本期间没有记录。",
+    "allocate": "分配审计编号",
+    "allocateTitle": "分配总账审计编号",
+    "allocateDescription": "必须先关闭该实体的总账期间。现有编号和已过账分录将保留。",
+    "reason": "原因",
+    "allocated": "已分配审计编号",
+    "failed": "审计编号分配失败"
+  },
+  "attendanceExceptions": {
+    "title": "考勤异常",
+    "description": "存在缺勤、迟到、早退、休息过长或设备尚未同步的已结束班次。",
+    "hubDescription": "班次表中的缺勤、迟到、早退和休息过长。",
+    "range": "{from} 至 {to}",
+    "note": "判定依据班次日期时各排程板生效的考勤政策，将已发布班次与设备打卡进行比对。时间按各班次的时区显示。",
+    "search": "搜索人员或排程板…",
+    "allBoards": "所有班次表",
+    "allKinds": "所有异常",
+    "empty": "没有符合这些筛选条件的考勤异常。",
+    "closed": "已关闭",
+    "columns": {
+      "date": "日期",
+      "person": "人员",
+      "board": "排程板",
+      "scheduled": "计划",
+      "firstIn": "首次上班",
+      "lastOut": "最后下班",
+      "exceptions": "异常",
+      "closed": "审核"
+    },
+    "kinds": {
+      "absent": "缺勤",
+      "late": "迟到",
+      "left_early": "早退",
+      "over_break": "休息超出计划",
+      "waiting_for_sync": "等待设备"
+    }
+  }
+}

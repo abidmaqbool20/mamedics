@@ -1,0 +1,88 @@
+"use client";
+
+import { cloneElement, isValidElement, useId } from "react";
+import { Badge, Label } from "@openbooks/ui";
+export { formatGroupedMoney, sumByCurrency } from "./portfolio-money";
+
+export type Option = {
+  id: string;
+  name: string;
+  currency?: string;
+  partyId?: string;
+  openBalance?: string;
+};
+
+/**
+ * Stored property-type codes with their catalog keys under
+ * `entities.propertyManagement.propertyTypes`. Shared by the create and
+ * detail drawers so both name types identically in every locale.
+ */
+export const PROPERTY_TYPE_OPTIONS = [
+  { value: "residential", key: "residential" },
+  { value: "commercial", key: "commercial" },
+  { value: "mixed_use", key: "mixedUse" },
+  { value: "industrial", key: "industrial" },
+  { value: "other", key: "other" },
+] as const;
+
+export function Status({ value, label }: { value: string; label?: string }) {
+  const variant = ["active", "occupied", "invoiced", "finalized"].includes(value)
+    ? "success"
+    : ["notice", "open", "scheduled"].includes(value)
+      ? "warning"
+      : "secondary";
+  return <Badge variant={variant}>{label ?? value.replaceAll("_", " ")}</Badge>;
+}
+export function Empty({ title, detail }: { title: string; detail: string }) {
+  return (
+    <div className="p-12 text-center">
+      <div className="text-sm font-medium">{title}</div>
+      <div className="mt-1 text-sm text-slate-500">{detail}</div>
+    </div>
+  );
+}
+
+export { RecordTabs } from "@/components/module-home/record-tabs";
+
+export function Small({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="rounded-md border border-slate-200 p-3 dark:border-slate-800">
+      <div className="text-xs text-slate-500">{label}</div>
+      <div className="mt-1 font-semibold tabular-nums">{value}</div>
+    </div>
+  );
+}
+
+export function Read({ label, value }: { label: string; value: string }) {
+  return (
+    <div>
+      <div className="text-xs font-medium text-slate-500">{label}</div>
+      <div className="mt-1 text-sm">{value}</div>
+    </div>
+  );
+}
+
+export function Field({
+  label,
+  children,
+  hint,
+}: {
+  label: string;
+  children: React.ReactNode;
+  hint?: string;
+}) {
+  const generatedId = useId();
+  const labelable = isValidElement<{ id?: string }>(children) && children.type !== "div";
+  const child = labelable
+    ? cloneElement(children, { id: children.props.id ?? generatedId })
+    : children;
+  const controlId =
+    labelable && isValidElement<{ id?: string }>(child) ? child.props.id : undefined;
+  return (
+    <div className="min-w-0 space-y-1.5">
+      <Label htmlFor={controlId}>{label}</Label>
+      {child}
+      {hint ? <p className="text-xs text-slate-500">{hint}</p> : null}
+    </div>
+  );
+}

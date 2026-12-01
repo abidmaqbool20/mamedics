@@ -1,0 +1,134 @@
+{
+  "pagination": {
+    "outOfRange": "ページ {page} はこの結果の末尾を超えています。",
+    "showing": "<strong>{total}</strong> 件中 <strong>{from}</strong>–<strong>{to}</strong> を表示",
+    "goToLastPageAria": "最終ページ(ページ {page})に移動",
+    "goToPage": "ページ {page} に移動",
+    "previousPageAria": "前のページ",
+    "nextPageAria": "次のページ",
+    "prev": "前へ",
+    "pageOf": "{pages} ページ中 {page} ページ",
+    "selectAllMatching": "一致するすべての行を選択",
+    "perPage": "表示件数",
+    "pageOnly": "ページ {page}",
+    "showingLoaded": "{from}～{to} を表示"
+  },
+  "search": {
+    "placeholder": "検索…",
+    "clearAria": "検索をクリア"
+  },
+  "confirm": {
+    "defaultTitle": "確認"
+  },
+  "fieldHelp": {
+    "open": "このフィールドの説明",
+    "generic": "このレコードまたは操作の「{field}」の値を設定します。"
+  },
+  "tagInput": {
+    "placeholder": "追加…",
+    "remove": "{tag} を削除",
+    "add": "「{value}」を追加",
+    "noMatches": "一致なし"
+  },
+  "select": {
+    "placeholder": "選択…",
+    "searchPlaceholder": "検索…",
+    "noMatches": "一致するものがありません",
+    "searching": "検索中…",
+    "scan": "バーコードをスキャン",
+    "scanCamera": "カメラでスキャン",
+    "scanResolving": "スキャンを照合中…",
+    "cameraUnavailable": "このブラウザーではカメラスキャンを利用できません。",
+    "scanUnavailable": "スキャンしたレコードはこの明細で選択できません。",
+    "scanNetworkError": "スキャンを照合できませんでした。接続を確認してもう一度お試しください。",
+    "scanNotFound": "このスキャンに完全一致するレコードがありません。値を確認するか、一覧からレコードを選択してください。",
+    "scanAmbiguous": "このスキャンは複数のレコードに一致します。候補から対象のレコードを選択してください。",
+    "recent": "最近",
+    "allOptions": "すべて",
+    "create": "「{query}」を作成",
+    "createFailed": "作成できませんでした。"
+  },
+  "sparkline": {
+    "noTrend": "トレンドデータがありません",
+    "trend": "トレンド: {first} から {last} までの {count} ポイント"
+  },
+  "attachments": {
+    "tooLarge": "{name} は 25 MB の上限を超えています",
+    "attached": "{name} を添付しました",
+    "attachFailed": "{name} を添付できませんでした",
+    "removed": "{name} を削除しました",
+    "removeFailed": "添付ファイルを削除できませんでした",
+    "retainedNote": "転記済みレコードの添付ファイルは保持され、削除できません。",
+    "loadFailed": "添付ファイルを読み込めませんでした",
+    "empty": "まだ添付ファイルはありません。",
+    "noMatches": "このフィルターに一致する添付ファイルはありません。",
+    "fileCount": "{count, plural, one {# 件のファイル} other {# 件のファイル}}",
+    "addFiles": "ファイルを追加",
+    "searchPlaceholder": "添付ファイルを検索…",
+    "typeFilter": "種類",
+    "types": {
+      "pdf": "PDF",
+      "image": "画像",
+      "other": "その他"
+    },
+    "downloadAria": "{name} をダウンロード",
+    "openAria": "{name} を新しいタブで開く",
+    "removeAria": "{name} を削除",
+    "expandPreviewAria": "プレビューをフライアウト全体に拡大",
+    "restorePreviewAria": "添付ファイル一覧を復元",
+    "previewTitle": "{name} のプレビュー",
+    "previewEmptyTitle": "添付ファイルを選択",
+    "previewEmptyDescription": "PDF と画像はトランザクションを離れずにここで開けます。",
+    "previewUnavailable": "このファイル形式はダウンロードできますが、ここではプレビューできません。",
+    "uploading": "{count, plural, one {# 件のファイルをアップロード中…} other {# 件のファイルをアップロード中…}}",
+    "dropShort": "ここにファイルをドロップまたは参照",
+    "dropFiles": "ここにファイルをドロップ、または <browse>参照</browse>",
+    "acceptHint": "PDF、画像、CSV、XLSX、DOCX、TXT · 最大 25 MB"
+  },
+  "recordFields": {
+    "inactiveSelected": "(現在選択中 — 無効)",
+    "ratingAria": "{max} 段階の評価",
+    "ratingValueAria": "{max} 段階中 {value}",
+    "loadAccountsFailed": "勘定を読み込めませんでした — 再読み込みして再試行してください。",
+    "loadPartiesFailed": "取引先を読み込めませんでした — 再読み込みして再試行してください。",
+    "selectAccount": "勘定を選択…",
+    "selectParty": "取引先を選択…",
+    "noFields": "表示するフィールドがありません — このレコードタイプには表示可能なフィールドがありません。",
+    "lineItems": "明細行",
+    "rowCount": "{count, plural, one {# 行} other {# 行}}",
+    "noRows": "まだ行はありません。",
+    "rowActions": "行のアクション",
+    "removeRow": "行を削除",
+    "addRow": "行を追加",
+    "maxRowsReached": "行数の上限 {count} に達しました。"
+  },
+  "lineGrid": {
+    "lineNumberHeader": "行",
+    "selectAll": "すべての行を選択",
+    "selectRow": "行 {row} を選択",
+    "addLine": "行を追加",
+    "keyboardHint": "Enter で次の行 · 末尾で Tab を押すと行を追加 · F8 で上の行からコピー · Alt+Enter で挿入 · ⌘D で複製 · ⌘⌫ で削除 · スプレッドシートから行を貼り付け可能",
+    "lineActionsAria": "行 {number} のアクション",
+    "insertAbove": "上に挿入",
+    "insertBelow": "下に挿入",
+    "removeLine": "行を削除",
+    "clearLine": "行をクリア",
+    "tax": {
+      "overriddenAria": "税額を上書き済み",
+      "overriddenTitle": "税額を手動で上書きしています — 計算された税率と異なります",
+      "overriddenShortTitle": "税額を手動で上書き済み",
+      "computedOverriddenTitle": "計算値 {amount} · 上書き済み",
+      "resetAria": "税額を計算値にリセット",
+      "resetTitle": "計算値 {amount} にリセット"
+    },
+    "keyboardHintEnterAdvances": "Enter で次の項目 · Shift+Enter で前の行 · F8 で上の行からコピー · Alt+Enter で挿入 · ⌘D で複製 · ⌘⌫ で削除 · スプレッドシートから行を貼り付け可能",
+    "paste": {
+      "tooManyRows": "一度に貼り付けられるのは {count} 行までです。値は貼り付けられていません。",
+      "done": "{count, plural, one {# 行を貼り付けました} other {# 行を貼り付けました}}。",
+      "unmatched": "{count, plural, one {貼り付けた値 # 件} other {貼り付けた値 # 件}}の確認が必要です — マークされたセルに貼り付けた内容が表示されています。",
+      "unmatchedCell": "貼り付けた「{value}」は、ここでの選択肢または金額と一致しませんでした"
+    },
+    "moreColumns": "すべての列を表示",
+    "fewerColumns": "表示する列を減らす"
+  }
+}

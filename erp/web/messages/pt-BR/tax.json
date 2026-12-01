@@ -1,0 +1,356 @@
+{
+  "title": "Declarações Fiscais",
+  "description": "Prepare declarações fiscais governamentais a partir do razão e preserve o que foi declarado.",
+  "setup": "Configuração de declarações fiscais",
+  "notice": "Aviso",
+  "period": "{from} a {to}",
+  "form": "Declaração",
+  "from": "De",
+  "to": "Até",
+  "compute": "Calcular",
+  "computing": "Calculando…",
+  "empty": "Escolha uma declaração e um período e depois calcule.",
+  "columns": {
+    "line": "Linha",
+    "description": "Descrição",
+    "amount": "Valor"
+  },
+  "noForms": {
+    "title": "Nenhuma declaração fiscal configurada",
+    "description": "Importe um pacote de jurisdição ou crie uma declaração em Configuração → Impostos.",
+    "openSetup": "Abrir configuração de declarações fiscais"
+  },
+  "export": {
+    "label": "Exportação de cópia de trabalho",
+    "pdf": "PDF de cópia de trabalho",
+    "csv": "CSV de cópia de trabalho",
+    "xlsx": "Excel de cópia de trabalho",
+    "menu": "Exportar",
+    "groupForm": "Formulário da declaração",
+    "groupData": "Dados de trabalho",
+    "facsimile": "PDF do formulário",
+    "json": "JSON estruturado"
+  },
+  "official": {
+    "download": "Formulário oficial preenchido"
+  },
+  "submission": {
+    "title": "Como enviar esta declaração",
+    "description": "Use o canal de envio e a ação configurados abaixo após revisar a declaração.",
+    "channelLabel": "Canal de envio",
+    "actionLabel": "Ação necessária",
+    "openGovernment": "Abrir instruções de envio",
+    "exportNotice": "As exportações de cópia de trabalho servem para revisão e registro. Elas não são arquivos de envio governamental, a menos que o método de envio configurado indique explicitamente o contrário.",
+    "gst34Notice": "O GST34 normalmente é preenchido na Conta CRA ou no NETFILE. O arquivo .tax carregável da CRA só pode ser produzido por software certificado pela CRA; PDF, CSV e Excel não são formatos de envio aceitos."
+  },
+  "channels": {
+    "print_pdf": "Imprimir e enviar pelo correio",
+    "file_upload": "Envio eletrônico de arquivo",
+    "efile_api": "API de e-file governamental",
+    "portal_manual": "Portal online do governo"
+  },
+  "governmentFormats": {
+    "portal_entry": "Preencher a declaração online",
+    "certified_file": "Arquivo governamental certificado",
+    "api": "Software/API compatível necessário",
+    "paper": "Formulário oficial em papel"
+  },
+  "history": {
+    "title": "Declarações anteriores",
+    "description": "Snapshots versionados e imutáveis de declarações preparadas e enviadas.",
+    "search": "Buscar no histórico de declarações…",
+    "statusLabel": "Status",
+    "empty": "Nenhuma declaração salva corresponde a estes filtros.",
+    "save": "Salvar no histórico",
+    "saving": "Salvando…",
+    "saved": "Snapshot da declaração salvo",
+    "status": {
+      "prepared": "Preparada",
+      "filed": "Enviada"
+    },
+    "columns": {
+      "form": "Declaração",
+      "period": "Período",
+      "version": "Versão",
+      "status": "Status",
+      "reference": "Referência",
+      "saved": "Salvo"
+    },
+    "drawerDescription": "{from} a {to} · versão {version}",
+    "formCode": "Código da declaração",
+    "country": "País",
+    "reference": "Confirmação/referência do governo",
+    "referencePlaceholder": "Número de confirmação ou referência do comprovante",
+    "filedAt": "Enviada em",
+    "markFiledHint": "Marque este snapshot como enviado somente depois que o governo o aceitar. Esta ação não pode ser desfeita.",
+    "markFiled": "Marcar como enviada",
+    "markingFiled": "Marcando como enviada…",
+    "filedSuccess": "Declaração marcada como enviada",
+    "errors": {
+      "periodNotClosed": "O período precisa estar fechado antes que esta declaração possa ser marcada como enviada. Feche o período e tente novamente.",
+      "alreadyFiled": "Esta declaração já está marcada como enviada.",
+      "stale": "Esta declaração mudou desde a preparação. Atualize e prepare-a novamente antes de marcá-la como enviada."
+    },
+    "line": "Linha",
+    "lineDescription": "Descrição",
+    "amount": "Valor",
+    "hash": "SHA-256 do snapshot: {hash}",
+    "snapshotWatermark": "Snapshot imutável salvo · SHA-256 {hash}",
+    "export": {
+      "pdf": "PDF",
+      "xlsx": "Excel",
+      "csv": "CSV"
+    },
+    "adjustments": {
+      "title": "Ajustes",
+      "reason": "Motivo",
+      "recordedBy": "Registrado por",
+      "noReason": "Nenhum motivo registrado"
+    }
+  },
+  "provisions": {
+    "title": "Provisão de imposto de renda",
+    "description": "ASC 740 / IAS 12 — imposto corrente e diferido, provisão de avaliação e reconciliação de alíquotas.",
+    "empty": "Nenhuma provisão. Calcule a primeira provisão anual para começar.",
+    "emptyNoGrant": "Ainda não há cálculos de provisão. Somente preparadores com acesso de criação de relatórios em toda a organização podem calcular a primeira provisão.",
+    "fiscalYearLabel": "Exercício {year}",
+    "versionLabel": "v{version}",
+    "columns": {
+      "fiscalYear": "Exercício",
+      "version": "Versão",
+      "status": "Situação",
+      "totalExpense": "Despesa total",
+      "effectiveRate": "Alíquota efetiva",
+      "created": "Criada"
+    },
+    "status": {
+      "draft": "rascunho",
+      "posted": "lançada",
+      "superseded": "substituída"
+    },
+    "post": "Lançar",
+    "posting": "Lançando…",
+    "categories": {
+      "fixed_assets": "Imobilizado",
+      "revenue_recognition": "Reconhecimento de receita",
+      "provisions": "Provisões",
+      "loss_carryforward": "Prejuízos acumulados",
+      "other": "Outro"
+    },
+    "compute": {
+      "button": "Calcular provisão",
+      "title": "Calcular a provisão do exercício",
+      "fiscalYear": "Exercício",
+      "permanent": "Diferenças permanentes",
+      "temporary": "Diferenças temporárias adicionais",
+      "addLine": "Adicionar linha",
+      "descriptionPlaceholder": "Descrição",
+      "lossUsed": "Prejuízos acumulados usados",
+      "valuationAllowance": "Provisão de avaliação",
+      "cancel": "Cancelar",
+      "compute": "Calcular",
+      "computing": "Calculando…",
+      "categories": {
+        "fixed_assets": "Imobilizado",
+        "revenue_recognition": "Reconhecimento de receita",
+        "provisions": "Provisões",
+        "loss_carryforward": "Prejuízos acumulados",
+        "other": "Outro"
+      },
+      "valuationAllowanceIas12": "Ajuste de reconhecimento do IDA",
+      "rowDescriptionRequiredPermanent": "A linha {row} de diferenças permanentes precisa de uma descrição — adicione uma ou limpe o valor.",
+      "rowDescriptionRequiredTemporary": "A linha {row} de diferenças temporárias precisa de uma descrição — adicione uma ou limpe a linha.",
+      "computeFailed": "Não foi possível calcular a provisão.",
+      "rowAmountRequiredPermanent": "A linha {row} de diferenças permanentes precisa de um valor — adicione um ou limpe a descrição.",
+      "rowDifferenceRequiredTemporary": "A linha {row} de diferenças temporárias precisa de uma diferença — adicione uma ou limpe a descrição.",
+      "rowObjectRequiredPermanent": "A linha {row} de diferenças permanentes deve ser uma linha válida com descrição e valor — corrija a linha e tente de novo.",
+      "rowObjectRequiredTemporary": "A linha {row} de diferenças temporárias deve ser uma linha válida com descrição, categoria e diferença — corrija a linha e tente de novo."
+    },
+    "detail": {
+      "title": "Provisão {year} · v{version}",
+      "reconciliation": "Reconciliação de alíquotas",
+      "amount": "Valor",
+      "percent": "% do resultado",
+      "pretax": "Lucro antes do imposto",
+      "total": "Despesa total de imposto",
+      "taxableIncome": "Base tributável",
+      "currentTax": "Imposto corrente",
+      "deferredExpense": "Imposto diferido (movimento)",
+      "balances": {
+        "dta": "Imposto diferido ativo (bruto)",
+        "dtl": "Imposto diferido passivo",
+        "va": "Provisão de avaliação",
+        "vaIas12": "Ajuste de reconhecimento do IDA"
+      },
+      "differences": "Diferenças temporárias",
+      "noDifferences": "Nenhuma diferença temporária medida.",
+      "columns": {
+        "item": "Item",
+        "bookBasis": "Base contábil",
+        "taxBasis": "Base fiscal",
+        "difference": "Diferença",
+        "effect": "Efeito fiscal"
+      },
+      "auto": "Automático",
+      "manual": "manual"
+    },
+    "postFailed": "Não foi possível lançar a provisão."
+  },
+  "tabs": {
+    "prepare": "Preparar uma declaração",
+    "history": "Entregas anteriores",
+    "activity": "Atividade do provedor"
+  },
+  "activity": {
+    "emptyTitle": "Nenhum envio ao provedor ainda",
+    "emptyDescription": "Lance uma fatura de venda ou nota de crédito com um provedor fiscal configurado e cada envio aparecerá aqui com seu status.",
+    "title": "Envio ao provedor de {document}",
+    "document": "Documento",
+    "direction": "Operação",
+    "direction_sale": "Venda",
+    "direction_return": "Crédito",
+    "providerCode": "Código do documento no provedor",
+    "attempts": "Tentativas",
+    "nextAttempt": "Próxima tentativa",
+    "committedAt": "Enviado",
+    "providerDetail": "Evidência do provedor",
+    "postedTax": "Imposto lançado",
+    "merchantTax": "Imposto próprio",
+    "providerTax": "Imposto do provedor",
+    "status": {
+      "pending": "Pendente",
+      "committed": "Enviado",
+      "voided": "Anulado",
+      "failed": "Com falha",
+      "skipped": "Ignorado"
+    },
+    "columns": {
+      "document": "Documento",
+      "provider": "Provedor",
+      "status": "Status",
+      "attempts": "Tentativas",
+      "nextAttempt": "Próxima tentativa",
+      "committedAt": "Enviado"
+    },
+    "summaryPending": "{provider} ainda não enviou {document}.",
+    "summaryCommitted": "{document} foi enviado a {provider}.",
+    "summaryFailed": "{provider} não conseguiu enviar {document}. Verifique o motivo abaixo e tente de novo.",
+    "summaryVoided": "{document} foi anulado em {provider} após a anulação do documento.",
+    "summarySkipped": "{document} não precisa de envio ao provedor e nada foi enviado.",
+    "retryNow": "Tentar de novo",
+    "retryConfirmTitle": "Repetir este envio?",
+    "retryConfirmDescription": "Enviar {document} a {provider} novamente. O envio é repetido com o mesmo código de documento, então o provedor não pode registrá-lo duas vezes.",
+    "retryStarted": "Nova tentativa na fila — o próximo ciclo a enviará.",
+    "retryFailed": "A nova tentativa não foi iniciada. Tente de novo.",
+    "mismatchNotice": "{provider} registrou {providerTax}, mas o OpenBooks lançou {merchantTax} de imposto próprio. O valor do provedor é mantido para revisão e nunca ajustado automaticamente."
+  },
+  "registration": "Registro para declarações",
+  "oss": {
+    "title": "Declarações do Balcão Único",
+    "description": "Declarações OSS trimestrais da União e mensais de importação a partir de vendas transfronteiriças lançadas, agrupadas por Estado-Membro de consumo e alíquota.",
+    "scheme": "Regime",
+    "schemes": {
+      "union": "OSS da União (trimestral)",
+      "nonUnion": "OSS não-União (trimestral)",
+      "ioss": "OSS de Importação (mensal)"
+    },
+    "from": "De",
+    "to": "Até",
+    "prepare": "Preparar declaração",
+    "preparing": "Preparando…",
+    "prepareFailed": "Não foi possível preparar a declaração.",
+    "emptyTitle": "Nenhuma declaração preparada",
+    "emptyDescription": "Escolha o regime e o período e prepare a declaração. Registre antes a identificação OSS na configuração fiscal — sem ela a declaração é recusada.",
+    "setupAction": "Abrir inscrições OSS",
+    "totalBase": "Base tributável (EUR)",
+    "totalVat": "IVA devido (EUR)",
+    "registration": "Inscrição",
+    "columns": {
+      "record": "Linha",
+      "country": "Estado de consumo",
+      "rate": "Alíquota",
+      "base": "Base tributável",
+      "vat": "IVA"
+    },
+    "current": "Corrente",
+    "correction": "Correção {quarter}",
+    "noLinesTitle": "Sem vendas transfronteiriças",
+    "noLinesDescription": "Nada lançado com veredicto de país do cliente cai neste período.",
+    "format": "Layout do arquivo",
+    "export": "Exportar declaração",
+    "formats": {
+      "generic": "CSV genérico da UE",
+      "DE": "Alemanha (CSV do portal BOP)",
+      "FR": "França (CSV do portal)",
+      "NL": "Holanda (CSV do portal)",
+      "IE": "Irlanda (XML do ROS)"
+    },
+    "exportNotes": {
+      "generic": "Layout OSS genérico da UE para digitação manual no portal.",
+      "DE": "Layout do portal alemão: os mesmos valores declarados, agrupados para o upload BOP. Confirme o modelo do portal antes de enviar.",
+      "FR": "Layout do portal francês: os mesmos valores declarados, agrupados para o upload do portal. Confirme o modelo do portal antes de enviar.",
+      "NL": "Layout do portal holandês: os mesmos valores declarados, agrupados para o upload do portal. Confirme o modelo do portal antes de enviar.",
+      "IE": "XML do ROS irlandês: os mesmos valores declarados no layout de upload da Revenue. Confirme o modelo do ROS antes de enviar."
+    },
+    "conflicts": {
+      "badge": "{count, plural, one {# documento precisa de atenção} other {# documentos precisam de atenção}}",
+      "title": "Corrija os conflitos de evidência antes de contabilizar",
+      "description": "Estes documentos não contabilizados declaram tratamento transfronteiriço, mas seus sinais de localização nomeiam mais de um país. A contabilização continua recusada até a evidência concordar — corrija cada documento onde ele está.",
+      "countries": "os sinais nomeiam {countries}",
+      "fix": "Abrir documento",
+      "clearTitle": "Nenhum conflito de evidências",
+      "clearDescription": "Atualmente, nenhum documento não contabilizado tem evidências de país conflitantes."
+    },
+    "advanced": {
+      "title": "Evidência e limite da declaração",
+      "summary": "Evidência de conversão do BCE e o limite de vendas a distância"
+    },
+    "fx": {
+      "title": "Evidência de conversão do BCE",
+      "pending": "Nenhuma evidência salva para este período ainda — ela é salva ao exportar a declaração, para que os valores em euros declarados continuem reproduzíveis.",
+      "columns": {
+        "currency": "Moeda",
+        "rate": "Euros por unidade",
+        "asOf": "Data da taxa",
+        "source": "Fonte"
+      }
+    },
+    "threshold": {
+      "title": "Limite de vendas a distância (EUR 10.000)",
+      "crossed": "Limite ultrapassado",
+      "within": "Dentro do limite",
+      "status": "€{total} de €{threshold} de faturamento B2C contabilizado em {year}, IVA excluído.",
+      "translated": "base em {currency} {base} a {rate} em {asOf}",
+      "uncovered": "Sem taxa do BCE para {currencies} — o total as exclui. Adicione as taxas antes de confiar neste valor."
+    },
+    "tabs": {
+      "return": "Declaração",
+      "conflicts": "Conflitos de evidências",
+      "fx": "Conversão de moeda",
+      "threshold": "Limite de vendas"
+    },
+    "contextUnavailable": "Não foi possível carregar as evidências da declaração. Tente novamente antes de se basear nelas."
+  },
+  "adjustments": {
+    "title": "Ajustes",
+    "description": "Informe valores que pertencem a uma linha de ajuste, mas não constam no razão deste sistema, como atividade anterior à conversão. Cada ajuste exige um motivo e é registrado com seu autor ao salvar a declaração.",
+    "entryLabel": "Ajuste",
+    "line": "Linha",
+    "amount": "Valor",
+    "amountPlaceholder": "0.00",
+    "reason": "Motivo",
+    "reasonPlaceholder": "ex.: Atividade anterior à conversão de jan. a ago. 2025 conforme sistema anterior",
+    "add": "Adicionar ajuste",
+    "remove": "Remover",
+    "removeAria": "Remover ajuste: {reason}",
+    "errors": {
+      "lineCode": "Escolha uma linha de ajuste desta declaração.",
+      "amount": "Informe um valor com até quatro casas decimais, por exemplo 3018.84 ou -50.",
+      "reason": "Informe o motivo deste ajuste (até 500 caracteres)."
+    }
+  },
+  "conversion": {
+    "notice": "Este período da declaração começa antes da sua conversão em {date}. Adicione os valores anteriores à conversão do sistema anterior.",
+    "action": "Adicionar valores anteriores à conversão"
+  }
+}

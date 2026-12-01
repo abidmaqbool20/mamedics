@@ -1,0 +1,77 @@
+import { defineRoute } from "@/lib/api/route";
+import { NextResponse } from "next/server";
+import { z } from "zod";
+import {
+  approvePlan,
+  closePlan,
+  createPlanLine,
+  submitPlan,
+} from "@openbooks/engine/hrm/compensation/headcount-plans";
+import { isUuid } from "../../../../../lib/list-params";
+import { compensationErrorResponse } from "../../compensation/_lib";
+import { headcountPlanActionBody } from "../../compensation/bodies";
+/**
+ * One headcount plan: POST {action: line} costs and appends a line
+ * (band target or incumbent rate plus burden, inputs in cost_basis);
+ * POST {action: submit/approve/close} moves the plan. Terminate lines
+ * are informational and never end employments. The client checks res.ok
+ * before parsing.
+ */
+export const POST = defineRoute({
+  permission: "hrm.compensation.manage",
+  feature: "hrmCompensation",
+  body: headcountPlanActionBody,
+  params: z.object({ id: z.string() }),
+  handler: async ({ request: _req, authz: gate, params, body }) => {
+    const { id } = params;
+    if (!isUuid(id)) return NextResponse.json({ error: "invalid plan" }, { status: 400 });
+    const q = { orgId: gate.user.orgId, actorId: gate.user.id, planId: id };
+    try {
+      switch (body.action) {
+        case "line": {
+          if (
+            !body.kind ||
+            !body.title ||
+            !body.employerSubsidiaryId ||
+            !body.plannedFte ||
+            !body.startOn ||
+            !body.currency
+          ) {
+            return NextResponse.json(
+              {
+                error:
+                  "kind, title, employerSubsidiaryId, plannedFte, startOn and currency are required",
+              },
+              { status: 400 },
+            );
+          }
+          const line = await createPlanLine({
+            orgId: q.orgId,
+            actorId: q.actorId,
+            planId: id,
+            kind: body.kind,
+            positionId: body.positionId ?? null,
+            title: body.title,
+            departmentId: body.departmentId ?? null,
+            employerSubsidiaryId: body.employerSubsidiaryId,
+            jobLevelId: body.jobLevelId ?? null,
+            plannedFte: body.plannedFte,
+            startOn: body.startOn,
+            endOn: body.endOn ?? null,
+            currency: body.currency,
+            reason: body.reason ?? null,
+          });
+          return NextResponse.json({ line }, { status: 201 });
+        }
+        case "submit":
+          return NextResponse.json({ plan: await submitPlan(q) });
+        case "approve":
+          return NextResponse.json({ plan: await approvePlan(q) });
+        case "close":
+          return NextResponse.json({ plan: await closePlan(q) });
+      }
+    } catch (e) {
+      return compensationErrorResponse(e);
+    }
+  },
+});

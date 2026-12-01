@@ -1,0 +1,119 @@
+{
+  "moreDetails": "更多详情",
+  "noPaymentTermsVendor": "{name} 没有付款条件 — 请在供应商上设置付款条件，或设置公司默认值",
+  "partyDefault": {
+    "configured": "新行使用 {account}，即 {party} 的默认科目。",
+    "history": "新行使用 {account}，该科目曾用于 {party} 的{count, plural, one {# 份近期单据} other {# 份近期单据}}。",
+    "taxConfigured": "新行使用税码 {tax}，即 {party} 的默认税码。",
+    "taxHistory": "新行使用税码 {tax}，该税码曾用于 {party} 的{count, plural, one {# 份近期单据} other {# 份近期单据}}。"
+  },
+  "controlTotal": {
+    "label": "控制总额",
+    "help": "输入供应商单据上打印的总额。行合计与该总额一致后才能保存。",
+    "off": "相差 {difference}",
+    "mismatch": "行合计与控制总额尚不一致：相差 {difference}。请更正某一行，或清除控制总额。",
+    "invalid": "控制总额不是有效金额。请输入数字（如 1250.00），或将其清除。"
+  },
+  "postAfterSave": {
+    "posted": "{number} 已保存并过账",
+    "pending": "{number} 已保存并提交审批"
+  },
+  "buttons": {
+    "saveDraft": "保存草稿",
+    "saveHint": "保存为草稿 (⌘S / Ctrl+S)",
+    "saveAndNew": "保存并新建",
+    "saveAndNewHint": "保存并开始下一张 (⌃⌥S / Ctrl+Alt+S)",
+    "postAndNew": "过账并新建",
+    "postAndNewHint": "保存、过账并开始下一张 (⌘↵ / Ctrl+Enter)",
+    "post": "过账",
+    "postHint": "保存并过账 (⌘⇧↵ / Ctrl+Shift+Enter)"
+  },
+  "createParty": {
+    "vendor": "创建供应商“{name}”",
+    "customer": "创建客户“{name}”",
+    "failed": "无法创建往来方。"
+  },
+  "duplicate": {
+    "title": "该供应商已有使用此发票号的账单",
+    "match": "{number} · {date} · {total} · {status}"
+  },
+  "recall": {
+    "offer": "该往来方的上一张单据：{number} · {date} · {total} · {lines, plural, one {# 行} other {# 行}}",
+    "use": "使用其行",
+    "shortcut": "使用上一张单据的行",
+    "shortcutHint": "用该往来方上一张单据的行填充 (⌃⌥L / Ctrl+Alt+L)",
+    "applied": "已从 {number} 填充行。请修改不同之处。",
+    "undo": "撤销"
+  },
+  "preferences": {
+    "saveFailed": "无法保存偏好设置，请重试。",
+    "enterMovesToNextField": {
+      "label": "Enter 移到下一字段",
+      "help": "Enter 沿行逐个字段移动并进入下一行，与桌面会计软件一致。关闭时：Enter 沿列向下移动。"
+    },
+    "autoDecimal": {
+      "label": "自动添加小数点",
+      "help": "在金额字段中输入 1785 即为 17.85，适合数字小键盘录入。输入小数点仍照常有效。"
+    },
+    "keepDateOnNew": {
+      "label": "保存并新建时保留日期",
+      "help": "下一张单据沿用你刚使用的日期。"
+    },
+    "keepPartyOnNew": {
+      "label": "保存并新建时保留供应商或客户",
+      "help": "用于录入同一往来方的多张单据。"
+    },
+    "recallLastDocument": {
+      "label": "选择供应商或客户时",
+      "help": "可用其最近一张同类单据为你填充行。",
+      "suggest": "提示使用其上次的行",
+      "apply": "从其上一张单据填充",
+      "off": "不调用"
+    }
+  },
+  "keys": {
+    "title": "行、列表和金额",
+    "preferencesTitle": "数据录入偏好",
+    "gridEnter": "下一行（或按偏好设置移到下一字段）",
+    "gridShiftEnter": "上一行",
+    "gridArrows": "在行之间移动",
+    "gridTab": "下一字段；在最后一个字段之后新增一行",
+    "gridInsertBelow": "在下方插入一行",
+    "gridInsertAbove": "在上方插入一行",
+    "gridCopyAbove": "复制上一行的该字段",
+    "gridDuplicate": "复制该行",
+    "gridRemove": "移除该行",
+    "gridMove": "上移或下移该行",
+    "gridMenu": "行菜单",
+    "gridPaste": "粘贴从电子表格复制的行",
+    "pickerType": "输入以搜索列表（名称和代码）",
+    "pickerTab": "接受明确匹配的名称或代码并移至下一项",
+    "pickerOpen": "打开列表",
+    "pickerClose": "关闭列表并保留当前值",
+    "pickerCreate": "创建所输入的供应商或客户",
+    "pickerClear": "清空可选的列表字段",
+    "amountMath": "在金额中进行运算 (200+47.83)"
+  },
+  "bulk": {
+    "selectAll": "选择本页全部",
+    "selectRow": "选择 {number}",
+    "selected": "{count, plural, one {已选 # 项} other {已选 # 项}}",
+    "post": "过账 {count, plural, one {# 张单据} other {# 张单据}}",
+    "submit": "提交 {count, plural, one {# 份草稿} other {# 份草稿}}",
+    "clear": "清除",
+    "dismiss": "关闭",
+    "running": "处理中… {done} / {total}",
+    "summary": "{posted} 已过账 · {pending} 已送审 · {refused} 被拒绝",
+    "refusedFallback": "无法处理该单据。",
+    "confirmPostTitle": "过账 {count, plural, one {# 张单据} other {# 张单据}}？",
+    "confirmPostBody": "每张单据会在需要时先提交，并经其自身检查后过账。适用审批流程的单据将改为送审。被拒绝的单据会保持选中并显示原因。",
+    "confirmSubmitTitle": "提交 {count, plural, one {# 份草稿} other {# 份草稿}}？",
+    "confirmSubmitBody": "每份草稿经其自身检查后提交。不适用任何审批流程的草稿将直接获批，可供过账。",
+    "keys": {
+      "next": "下一行",
+      "previous": "上一行",
+      "toggle": "选择或取消选择该行",
+      "extend": "扩展选择"
+    }
+  }
+}

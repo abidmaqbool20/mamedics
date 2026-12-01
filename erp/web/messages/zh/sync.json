@@ -1,0 +1,851 @@
+{
+  "title": "迁移与镜像",
+  "description": "连接外部会计系统，一键迁移，然后每日镜像，以并行进行 A/B 运行。",
+  "connections": {
+    "heading": "连接",
+    "add": "添加连接",
+    "loading": "加载中…",
+    "empty": {
+      "title": "尚无连接。",
+      "hint": "添加源会计系统以开始迁移。"
+    },
+    "status": {
+      "active": "已启用",
+      "paused": "已暂停",
+      "error": "错误",
+      "unconfigured": "未配置"
+    },
+    "mirrorBadge": "镜像：{schedule}",
+    "lastRun": "上次运行：{lastRun} · 已同步至：{cursor}",
+    "schedule": "镜像计划",
+    "incrementalHint": "每次同步都包含所选内容。系统导入缺失或已更改的交易附件，并跳过未更改的文件。",
+    "mirrorHealth": "镜像",
+    "attachmentHealth": "附件",
+    "sourceDeletions": "源端删除记录待核对",
+    "sourceDeletionHint": "镜像会自动冲销并作废源端已删除的交易，同时保留审计历史。付款分配会自动解除。如果核对受阻，请修正报告的原因，然后重试镜像。",
+    "sourceDeletionCount": "{count}笔交易等待自动核对",
+    "schedules": {
+      "hourly": "每小时",
+      "every_6_hours": "每 6 小时",
+      "daily": "每天",
+      "weekly": "每周"
+    }
+  },
+  "actions": {
+    "connect": "连接",
+    "reconnect": "重新连接",
+    "test": "测试",
+    "mirrorNow": "立即镜像",
+    "syncNow": "立即同步",
+    "more": "{name}的更多操作",
+    "retryMirror": "重试镜像",
+    "syncAttachments": "同步附件",
+    "syncProjectFinancials": "同步项目财务",
+    "preflight": "同步前验证",
+    "runMigration": "运行迁移",
+    "pauseMirror": "暂停镜像",
+    "enableMirror": "启用镜像",
+    "edit": "编辑",
+    "remove": "删除连接“{name}”",
+    "removing": "正在删除连接“{name}”…",
+    "downloadQwc": "下载 Web Connector",
+    "retainDeletion": "留存并附证据",
+    "voidDeletion": "冲销并作废"
+  },
+  "runs": {
+    "heading": "最近运行",
+    "history": "历史记录",
+    "empty": "暂无运行记录。请从“连接”开始同步。",
+    "features": {
+      "crm": "CRM",
+      "fixedAssets": "固定资产"
+    },
+    "columns": {
+      "started": "开始时间",
+      "kind": "类型",
+      "status": "状态",
+      "trigger": "触发方式",
+      "result": "结果"
+    },
+    "kind": {
+      "full_migration": "完整迁移",
+      "incremental": "增量",
+      "attachments": "附件",
+      "full_preflight": "完整预检",
+      "project_financials": "项目财务",
+      "targeted_repair": "定向修复",
+      "mirror": "镜像"
+    },
+    "status": {
+      "ok": "成功",
+      "ok_with_errors": "成功但有错误",
+      "failed": "失败",
+      "running": "运行中"
+    },
+    "progress": {
+      "attachments": "正在清点并导入源附件"
+    },
+    "stats": {
+      "nonpostingSettlements": "已从结算中排除 {count} 笔未过账的源交易",
+      "contentExcluded": "{content}：已被连接设置排除",
+      "crm": "CRM：{accounts}个客户账户 · {opportunities}个商机",
+      "fixedAssets": "{count}项固定资产",
+      "featureDisabled": "{feature}：功能已禁用",
+      "incrementalAttachments": "附件：新增{created}个 · 更新{changed}个 · 未更改{skipped}个",
+      "attachments": "{files} 个源文件 · {links} 个交易链接 · {created} 个新文件",
+      "projectFinancials": "{projects} 个源项目（{projectChanges} 个变更）· {source} 条源工时记录 · {exact} 条精确 · {changed} 个计费状态已核对",
+      "docs": "+{new} 份单据 · {amended} 份修订 · {unchanged} 份未变",
+      "applied": "已应用 {count}",
+      "partyMerges": "已合并 {count} 个业务伙伴",
+      "partyHolds": "已暂挂 {count} 个待复核业务伙伴",
+      "tb": "试算平衡 {matches}/{accounts}",
+      "tbOff": "（{count} 项不符）",
+      "openItems": "未结项 {matches}/{checked}",
+      "periods": "期间 {matches}/{checked}",
+      "projectPeriods": "项目/科目期间 {matches}/{checked}",
+      "preflightDocs": "{source} 个源文档 · {new} 个新增 · {amended} 个变更 · {unchanged} 个精确匹配",
+      "sourceBook": "{kind} {ref}",
+      "preflightBlockers": "{count} 个阻碍项"
+    }
+  },
+  "toast": {
+    "loadFailed": "加载连接失败（HTTP {status}）",
+    "authorized": "连接已授权",
+    "authDenied": "授权被拒绝",
+    "authFailed": "授权失败（{status}）",
+    "queuingMigration": "正在排队完整迁移…",
+    "queuingPreflight": "正在排队只读全量验证…",
+    "queuingMirror": "正在排队镜像…",
+    "queuingAttachments": "正在排队附件同步…",
+    "queuingProjectFinancials": "正在将项目财务同步加入队列…",
+    "migrationQueued": "迁移已排队——我们将在后台运行",
+    "preflightQueued": "验证已排队——不会更改会计数据或文档",
+    "mirrorQueued": "镜像已排队——正在后台运行",
+    "attachmentsQueued": "附件同步已排队——正在后台运行",
+    "projectFinancialsQueued": "项目财务同步已加入队列 — 不会更改单据、总账、文件或 PDF",
+    "runFailed": "无法将运行加入队列（HTTP {status}）",
+    "runErrors": {
+      "CONNECTION_NOT_FOUND": "该连接已不存在。",
+      "CONNECTION_UNCONFIGURED": "请先添加凭据，再运行此连接。",
+      "INVALID_MODE": "请选择有效的迁移操作。",
+      "ATTACHMENTS_UNSUPPORTED": "此连接不支持附件迁移。",
+      "PROJECT_FINANCIALS_UNSUPPORTED": "此连接不提供项目财务输入同步。",
+      "RUN_ALREADY_ACTIVE": "该连接已有同类运行正在执行。"
+    },
+    "testing": "正在测试连接…",
+    "connected": "已连接",
+    "connectedDetail": "已连接——{detail}",
+    "testFailed": "连接失败：{error}",
+    "unknownError": "未知错误",
+    "removed": "连接已移除",
+    "created": "连接已创建",
+    "updated": "连接已更新",
+    "copied": "重定向 URI 已复制",
+    "copyFailed": "无法复制——请手动选择并复制文本",
+    "deletionRetained": "源端删除已留存并附管理层证据",
+    "deletionVoided": "源端删除的交易已冲销并作废",
+    "saveFailed": "无法保存连接"
+  },
+  "confirmDelete": "删除连接“{name}”？已迁移的数据将保留；仅移除此链接。",
+  "drawer": {
+    "addTitle": "添加连接",
+    "editTitle": "编辑连接",
+    "description": "连接外部会计系统。凭据在静态存储时加密，且不会再次显示。",
+    "cancel": "取消",
+    "saving": "保存中…",
+    "saveChanges": "保存更改",
+    "create": "创建连接",
+    "system": "系统",
+    "selectSystem": "选择系统…",
+    "name": "连接名称",
+    "select": "选择…",
+    "credentials": "凭据（静态存储时加密，不会再次显示）",
+    "keepCurrent": "留空以保留当前值",
+    "tabsLabel": "连接设置",
+    "tabs": {
+      "general": "连接",
+      "content": "同步内容",
+      "mappings": "映射"
+    },
+    "syncContent": {
+      "core": "会计与必需的参考数据",
+      "required": "始终包含",
+      "coreHelp": "原生交易、付款关联、会计控制和必需的主数据一并同步。",
+      "unavailable": "不可用",
+      "unavailableHelp": "此连接器目前不提供此类数据。",
+      "preservesData": "关闭后保留已导入的数据。重新启用时，下次同步会补齐受支持的数据。组织功能权限仍然适用。",
+      "invalid": "保存的同步内容设置无效。",
+      "restoreSupported": "恢复受支持的默认值",
+      "help": "选择手动同步和定时同步中包含的附加数据。",
+      "labels": {
+        "attachments": "同步交易文档和文件",
+        "projectFinancials": "项目财务数据",
+        "crm": "客户关系",
+        "fixedAssets": "固定资产"
+      },
+      "hints": {
+        "attachments": "导入交易附件，包括供应商账单 PDF 和费用收据。启用后会补齐已同步交易的文件；之后的同步添加新文件和版本，不生成重复文件。",
+        "projectFinancials": "核对项目商业数据与工时记录的计费状态。",
+        "crm": "启用CRM时，导入受支持的商机、活动和客户关系记录。",
+        "fixedAssets": "启用固定资产时，导入受支持的资产台账和历史记录。"
+      },
+      "unavailableReasons": {
+        "desktopProtocol": "QuickBooks Desktop 连接器协议不支持读取交易文件。",
+        "notImplemented": "此连接器不支持读取交易文件。"
+      }
+    },
+    "mappings": {
+      "areas": "映射资源",
+      "automatic": "此连接器自动映射受支持的记录，不提供自定义字段覆盖设置。",
+      "unreadable": "无法读取保存的映射。仅在准备替换现有覆盖设置时重置。",
+      "unsupported": "这些映射不受支持。请移除，或使用支持它们的连接器版本后再保存。",
+      "remove": "移除",
+      "sourceIdentifier": "源字段或记录ID",
+      "childHelp": "在{parent}中配置的源记录字段。",
+      "useDefault": "使用默认值",
+      "valueRequired": "添加前请选择唯一的来源值及其目标。",
+      "taxUse": "税务用途",
+      "sourceValue": "源值",
+      "sourceTaxCode": "来源税码",
+      "targetValue": "原生值",
+      "select": "选择…",
+      "noOverrides": "使用标准源值。",
+      "addValue": "添加值映射",
+      "removeValue": "移除{source}的映射",
+      "invalidValue": "已保存的值无效",
+      "discardDraft": "放弃草稿",
+      "finishDraft": "保存前请完成或放弃每个未完成的值映射。",
+      "reset": "重置映射",
+      "resetConfirm": "重置此连接的所有字段映射？已导入的记录将保留。",
+      "help": "标准映射自动完成。仅添加所需的源系统覆盖设置：先选择资源，再设置字段或值映射。",
+      "groups": {
+        "projects": "项目",
+        "transactionLines": "交易明细",
+        "items": "品目",
+        "parties": "人员与公司",
+        "timeTypes": "工时类型",
+        "timeEntries": "工时记录",
+        "crm": "客户关系",
+        "taxes": "税务"
+      },
+      "fields": {
+        "projectForemanField": "项目工长",
+        "projectPurchaseOrderField": "客户采购订单",
+        "projectStatuses": "项目状态值",
+        "projectBillingTypes": "项目计费类型值",
+        "lineMarkupField": "转收费加价",
+        "lineBillableField": "明细可计费标记",
+        "itemCategoryField": "品目类别",
+        "customerShortCodeField": "客户简称代码",
+        "employeeBenefitsField": "员工福利",
+        "timeTypeRecord": "工时类型源记录",
+        "timeTypeMultiplierField": "工时类型倍率",
+        "timeEntryTypeField": "工时记录类型",
+        "timeEntryFieldTicketNumberField": "原始现场工单编号",
+        "crmProbabilityField": "商机概率",
+        "taxCodeFallbacks": "备用税码"
+      },
+      "targets": {
+        "active": "活动",
+        "awarded": "已中标",
+        "substantially_complete": "基本完成",
+        "closed": "已关闭",
+        "cancelled": "已取消",
+        "time_and_materials": "工时与材料",
+        "fixed_price": "固定价格",
+        "cost_plus": "成本加成",
+        "not_to_exceed": "最高限额",
+        "sales": "销售",
+        "purchase": "采购"
+      },
+      "nativeRecords": "账户、商品、实体及引用会按来源标识自动匹配。这些可选映射用于选择自定义来源字段并转换来源值。",
+      "saveFirst": "请先保存连接，然后重新打开“映射”以选择来源字段。",
+      "choicesFailed": "无法加载来源选项。请检查连接和读取权限，然后重试。",
+      "savedChoice": "已保存的选项：{value}",
+      "searchChoices": "搜索来源选项…",
+      "retryChoices": "重试选项",
+      "parentChangeConfirm": "更改来源记录会清除其子字段映射。是否继续？"
+    },
+    "postedChanges": {
+      "label": "已记账源端交易变更",
+      "review": "停止并要求复核",
+      "automatic": "自动追加冲销与替代",
+      "help": "自动更正从不改写已记账历史。OpenBooks 保留原文，记账关联的冲销与替代，结转符合条件的核销，但在对账、已结期间、库存、收入确认或下游单据处仍会停止。"
+    },
+    "outOfPeriodDates": {
+      "label": "超出过账期间的来源日期",
+      "refuse": "拒绝，直到来源日期得到更正",
+      "periodBoundary": "按来源期间内最近的日期过账",
+      "help": "某些来源允许交易日期超出其所指定的过账期间。选择拒绝时，该交易在来源更正日期之前不会进入镜像。选择按期间边界过账时，保留来源指定的期间，按最接近来源日期的期间日期过账，将来源日期保留为单据日期，并记录这两个日期。"
+    },
+    "structuredRequired": "此设置需要结构化编辑器。请先更新连接器配置再进行编辑。",
+    "entityMappings": {
+      "workspace": "映射工作区",
+      "entityRules": "实体映射",
+      "sourceOptions": "来源选项",
+      "help": "选择实体，然后添加字段映射、值转换或明确的默认值。未映射的字段保留连接器的标准行为。",
+      "entity": "实体",
+      "childEntity": "关联实体",
+      "chooseEntity": "选择实体",
+      "metadataFailed": "映射元数据不可用。请检查来源读取权限后重试。",
+      "invalid": "请使用支持的字段和值完成映射。",
+      "saveFirst": "请先保存连接，以加载来源和原生字段。",
+      "retry": "重试",
+      "addField": "添加字段映射",
+      "standard": "没有覆盖规则。此实体使用连接器的标准映射。",
+      "defaultOnly": "仅使用默认值",
+      "valueCount": "{count} 个值映射",
+      "defaultDisplay": "默认值：{value}",
+      "edit": "编辑",
+      "remove": "移除",
+      "newRule": "为 {entity} 新建映射",
+      "editRule": "编辑 {entity} 的映射",
+      "sourceField": "来源字段",
+      "sourceHelp": "选择连接器提供的字段。自定义来源字段需要来源读取权限。",
+      "nativeField": "原生字段",
+      "targetHelp": "选择原生字段或启用的自定义字段。同步仍执行原生验证和权限检查。",
+      "chooseField": "选择字段",
+      "missing": "缺失或未映射的值",
+      "missingHelp": "选择来源字段为空或值转换不匹配时的处理方式。拒绝会停止该记录；保留会继续使用标准映射。",
+      "refuse": "拒绝该记录",
+      "keep": "保留标准映射",
+      "useDefault": "使用明确的默认值",
+      "defaultValue": "默认值",
+      "defaultHelp": "仅按所选缺失值策略使用默认值，或在未选择来源字段时使用。",
+      "values": "值转换",
+      "valuesHelp": "转换唯一的来源值。原生值必须符合所选字段的类型。",
+      "sourceValue": "来源值",
+      "nativeValue": "原生值",
+      "addValue": "添加值映射",
+      "apply": "应用映射",
+      "discard": "放弃草稿",
+      "chooseRecord": "选择原生记录",
+      "none": "无默认值",
+      "yes": "是",
+      "no": "否",
+      "entities": {
+        "accounts": "账户",
+        "subsidiaries": "法律实体",
+        "departments": "部门",
+        "payment_terms": "付款条款",
+        "time_types": "工时类型",
+        "tax_codes": "税码",
+        "items": "物料",
+        "parties": "人员与公司",
+        "customers": "客户",
+        "vendors": "供应商",
+        "employees": "员工",
+        "projects": "项目",
+        "addresses": "地址",
+        "contacts": "联系人",
+        "time_entries": "工时记录",
+        "transactions": "交易",
+        "transactionLines": "交易明细",
+        "accounting_periods": "会计期间",
+        "crmAccountStatuses": "CRM 客户状态",
+        "crmAccounts": "CRM 客户",
+        "crmActivities": "CRM 活动",
+        "crmOpportunities": "CRM 商机",
+        "fixedAssets": "固定资产",
+        "assetCategories": "资产类别",
+        "assetHistory": "资产历史",
+        "files": "文件"
+      },
+      "fields": {
+        "name": "名称",
+        "displayName": "显示名称",
+        "email": "电子邮件",
+        "phone": "电话",
+        "website": "网站",
+        "legalName": "法定名称",
+        "isActive": "启用",
+        "number": "账户号码",
+        "code": "代码",
+        "category": "类别",
+        "unit": "单位",
+        "defaultCost": "默认成本",
+        "defaultRate": "默认费率",
+        "netDays": "净付款天数",
+        "dueDayOfMonth": "每月到期日",
+        "discountDays": "折扣天数",
+        "discountPercent": "折扣百分比",
+        "costMultiplier": "成本系数",
+        "appliesTo": "适用范围",
+        "customerPoNumber": "客户采购单",
+        "startsOn": "开始日期",
+        "endsOn": "结束日期",
+        "status": "状态",
+        "billingMethod": "计费方式",
+        "label": "标签",
+        "line1": "地址第 1 行",
+        "line2": "地址第 2 行",
+        "city": "城市",
+        "region": "地区",
+        "postalCode": "邮政编码",
+        "country": "国家",
+        "firstName": "名",
+        "lastName": "姓",
+        "title": "标题",
+        "role": "角色",
+        "mobilePhone": "手机",
+        "fax": "传真",
+        "workedOn": "工作日期",
+        "hours": "小时数",
+        "costRate": "成本费率",
+        "billRate": "计费费率",
+        "isBillable": "可计费",
+        "memo": "备注",
+        "referenceNumber": "参考号码",
+        "dueDate": "到期日期",
+        "description": "描述",
+        "markupPercent": "加价百分比",
+        "type": "账户类型",
+        "kind": "类型",
+        "contractValue": "合同金额",
+        "ratePercent": "税率",
+        "lifecycleStage": "生命周期阶段",
+        "qualificationScore": "资格评分",
+        "subject": "主题",
+        "body": "正文",
+        "serialNumber": "序列号",
+        "customerRole": {
+          "arAccountRef": "应收账款科目",
+          "termsRef": "付款条件"
+        },
+        "vendorRole": {
+          "apAccountRef": "应付账款科目",
+          "termsRef": "付款条件",
+          "defaultExpenseAccountRef": "默认费用科目"
+        },
+        "employeeRole": {
+          "employeeNumber": "员工编号",
+          "hiredOn": "入职日期",
+          "terminatedOn": "离职日期",
+          "hasBenefits": "福利"
+        }
+      },
+      "protectedFields": "来源标识、已过账金额和受管控的生命周期字段保留原生控制。请在设置中定义自定义字段，以添加更多原生目标。",
+      "customFields": "管理自定义字段",
+      "unavailableRules": "不可用的已保存规则",
+      "unavailableRulesHelp": "此连接器无法应用这些规则，因此规则为只读。原始值已保留。保存前请明确移除每条规则；有效规则仍保留在结构化控件中。",
+      "emptySavedValue": "已保存的空值"
+    }
+  },
+  "oauth": {
+    "title": "在 <link>{portal}</link> 中进行一次性应用设置",
+    "redirectLabel": "需注册的重定向 URI：",
+    "copy": "复制"
+  },
+  "netsuite": {
+    "setupTitle": "NetSuite 提取桥接器",
+    "setupHint": "安装只读 RESTlet 和 Map/Reduce 软件包，然后测试连接。不会向交易记录附加任何脚本。",
+    "documentation": "文档"
+  },
+  "qbd": {
+    "setupTitle": "QuickBooks Desktop 设置",
+    "setupHint": "保存后，从连接卡片下载 Web Connector 文件。在运行 QuickBooks 的 Windows 计算机上导入，以 QuickBooks 管理员身份批准只读访问，并在 Web Connector 中输入此密码。",
+    "lastContact": "Web Connector 上次连接：{time}",
+    "notConnected": "Web Connector 尚未连接",
+    "capture": "采集 {status}：{completed}/{total} 个请求",
+    "captureStatus": {
+      "queued": "排队中",
+      "running": "运行中",
+      "complete": "已完成",
+      "failed": "失败",
+      "cancelled": "已取消"
+    },
+    "documentation": "文档",
+    "qwcDescription": "用于会计迁移和核对的只读连接器"
+  },
+  "sources": {
+    "netsuite": {
+      "blurb": "安装只读提取桥接器，并使用专用令牌角色连接。交易、核销、会计控制和删除仅在验证通过后导入。",
+      "fields": {
+        "account": {
+          "label": "账户 ID",
+          "help": "NetSuite 账户领域。"
+        },
+        "host": {
+          "label": "SuiteTalk 主机"
+        },
+        "baseCurrency": {
+          "label": "本位币"
+        },
+        "bridgeScriptId": {
+          "label": "桥接脚本 ID",
+          "help": "留空以使用 customscript_openbooks_bridge_rl。"
+        },
+        "bridgeDeploymentId": {
+          "label": "部署 ID",
+          "help": "留空以使用 customdeploy_openbooks_bridge_rl。"
+        },
+        "mappingJson": {
+          "label": "自定义字段和值映射",
+          "help": "在“映射”选项卡中选择自定义字段和值映射。"
+        },
+        "consumerKey": {
+          "label": "使用者密钥"
+        },
+        "consumerSecret": {
+          "label": "使用者机密"
+        },
+        "tokenKey": {
+          "label": "令牌 ID"
+        },
+        "tokenSecret": {
+          "label": "令牌机密"
+        }
+      }
+    },
+    "odoo": {
+      "blurb": "使用您的 Odoo URL、数据库、用户和 API 密钥连接（设置 → 我的个人资料 → 账户安全 → API 密钥）。发票、账单、付款和日记账将通过真实过账引擎原生迁移和镜像。"
+    },
+    "erpnext": {
+      "blurb": "使用您的 ERPNext URL 和 API 密钥 + 密钥连接（用户 → 设置 → API 访问）。发票、账单、付款条目和日记账将通过真实过账引擎原生迁移和镜像。"
+    },
+    "qbd": {
+      "blurb": "通过 Intuit Web Connector 连接 QuickBooks Desktop。首次授权和采集期间必须保持 QuickBooks 打开；无需配置 Windows 入站防火墙规则。",
+      "options": {
+        "US": "美国",
+        "CA": "加拿大",
+        "UK": "英国",
+        "AU": "澳大利亚",
+        "NZ": "新西兰"
+      },
+      "fields": {
+        "historyStartDate": {
+          "label": "历史开始日期",
+          "help": "要迁移的最早记账日期。每次镜像都会重新检查完整范围，以检测历史修改和删除。"
+        },
+        "region": {
+          "label": "QuickBooks 地区"
+        },
+        "baseCurrency": {
+          "label": "本位币"
+        },
+        "companyFile": {
+          "label": "公司文件路径（可选）",
+          "help": "留空则使用 Web Connector 运行时已打开的公司。"
+        },
+        "webConnectorPassword": {
+          "label": "Web Connector 密码",
+          "help": "导入 .QWC 文件后，在 QuickBooks Web Connector 中输入一次此密码。"
+        }
+      }
+    },
+    "qbo": {
+      "blurb": "输入您的 Intuit 应用的客户端 ID + 密钥（developer.intuit.com → Keys & credentials），保存后点击“连接”以授权某个公司。发票、账单、付款、贷记、日记账和存款将原生迁移和镜像。",
+      "steps": [
+        "创建一个应用（QuickBooks Online and Payments），并使用 com.intuit.quickbooks.accounting 范围。",
+        "在 Keys & credentials 下，添加下方所示的重定向 URI（沙盒公司使用 Development keys，正式公司使用 Production keys）。",
+        "将客户端 ID 和客户端密钥复制到此表单中，保存后点击“连接”。"
+      ]
+    },
+    "xero": {
+      "blurb": "输入您的 Xero 应用的客户端 ID + 密钥（developer.xero.com → My Apps），保存后点击“连接”以授权某个组织。发票、账单、贷记通知单、付款、日记账和银行交易将原生迁移和镜像。",
+      "steps": [
+        "创建一个新应用（集成类型：Web 应用）；公司 URL 可使用本站点的地址。",
+        "将下方所示的重定向 URI 添加到该应用的 OAuth 2.0 重定向 URI 中。",
+        "复制客户端 ID，生成客户端密钥，将两者粘贴到此表单中，保存后点击“连接”。"
+      ]
+    }
+  },
+  "confirmRetainSourceDeletion": "在 OpenBooks 中保留源端删除的交易 {ref}，并记录为管理层决定？",
+  "confirmVoidSourceDeletion": "冲销并作废源端删除的交易 {ref}？这将记账一笔会计冲销，且无法在此页面撤销。",
+  "migrationAssistant": {
+    "title": "迁移助手",
+    "placeholder": "告诉我您目前的账簿在哪个系统中，或拖入导出文件…",
+    "entry": {
+      "plan": "规划迁移",
+      "cutover": "开始引导式切换",
+      "sync": "咨询迁移助手"
+    },
+    "cutover": {
+      "title": "迁移账簿",
+      "description": "按任意顺序逐步结转余额、未结发票和账单、资产以及银行期初余额。此处不需要 AI 助手。",
+      "anyOrder": "按任意顺序完成各步骤，不适用的可跳过——只有上线才会检查其前提条件。",
+      "progress": "{total} 个步骤中已完成 {done} 个",
+      "save": "保存",
+      "saving": "保存中…",
+      "saved": "已保存。",
+      "requestFailed": "请求失败，请重试。",
+      "state": {
+        "complete": "已完成",
+        "current": "进行中",
+        "upcoming": "等待中"
+      },
+      "helper": {
+        "title": "需要迁移帮助吗？",
+        "description": "迁移助手会回答有关账簿的问题，并起草与本页所述相同的分录和导入。未经您批准，不会发生任何更改。",
+        "action": "打开迁移助手"
+      },
+      "setup": {
+        "title": "迁移方案",
+        "description": "账簿的迁入方式，以及区分旧账与新账的日期。",
+        "path": "账簿迁入方式",
+        "paths": {
+          "spreadsheet": "从电子表格",
+          "cutover": "从已连接系统迁入后切换",
+          "mirror": "从已连接系统同步",
+          "fresh": "全新开始，无历史数据"
+        },
+        "pathHint": "手工账适合使用电子表格。已连接系统通过“迁移与同步”进行迁移。",
+        "source": "原系统",
+        "sourcePlaceholder": "例如：电子表格、桌面账务软件",
+        "cutoverDate": "切换日期",
+        "cutoverDateHint": "在此新账簿而非原系统中记录的第一天。",
+        "clearing": "期初过渡科目",
+        "clearingHint": "未结发票和期初试算表在此过渡，直至双方核对一致。可选。",
+        "none": "无",
+        "connector": "该路径在“迁移与同步”中加载——在那里连接来源、演练并加载历史数据，然后返回此处进行最终检查。",
+        "openSync": "打开“迁移与同步”",
+        "freshNote": "没有需要迁入的历史数据：设置切换日期，然后运行下方的最终检查。"
+      },
+      "steps": {
+        "title": "切换清单",
+        "plan": {
+          "title": "选择账簿迁入方式",
+          "description": "在上方选择电子表格方式，或连接原系统。",
+          "action": "查看计划"
+        },
+        "cutoverDate": {
+          "title": "设置切换日期",
+          "description": "在新账簿中的第一天。期初余额使用前一天的日期。",
+          "action": "设置日期"
+        },
+        "opening": {
+          "title": "记入期初试算表",
+          "description": "根据下方准备的期初试算表：生成切换日前一天的平衡标准分录。不平衡的文件会被拒绝，绝不自动轧平。",
+          "action": "起草期初分录"
+        },
+        "receivables": {
+          "title": "导入未结客户发票",
+          "description": "切换时点的未付发票，保留原始日期和到期日，计入过渡科目。在“导入”中选择客户发票模板。",
+          "action": "打开导入"
+        },
+        "payables": {
+          "title": "导入未结供应商账单",
+          "description": "切换时点的未付账单，保留原始日期和到期日，计入过渡科目。在“导入”中选择供应商账单模板。",
+          "action": "打开导入"
+        },
+        "assets": {
+          "title": "导入固定资产",
+          "description": "每项资产的成本、投用日期和切换时点的累计折旧。在“导入”中选择固定资产模板。",
+          "action": "打开导入"
+        },
+        "bank": {
+          "title": "设置银行期初时点",
+          "description": "银行余额随期初试算表迁入。然后导入第一份对账单并开始首次对账，以证明期初余额。",
+          "action": "打开银行"
+        },
+        "checks": {
+          "title": "运行最终检查并上线",
+          "description": "自切换日期上线之前，每项必查检查都必须通过。",
+          "action": "查看检查"
+        }
+      },
+      "stepDetail": {
+        "journalDraft": "分录 {number}·草稿——请在日记账中复核并记账。",
+        "journalPosted": "分录 {number}·已记账。",
+        "noJournal": "尚无期初分录。",
+        "imported": "{count, plural, other {# 个列表已导入}}——请运行最终检查加以证明。",
+        "notImported": "尚未导入任何内容。",
+        "bankReady": "{count, plural, other {# 个银行账户}}已就绪。",
+        "noBank": "尚无银行账户——请在“银行”或会计科目表中添加。",
+        "blockers": "{count, plural, other {# 项必查检查未完成。}}",
+        "live": "自 {date} 起已上线。",
+        "ready": "所有必查检查均已通过——可以上线。"
+      },
+      "opening": {
+        "title": "期初试算表",
+        "description": "在“导入”中准备试算表导出文件，在此选择并映射列，准确预览将要记账的内容。起草会生成标准草稿分录，由您亲自复核并记账。",
+        "upload": "在“导入”中上传文件",
+        "staged": "{name} · {rows, plural, other {# 行}}",
+        "noFile": "请选择已准备的文件，或先在“导入”中上传。",
+        "columnAccount": "科目列",
+        "columnDebit": "借方列",
+        "columnCredit": "贷方列",
+        "columnAmount": "带符号金额列",
+        "columnAmountHint": "使用借方和贷方列，或使用带符号金额列（借方为正），不能同时使用。",
+        "columnDescription": "摘要列（可选）",
+        "documentDate": "余额基准日",
+        "documentDateHint": "切换日期的前一天。",
+        "memo": "分录摘要（可选）",
+        "receivablesLine": "应收控制行（与文件中写法一致）",
+        "payablesLine": "应付控制行（与文件中写法一致）",
+        "remapHint": "控制行将重定向到上方的过渡科目，因为导入的发票会重建这些余额。",
+        "equity": "差额权益科目",
+        "equityHint": "留空则拒绝不平衡的文件。只有在您批准将差额记入某权益科目时才指定。",
+        "preview": "预览",
+        "previewing": "预览中…",
+        "draft": "起草分录",
+        "drafting": "起草中…",
+        "needsPermission": "起草期初分录需要记账和导入权限，请管理员授予。",
+        "needsCutover": "请先在上方设置切换日期——分录使用其前一天的日期。",
+        "totals": "借方 {debits}·贷方 {credits}",
+        "lines": "{count, plural, other {# 行}}·{skipped, plural, other {# 个零行已跳过}}",
+        "drafted": "已创建草稿分录 {number}。",
+        "openDraft": "在日记账中复核并记入草稿",
+        "issues": "需要注意"
+      },
+      "goLive": {
+        "record": "记录上线",
+        "recording": "记录中…",
+        "confirm": "记录这些账簿自 {date} 起上线吗？将以实测检查作为证据记录一次。",
+        "reason": "审计记录确认语",
+        "reasonPlaceholder": "例如：余额和未结项目已与原系统核对",
+        "recorded": "这些账簿自 {date} 起已上线。后续更正通过标准日记账流程进行。"
+      }
+    },
+    "attach": {
+      "label": "附加导出文件",
+      "unsupported": "请附加 CSV、Excel（.xlsx）或 JSON 文件。",
+      "noImport": "您的角色无权导入记录，因此无法在此暂存文件。",
+      "uploading": "正在上传 {name}…",
+      "reading": "正在读取 {name}…",
+      "message": "我附加了“{name}”（导入文件 {id}，{rows, plural, other {# 行}}）。",
+      "messageStillReading": "我附加了“{name}”（导入文件 {id}），仍在读取中。",
+      "failed": "无法读取 {name}：{reason}"
+    },
+    "welcome": {
+      "kicker": "迁移助手",
+      "title": "开始迁移您的账簿",
+      "description": "告诉我您目前使用的系统。我会设置连接或电子表格导入、演练迁移、将每项余额与原系统逐一核对，并引导您完成切换。每项更改都由您批准。",
+      "fromWizard": "您在设置向导中表示要迁入现有账簿。请选择迁入方式。",
+      "start": "开始",
+      "dropHint": "可随时将 CSV 或 Excel 导出文件拖入对话。",
+      "unsure": {
+        "label": "不确定？帮我选择",
+        "prompt": "我不确定哪种迁移方式适合我们。请询问您需要了解的信息，并推荐一种方式。"
+      },
+      "paths": {
+        "cutover": {
+          "title": "在切换日期完成切换",
+          "description": "通过连接器迁移历史数据，精确核对到分，然后上线。",
+          "prompt": "我们希望在切换日期完全改用 OpenBooks。请引导我完成迁移。"
+        },
+        "mirror": {
+          "title": "镜像我当前的系统",
+          "description": "在评估或并行运行期间，使这些账簿与您当前使用的系统保持同步。",
+          "prompt": "我想在评估期间将我们当前的会计系统镜像到 OpenBooks。请帮我完成设置。"
+        },
+        "spreadsheet": {
+          "title": "从电子表格导入数据",
+          "description": "适用于任何系统：导出您的列表和余额，我会进行映射、校验并导入。",
+          "prompt": "我们当前的系统没有连接器。请帮我通过电子表格导出文件迁移。"
+        },
+        "fresh": {
+          "title": "全新开始",
+          "description": "无需迁移历史数据。设置基础配置和期初余额，然后上线。",
+          "prompt": "我们全新开始，没有需要迁移的历史数据。上线需要准备什么？"
+        }
+      }
+    },
+    "plan": {
+      "title": "您的迁移",
+      "toggle": "计划",
+      "refresh": "刷新计划",
+      "loadFailed": "无法加载迁移计划。",
+      "source": "来源",
+      "cutover": "切换",
+      "notSet": "未设置",
+      "spreadsheetSource": "电子表格导出",
+      "live": "自 {date} 起上线",
+      "measuredAt": "测量时间：{time}",
+      "path": {
+        "none": "选择账簿迁入方式",
+        "mirror": "镜像当前系统",
+        "cutover": "连接器迁移与切换",
+        "spreadsheet": "电子表格迁移",
+        "fresh": "全新开始"
+      }
+    },
+    "stages": {
+      "plan": "规划迁移",
+      "foundation": "公司基础配置",
+      "sourceConnector": "连接原系统",
+      "sourceFiles": "导入主数据",
+      "rehearse": "演练迁移",
+      "loadConnector": "加载历史数据",
+      "loadFiles": "期初余额",
+      "verify": "与来源核对",
+      "mirror": "持续镜像",
+      "cutover": "最终检查与切换",
+      "live": "已上线"
+    },
+    "stageState": {
+      "current": "当前"
+    },
+    "stageOpen": "打开",
+    "runStatus": {
+      "none": "尚未运行",
+      "running": "运行中…",
+      "ok": "已完成并核验",
+      "ok_with_errors": "已完成，但有错误",
+      "failed": "失败"
+    },
+    "connectionStatus": {
+      "unconfigured": "等待凭据",
+      "active": "已连接",
+      "paused": "已暂停",
+      "error": "需要处理"
+    },
+    "journalStatus": {
+      "draft": "草稿",
+      "posted": "已过账"
+    },
+    "schedules": {
+      "hourly": "每小时",
+      "every_6_hours": "每 6 小时",
+      "daily": "每天",
+      "weekly": "每周"
+    },
+    "details": {
+      "planEmpty": "告诉助手您目前使用的系统。",
+      "foundationReady": "{accounts, plural, other {# 个科目已就绪}}",
+      "foundationWaiting": "请完成公司设置和控制科目。",
+      "connection": "{name} 连接 · {status}",
+      "noConnection": "尚无连接。",
+      "imports": "{count, plural, other {已导入 # 个列表}}",
+      "noImports": "尚未导入列表。",
+      "postedEntries": "{count, plural, other {# 笔已过账分录}}",
+      "openingJournal": "日记账 {number} · {status}",
+      "noOpeningJournal": "尚无期初余额日记账。",
+      "verification": "{accounts} 个科目中 {matches} 个一致 · {openChecked} 个未清项中 {openMatches} 个一致",
+      "verifyFiles": "应收账款、应付账款和过渡科目必须核对一致。",
+      "mirrorOn": "镜像：{schedule}",
+      "mirrorOff": "镜像已关闭",
+      "noCutover": "请设置切换日期。"
+    },
+    "checks": {
+      "title": "最终检查",
+      "run": "运行检查",
+      "rerun": "重新运行",
+      "running": "测量中…",
+      "hint": "对照上线的全部要求测量总账。",
+      "required": "必需",
+      "advisory": "建议",
+      "ready": "所有必需检查均已通过。请让助手记录上线。",
+      "blocked": "{count, plural, other {# 项必需检查尚未完成。}}",
+      "live": "上线已随这些检查结果一并记录。",
+      "state": {
+        "pass": "已通过",
+        "fail": "需要处理",
+        "pending": "暂无法测量",
+        "not_applicable": "不适用"
+      },
+      "items": {
+        "foundation": "公司基础配置已完成",
+        "cutoverDate": "已设置切换日期",
+        "sourceVerified": "最近一次来源运行已精确核验",
+        "syncedThroughCutover": "来源数据已采集至切换日期",
+        "mirrorStopped": "镜像已停止",
+        "openingJournalPosted": "期初余额日记账已过账",
+        "openingClearingZero": "期初过渡科目余额为零",
+        "receivablesTie": "应收账款与未结发票一致",
+        "payablesTie": "应付账款与未结账单一致",
+        "periodsLocked": "切换日期之前的期间已锁定"
+      }
+    }
+  }
+}

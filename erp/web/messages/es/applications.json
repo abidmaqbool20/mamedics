@@ -1,0 +1,72 @@
+{
+  "title": "Solicitudes de pago",
+  "description": "Facturación de proyectos mediante tablas de valores, solicitudes acumuladas, órdenes de cambio y retenciones.",
+  "project": "Proyecto",
+  "loading": "Cargando datos de facturación controlados…",
+  "workspace": {
+    "sectionsAria": "Secciones de facturación de solicitudes"
+  },
+  "errors": {
+    "load": "No se pudieron cargar las solicitudes de pago",
+    "action": "La acción falló",
+    "notFound": "No se encontró el proyecto o el registro. Es posible que esté fuera de su acceso; recargue e inténtelo de nuevo.",
+    "notApplicationsBilling": "Este proyecto no utiliza solicitudes de pago. Active un tipo de proyecto con solicitudes de pago y asígneselo al proyecto.",
+    "featureOff": "La función de proyectos está desactivada. Actívela en Configuración → Funciones antes de facturar.",
+    "incomeAccountNotFound": "No se encontró la cuenta de ingresos. Elija otra cuenta e inténtelo de nuevo.",
+    "sovDescriptionValueRequired": "Ingrese una descripción y un valor programado positivo.",
+    "retainageRange": "El porcentaje de retención debe estar entre 0 y 100.",
+    "sortOrderWhole": "El orden debe ser un número entero.",
+    "lockedAfterBilling": "La facturación ya comenzó; cambie el valor del contrato mediante una orden de cambio aprobada.",
+    "sovLineNotFound": "No se encontró la línea del programa. Recargue e inténtelo de nuevo.",
+    "controlledLineDelete": "No se puede eliminar una línea controlada del programa. Utilice una orden de cambio de reversión.",
+    "immutableLine": "Esta línea del programa es inmutable una vez utilizada. Utilice una orden de cambio.",
+    "changeOrderNumberAmountRequired": "Ingrese un número de orden de cambio y un importe distinto de cero.",
+    "deductiveNeedsLine": "Una orden de cambio deductiva debe identificar la línea del programa que reduce.",
+    "duplicateChangeOrderNumber": "Ya existe una orden de cambio con este número para este proyecto. Utilice otro número.",
+    "targetLineOutsideProject": "La línea de programa de destino no pertenece a este proyecto.",
+    "changeOrderNotFound": "No se encontró la orden de cambio o ya no es un borrador. Recargue e inténtelo de nuevo.",
+    "selfApproval": "Quien preparó la orden de cambio no puede aprobarla. Pida a otra persona aprobadora.",
+    "changeOrderOutOfRange": "El importe de la orden de cambio no cabe en el libro mayor. Ingrese un importe menor.",
+    "contractBelowZero": "Aprobar esta orden de cambio dejaría el valor del contrato por debajo de cero.",
+    "applicationInProgress": "Complete o anule la solicitud actual antes de aprobar una orden de cambio.",
+    "targetLineGone": "La línea de programa de destino ya no existe. Recargue e inténtelo de nuevo.",
+    "unallocatedAdditive": "Una orden de cambio sin asignar debe ser aditiva (positiva).",
+    "onlyDraftVoid": "Solo se puede anular una orden de cambio en borrador.",
+    "laterApplicationsOpen": "La solicitud n.º {number} no se puede anular mientras haya solicitudes posteriores sin anular ({later}). Anule primero las solicitudes posteriores, empezando por la más reciente; si una solicitud está facturada, anule o elimine su factura y después anule la solicitud."
+  },
+  "empty": { "title": "No hay proyectos elegibles", "description": "Active un tipo de proyecto que use solicitudes de pago y asígnelo a un proyecto.", "manageProjectTypes": "Gestionar tipos de proyecto" },
+  "summary": { "contractSum": "Importe del contrato", "retainageHeld": "Retención mantenida", "committedCost": "Coste comprometido (OC abiertas)" },
+  "sov": {
+    "title": "Tabla de valores", "item": "Partida", "itemPlaceholder": "N.º de partida", "description": "Descripción", "scheduledValue": "Valor programado", "retainagePercent": "Retención %", "default": "predeterminada", "delete": "Eliminar", "deleteConfirm": "¿Eliminar la línea «{description}»?", "empty": "Aún no hay líneas en la tabla de valores.", "defaultIncomeAccount": "Cuenta de ingresos predeterminada", "addLine": "Añadir línea", "editLine": "Editar línea", "lockedValuesHint": "Una vez iniciada la facturación, los valores están controlados: aquí solo se puede cambiar la cuenta de ingresos.", "lockedHint": "La facturación ha comenzado — el valor del contrato ahora cambia mediante una orden de cambio aprobada.",
+    "incomeAccount": "Cuenta de ingresos",
+    "workspaceHint": "La tabla de valores que controla la facturación acumulada de este proyecto.",
+    "formHint": "Agregue una línea de contrato sin salir del espacio de facturación del proyecto.",
+    "cancel": "Cancelar"
+  },
+  "changeOrders": {
+    "title": "Órdenes de cambio", "number": "N.º de orden", "description": "Descripción", "amount": "Importe", "applyTo": "Aplicar a", "incomeAccount": "Cuenta de ingresos", "defaultIncomeAccount": "Cuenta de ingresos predeterminada", "newScheduleLine": "Nueva línea (cambio aditivo)", "deductiveHint": "Los cambios deductivos deben reducir una línea existente.", "additiveHint": "Elija una línea para revisarla o cree una nueva línea aditiva.", "adjusts": "Ajusta {description}", "approve": "Aprobar", "approvalBlockedHint": "Complete o anule primero la solicitud abierta", "void": "Anular", "voidConfirm": "¿Anular la orden {number}? Se conservará su historial de auditoría.", "add": "Añadir orden de cambio", "empty": "No hay órdenes de cambio.", "status": { "draft": "Borrador", "approved": "Aprobada", "void": "Anulada" },
+    "statusLabel": "Estado",
+    "workspaceHint": "Los cambios aprobados revisan la tabla de valores sin reescribir su historial.",
+    "formHint": "Registre un aumento o una reducción del contrato y envíelo a través de los Flows del tenant.",
+    "cancel": "Cancelar"
+  },
+  "payApplications": {
+    "title": "Solicitudes de pago", "applicationNumber": "Solicitud n.º {number}", "retainage": "Retención", "enterDraws": "Introducir avance", "hideDraws": "Ocultar avance", "approve": "Aprobar", "createInvoice": "Crear factura", "void": "Anular", "voidConfirm": "¿Anular la solicitud n.º {number}? Se conservarán el avance y el historial de auditoría.", "item": "Partida", "description": "Descripción", "workThisPeriod": "Trabajo del período", "materialsStored": "Materiales almacenados", "submit": "Enviar para aprobación", "submittedMessage": "Enviado mediante los Flows del tenant", "billedMessage": "Facturada {number} — vencimiento actual {currentDue}, retención {retainage}", "empty": "No hay solicitudes.", "periodEnding": "Fin del período", "newApplication": "Nueva solicitud", "status": { "draft": "Borrador", "submitted": "Enviada", "approved": "Aprobada", "invoiced": "Facturada", "posted": "Facturada", "void": "Anulada" },
+    "application": "Solicitud",
+    "workspaceHint": "Cada solicitud avanza desde el registro del avance hasta la aprobación y su factura de cliente vinculada.",
+    "newHint": "Inicie la próxima solicitud acumulada para el período de facturación de este proyecto.",
+    "drawHint": "Ingrese la actividad de facturación acumulada para el período que termina el {periodEnd}.",
+    "statusLabel": "Estado",
+    "invoice": "Factura",
+    "openInvoice": "Factura abierta",
+    "amount": "Importe",
+    "create": "Crear",
+    "cancel": "Cancelar"
+  },
+  "retainage": { "notConfigured": "No hay una cuenta de retenciones por cobrar configurada; la facturación con retención se bloqueará hasta configurarla en las cuentas de control.", "title": "Liberar retención", "description": "Factura la retención mantenida como cuentas por cobrar. Mantenida: {held}", "amount": "Importe", "release": "Liberar", "createdMessage": "Factura de liberación {number} por {amount} creada",
+    "periodEnding": "Fin del período",
+    "heldLabel": "Retención mantenida",
+    "workspaceHint": "Libere los importes retenidos mediante una factura de cliente controlada cuando el contrato lo permita.",
+    "cancel": "Cancelar"
+  }
+}

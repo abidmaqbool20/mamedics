@@ -1,0 +1,178 @@
+import "server-only";
+import { cache } from "react";
+import {
+  assertUnrestrictedScope,
+  subsidiaryScopeAllows,
+  type SubsidiaryScopeOptions,
+  UNRESTRICTED_SCOPE_REQUIRED,
+  UnrestrictedScopeError,
+} from "@openbooks/engine/organization/scope";
+import { NextResponse } from "next/server";
+import { sql } from "drizzle-orm";
+import { db } from "@openbooks/engine/platform/db";
+import { currentUser } from "./auth";
+import { requestAuthzContext } from "./authz-context";
+import { can, resolveUserAuthz, type Authz } from "./authz-core";
+export {
+  can,
+  resolveUserAuthz,
+  resolveAuthzByUserId,
+  subsidiariesInScope,
+  type Authz,
+} from "./authz-core";
+import { accessDeniedHref } from "./gate-targets";
+import { notFound } from "@/lib/api/responses";
+
+export {
+  subsidiaryScopeAllows,
+  type SubsidiaryScopeOptions,
+} from "@openbooks/engine/organization/scope";
+
+/**
+ * Server-side authorization on top of the existing HMAC-cookie session.
+ * currentUser() stays the identity source; this layer resolves the user's
+ * EFFECTIVE permissions:
+ *
+ *   1. union of every explicitly assigned app_role's permission keys;
+ *   2. apply user_permission_overrides — grants add, denies win.
+ * A user without an assigned role has no role-granted permissions.
+ */
+
+// Server components in one render share the same authority snapshot. React
+// discards this cache for every request; API and background calls remain live.
+const renderAuthz = cache(async (): Promise<Authz | null> => {
+  const user = await currentUser();
+  if (!user) return null;
+  return resolveUserAuthz(user);
+});
+
+export async function getAuthz(): Promise<Authz | null> {
+  const verified = requestAuthzContext();
+  if (verified) return verified;
+  return renderAuthz();
+}
+
+export class ForbiddenError extends Error {
+  readonly name = "ForbiddenError";
+  readonly status = 403;
+  constructor(public readonly permission: string) {
+    super(`Missing permission: ${permission}`);
+  }
+}
+
+export class UnauthorizedError extends Error {
+  readonly name = "UnauthorizedError";
+  readonly status = 401;
+  constructor() {
+    super("Not signed in");
+  }
+}
+
+export function assertCan(authz: Authz, perm: string): void {
+  if (!can(authz, perm)) throw new ForbiddenError(perm);
+}
+
+/**
+ * Page gate. Resolves authz or navigates away: signed out → /login,
+ * missing the permission → the access-denied explanation (which permission,
+ * who can grant it) instead of a silent bounce home. Use at the top of
+ * server components:
+ *
+ *   const authz = await requirePermission("admin.users.manage");
+ */
+export async function requirePermission(perm: string): Promise<Authz> {
+  // Page navigation loads only when the request needs the page gate.
+  // Background callers use the shared authority core without HTTP imports.
+  const { redirect } = await import("next/navigation");
+  const authz = await getAuthz();
+  if (!authz) return redirect("/login");
+  if (!can(authz, perm)) return redirect(accessDeniedHref({ permission: perm }));
+  return authz;
+}
+
+/**
+ * API-route gate. Returns the resolved Authz, or the 401/403 JSON response
+ * the handler should send:
+ *
+ *   const gate = await guardPermission("ap.create");
+ *   if (gate instanceof NextResponse) return gate;
+ *   const { user } = gate;
+ */
+export async function guardPermission(perm: string): Promise<Authz | NextResponse> {
+  const authz = await getAuthz();
+  if (!authz) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
+  if (!can(authz, perm)) {
+    return NextResponse.json({ error: `missing permission: ${perm}` }, { status: 403 });
+  }
+  return authz;
+}
+
+/**
+ * Direct-record API gate over subsidiary scope. Returns the 404 response the
+ * handler must send when the loaded record sits outside the caller's
+ * subsidiary scope, or null when access may proceed. The denial is
+ * deliberately identical to the nonexistent/cross-org response so an
+ * out-of-scope record is indistinguishable from a missing one:
+ *
+ *   const row = ...select ... where id = ${id} and org_id = ${orgId};
+ *   if (!row) return not-found;
+ *   const denied = guardSubsidiaryScope(authz, row.subsidiaryId);
+ *   if (denied) return denied;
+ *
+ * (The `subsidiaryScopeAllows` predicate this gate applies lives in the
+ * canonical engine scope module and is re-exported above.)
+ */
+export function guardSubsidiaryScope(
+  authz: Authz,
+  subsidiaryId: string | null | undefined,
+  opts: SubsidiaryScopeOptions = {},
+): NextResponse | null {
+  if (subsidiaryScopeAllows(authz.allowedSubsidiaryIds, subsidiaryId, opts)) return null;
+  return notFound("record");
+}
+
+/**
+ * Org-wide configuration gate (canonical shape 2). Surfaces whose rows carry
+ * no subsidiary lineage (provider configs, quotas, dunning policy, agent
+ * runs, report classification, org-wide pricing setup) act on every entity at
+ * once, so a subsidiary-restricted caller must never reach their writes — and,
+ * where the read itself discloses cross-entity material, their reads either.
+ * Unlike record-level denials (uniform 404: the record is hidden), the record
+ * here is visible and only the scope is lacking, so the refusal names its
+ * remedy: a 403 `requires unrestricted subsidiary access`.
+ */
+export function guardUnrestrictedScope(authz: Authz): NextResponse | null {
+  try {
+    assertUnrestrictedScope(authz.allowedSubsidiaryIds);
+  } catch (error) {
+    if (error instanceof UnrestrictedScopeError) {
+      return NextResponse.json({ error: UNRESTRICTED_SCOPE_REQUIRED }, { status: 403 });
+    }
+    throw error;
+  }
+  return null;
+}
+
+/**
+ * Gate an org-wide payroll configuration surface through the org's root
+ * subsidiary. Payroll settings and statutory-rate configuration have no row
+ * subsidiary of their own, but their effects are rooted at the legal entity
+ * represented by the org root. Restricted callers may use those surfaces only
+ * when the root is inside their allowed set; an unresolved root fails closed.
+ */
+export async function guardRootSubsidiaryScope(authz: Authz): Promise<NextResponse | null> {
+  if (authz.allowedSubsidiaryIds === null) return null;
+  const root =
+    (
+      await db.execute<{ id: string }>(
+        sql`
+    select id
+      from subsidiaries
+     where org_id = ${authz.user.orgId} and parent_id is null and is_active
+     order by created_at
+     limit 1`,
+        "objects",
+      )
+    )[0]?.id ?? null;
+  return guardSubsidiaryScope(authz, root);
+}

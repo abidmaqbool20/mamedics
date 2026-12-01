@@ -1,0 +1,119 @@
+{
+  "moreDetails": "Mais detalhes",
+  "noPaymentTermsVendor": "Sem condições de pagamento em {name} — defina condições no fornecedor ou um padrão da empresa",
+  "partyDefault": {
+    "configured": "Novas linhas usam {account}, a conta padrão de {party}.",
+    "history": "Novas linhas usam {account}, usada em {count, plural, one {# documento recente} other {# documentos recentes}} de {party}.",
+    "taxConfigured": "Novas linhas são tributadas com {tax}, o código de imposto padrão de {party}.",
+    "taxHistory": "Novas linhas são tributadas com {tax}, usado em {count, plural, one {# documento recente} other {# documentos recentes}} de {party}."
+  },
+  "controlTotal": {
+    "label": "Total de controle",
+    "help": "Digite o total impresso no documento do fornecedor. Só será possível salvar quando as linhas somarem esse total.",
+    "off": "Diferença de {difference}",
+    "mismatch": "As linhas ainda não somam o total de controle: a diferença é de {difference}. Corrija uma linha ou limpe o total de controle.",
+    "invalid": "O total de controle não é um valor. Digite um número como 1250.00 ou limpe o campo."
+  },
+  "postAfterSave": {
+    "posted": "{number} salvo e contabilizado",
+    "pending": "{number} salvo e enviado para aprovação"
+  },
+  "buttons": {
+    "saveDraft": "Salvar rascunho",
+    "saveHint": "Salvar como rascunho (⌘S / Ctrl+S)",
+    "saveAndNew": "Salvar e novo",
+    "saveAndNewHint": "Salvar e iniciar o próximo (⌃⌥S / Ctrl+Alt+S)",
+    "postAndNew": "Contabilizar e novo",
+    "postAndNewHint": "Salvar, contabilizar e iniciar o próximo (⌘↵ / Ctrl+Enter)",
+    "post": "Contabilizar",
+    "postHint": "Salvar e contabilizar (⌘⇧↵ / Ctrl+Shift+Enter)"
+  },
+  "createParty": {
+    "vendor": "Criar fornecedor “{name}”",
+    "customer": "Criar cliente “{name}”",
+    "failed": "Não foi possível criar a contraparte."
+  },
+  "duplicate": {
+    "title": "Este fornecedor já tem uma conta a pagar com este número de fatura",
+    "match": "{number} · {date} · {total} · {status}"
+  },
+  "recall": {
+    "offer": "Último desta contraparte: {number} · {date} · {total} · {lines, plural, one {# linha} other {# linhas}}",
+    "use": "Usar estas linhas",
+    "shortcut": "Usar as linhas do último documento",
+    "shortcutHint": "Preencher as linhas com o último documento desta contraparte (⌃⌥L / Ctrl+Alt+L)",
+    "applied": "Linhas preenchidas a partir de {number}. Altere o que for diferente.",
+    "undo": "Desfazer"
+  },
+  "preferences": {
+    "saveFailed": "Não foi possível salvar a preferência. Tente novamente.",
+    "enterMovesToNextField": {
+      "label": "Enter avança para o próximo campo",
+      "help": "Enter percorre a linha e segue para a próxima, como nos sistemas contábeis de desktop. Desativado: Enter desce pela coluna."
+    },
+    "autoDecimal": {
+      "label": "Posicionar o separador decimal automaticamente",
+      "help": "Digite 1785 para inserir 17.85 nos campos de valor — para digitação no teclado numérico. Digitar o separador decimal continua funcionando normalmente."
+    },
+    "keepDateOnNew": {
+      "label": "Manter a data em Salvar e novo",
+      "help": "O próximo documento começa com a data que você acabou de usar."
+    },
+    "keepPartyOnNew": {
+      "label": "Manter o fornecedor ou cliente em Salvar e novo",
+      "help": "Para lançar vários documentos da mesma contraparte."
+    },
+    "recallLastDocument": {
+      "label": "Ao escolher um fornecedor ou cliente",
+      "help": "O documento mais recente do mesmo tipo pode preencher as linhas para você.",
+      "suggest": "Oferecer as últimas linhas",
+      "apply": "Preencher com o último documento",
+      "off": "Não recuperar"
+    }
+  },
+  "keys": {
+    "title": "Linhas, listas e valores",
+    "preferencesTitle": "Preferências de entrada de dados",
+    "gridEnter": "Próxima linha (ou próximo campo, conforme a preferência)",
+    "gridShiftEnter": "Linha anterior",
+    "gridArrows": "Mover entre as linhas",
+    "gridTab": "Próximo campo; após o último campo, uma nova linha",
+    "gridInsertBelow": "Inserir uma linha abaixo",
+    "gridInsertAbove": "Inserir uma linha acima",
+    "gridCopyAbove": "Copiar o campo da linha acima",
+    "gridDuplicate": "Duplicar a linha",
+    "gridRemove": "Remover a linha",
+    "gridMove": "Mover a linha para cima ou para baixo",
+    "gridMenu": "Menu da linha",
+    "gridPaste": "Colar linhas copiadas de uma planilha",
+    "pickerType": "Digite para buscar em uma lista (nomes e códigos)",
+    "pickerTab": "Aceitar um nome ou código com correspondência clara e continuar",
+    "pickerOpen": "Abrir a lista",
+    "pickerClose": "Fechar uma lista e manter o valor",
+    "pickerCreate": "Criar o fornecedor ou cliente digitado",
+    "pickerClear": "Limpar um campo de lista opcional",
+    "amountMath": "Cálculos nos valores (200+47.83)"
+  },
+  "bulk": {
+    "selectAll": "Selecionar tudo nesta página",
+    "selectRow": "Selecionar {number}",
+    "selected": "{count, plural, one {# selecionado} other {# selecionados}}",
+    "post": "Contabilizar {count, plural, one {# documento} other {# documentos}}",
+    "submit": "Enviar {count, plural, one {# rascunho} other {# rascunhos}}",
+    "clear": "Limpar",
+    "dismiss": "Fechar",
+    "running": "Processando… {done} de {total}",
+    "summary": "{posted} contabilizados · {pending} enviados para aprovação · {refused} recusados",
+    "refusedFallback": "Não foi possível processar o documento.",
+    "confirmPostTitle": "Contabilizar {count, plural, one {# documento} other {# documentos}}?",
+    "confirmPostBody": "Cada um é enviado quando necessário e contabilizado com suas próprias verificações. Um documento ao qual se aplica um fluxo de aprovação é enviado para aprovação. Tudo o que for recusado permanece selecionado com o motivo.",
+    "confirmSubmitTitle": "Enviar {count, plural, one {# rascunho} other {# rascunhos}}?",
+    "confirmSubmitBody": "Cada rascunho é enviado com suas próprias verificações. Os rascunhos aos quais nenhum fluxo de aprovação se aplica ficam aprovados e prontos para contabilizar.",
+    "keys": {
+      "next": "Próxima linha",
+      "previous": "Linha anterior",
+      "toggle": "Selecionar ou desmarcar a linha",
+      "extend": "Estender a seleção"
+    }
+  }
+}

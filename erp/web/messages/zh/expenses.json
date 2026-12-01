@@ -1,0 +1,234 @@
+{
+  "list": {
+    "title": "费用报销单",
+    "description": "员工费用报销单 — 草稿 → 审批 → 过账至员工应付款。",
+    "searchPlaceholder": "搜索报销单、员工、备注…",
+    "emptyTitle": "暂无费用报销单",
+    "emptyDescription": "录入第一张费用报销单，开始报销流程。",
+    "columns": {
+      "report": "报销单"
+    }
+  },
+  "actions": {
+    "newReport": "新建费用报销单",
+    "submitForApproval": "提交审批"
+  },
+  "drawer": {
+    "autosaveHint": "草稿 — 更改自动保存。",
+    "viewGlImpact": "查看总账影响",
+    "reportDate": "报销单日期",
+    "selectEmployeePlaceholder": "选择员工…",
+    "accountPlaceholder": "科目…",
+    "lineMissingAccount": "第 {line} 行：请选择科目。",
+    "noTax": "无税",
+    "deleteTitle": "删除此费用报销单？",
+    "deleteDraftBody": "此操作将永久删除该草稿费用报销单。无法撤销。",
+    "deletePostedBody": "此操作将永久删除该费用报销单并移除其总账影响。无法撤销。",
+    "recallTitle": "编辑此报告？",
+    "recallBodyPending": "编辑将取消待处理的审批请求，并将报告退回草稿。审批历史将保留。",
+    "recallBodyApproved": "编辑将把这份已批准的报告重新打开为草稿。审批历史将保留。",
+    "columns": {
+      "taxAmount": "税额"
+    },
+    "saveState": {
+      "saved": "所有更改已保存",
+      "dirty": "有未保存的更改…",
+      "error": "保存失败 — 请修正后重试"
+    },
+    "totals": "小计 {subtotal} · 税 {tax} · <strong>合计 {total}</strong>",
+    "settlement": {
+      "label": "支付方",
+      "outOfPocket": "个人垫付",
+      "companyPaid": "公司卡",
+      "personal": "个人承担（不予报销）"
+    },
+    "cardLabel": "公司卡",
+    "cardPlaceholder": "选择卡…",
+    "noCard": "无卡",
+    "splits": "可报销 {oop} · 公司卡 {card} · 员工欠款 {personal}"
+  },
+  "toasts": {
+    "submitted": "已提交审批",
+    "posted": "已过账至总账",
+    "recalled": "已退回草稿",
+    "actionFailed": "操作失败",
+    "autosaveFailed": "自动保存失败",
+    "deleted": "费用报销单已删除",
+    "deleteFailed": "删除失败",
+    "draftFailed": "无法创建草稿费用报销单"
+  },
+  "dashboard": {
+    "title": "费用",
+    "description": "费用报销控制中心——审批流水线、按员工和类别的支出，以及费用支出趋势。",
+    "tabs": {
+      "overview": "概览",
+      "breakdown": "明细"
+    },
+    "windowHint": "滚动 12 个月",
+    "vitals": {
+      "pending": "待审批",
+      "pendingSub": "{count} 份报销单",
+      "awaiting": "待过账",
+      "awaitingSub": "{count} 份已批准",
+      "month": "本月已过账",
+      "monthSub": "{count} 份报销单",
+      "highSpenders": "高支出员工",
+      "highSpendersSub": "较上期增长 >20%",
+      "creep": "类别增长",
+      "creepSub": "增长 >10% 的类别"
+    },
+    "panels": {
+      "categories": "类别构成",
+      "categoriesHint": "费用报销单 · 12 个月",
+      "trend": "月度趋势",
+      "trendHint": "费用报销 vs 供应商账单",
+      "queue": "审批队列",
+      "queueHint": "最早的优先",
+      "queueEmpty": "没有待审批的报销单。",
+      "spenders": "支出排行",
+      "spendersHint": "对比前 12 个月",
+      "categoryTable": "类别",
+      "categoryTableHint": "当前 vs 前 12 个月"
+    },
+    "table": {
+      "employee": "员工",
+      "spend": "支出",
+      "reports": "报销单",
+      "change": "变化",
+      "category": "类别",
+      "current": "当前",
+      "prior": "上期"
+    },
+    "series": {
+      "bills": "供应商账单",
+      "expenses": "费用报销单"
+    }
+  },
+  "receipts": {
+    "tab": "收据",
+    "scan": "扫描收据",
+    "dropHint": "将收据照片或 PDF 拖放到此处",
+    "formats": "PDF、JPEG、PNG 或 TIFF,每个不超过 20 MB",
+    "chooseFiles": "选择文件",
+    "notConfigured": "收据扫描使用文档采集服务,该服务已停用或尚未配置。",
+    "askAdmin": "请管理员在“平台 → AI”中启用文档采集。",
+    "configure": "配置文档采集",
+    "notDraft": "只能将收据扫描到您可编辑的草稿报销单。",
+    "loading": "正在加载收据…",
+    "loadFailed": "无法加载收据。",
+    "retryLoad": "重试",
+    "empty": "尚未扫描任何收据。",
+    "filesTitle": "收据文件",
+    "dismiss": "关闭",
+    "progress": {
+      "queued": "等待中",
+      "scanning": "正在读取收据…",
+      "failed": "失败"
+    },
+    "status": {
+      "extracting": "读取中",
+      "extracted": "待审核",
+      "failed": "失败",
+      "confirmed": "已确认",
+      "discarded": "已丢弃",
+      "interrupted": "已中断"
+    },
+    "reading": "正在读取收据…",
+    "retry": "重新读取",
+    "discard": "丢弃",
+    "discardTitle": "丢弃此收据?",
+    "discardBody": "它将不再生成明细行,也不再计为重复。文件仍保留在报销单附件中,您可以在那里删除。",
+    "pending": "已添加到报销单明细。保存报销单即可确认此收据。",
+    "confirmedLine": "已确认为第 {line} 行:{merchant},{date},{amount}",
+    "fields": {
+      "date": "交易日期",
+      "merchant": "商户",
+      "total": "合计",
+      "totalIn": "合计({currency})",
+      "tax": "税额",
+      "tip": "小费",
+      "subtotal": "小计",
+      "currency": "币种",
+      "taxCode": "税码",
+      "account": "费用科目",
+      "description": "摘要",
+      "taxIn": "税额（{currency}）"
+    },
+    "noTaxCode": "无税码",
+    "readAs": "收据读取值:{value}",
+    "readAsConfidence": "收据读取值:{value}(置信度 {confidence}%)",
+    "useReading": "采用",
+    "matchedVendor": "匹配的供应商:{name}",
+    "clearVendor": "不是此供应商",
+    "suggested": {
+      "employee_history": "根据该员工在此商户的上一张收据建议:{account}",
+      "organization_history": "根据该商户的上一张收据建议:{account}",
+      "vendor_default": "供应商的默认费用科目:{account}"
+    },
+    "useSuggestion": "采用建议",
+    "requiredHint": "填写高亮字段并选择科目后即可添加此收据。",
+    "lineAmount": "明细金额 {amount},另加税额 {tax}",
+    "lineAmountNoTax": "明细金额 {amount}",
+    "addToReport": "添加到报销单",
+    "previewAlt": "收据 {name}",
+    "noPreview": "此文件类型无法预览。",
+    "openFile": "打开文件",
+    "sourceColumn": "来源",
+    "fromReceipt": "来自收据",
+    "issues": {
+      "requiredField": "未能从收据读取{field},请填写。",
+      "lowConfidence": "{field}的读取置信度较低,请确认。",
+      "invalidDate": "无法将日期“{value}”识别为唯一日期,请填写交易日期。",
+      "futureDate": "收据日期 {value} 晚于今天。",
+      "totalMismatch": "小计、税额和小费合计为 {expected},但合计显示为 {actual}。",
+      "taxDetailMismatch": "税额明细合计为 {expected},但税额合计显示为 {actual}。",
+      "itemsMismatch": "各项目合计为 {expected},但小计显示为 {actual}。",
+      "nonPositiveTotal": "合计 {value} 不是正数金额。",
+      "amountOutOfRange": "{field}过大,无法记录。",
+      "currencyUnread": "收据未注明币种,请确认金额以 {currency} 计。",
+      "currencyConflict": "收据金额显示不同币种({actual}),请确认实际扣款币种。",
+      "invalidCurrency": "“{actual}”不是有效的币种代码。",
+      "duplicateFile": "此收据文件已在 {report} 上扫描过。除非是另一笔费用,否则请丢弃。",
+      "duplicateReceipt": "{report} 上已有商户、日期和合计相同的收据。除非是另一笔费用,否则请丢弃。",
+      "foreignCurrency": "此收据为 {actual}。该行按日期汇率或您账单上收取的 {currency} 金额换算为 {currency}。",
+      "duplicateElsewhere": "另一位员工的费用报告中已有类似收据。除非这是另一笔费用，否则请将其丢弃。"
+    },
+    "toasts": {
+      "added": "已从收据添加明细。请检查后保存报销单。",
+      "discarded": "收据已丢弃。",
+      "actionFailed": "收据操作失败。"
+    },
+    "foreignTitle": "以 {currency} 支付，换算为 {reportCurrency}"
+  },
+  "currency": {
+    "column": "币种",
+    "edit": "编辑",
+    "change": "其他币种",
+    "panelTitle": "第 {line} 行的币种",
+    "remove": "使用 {currency}",
+    "done": "完成",
+    "amountIn": "金额（{currency}）",
+    "taxIn": "收据上的税额（{currency}）",
+    "taxHint": "留空则按税码以 {currency} 计算税额。",
+    "domestic": "此行为报告币种 {currency}。",
+    "start": "以其他币种录入",
+    "currency": "支付币种",
+    "expenseDate": "费用日期",
+    "method": "换算依据",
+    "methods": {
+      "rate_table": "日期汇率",
+      "billed_amount": "以 {currency} 收取的金额",
+      "override": "指定汇率"
+    },
+    "billedAmount": "收取金额（{currency}）",
+    "billedHint": "您的信用卡或银行对账单上的金额，汇率由其推算。",
+    "rate": "汇率（1 {from} 折合 {to}）",
+    "reason": "汇率理由",
+    "reasonPlaceholder": "例如：银行对该笔消费的换汇通知",
+    "converted": "按 1 {from} = {rate} {to} 换算为 {amount}。",
+    "convertedWithTax": "按 1 {from} = {rate} {to} 换算为 {amount}，另加税额 {tax}。",
+    "conversionPending": "请输入金额及换算方式以查看换算后的金额。",
+    "rateSource": "{date} 的汇率（{rateType}）。",
+    "quoteFailed": "无法加载汇率。请重试。"
+  }
+}

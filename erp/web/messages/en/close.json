@@ -1,0 +1,1121 @@
+{
+  "title": "Period Close",
+  "description": "Close modules per period with database-enforced posting controls.",
+  "workspaceDescription": "Run a controlled, evidence-backed close from readiness through publication. Every sign-off stays connected to the ledger state it approved.",
+  "importedPeriodLockReason": "Imported source-system period status",
+  "searchPlaceholder": "Search periods…",
+  "stageNavigation": "Close stages",
+  "continuousValidation": "Continuously validated against the ledger · last checked {at}",
+  "runTitle": "{period} close",
+  "runDescription": "{book} · {blueprint} v{version}",
+  "filters": {
+    "book": "Accounting book",
+    "fiscalYear": "Fiscal year",
+    "fyOption": "FY {year}",
+    "status": "Status"
+  },
+  "table": {
+    "period": "Period",
+    "range": "Range",
+    "entries": "Entries",
+    "debits": "Debits",
+    "rangeValue": "{start} → {end}",
+    "status": "Status",
+    "readiness": "Readiness",
+    "closedBy": "Closed by",
+    "closedByDetail": "{name} · {date}",
+    "action": "Action",
+    "lockedDetail": "{modules} locked · {book}"
+  },
+  "modules": {
+    "ar": "AR",
+    "ap": "AP",
+    "banking": "Banking",
+    "assets": "Assets",
+    "tax": "Tax",
+    "gl": "GL"
+  },
+  "status": {
+    "closed": "closed",
+    "open": "open"
+  },
+  "runStatus": {
+    "not_started": "Not started",
+    "draft": "Draft",
+    "in_progress": "In progress",
+    "review": "In review",
+    "approved": "Approved",
+    "closed": "Closed",
+    "published": "Published",
+    "cancelled": "Cancelled"
+  },
+  "stages": {
+    "scope": "Scope",
+    "readiness": "Readiness",
+    "execute": "Execute",
+    "review": "Review",
+    "lock": "Lock",
+    "publish": "Publish"
+  },
+  "actions": {
+    "start": "Start close",
+    "starting": "Starting…",
+    "manageBooks": "Manage books",
+    "resume": "Resume",
+    "backToPeriods": "Back to periods",
+    "revalidate": "Revalidate",
+    "runRevaluation": "Run FX revaluation",
+    "runConsolidation": "Run consolidation",
+    "startTask": "Start",
+    "complete": "Complete",
+    "submitReview": "Submit for review",
+    "approve": "Approve",
+    "requestChanges": "Request changes",
+    "addEvidence": "Add evidence",
+    "resolveException": "Open work area",
+    "takeAction": "Take action",
+    "requestApproval": "Request approval",
+    "attest": "Attest and approve close",
+    "reviewApprovals": "Review approvals",
+    "configureApprovalFlow": "Configure approval flow",
+    "documentation": "Documentation",
+    "lockPeriod": "Lock period",
+    "publish": "Publish package",
+    "downloadBinder": "Download immutable audit binder",
+    "viewReopenRequests": "Reopen requests"
+  },
+  "errors": {
+    "actionFailed": "The close action could not be completed"
+  },
+  "messages": {
+    "refresh": "Close state refreshed",
+    "request_approval": "Close submitted for approval",
+    "attest": "Owner attestation recorded",
+    "close": "Period locked",
+    "publish": "Close package published",
+    "taskUpdated": "Task updated",
+    "revaluationPosted": "Foreign-currency balances revalued",
+    "consolidationPosted": "Ownership adjustments, rates, and eliminations posted",
+    "consolidationReversed": "Prior elimination reversed; no elimination is in effect for the period",
+    "evidenceAdded": "Evidence attached",
+    "automationComplete": "Close automation completed"
+  },
+  "metrics": {
+    "readiness": "Readiness",
+    "liveLedger": "Live ledger controls",
+    "progress": "Progress",
+    "tasksComplete": "{completed} of {total} tasks",
+    "criticalPath": "Critical path",
+    "clear": "Clear",
+    "historicalDays": "Historically completes by day {days}",
+    "noPredictedBlocker": "No historical blocker"
+  },
+  "scope": {
+    "title": "Close scope",
+    "description": "The immutable context for this close run.",
+    "period": "Accounting period",
+    "book": "Accounting book",
+    "blueprint": "Blueprint",
+    "target": "Target close date",
+    "entities": "Entities",
+    "selectedEntities": "{count, plural, one {# selected entity} other {# selected entities}}",
+    "allEntities": "All entities",
+    "package": "Reporting package",
+    "noPackage": "No package selected"
+  },
+  "rehearsal": {
+    "title": "Close rehearsal",
+    "description": "Create an as-of sandbox to rehearse adjustments, consolidation, and reports without touching production books.",
+    "action": "Rehearse in sandbox"
+  },
+  "readiness": {
+    "title": "Ledger readiness",
+    "description": "Live diagnostics detect blockers and invalidate stale sign-offs when the books change.",
+    "score": "ready",
+    "clear": "No blocking ledger exceptions remain.",
+    "affectedDocuments": "Affected documents: {list}",
+    "periodRemedyNeedsCloseRun": "Adding the accounting period needs the “Execute close tasks and validation” permission — ask your controller or an administrator."
+  },
+  "diagnostics": {
+    "drafts-open": {
+      "title": "Unposted activity remains",
+      "message": "{count, plural, one {# draft or pending transaction remains in the period.} other {# draft or pending transactions remain in the period.}}"
+    },
+    "posting-period-missing": {
+      "title": "Transactions need an accounting period",
+      "message": "{count, plural, one {# transaction has no exact accounting-period reference. Assign it before closing any period.} other {# transactions have no exact accounting-period reference. Assign them before closing any period.}}"
+    },
+    "bank-unreconciled": {
+      "title": "Cash accounts need reconciliation",
+      "message": "{count, plural, one {# reconcilable account is not signed off through period end.} other {# reconcilable accounts are not signed off through period end.}}"
+    },
+    "depreciation-unposted": {
+      "title": "Depreciation remains unposted",
+      "message": "{count, plural, one {# scheduled depreciation line remains unposted.} other {# scheduled depreciation lines remain unposted.}}"
+    },
+    "recognition-unposted": {
+      "title": "Revenue recognition remains unposted",
+      "message": "{count, plural, one {# scheduled recognition line remains unposted.} other {# scheduled recognition lines remain unposted.}}"
+    },
+    "unbilled-revenue-unaccrued": {
+      "title": "Unbilled revenue accrual is not current",
+      "message": "{count, plural, one {# project accrual needs posting or a configuration fix.} other {# project accruals need posting or a configuration fix.}}"
+    },
+    "fx-missing": {
+      "title": "Foreign-exchange rates are missing",
+      "message": "{count, plural, one {# transaction currency has no usable period-end spot rate.} other {# transaction currencies have no usable period-end spot rate.}}"
+    },
+    "fx-unrevalued": {
+      "title": "Foreign balances are not revalued",
+      "message": "{count, plural, one {# foreign-currency monetary balance has not been revalued to the period-end rate.} other {# foreign-currency monetary balances have not been revalued to the period-end rate.}}"
+    },
+    "fx-reversal-period-missing": {
+      "title": "No following period for the revaluation reversal",
+      "message": "Foreign balances need revaluation, but no later accounting period exists for the mandatory reversal to land in. Generate the next fiscal period, then run the revaluation."
+    },
+    "intercompany-residual": {
+      "title": "Intercompany activity does not eliminate",
+      "message": "{count, plural, one {# elimination account has a non-zero group residual.} other {# elimination accounts have a non-zero group residual.}}"
+    },
+    "consolidated-rates-missing": {
+      "title": "Consolidated exchange rates are missing",
+      "message": "{count, plural, one {# elimination account carries foreign-entity activity with no consolidated rate for the period. Derive consolidated rates before eliminating.} other {# elimination accounts carry foreign-entity activity with no consolidated rate for the period. Derive consolidated rates before eliminating.}}"
+    },
+    "material-variances": {
+      "title": "Material fluctuations require explanation",
+      "message": "{count, plural, one {# account exceeds the configured materiality thresholds.} other {# accounts exceed the configured materiality thresholds.}}"
+    },
+    "project-loss-unassessed": {
+      "title": "Loss contracts need a loss assessment",
+      "message": "{count, plural, one {# project forecasts costs above its contract value with no loss assessment applied this period. Assess its anticipated loss under Provisions and contingencies.} other {# projects forecast costs above their contract value with no loss assessment applied this period. Assess each anticipated loss under Provisions and contingencies.}}"
+    },
+    "posting-effects-incomplete": {
+      "title": "Posting effects incomplete",
+      "message": "Posted documents have incomplete inventory or revenue projections. Resolve failures, retry terminal failures from the document with a review reason, and wait for completion before closing GL."
+    },
+    "commerce-orders-incomplete": {
+      "title": "Storefront sales are missing from the books",
+      "message": "{count, plural, one {# missing or unposted channel order needs its remedy before close.} other {# missing or unposted channel orders need their remedy before close.}}"
+    },
+    "commerce-storefront-unreachable": {
+      "title": "A storefront could not be reached",
+      "message": "{count, plural, one {# channel day could not be verified against its storefront.} other {# channel days could not be verified against their storefronts.}}"
+    },
+    "commerce-payouts-unposted": {
+      "title": "Payouts remain unposted",
+      "message": "{count, plural, one {# settlement batch needs its posting or sales evidence before close.} other {# settlement batches need their posting or sales evidence before close.}}"
+    },
+    "commerce-clearing-residual": {
+      "title": "Clearing accounts hold a residual",
+      "message": "{count, plural, one {# clearing account does not equal its open in-transit payouts.} other {# clearing accounts do not equal their open in-transit payouts.}}"
+    },
+    "commerce-stored-value-gap": {
+      "title": "Gift card liability does not tie",
+      "message": "{count, plural, one {# liability account differs from its outstanding cards and credits.} other {# liability accounts differ from their outstanding cards and credits.}}"
+    },
+    "commerce-deferred-gap": {
+      "title": "Deferred revenue does not tie",
+      "message": "{count, plural, one {# deferred account differs from its unrecognized plan.} other {# deferred accounts differ from their unrecognized plans.}}"
+    },
+    "commerce-contract-cost-gap": {
+      "title": "Capitalized contract costs do not tie",
+      "message": "{count, plural, one {# cost asset differs from its ledger legs.} other {# cost assets differ from their ledger legs.}}"
+    },
+    "commerce-exceptions-open": {
+      "title": "Channel exceptions are parked",
+      "message": "{count, plural, one {# parked order or event still needs a remedy.} other {# parked orders or events still need a remedy.}}"
+    },
+    "intercompany-unreconciled": {
+      "title": "Intercompany balances do not agree",
+      "message": "{count, plural, one {# intercompany pair has balances that do not agree between its entities. Review the intercompany reconciliation before closing.} other {# intercompany pairs have balances that do not agree between their entities. Review the intercompany reconciliation before closing.}}"
+    },
+    "period-end-journals-pending": {
+      "title": "Period-end journals are not current",
+      "message": "{count, plural, one {# legal entity or policy condition needs its period-end journals generated or corrected.} other {# legal entities or policy conditions need their period-end journals generated or corrected.}}"
+    },
+    "book-replication-incomplete": {
+      "title": "Full books are missing transactions",
+      "message": "{count, plural, one {# transaction has not been replicated into a full book. Record a catch-up under Book replication.} other {# transactions have not been replicated into a full book. Record a catch-up under Book replication.}}"
+    },
+    "prepaid-amortization-unposted": {
+      "title": "Prepaid amortization remains unposted",
+      "message": "{count, plural, one {# amortization period is due and unposted.} other {# amortization periods are due and unposted.}}"
+    },
+    "equity-compensation-unposted": {
+      "title": "Stock compensation is not posted",
+      "message": "{count, plural, one {# legal entity has stock compensation not posted through period end.} other {# legal entities have stock compensation not posted through period end.}}"
+    },
+    "equity-interest-unaccrued": {
+      "title": "Note interest is not accrued",
+      "message": "{count, plural, one {# legal entity has convertible note interest not accrued through period end.} other {# legal entities have convertible note interest not accrued through period end.}}"
+    },
+    "balancing-segment-residual": {
+      "title": "Balancing segment residuals",
+      "message": "{count} balancing segment values retain a ledger residual. Review the segment assignment and effective clearing policy before closing."
+    },
+    "project-loss-owner-unresolved": {"title": "Contract projects have no owning entity", "message": "{count, plural, one {# contract project has no subsidiary, so its loss cannot be measured or assessed. Assign the project's subsidiary on the project.} other {# contract projects have no subsidiary, so their losses cannot be measured or assessed. Assign each project's subsidiary on the project.}}"}
+  },
+  "severity": {
+    "info": "Info",
+    "warning": "Warning",
+    "error": "Error",
+    "critical": "Critical"
+  },
+  "workstreams": {
+    "readiness": "Readiness",
+    "banking": "Banking",
+    "sales": "Sales",
+    "ar": "Receivables",
+    "ap": "Payables",
+    "assets": "Fixed assets",
+    "tax": "Tax",
+    "payroll": "Payroll",
+    "intercompany": "Intercompany",
+    "gl": "General ledger",
+    "review": "Review",
+    "publish": "Publish"
+  },
+  "gates": {
+    "none": "No gate",
+    "soft": "Soft gate",
+    "hard": "Hard gate"
+  },
+  "taskStatus": {
+    "blocked": "Blocked",
+    "ready": "Ready",
+    "in_progress": "In progress",
+    "submitted": "Awaiting review",
+    "changes_requested": "Changes requested",
+    "complete": "Complete",
+    "waived": "Waived",
+    "invalidated": "Revalidation required"
+  },
+  "tasks": {
+    "dependencies": "Depends on: {dependencies}",
+    "notePlaceholder": "Add a note or evidence summary…",
+    "revalidateReason": "Re-review needed: {what, select, ledger {the ledger} reconciliations {bank reconciliations} rates {rates or policies} other {the books}} changed."
+  },
+  "lock": {
+    "title": "Controlled period lock",
+    "description": "Operational subledgers lock before GL. Soft close and hard lock both reject postings at the database. Hard lock additionally requires an approved reopen request; soft close can be unlocked from Setup.",
+    "blockedTitle": "Approval is blocked",
+    "blockedDescription": "{count, plural, one {# hard-gated task remains} other {# hard-gated tasks remain}}.",
+    "approvalTitle": "Approval and lock",
+    "approvalDescription": "The tenant’s Flows define the required decisions. Any ledger change after approval reopens review.",
+    "ownerTitle": "Owner attestation and lock",
+    "ownerDescription": "For an owner-managed close, review the statements and record why the period is ready. The attestation is fingerprinted to this exact ledger state.",
+    "attestationLabel": "Why are these books ready to close?",
+    "attestationPlaceholder": "Example: Trial balance, balance sheet, and income statement reviewed; bank activity is reconciled and all known period transactions are posted.",
+    "confirmLock": "Lock AR, AP, banking, assets, tax, and the general ledger for this period? New postings will be rejected until a controlled reopening is approved.",
+    "complete": "Period locked by {name}"
+  },
+  "lockStates": {
+    "open": "Open",
+    "soft_closed": "Soft closed",
+    "closed": "Closed"
+  },
+  "publish": {
+    "package": "Close reporting package",
+    "description": "Review the configured outputs, then freeze the evidence binder and publish the package.",
+    "confirm": "Publish and freeze this close package and its immutable audit binder?",
+    "complete": "Package published by {name}",
+    "lockFirst": "Apply the approved period locks before publishing.",
+    "awaitingApproval": "Complete the close review and approval flow before publishing.",
+    "noteLabel": "Publication note",
+    "notePlaceholder": "Add a note about this publication…",
+    "noteRequired": "Re-publishing a corrected package is a restatement: describe what changed."
+  },
+  "timeline": {
+    "title": "Immutable close timeline",
+    "description": "Tasks, evidence, invalidations, approvals, locks, and publication in one audit trail.",
+    "system": "System"
+  },
+  "events": {
+    "run": {
+      "started": "Close run started",
+      "data_changed": "Ledger change invalidated prior work",
+      "approval_requested": "Close approval requested",
+      "approval_withdrawn": "Close approval recalled",
+      "owner_attested": "Owner attested that the books are ready",
+      "approval_rejected": "Close approval rejected",
+      "approved": "Close received final approval",
+      "closed": "Period locks applied",
+      "published": "Close package published"
+    },
+    "task": {
+      "start": "Task started",
+      "submit": "Task submitted",
+      "complete": "Task completed",
+      "approve": "Task approved",
+      "request_changes": "Changes requested",
+      "waive": "Task waived",
+      "evidence_added": "Evidence attached"
+    },
+    "automation": {
+      "completed": "Automation completed",
+      "failed": "Automation failed"
+    }
+  },
+  "reports": {
+    "balance-sheet": "Balance sheet",
+    "pnl": "Profit and loss",
+    "cash-flow": "Cash flow statement",
+    "trial-balance": "Trial balance",
+    "general-ledger": "General ledger"
+  },
+  "defaultData": {
+    "calendar": {
+      "name": "Standard fiscal calendar"
+    },
+    "blueprint": {
+      "name": "Standard close",
+      "description": "Ledger-native month, quarter, and year-end close"
+    },
+    "policies": {
+      "materialVariance": {
+        "name": "Material variance review",
+        "description": "Flags account movements that exceed both the absolute and percentage threshold."
+      },
+      "independentApproval": {
+        "name": "Independent final approval",
+        "description": "The run initiator cannot provide final controller approval."
+      },
+      "controlledReopen": {
+        "name": "Controlled reopening",
+        "description": "Reopens require a reason, routing through tenant Flows, and an expiry."
+      },
+      "sourceReconciliationEvidence": {
+        "name": "Source-system reconciliation evidence",
+        "description": "The mirror may sign bank accounts off through the source system's reconciled date. Turn off to require imported statements."
+      }
+    },
+    "package": {
+      "name": "Management close package",
+      "description": "Core financial statements and close evidence binder"
+    }
+  },
+  "defaultSteps": {
+    "drafts-cleared": {
+      "title": "Clear unposted and pending transactions",
+      "description": "Resolve draft journals and transactions that belong in this period."
+    },
+    "bank-reconciled": {
+      "title": "Reconcile every cash account",
+      "description": "All reconcilable accounts must be signed off through the period end."
+    },
+    "ar-cutoff": {
+      "title": "Complete receivables cutoff",
+      "description": "Confirm billing completeness, unapplied receipts, credits, and aging exceptions."
+    },
+    "ap-cutoff": {
+      "title": "Complete payables cutoff",
+      "description": "Confirm invoice completeness, unbilled liabilities, credits, and payment cutoff."
+    },
+    "depreciation-posted": {
+      "title": "Post fixed-asset depreciation",
+      "description": "Run scheduled depreciation and resolve exceptions."
+    },
+    "recognition-posted": {
+      "title": "Post revenue recognition",
+      "description": "Run scheduled revenue recognition and resolve exceptions."
+    },
+    "unbilled-revenue-accrued": {
+      "title": "Accrue unbilled revenue",
+      "description": "Accrue time-and-materials work performed by period end but not yet invoiced; it reverses on the first day of the next period."
+    },
+    "fx-ready": {
+      "title": "Validate foreign-exchange coverage",
+      "description": "Every transaction currency must have a usable period-end rate."
+    },
+    "fx-revalued": {
+      "title": "Revalue foreign-currency balances",
+      "description": "Restate open foreign-currency bank, receivable and payable balances to the period-end rate."
+    },
+    "intercompany-balanced": {
+      "title": "Reconcile intercompany activity",
+      "description": "Intercompany accounts must balance before eliminations."
+    },
+    "consolidation": {
+      "title": "Derive rates and post eliminations",
+      "description": "Complete consolidation adjustments for multi-entity books."
+    },
+    "variance-review": {
+      "title": "Explain material fluctuations",
+      "description": "Review account movements against the prior period and retain explanations."
+    },
+    "controller-approval": {
+      "title": "Controller sign-off",
+      "description": "Review readiness, exceptions, evidence, and reporting outputs."
+    },
+    "financial-review": {
+      "title": "Review the financial statements",
+      "description": "Review the trial balance, balance sheet, and income statement for completeness and unexpected balances before completing the review."
+    },
+    "lock-subledgers": {
+      "title": "Lock operational subledgers",
+      "description": "Lock AR, AP, banking, assets, and tax before GL."
+    },
+    "lock-gl": {
+      "title": "Lock the general ledger",
+      "description": "Apply the database-enforced GL lock after every prerequisite passes."
+    },
+    "publish-package": {
+      "title": "Publish the close package",
+      "description": "Freeze the close binder and publish the configured reporting package."
+    },
+    "commerce-complete": {
+      "title": "Prove commerce complete",
+      "description": "Every storefront sale is in the ledger: orders match the storefront, payouts are posted, clearing is zero, and liability roll-forwards tie."
+    },
+    "period-end-journals": {
+      "title": "Post period-end journals",
+      "description": "Close the fiscal year's income and expense accounts into retained earnings with explicit closing journals, and open the next year when the policy requires it."
+    },
+    "book-replication-complete": {
+      "title": "Confirm full books are complete",
+      "description": "Every transaction through period end is replicated into each book that replicates in full."
+    },
+    "prepaid-amortized": {
+      "title": "Amortize prepaid expenses",
+      "description": "Post every amortization period of active prepaid and deferred expense schedules that ends by period end."
+    },
+    "equity-compensation-posted": {
+      "title": "Post stock compensation",
+      "description": "Post the stock compensation run through period end for every legal entity with equity awards: share-based payment expense and restricted stock releases."
+    },
+    "equity-interest-accrued": {
+      "title": "Accrue convertible note interest",
+      "description": "Post the note interest run through period end for every legal entity with convertible notes."
+    },
+    "asset-capitalization-reviewed": {
+      "title": "Review asset capitalization",
+      "description": "Decide pending asset proposals and reconcile construction in progress to its GL accounts."
+    }
+  },
+  "setup": {
+    "title": "Periods & Close",
+    "description": "Design fiscal calendars, generate periods, govern locks and reopenings, version close blueprints, and configure controls, automation, and reporting packages.",
+    "simpleMode": "Calendars, periods, locks, and immutable publication remain available. Configure approvals in Flows.",
+    "enableAdvanced": "Review Advanced Close",
+    "tabs": {
+      "calendars": "Calendars",
+      "periods": "Periods",
+      "blueprints": "Blueprints",
+      "policies": "Policies",
+      "automation": "Automation",
+      "packages": "Reporting packages"
+    },
+    "calendars": {
+      "title": "Fiscal calendars",
+      "description": "Define how fiscal years become posting periods.",
+      "startsMonth": "Starts in month {month}",
+      "editTitle": "Edit fiscal calendar",
+      "newTitle": "New fiscal calendar",
+      "formDescription": "Calendar fundamentals are protected once ledger activity exists.",
+      "anchorHint": "Start date of the configured anchor fiscal year.",
+      "configurationHint": "Configure anchorFiscalYear and leapWeekYears, or custom years and period date ranges."
+    },
+    "periods": {
+      "title": "Accounting periods and locks",
+      "description": "Generate, search, lock, soft-close, unlock a soft close, and request controlled reopenings by book and module.",
+      "searchPlaceholder": "Search accounting periods…",
+      "generateTitle": "Generate accounting periods",
+      "generateDescription": "Create the posting periods for a fiscal calendar and year.",
+      "moduleSummary": "{closed} of {total} modules closed",
+      "lockedOn": "Locked {date}",
+      "lockTitle": "Confirm period lock",
+      "closeAllTitle": "Close all modules",
+      "closeAllDescription": "{period}. One reason closes AR, AP, Banking, Assets, Tax and GL in order with GL last. A failure stops the run and names the module. General ledger refuses while a subledger above it is still open — close the named subledger first, or close modules individually below.",
+      "closeAllOverrideHint": "Optional per-module reasons — blank uses the shared reason.",
+      "reasonRequired": "A reason is required — nothing was sent. Type a reason and confirm again.",
+      "closeUnavailable": "The period or book is no longer selected — nothing was sent. Reopen the period and retry.",
+      "requestTimedOut": "The request timed out before answering. Review the locks: the close may have landed. Retry only if nothing changed.",
+      "unlockTitle": "Release soft close",
+      "reopenTitle": "Request controlled reopening",
+      "reopenIncludeGl": "Also reopen General ledger (required while the ledger is closed)",
+      "reopenConflictNotice": "Conflict of interest: you are recorded on {count} record(s) this reopen would unlock ({examples}). Ask another approver to decide.",
+      "reopenConflictAcknowledgementNotice": "You are recorded on {count} record(s) this reopen would unlock ({examples}), and no other eligible approver is free of conflicts. You may approve with a recorded conflict acknowledgement; it is kept in the audit trail.",
+      "reopenSelfApprovalNotice": "No other eligible approver can decide this reopen, so you may approve your own request with an attestation. The self-approval is recorded in the audit trail.",
+      "reopenSelfAttestationLabel": "Self-approval attestation",
+      "reopenSelfAttestationConfirm": "I attest that no other eligible approver is available and this reopening is necessary.",
+      "reopenSelfAttestationNeeded": "Describe why this reopen is needed (at least 10 characters) and tick the attestation to approve.",
+      "reopenOwnRequestNote": "You requested this reopen — another approver must decide it.",
+      "reopenWithdraw": "Withdraw request",
+      "reopenWithdrawTitle": "Withdraw reopen request",
+      "reopenRejectTitle": "Reject reopen request",
+      "reopenReasonHint": "Enter a reason of 10 to 500 characters. It is kept in the audit trail.",
+      "reopenOwnRequestNamedNote": "You requested this reopen — {approvers} can decide it from My approvals.",
+      "closeConfirmTitle": "Close {module} for {period}?",
+      "closeConfirmBody": "New postings to {module} will be rejected until a controlled reopening is approved. The reason is retained in the immutable close history.",
+      "bankingCloseConfirmDetail": "Reconciliations in progress: {inProgress}. Unmatched statement lines: {unmatched}.",
+      "earlierOpenWarning": "{count, plural, one {An earlier period} other {# earlier periods}} with activity still {count, plural, one {has} other {have}} {module} open: {periods}. Closing out of order leaves those periods open to postings.",
+      "lockDescription": "{module} · {period}. A reason is retained in the immutable close history.",
+      "reopenRequests": "Reopen requests",
+      "requestedBy": "Requested by {name}",
+      "reopenActiveUntil": "Active until {date}",
+      "activeReopenWindows": "Active reopen windows",
+      "requestReopenLink": "Request a controlled reopening",
+      "reopenEntity": "Entity: {name}",
+      "approvedBy": "Approved by {name}",
+      "selfApprovedNote": "Self-approved under sole-approver attestation",
+      "rejectedBy": "Rejected by {name}",
+      "endedBy": "Ended by {name}",
+      "reopenEndReason": "End reason: {reason}",
+      "endReopenTitle": "End this reopen",
+      "endReopenHint": "Ending re-closes every module this window opened and frees the period for new reopen requests.",
+      "endReopenReasonRequired": "A reason of at least 10 characters is required to end the reopen.",
+      "reopenRequestedUntil": "Requested expiry: {date}",
+      "extendReopenTitle": "Request extension or widening",
+      "extendReopenHint": "Submit a new request for an eligible approver to decide. Approval replaces this window. Leave additional hours blank or enter 0 to keep its current expiry.",
+      "extendByApproverOnly": "To widen or extend your own window, raise one reopen request that includes all of this window's modules plus the ones you need. An eligible approver decides it, and its approval replaces this window.",
+      "extendHoursLabel": "Additional hours",
+      "extendModulesLabel": "Add modules",
+      "extendReopenReasonRequired": "A reason of at least 10 characters is required to extend the reopen.",
+      "bankingReconTitle": "Bank reconciliations through this period",
+      "bankingReconEmpty": "No bank accounts need reconciliation for this period.",
+      "bankingReconUnavailable": "Reconciliation statuses could not be loaded; the close still checks them before locking.",
+      "bankingReconSignedOff": "Signed off",
+      "bankingReconInProgress": "In progress",
+      "bankingReconNone": "None",
+      "bankingReconThrough": "through {date}",
+      "bankingReconDifference": "difference {difference}",
+      "bankingReconStale": "stale since {date}, late effect {effect}",
+      "bankingReconAckLabel": "Reconciliation acknowledgement",
+      "bankingReconAckHint": "Name the unsigned or stale reconciliations above and why the close proceeds anyway."
+    },
+    "blueprints": {
+      "title": "Close blueprints",
+      "description": "Build reusable dependency graphs with owners, evidence, automation, and hard or soft gates.",
+      "stepCount": "{count, plural, one {# step} other {# steps}}",
+      "newTitle": "New close blueprint",
+      "newVersionTitle": "Create a new blueprint version",
+      "versionHint": "Published runs keep their original version; edits create a new immutable version.",
+      "steps": "Dependency graph steps"
+    },
+    "policies": {
+      "title": "Close policies",
+      "description": "Configure materiality, lock, review, segregation, and exception controls.",
+      "formTitle": "Policy configuration",
+      "rulesHint": "Thresholds and controls for this policy, tailored to its type below.",
+      "materialityFormTitle": "Materiality policy"
+    },
+    "automation": {
+      "title": "Close automation",
+      "description": "React to close events with notifications, assignments, checks, tasks, reports, or flows.",
+      "formTitle": "Automation rule"
+    },
+    "packages": {
+      "title": "Reporting packages",
+      "description": "Define the statements, recipients, and delivery configuration published with a close.",
+      "formTitle": "Reporting package",
+      "reportCount": "{count, plural, one {# report} other {# reports}}",
+      "recipientsHint": "One recipient per line.",
+      "addReport": "Add a report…",
+      "noReports": "No reports attached yet.",
+      "sendNowTitle": "Send now",
+      "sendNowHint": "Deliver the saved package immediately for a chosen period, without waiting for a close to publish.",
+      "sendNow": "Send now",
+      "sending": "Sending…",
+      "sendQueued": "Delivery queued — the package will be emailed to the recipients.",
+      "sendPeriod": "Period",
+      "selectPeriod": "Select a period…",
+      "sendNoPeriods": "Generate accounting periods before sending."
+    },
+    "actions": {
+      "newCalendar": "New calendar",
+      "newBlueprint": "New blueprint",
+      "newPolicy": "New policy",
+      "newAutomation": "New automation",
+      "newPackage": "New package",
+      "save": "Save",
+      "saving": "Saving…",
+      "saveVersion": "Save new version",
+      "generate": "Generate periods",
+      "addStep": "Add step",
+      "remove": "Remove",
+      "close": "Close",
+      "softClose": "Soft close",
+      "unlock": "Unlock",
+      "reopen": "Reopen",
+      "requestReopen": "Request reopening",
+      "confirmClose": "Confirm close",
+      "reviewClose": "Review close",
+      "closeAll": "Close period",
+      "approve": "Approve",
+      "reject": "Reject",
+      "back": "Back",
+      "cancel": "Cancel",
+      "manageBooks": "Manage books",
+      "managePeriod": "Manage {period}",
+      "addRow": "Add",
+      "removeValue": "Remove {value}",
+      "endReopen": "End reopen",
+      "extendReopen": "Request extension"
+    },
+    "fields": {
+      "name": "Name",
+      "description": "Description",
+      "cadence": "Cadence",
+      "yearStartMonth": "Year start month",
+      "weekStartsOn": "Week starts on",
+      "anchorDate": "Anchor date",
+      "timeZone": "Time zone",
+      "adjustmentPeriod": "Generate an adjustment period",
+      "defaultCalendar": "Default fiscal calendar",
+      "calendar": "Fiscal calendar",
+      "book": "Accounting book",
+      "fiscalYear": "Fiscal year",
+      "reason": "Reason",
+      "periodType": "Period type",
+      "stepKey": "Stable step key",
+      "stepTitle": "Step title",
+      "taskType": "Task type",
+      "dueOffset": "Due offset (business days)",
+      "ownerRole": "Default owner role key",
+      "reviewerRole": "Default reviewer role key",
+      "applicability": "Applicability rules",
+      "workstream": "Workstream",
+      "gate": "Gate",
+      "completion": "Completion",
+      "dependencies": "Dependency keys",
+      "evidenceRequired": "Evidence required",
+      "defaultBlueprint": "Default close blueprint",
+      "code": "Stable code",
+      "policyType": "Policy type",
+      "rules": "Rules",
+      "trigger": "Trigger",
+      "action": "Action",
+      "conditions": "Conditions",
+      "configuration": "Configuration",
+      "reports": "Reports",
+      "recipients": "Recipients",
+      "delivery": "Delivery configuration",
+      "defaultPackage": "Default reporting package",
+      "active": "Active"
+    },
+    "labels": {
+      "default": "Default",
+      "active": "Active",
+      "inactive": "Inactive"
+    },
+    "cadences": {
+      "monthly": "Calendar months",
+      "four_four_five": "4-4-5 weeks",
+      "four_five_four": "4-5-4 weeks",
+      "five_four_four": "5-4-4 weeks",
+      "thirteen_period": "13 four-week periods",
+      "custom": "Custom periods"
+    },
+    "weekdays": {
+      "0": "Sunday",
+      "1": "Monday",
+      "2": "Tuesday",
+      "3": "Wednesday",
+      "4": "Thursday",
+      "5": "Friday",
+      "6": "Saturday"
+    },
+    "states": {
+      "open": "Open",
+      "soft_closed": "Soft closed",
+      "partial": "Partially closed",
+      "closed": "Closed"
+    },
+    "modules": {
+      "ar": "AR",
+      "ap": "AP",
+      "banking": "Banking",
+      "assets": "Assets",
+      "tax": "Tax",
+      "gl": "GL"
+    },
+    "reopenStates": {
+      "superseded": "Superseded",
+      "requested": "Requested",
+      "approved": "Approved",
+      "rejected": "Rejected",
+      "withdrawn": "Withdrawn",
+      "expired": "Expired",
+      "reclosed": "Reclosed"
+    },
+    "periodTypes": {
+      "any": "Any close",
+      "month": "Month-end",
+      "quarter": "Quarter-end",
+      "year": "Year-end",
+      "adjustment": "Adjustment"
+    },
+    "workstreams": {
+      "readiness": "Readiness",
+      "banking": "Banking",
+      "sales": "Sales",
+      "ar": "Receivables",
+      "ap": "Payables",
+      "assets": "Fixed assets",
+      "tax": "Tax",
+      "payroll": "Payroll",
+      "intercompany": "Intercompany",
+      "gl": "General ledger",
+      "review": "Review",
+      "publish": "Publish"
+    },
+    "gates": {
+      "none": "No gate",
+      "soft": "Soft gate",
+      "hard": "Hard gate"
+    },
+    "completionModes": {
+      "manual": "Manual",
+      "computed": "Ledger-computed",
+      "automatic": "Automatic"
+    },
+    "taskTypes": {
+      "check": "Check",
+      "action": "Action",
+      "reconciliation": "Reconciliation",
+      "journal": "Journal",
+      "approval": "Approval",
+      "report": "Report",
+      "publish": "Publication"
+    },
+    "policyTypes": {
+      "materiality": "Materiality",
+      "lock": "Lock",
+      "review": "Review",
+      "segregation": "Segregation of duties",
+      "exception": "Exception",
+      "evidence": "Evidence"
+    },
+    "automationTriggers": {
+      "run_started": "Run started",
+      "task_ready": "Task became ready",
+      "exception_opened": "Exception opened",
+      "deadline_approaching": "Deadline approaching",
+      "run_closed": "Run closed"
+    },
+    "automationActions": {
+      "notify": "Notify",
+      "assign": "Assign",
+      "run_check": "Run check",
+      "complete_task": "Complete task",
+      "create_task": "Create task",
+      "generate_report": "Generate report",
+      "start_flow": "Start flow",
+      "run_allocation": "Run allocation"
+    },
+    "reports": {
+      "balance-sheet": "Balance sheet",
+      "pnl": "Profit and loss",
+      "cash-flow": "Cash flow statement",
+      "trial-balance": "Trial balance",
+      "general-ledger": "General ledger"
+    },
+    "table": {
+      "period": "Period",
+      "range": "Range",
+      "entries": "Entries",
+      "status": "Status"
+    },
+    "empty": {
+      "calendars": "No fiscal calendars match this search.",
+      "periods": "No accounting periods match these filters.",
+      "blueprints": "No close blueprints match this search.",
+      "policies": "No close policies match this search.",
+      "automation": "No automation rules match this search.",
+      "packages": "No reporting packages match this search."
+    },
+    "messages": {
+      "calendarSaved": "Fiscal calendar saved",
+      "periodsGenerated": "Accounting periods generated",
+      "lockSaved": "Period lock saved",
+      "closeAllSaved": "Period closed for every module",
+      "closeAllPartial": "Some modules did not close — review each result below.",
+      "unlockSaved": "Soft close released",
+      "reopenRequested": "Reopen request submitted",
+      "reopenApproved": "Reopen window approved under the configured policy",
+      "reopenRejected": "Reopen request rejected",
+      "reopenWithdrawn": "Reopen request withdrawn",
+      "blueprintSaved": "Close blueprint version saved",
+      "policySaved": "Close policy saved",
+      "automationSaved": "Automation rule saved",
+      "packageSaved": "Reporting package saved",
+      "reopenEnded": "Reopen window ended.",
+      "reopenExtended": "Reopen change request submitted."
+    },
+    "errors": {
+      "actionFailed": "The setup change could not be saved",
+      "invalidConfiguration": "Configuration must be valid and complete"
+    },
+    "policyRules": {
+      "materialityIntro": "A period-over-period account swing is flagged for review only when it exceeds BOTH thresholds.",
+      "amount": "Amount threshold",
+      "amountHint": "Absolute change in base currency (e.g. 10,000).",
+      "percent": "Percent threshold",
+      "percentHint": "Relative change vs. the prior period.",
+      "defaultHours": "Default reopen window (hours)",
+      "maxHours": "Maximum reopen window (hours)",
+      "advancedIntro": "This policy type has no built-in settings. Add custom key/value settings if your workflow needs them.",
+      "noSettings": "This policy type needs no additional settings."
+    },
+    "conditions": {
+      "intro": "The rule runs only when every condition below is met. Leave a condition blank to ignore it.",
+      "runStatus": "Close run status is",
+      "workstream": "Workstream is",
+      "taskStatus": "Task status is",
+      "severity": "Exception severity is",
+      "taskKey": "Task key is one of",
+      "taskKeyHint": "Comma-separated stable task keys.",
+      "minReadiness": "Readiness score is at least",
+      "maxReadiness": "Readiness score is at most",
+      "withinDays": "Days remaining to target close is at most",
+      "readinessHint": "0–100.",
+      "any": "Any"
+    },
+    "automationConfig": {
+      "notifyUsers": "Notify these people",
+      "notifyRoles": "…and everyone in these roles",
+      "notifyHint": "If no one is selected, the person who started the run is notified.",
+      "title": "Notification title",
+      "titlePlaceholder": "Defaults to the rule name",
+      "body": "Message",
+      "bodyPlaceholder": "Defaults to the period and book",
+      "owner": "Assign owner (person)",
+      "ownerRole": "…or first available in role",
+      "reviewer": "Assign reviewer (person)",
+      "reviewerRole": "…or first available in role",
+      "assignHint": "Assignment automations run on task events.",
+      "taskKey": "Task key",
+      "taskKeyPlaceholder": "kebab-case, e.g. late-accrual-review",
+      "taskTitle": "Task title",
+      "taskDescription": "Task description",
+      "gate": "Gate",
+      "evidenceRequired": "Require evidence before completion",
+      "report": "Report to snapshot",
+      "label": "Evidence label",
+      "subjectKind": "Flow subject kind",
+      "subjectId": "Run the flow against",
+      "buttonId": "Flow button id",
+      "none": "This action needs no extra configuration.",
+      "allocHint": "Preview every selected period-mode rule for this run's period and book. Posting also books the computed lines.",
+      "allocAllRules": "All active period rules",
+      "allocRuleIds": "Rule ids",
+      "allocRuleIdsHint": "Comma-separated allocation rule UUIDs. Used only when “All active period rules” is off.",
+      "allocPost": "Post the computed runs (otherwise preview only)",
+      "sectionConditions": "When (conditions)",
+      "sectionConfig": "Then (configuration)"
+    },
+    "subjectRefs": {
+      "$run": "The close run",
+      "$task": "The triggering task"
+    },
+    "reportGroups": {
+      "built_in": "Standard reports",
+      "custom": "Custom reports"
+    },
+    "reportsEmpty": "No reports are defined yet.",
+    "delivery": {
+      "title": "Delivery",
+      "intro": "How this package is packaged and sent when a close is published.",
+      "format": "File format",
+      "formats": {
+        "pdf": "PDF",
+        "xlsx": "Excel",
+        "both": "PDF + Excel"
+      },
+      "combine": "Combine all reports into one PDF",
+      "coverPage": "Include a cover page",
+      "cadence": "When to deliver",
+      "cadences": {
+        "on_publish": "When the close is published",
+        "manual": "Manually only"
+      },
+      "advanced": "Advanced delivery settings"
+    },
+    "kv": {
+      "key": "Setting",
+      "value": "Value",
+      "add": "Add setting",
+      "empty": "No custom settings."
+    },
+    "reportParams": {
+      "dateRange": "Date range",
+      "closePeriod": "The close period",
+      "custom": "Custom range",
+      "from": "From",
+      "to": "To",
+      "breakout": "Break out by",
+      "breakouts": {
+        "none": "No breakout",
+        "department": "Department",
+        "location": "Location",
+        "class": "Class",
+        "project": "Project",
+        "month": "Month",
+        "quarter": "Quarter"
+      },
+      "filters": "Filters",
+      "department": "Department",
+      "location": "Location",
+      "class": "Class",
+      "project": "Project",
+      "subsidiary": "Subsidiary",
+      "anyValue": "Any",
+      "definedDate": "Date range",
+      "definedBreakouts": "Breakouts",
+      "definedFilters": "Filters",
+      "definedMeasures": "Measures",
+      "noDefined": "This report takes its date range and filters at delivery time."
+    }
+  },
+  "postingPeriods": {
+    "title": "Assign posting periods",
+    "description": "Approved documents without a posting period, derived from each document's effective date. Review the preview, then assign.",
+    "backToClose": "Back to period close",
+    "previewTitle": "{count, plural, one {# document} other {# documents}}",
+    "previewDescription": "Only assignable documents are committed. Blocked documents keep their reason and are never force-assigned.",
+    "loading": "Loading preview…",
+    "empty": "No approved documents are missing a posting period.",
+    "document": "Document",
+    "kind": "Kind",
+    "effectiveDate": "Effective date",
+    "period": "Period",
+    "status": "Status",
+    "assignable": "Assignable",
+    "assign": "Assign {count, plural, one {# period} other {# periods}}",
+    "assignAdjustment": "Assign {count, plural, one {# document} other {# documents}} to {name}",
+    "blockedNote": "{count, plural, one {# document is} other {# documents are}} blocked and will be skipped.",
+    "refusedNote": "{count, plural, one {# document was} other {# documents were}} refused at commit.",
+    "skippedNote": "{count, plural, one {# document was} other {# documents were}} assigned by someone else and removed from this preview.",
+    "previewFailed": "Could not load the preview.",
+    "commitFailed": "Could not assign posting periods.",
+    "committed": "Assigned {count, plural, one {# posting period} other {# posting periods}}.",
+    "needsBook": "Open this page from a close run to pick a ledger and assign posting periods."
+  },
+  "problems": {
+    "subsidiaryMissing": "Subsidiary {subsidiaryId} does not exist.",
+    "entityFailed": "{name}: {detail}"
+  },
+  "unbilledAccrual": {
+    "loading": "Calculating unbilled work…",
+    "loadFailed": "Could not calculate the unbilled revenue accrual.",
+    "retry": "Retry",
+    "dates": "{period}: accrues on {accrualDate}, reverses on {reversalDate}",
+    "datesNoReversal": "{period}: accrues on {accrualDate}",
+    "empty": "No unbilled time-and-materials work at period end.",
+    "unbilled": "Unbilled at period end",
+    "toPost": "To post",
+    "projectsLabel": "Projects",
+    "projects": "{count, plural, one {# project} other {# projects}}",
+    "blocked": "Resolve before posting",
+    "review": "Review",
+    "columns": {
+      "project": "Project",
+      "unbilled": "Unbilled",
+      "accrued": "Accrued",
+      "toPost": "To post"
+    },
+    "post": "Post accrual",
+    "upToDate": "Up to date",
+    "posted": "Unbilled revenue accrual posted.",
+    "postFailed": "Could not post the accrual.",
+    "postPermission": "Posting the accrual requires permission to post journal entries."
+  },
+  "periodEndJournals": {
+    "loading": "Calculating the period-end journals…",
+    "loadFailed": "Could not calculate the period-end journals.",
+    "retry": "Retry",
+    "scope": "Fiscal year {year} ({from} to {to}) · {book}",
+    "closingPeriod": "closing journals post in {period}",
+    "openingPeriod": "opening journals post in {period}",
+    "policyRetainedEarnings": "Income and expense close into {retained}",
+    "policyIncomeSummary": "Income and expense close through {summary} into {retained}",
+    "policyBalanceSheet": "with balance-sheet closing and opening journals",
+    "policyEffective": "policy effective {date}",
+    "blocked": "Resolve before generating",
+    "openPolicy": "Open the period-end journal policy",
+    "empty": "No legal entity has activity to close in this fiscal year.",
+    "status": {
+      "not_generated": "Not generated",
+      "current": "Current",
+      "stale": "Needs regenerating",
+      "nothing_to_close": "Nothing to close",
+      "blocked": "Not ready"
+    },
+    "fiscalYearEarnings": "Fiscal-year earnings",
+    "priorUnclosedEarnings": "Earlier earnings not yet closed",
+    "review": "Review journals",
+    "journals": "{count, plural, one {# journal} other {# journals}}",
+    "kinds": {
+      "income_statement": "Income statement closing",
+      "income_summary": "Income summary closing",
+      "balance_sheet": "Balance sheet closing",
+      "opening": "Opening balances"
+    },
+    "columns": {
+      "account": "Account",
+      "dimensions": "Dimensions",
+      "debit": "Debit",
+      "credit": "Credit",
+      "entity": "Legal entity",
+      "generation": "Generation",
+      "status": "Status",
+      "generated": "Generated",
+      "reversed": "Reversed",
+      "journals": "Journals"
+    },
+    "dimensions": {
+      "department": "Department",
+      "class": "Class",
+      "location": "Location",
+      "project": "Project",
+      "segment": "Segment"
+    },
+    "generate": "Generate period-end journals",
+    "reverse": "Reverse period-end journals",
+    "generateReasonTitle": "Generate the period-end journals",
+    "reverseReasonTitle": "Reverse the period-end journals",
+    "reasonHint": "Explain why. The reason is kept with the journals in the audit trail (10–500 characters).",
+    "reasonLabel": "Reason",
+    "generated": "{count, plural, one {Period-end journals posted for # legal entity.} other {Period-end journals posted for # legal entities.}}",
+    "unchanged": "The period-end journals are already current; nothing was posted.",
+    "partiallyRefused": "{count, plural, one {# legal entity is not ready.} other {# legal entities are not ready.}}",
+    "reversed": "{count, plural, one {Period-end journals reversed for # legal entity.} other {Period-end journals reversed for # legal entities.}}",
+    "generateFailed": "Could not generate the period-end journals.",
+    "reverseFailed": "Could not reverse the period-end journals.",
+    "runPermission": "Generating period-end journals requires the Close run permission.",
+    "history": "History",
+    "generations": "{count, plural, one {# generation} other {# generations}}",
+    "historyEmpty": "No period-end journals have been generated for this fiscal year.",
+    "setStatus": {
+      "posted": "Posted",
+      "reversed": "Reversed"
+    },
+    "by": "{name} on {at}",
+    "system": "System"
+  },
+  "revaluationEvidence": {
+      "title": "Recorded closing rates",
+      "reload": "Reload",
+      "loading": "Loading…",
+      "loadFailed": "The foreign-currency exposures could not be loaded.",
+      "empty": "No open foreign-currency positions for this selection.",
+      "position": "{foreign} · Carrying {carrying} · Rate date {date}",
+      "recordedRate": "Recorded: {rate} (version {version})",
+      "organizationRate": "Organization rate: {rate}",
+      "rateMissing": "No rate",
+      "recordRate": "Record rate",
+      "recordSuccessor": "Record successor rate",
+      "drawerTitle": "Record closing rate",
+      "cancel": "Cancel",
+      "legalEntity": "Legal entity",
+      "account": "Account",
+      "conversion": "Conversion",
+      "rateDate": "Rate date",
+      "currentQuote": "Current quote: {rate} (version {version}) — Source: {source}. A successor rate replaces it without changing it.",
+      "rate": "Exchange rate",
+      "source": "Source",
+      "reason": "Reason",
+      "recorded": "Closing rate recorded.",
+      "recordFailed": "The closing rate could not be recorded."
+  }
+}

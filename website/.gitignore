@@ -1,0 +1,4 @@
+dist/
+
+# Original brand artwork, kept locally (the published copy is src/assets/img/logo.png)
+brand/

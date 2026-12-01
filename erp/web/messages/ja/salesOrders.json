@@ -1,0 +1,41 @@
+{
+  "list": {
+    "title": "受注",
+    "description": "確定した得意先の注文 — 発行後、請求のたびに請求書へ変換します。",
+    "searchPlaceholder": "受注、得意先、メモを検索…",
+    "converted": "変換済み",
+    "emptyTitle": "受注はまだありません",
+    "emptyDescription": "受注を作成するか、見積から変換します。",
+    "newButton": "新規受注",
+    "createHintAction": "受注",
+    "createDraftFailed": "下書き受注を作成できませんでした"
+  },
+  "agency": {
+    "title": "本人または代理人の役割を評価",
+    "hint": "移転前に企業が指定商品を支配しているか評価します。出荷や請求書のリリース前に、評価をテナントの Flows から提出してください。代理人は手配手数料を収益計上し、仕入先の権利額を通過負債として記録します。",
+    "line": "対応する販売注文行",
+    "choose": "選択…",
+    "date": "発効日",
+    "control": "顧客への移転前に企業がこれらの商品を支配していますか？",
+    "principal": "はい — 本人、総額の収益",
+    "agent": "いいえ — 代理人、純額の手配手数料",
+    "account": "仕入先への通過負債勘定",
+    "evidence": "契約上の支配に関する証拠",
+    "reason": "評価理由",
+    "propose": "承認提案を準備",
+    "failed": "支配の評価を準備できませんでした"
+  },
+  "promotion": {
+    "apply": "プロモーションを適用",
+    "chip": "プロモーション",
+    "selectTitle": "プロモーションを適用",
+    "selectLabel": "プロモーションを選択",
+    "enterCode": "コードを入力…",
+    "codeTitle": "プロモーションコードを適用",
+    "codeLabel": "プロモーションコード",
+    "applied": "{code}を適用しました：{amount}の割引（{count}明細）",
+    "precisionUnknown": "割引は適用されましたが、{currency}の割引額は表示できません:{currency}にはISO通貨レジストリ（読み取り専用の参照データ）に精度がありません。ドキュメントのプロモーション行を確認してください。",
+    "loadFailed": "プロモーションを読み込めませんでした",
+    "applyFailed": "プロモーションを適用できませんでした"
+  }
+}

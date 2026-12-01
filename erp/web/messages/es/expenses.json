@@ -1,0 +1,234 @@
+{
+  "list": {
+    "title": "Informes de gastos",
+    "description": "Informes de gastos de empleados — borrador → aprobación → contabilizados contra la cuenta por pagar del empleado.",
+    "searchPlaceholder": "Buscar informes, empleados, notas…",
+    "emptyTitle": "Aún no hay informes de gastos",
+    "emptyDescription": "Registre el primer informe de gastos para iniciar el flujo de reembolso.",
+    "columns": {
+      "report": "Informe"
+    }
+  },
+  "actions": {
+    "newReport": "Nuevo informe de gastos",
+    "submitForApproval": "Enviar para aprobación"
+  },
+  "drawer": {
+    "autosaveHint": "Borrador — los cambios se guardan automáticamente.",
+    "viewGlImpact": "Ver impacto en el libro mayor",
+    "reportDate": "Fecha del informe",
+    "selectEmployeePlaceholder": "Seleccionar empleado…",
+    "accountPlaceholder": "Cuenta…",
+    "lineMissingAccount": "Línea {line}: seleccione una cuenta.",
+    "noTax": "Sin impuesto",
+    "deleteTitle": "¿Eliminar este informe de gastos?",
+    "deleteDraftBody": "Esto elimina permanentemente el informe de gastos en borrador. No se puede deshacer.",
+    "deletePostedBody": "Esto elimina permanentemente el informe de gastos y su impacto en el libro mayor. No se puede deshacer.",
+    "recallTitle": "¿Editar este informe?",
+    "recallBodyPending": "Al editar se cancela la solicitud de aprobación pendiente y el informe vuelve a borrador. El historial de aprobaciones se conserva.",
+    "recallBodyApproved": "Al editar, este informe aprobado se reabre como borrador. El historial de aprobaciones se conserva.",
+    "columns": {
+      "taxAmount": "Impuesto"
+    },
+    "saveState": {
+      "saved": "Todos los cambios guardados",
+      "dirty": "Cambios sin guardar…",
+      "error": "Error al guardar — corrija y reintente"
+    },
+    "totals": "Subtotal {subtotal} · Impuesto {tax} · <strong>Total {total}</strong>",
+    "settlement": {
+      "label": "Pagado por",
+      "outOfPocket": "De su bolsillo",
+      "companyPaid": "Tarjeta de empresa",
+      "personal": "Personal (no reembolsar)"
+    },
+    "cardLabel": "Tarjeta corporativa",
+    "cardPlaceholder": "Seleccionar tarjeta…",
+    "noCard": "Sin tarjeta",
+    "splits": "Reembolsable {oop} · Tarjeta de empresa {card} · Adeudado por el empleado {personal}"
+  },
+  "toasts": {
+    "submitted": "Enviado para aprobación",
+    "posted": "Contabilizado en el libro mayor",
+    "recalled": "Devuelto a borrador",
+    "actionFailed": "La acción falló",
+    "autosaveFailed": "Falló el guardado automático",
+    "deleted": "Informe de gastos eliminado",
+    "deleteFailed": "No se pudo eliminar",
+    "draftFailed": "No se pudo crear un borrador de informe de gastos"
+  },
+  "dashboard": {
+    "title": "Gastos",
+    "description": "Centro de control de informes de gastos — la cola de aprobación, gasto por empleado y categoría, y la tendencia del gasto.",
+    "tabs": {
+      "overview": "Resumen",
+      "breakdown": "Desglose"
+    },
+    "windowHint": "Últimos 12 meses",
+    "vitals": {
+      "pending": "Pendiente de aprobación",
+      "pendingSub": "{count} informes",
+      "awaiting": "Pendiente de contabilizar",
+      "awaitingSub": "{count} aprobados",
+      "month": "Contabilizado este mes",
+      "monthSub": "{count} informes",
+      "highSpenders": "Mayores gastadores",
+      "highSpendersSub": ">20% de aumento vs anterior",
+      "creep": "Aumentos por categoría",
+      "creepSub": "categorías con subida >10%"
+    },
+    "panels": {
+      "categories": "Desglose por categoría",
+      "categoriesHint": "informes de gastos · 12 meses",
+      "trend": "Tendencia mensual",
+      "trendHint": "informes de gastos vs facturas de proveedores",
+      "queue": "Cola de aprobación",
+      "queueHint": "más antiguos primero",
+      "queueEmpty": "Nada pendiente de aprobación.",
+      "spenders": "Principales gastadores",
+      "spendersHint": "vs 12 meses anteriores",
+      "categoryTable": "Categorías",
+      "categoryTableHint": "actual vs 12 meses anteriores"
+    },
+    "table": {
+      "employee": "Empleado",
+      "spend": "Gasto",
+      "reports": "Informes",
+      "change": "Variación",
+      "category": "Categoría",
+      "current": "Actual",
+      "prior": "Anterior"
+    },
+    "series": {
+      "bills": "Facturas de proveedores",
+      "expenses": "Informes de gastos"
+    }
+  },
+  "receipts": {
+    "tab": "Recibos",
+    "scan": "Escanear recibos",
+    "dropHint": "Suelte aquí fotos o PDF de recibos",
+    "formats": "PDF, JPEG, PNG o TIFF, hasta 20 MB cada uno",
+    "chooseFiles": "Elegir archivos",
+    "notConfigured": "El escaneo de recibos usa el proveedor de captura de documentos, que está desactivado o sin configurar.",
+    "askAdmin": "Pida a un administrador que active la captura de documentos en Plataforma → IA.",
+    "configure": "Configurar la captura de documentos",
+    "notDraft": "Solo se pueden escanear recibos en borradores de informes que usted pueda editar.",
+    "loading": "Cargando recibos…",
+    "loadFailed": "No se pudieron cargar los recibos.",
+    "retryLoad": "Reintentar",
+    "empty": "Todavía no hay recibos escaneados.",
+    "filesTitle": "Archivos de recibos",
+    "dismiss": "Descartar aviso",
+    "progress": {
+      "queued": "En espera",
+      "scanning": "Leyendo el recibo…",
+      "failed": "Error"
+    },
+    "status": {
+      "extracting": "Leyendo",
+      "extracted": "Listo para revisar",
+      "failed": "Error",
+      "confirmed": "Confirmado",
+      "discarded": "Descartado",
+      "interrupted": "Interrumpido"
+    },
+    "reading": "Leyendo el recibo…",
+    "retry": "Reintentar lectura",
+    "discard": "Descartar",
+    "discardTitle": "¿Descartar este recibo?",
+    "discardBody": "Ya no propondrá una línea ni contará como duplicado. El archivo permanece en los adjuntos del informe, donde puede quitarlo.",
+    "pending": "Añadido a las líneas del informe. Guarde el informe para confirmar este recibo.",
+    "confirmedLine": "Confirmado como línea {line}: {merchant}, {date}, {amount}",
+    "fields": {
+      "date": "Fecha de la transacción",
+      "merchant": "Comercio",
+      "total": "Importe total",
+      "totalIn": "Importe total ({currency})",
+      "tax": "Impuesto",
+      "tip": "Propina",
+      "subtotal": "Importe parcial",
+      "currency": "Moneda",
+      "taxCode": "Código de impuesto",
+      "account": "Cuenta de gasto",
+      "description": "Descripción",
+      "taxIn": "Impuesto ({currency})"
+    },
+    "noTaxCode": "Sin código de impuesto",
+    "readAs": "El recibo indica {value}",
+    "readAsConfidence": "El recibo indica {value} ({confidence} % de confianza)",
+    "useReading": "Usar",
+    "matchedVendor": "Proveedor asociado: {name}",
+    "clearVendor": "No es este proveedor",
+    "suggested": {
+      "employee_history": "Sugerido por el último recibo de este empleado aquí: {account}",
+      "organization_history": "Sugerido por el último recibo de este comercio: {account}",
+      "vendor_default": "Cuenta de gasto predeterminada del proveedor: {account}"
+    },
+    "useSuggestion": "Usar sugerencia",
+    "requiredHint": "Complete los campos resaltados y elija una cuenta para añadir este recibo.",
+    "lineAmount": "Importe de la línea {amount} más impuesto {tax}",
+    "lineAmountNoTax": "Importe de la línea {amount}",
+    "addToReport": "Añadir al informe",
+    "previewAlt": "Recibo {name}",
+    "noPreview": "No hay vista previa para este tipo de archivo.",
+    "openFile": "Abrir archivo",
+    "sourceColumn": "Origen",
+    "fromReceipt": "De un recibo",
+    "issues": {
+      "requiredField": "No se leyó {field} del recibo. Introdúzcalo.",
+      "lowConfidence": "{field} se leyó con poca confianza. Confírmelo.",
+      "invalidDate": "La fecha «{value}» no se pudo leer como una única fecha. Introduzca la fecha de la transacción.",
+      "futureDate": "La fecha del recibo {value} es posterior a hoy.",
+      "totalMismatch": "El importe parcial, el impuesto y la propina suman {expected}, pero el total indica {actual}.",
+      "taxDetailMismatch": "Las líneas de impuesto suman {expected}, pero el impuesto total indica {actual}.",
+      "itemsMismatch": "Los artículos suman {expected}, pero el importe parcial indica {actual}.",
+      "nonPositiveTotal": "El total {value} no es un importe positivo.",
+      "amountOutOfRange": "{field} es demasiado grande para registrarlo.",
+      "currencyUnread": "El recibo no indica una moneda. Confirme que el importe está en {currency}.",
+      "currencyConflict": "Los importes del recibo muestran monedas distintas ({actual}). Confirme la moneda cobrada.",
+      "invalidCurrency": "«{actual}» no es un código de moneda válido.",
+      "duplicateFile": "Este archivo de recibo ya se escaneó en {report}. Descártelo salvo que sea un gasto distinto.",
+      "duplicateReceipt": "Ya hay un recibo con el mismo comercio, fecha y total en {report}. Descártelo salvo que sea un gasto distinto.",
+      "foreignCurrency": "Este recibo está en {actual}. Su línea se convierte a {currency} al tipo de cambio fechado o al importe en {currency} cobrado en su extracto.",
+      "duplicateElsewhere": "Ya hay un recibo como este en el informe de gastos de otro empleado. Descártelo salvo que sea un gasto distinto."
+    },
+    "toasts": {
+      "added": "Línea añadida desde el recibo. Revísela y guarde el informe.",
+      "discarded": "Recibo descartado.",
+      "actionFailed": "La acción sobre el recibo falló."
+    },
+    "foreignTitle": "Gastado en {currency}, convertido a {reportCurrency}"
+  },
+  "currency": {
+    "column": "Moneda",
+    "edit": "Editar",
+    "change": "Otra moneda",
+    "panelTitle": "Moneda de la línea {line}",
+    "remove": "Usar {currency}",
+    "done": "Listo",
+    "amountIn": "Importe ({currency})",
+    "taxIn": "Impuesto del recibo ({currency})",
+    "taxHint": "Déjelo vacío para calcular el impuesto en {currency} a partir del código de impuesto.",
+    "domestic": "Esta línea está en {currency}, la moneda del informe.",
+    "start": "Registrar en otra moneda",
+    "currency": "Moneda del gasto",
+    "expenseDate": "Fecha del gasto",
+    "method": "Se convierte al",
+    "methods": {
+      "rate_table": "Tipo de cambio fechado",
+      "billed_amount": "Importe cobrado en {currency}",
+      "override": "Tipo explícito"
+    },
+    "billedAmount": "Importe cobrado ({currency})",
+    "billedHint": "El importe de su extracto de tarjeta o banco. El tipo de cambio se deriva de él.",
+    "rate": "Tipo (1 {from} en {to})",
+    "reason": "Motivo del tipo",
+    "reasonPlaceholder": "Por ejemplo, el aviso de conversión del banco para la compra",
+    "converted": "Se convierte a {amount} a 1 {from} = {rate} {to}.",
+    "convertedWithTax": "Se convierte a {amount} más {tax} de impuesto a 1 {from} = {rate} {to}.",
+    "conversionPending": "Introduzca el importe y cómo se convierte para ver el importe convertido.",
+    "rateSource": "Tipo del {date} ({rateType}).",
+    "quoteFailed": "No se pudo cargar el tipo de cambio. Inténtelo de nuevo."
+  }
+}

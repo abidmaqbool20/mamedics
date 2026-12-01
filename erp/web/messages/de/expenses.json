@@ -1,0 +1,234 @@
+{
+  "list": {
+    "title": "Spesenabrechnungen",
+    "description": "Spesenabrechnungen der Mitarbeiter — Entwurf → Genehmigung → gegen die Mitarbeiterverbindlichkeit gebucht.",
+    "searchPlaceholder": "Abrechnungen, Mitarbeiter, Notizen durchsuchen…",
+    "emptyTitle": "Noch keine Spesenabrechnungen",
+    "emptyDescription": "Erfassen Sie die erste Spesenabrechnung, um den Erstattungs-Workflow zu starten.",
+    "columns": {
+      "report": "Abrechnung"
+    }
+  },
+  "actions": {
+    "newReport": "Neue Spesenabrechnung",
+    "submitForApproval": "Zur Genehmigung einreichen"
+  },
+  "drawer": {
+    "autosaveHint": "Entwurf — Änderungen werden automatisch gespeichert.",
+    "viewGlImpact": "GL-Auswirkung anzeigen",
+    "reportDate": "Abrechnungsdatum",
+    "selectEmployeePlaceholder": "Mitarbeiter auswählen…",
+    "accountPlaceholder": "Konto…",
+    "lineMissingAccount": "Zeile {line}: Wählen Sie ein Konto aus.",
+    "noTax": "Keine Steuer",
+    "deleteTitle": "Diese Spesenabrechnung löschen?",
+    "deleteDraftBody": "Dadurch wird der Entwurf der Spesenabrechnung dauerhaft gelöscht. Dies kann nicht rückgängig gemacht werden.",
+    "deletePostedBody": "Dadurch wird die Spesenabrechnung dauerhaft gelöscht und ihre Auswirkung auf das Hauptbuch entfernt. Dies kann nicht rückgängig gemacht werden.",
+    "recallTitle": "Diesen Bericht bearbeiten?",
+    "recallBodyPending": "Durch die Bearbeitung wird die ausstehende Genehmigung abgebrochen und der Bericht zurück in den Entwurf versetzt. Der Genehmigungsverlauf bleibt erhalten.",
+    "recallBodyApproved": "Durch die Bearbeitung wird dieser genehmigte Bericht erneut als Entwurf geöffnet. Der Genehmigungsverlauf bleibt erhalten.",
+    "columns": {
+      "taxAmount": "Steuerbetr."
+    },
+    "saveState": {
+      "saved": "Alle Änderungen gespeichert",
+      "dirty": "Nicht gespeicherte Änderungen…",
+      "error": "Speichern fehlgeschlagen — korrigieren und erneut versuchen"
+    },
+    "totals": "Zwischensumme {subtotal} · Steuer {tax} · <strong>Gesamt {total}</strong>",
+    "settlement": {
+      "label": "Gezahlt von",
+      "outOfPocket": "Aus eigener Tasche",
+      "companyPaid": "Firmenkarte",
+      "personal": "Privat (keine Erstattung)"
+    },
+    "cardLabel": "Firmenkarte",
+    "cardPlaceholder": "Karte auswählen…",
+    "noCard": "Keine Karte",
+    "splits": "Erstattungsfähig {oop} · Firmenkarte {card} · Vom Mitarbeiter geschuldet {personal}"
+  },
+  "toasts": {
+    "submitted": "Zur Genehmigung eingereicht",
+    "posted": "In das Hauptbuch gebucht",
+    "recalled": "Zurück in den Entwurf versetzt",
+    "actionFailed": "Aktion fehlgeschlagen",
+    "autosaveFailed": "Automatisches Speichern fehlgeschlagen",
+    "deleted": "Spesenabrechnung gelöscht",
+    "deleteFailed": "Löschen fehlgeschlagen",
+    "draftFailed": "Entwurf der Spesenabrechnung konnte nicht erstellt werden"
+  },
+  "dashboard": {
+    "title": "Ausgaben",
+    "description": "Spesen-Kontrollzentrum — Freigabe-Pipeline, Ausgaben nach Mitarbeiter und Kategorie sowie der Ausgabentrend.",
+    "tabs": {
+      "overview": "Überblick",
+      "breakdown": "Aufschlüsselung"
+    },
+    "windowHint": "Rollierende 12 Monate",
+    "vitals": {
+      "pending": "Freigabe ausstehend",
+      "pendingSub": "{count} Berichte",
+      "awaiting": "Buchung ausstehend",
+      "awaitingSub": "{count} freigegeben",
+      "month": "Diesen Monat gebucht",
+      "monthSub": "{count} Berichte",
+      "highSpenders": "Vielausgeber",
+      "highSpendersSub": ">20 % Anstieg ggü. Vorperiode",
+      "creep": "Kategorie-Anstiege",
+      "creepSub": "Kategorien mit >10 % Anstieg"
+    },
+    "panels": {
+      "categories": "Kategorien-Aufschlüsselung",
+      "categoriesHint": "Spesenberichte · 12 Monate",
+      "trend": "Monatstrend",
+      "trendHint": "Spesenberichte vs. Lieferantenrechnungen",
+      "queue": "Freigabe-Warteschlange",
+      "queueHint": "älteste zuerst",
+      "queueEmpty": "Nichts wartet auf Freigabe.",
+      "spenders": "Top-Ausgeber",
+      "spendersHint": "ggü. 12 Vormonaten",
+      "categoryTable": "Kategorien",
+      "categoryTableHint": "aktuell vs. 12 Vormonate"
+    },
+    "table": {
+      "employee": "Mitarbeiter",
+      "spend": "Ausgaben",
+      "reports": "Berichte",
+      "change": "Änderung",
+      "category": "Kategorie",
+      "current": "Aktuell",
+      "prior": "Vorher"
+    },
+    "series": {
+      "bills": "Lieferantenrechnungen",
+      "expenses": "Spesenberichte"
+    }
+  },
+  "receipts": {
+    "tab": "Belege",
+    "scan": "Belege scannen",
+    "dropHint": "Belegfotos oder PDFs hierher ziehen",
+    "formats": "PDF, JPEG, PNG oder TIFF, jeweils bis 20 MB",
+    "chooseFiles": "Dateien auswählen",
+    "notConfigured": "Das Scannen von Belegen nutzt den Dokumenterfassungsdienst, der deaktiviert oder nicht eingerichtet ist.",
+    "askAdmin": "Bitten Sie einen Administrator, die Dokumenterfassung unter Plattform → KI zu aktivieren.",
+    "configure": "Dokumenterfassung einrichten",
+    "notDraft": "Belege können nur auf Berichtsentwürfe gescannt werden, die Sie bearbeiten dürfen.",
+    "loading": "Belege werden geladen…",
+    "loadFailed": "Die Belege konnten nicht geladen werden.",
+    "retryLoad": "Erneut versuchen",
+    "empty": "Noch keine Belege gescannt.",
+    "filesTitle": "Belegdateien",
+    "dismiss": "Ausblenden",
+    "progress": {
+      "queued": "Wartet",
+      "scanning": "Beleg wird gelesen…",
+      "failed": "Fehlgeschlagen"
+    },
+    "status": {
+      "extracting": "Wird gelesen",
+      "extracted": "Bereit zur Prüfung",
+      "failed": "Fehlgeschlagen",
+      "confirmed": "Bestätigt",
+      "discarded": "Verworfen",
+      "interrupted": "Unterbrochen"
+    },
+    "reading": "Der Beleg wird gelesen…",
+    "retry": "Wiederholen",
+    "discard": "Verwerfen",
+    "discardTitle": "Diesen Beleg verwerfen?",
+    "discardBody": "Er erstellt dann keine Zeile mehr und zählt nicht mehr als Duplikat. Die Datei bleibt in den Anhängen des Berichts, wo Sie sie entfernen können.",
+    "pending": "Zu den Berichtszeilen hinzugefügt. Speichern Sie den Bericht, um diesen Beleg zu bestätigen.",
+    "confirmedLine": "Als Zeile {line} bestätigt: {merchant}, {date}, {amount}",
+    "fields": {
+      "date": "Belegdatum",
+      "merchant": "Händler",
+      "total": "Gesamtbetrag",
+      "totalIn": "Gesamtbetrag ({currency})",
+      "tax": "Steuer",
+      "tip": "Trinkgeld",
+      "subtotal": "Zwischensumme",
+      "currency": "Währung",
+      "taxCode": "Steuerschlüssel",
+      "account": "Aufwandskonto",
+      "description": "Beschreibung",
+      "taxIn": "Steuer ({currency})"
+    },
+    "noTaxCode": "Kein Steuerschlüssel",
+    "readAs": "Beleg zeigt {value}",
+    "readAsConfidence": "Beleg zeigt {value} ({confidence} % sicher)",
+    "useReading": "Übernehmen",
+    "matchedVendor": "Zugeordneter Lieferant: {name}",
+    "clearVendor": "Nicht dieser Lieferant",
+    "suggested": {
+      "employee_history": "Vorschlag aus dem letzten Beleg dieses Mitarbeiters hier: {account}",
+      "organization_history": "Vorschlag aus dem letzten Beleg dieses Händlers: {account}",
+      "vendor_default": "Standard-Aufwandskonto des Lieferanten: {account}"
+    },
+    "useSuggestion": "Vorschlag übernehmen",
+    "requiredHint": "Füllen Sie die markierten Felder aus und wählen Sie ein Konto, um diesen Beleg hinzuzufügen.",
+    "lineAmount": "Zeilenbetrag {amount} zuzüglich Steuer {tax}",
+    "lineAmountNoTax": "Zeilenbetrag {amount}",
+    "addToReport": "Zum Bericht hinzufügen",
+    "previewAlt": "Beleg {name}",
+    "noPreview": "Für diesen Dateityp gibt es keine Vorschau.",
+    "openFile": "Datei öffnen",
+    "sourceColumn": "Herkunft",
+    "fromReceipt": "Aus Beleg",
+    "issues": {
+      "requiredField": "{field} wurde nicht vom Beleg gelesen. Bitte eingeben.",
+      "lowConfidence": "{field} wurde mit geringer Sicherheit gelesen. Bitte bestätigen.",
+      "invalidDate": "Das Datum „{value}“ ist nicht eindeutig lesbar. Geben Sie das Belegdatum ein.",
+      "futureDate": "Das Belegdatum {value} liegt nach dem heutigen Tag.",
+      "totalMismatch": "Zwischensumme, Steuer und Trinkgeld ergeben {expected}, der Gesamtbetrag lautet aber {actual}.",
+      "taxDetailMismatch": "Die Steuerzeilen ergeben {expected}, die Gesamtsteuer lautet aber {actual}.",
+      "itemsMismatch": "Die Positionen ergeben {expected}, die Zwischensumme lautet aber {actual}.",
+      "nonPositiveTotal": "Der Gesamtbetrag {value} ist nicht positiv.",
+      "amountOutOfRange": "{field} ist zu groß zum Erfassen.",
+      "currencyUnread": "Der Beleg nennt keine Währung. Bestätigen Sie, dass der Betrag in {currency} ist.",
+      "currencyConflict": "Die Beträge auf dem Beleg zeigen verschiedene Währungen ({actual}). Bestätigen Sie die belastete Währung.",
+      "invalidCurrency": "„{actual}“ ist kein gültiger Währungscode.",
+      "duplicateFile": "Diese Belegdatei wurde bereits auf {report} gescannt. Verwerfen Sie sie, sofern es keine separate Ausgabe ist.",
+      "duplicateReceipt": "Ein Beleg mit gleichem Händler, Datum und Gesamtbetrag ist bereits auf {report}. Verwerfen Sie ihn, sofern es keine separate Ausgabe ist.",
+      "foreignCurrency": "Dieser Beleg lautet auf {actual}. Seine Position wird zum datierten Wechselkurs oder zum auf Ihrer Abrechnung belasteten {currency}-Betrag in {currency} umgerechnet.",
+      "duplicateElsewhere": "Ein solcher Beleg ist bereits in der Spesenabrechnung eines anderen Mitarbeiters erfasst. Verwerfen Sie ihn, sofern es keine gesonderte Ausgabe ist."
+    },
+    "toasts": {
+      "added": "Zeile aus dem Beleg hinzugefügt. Prüfen Sie sie und speichern Sie den Bericht.",
+      "discarded": "Beleg verworfen.",
+      "actionFailed": "Die Belegaktion ist fehlgeschlagen."
+    },
+    "foreignTitle": "In {currency} ausgegeben, umgerechnet in {reportCurrency}"
+  },
+  "currency": {
+    "column": "Währung",
+    "edit": "Bearbeiten",
+    "change": "Andere Währung",
+    "panelTitle": "Währung der Position {line}",
+    "remove": "{currency} verwenden",
+    "done": "Fertig",
+    "amountIn": "Betrag ({currency})",
+    "taxIn": "Steuer laut Beleg ({currency})",
+    "taxHint": "Leer lassen, um die Steuer in {currency} aus dem Steuercode zu berechnen.",
+    "domestic": "Diese Position lautet auf {currency}, die Währung der Abrechnung.",
+    "start": "In anderer Währung erfassen",
+    "currency": "Ausgabewährung",
+    "expenseDate": "Ausgabedatum",
+    "method": "Umrechnung zum",
+    "methods": {
+      "rate_table": "Datierten Wechselkurs",
+      "billed_amount": "Belasteten Betrag in {currency}",
+      "override": "Expliziten Kurs"
+    },
+    "billedAmount": "Belasteter Betrag ({currency})",
+    "billedHint": "Der Betrag auf Ihrer Karten- oder Kontoabrechnung. Der Wechselkurs wird daraus abgeleitet.",
+    "rate": "Kurs (1 {from} in {to})",
+    "reason": "Begründung des Kurses",
+    "reasonPlaceholder": "Zum Beispiel die Umrechnungsanzeige der Bank für den Kauf",
+    "converted": "Umgerechnet {amount} zu 1 {from} = {rate} {to}.",
+    "convertedWithTax": "Umgerechnet {amount} zuzüglich {tax} Steuer zu 1 {from} = {rate} {to}.",
+    "conversionPending": "Geben Sie den Betrag und die Umrechnungsart ein, um den umgerechneten Betrag zu sehen.",
+    "rateSource": "Kurs vom {date} ({rateType}).",
+    "quoteFailed": "Der Wechselkurs konnte nicht geladen werden. Versuchen Sie es erneut."
+  }
+}

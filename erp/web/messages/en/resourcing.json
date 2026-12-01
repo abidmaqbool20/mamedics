@@ -1,0 +1,468 @@
+{
+  "cockpit": {
+    "title": "Resourcing",
+    "description": "Staffing, capacity, and plan versus actual.",
+    "vitals": {
+      "capacity": "Net capacity · 4 weeks",
+      "capacityUnknown": "Excludes {count} with unknown capacity",
+      "capacityResolved": "All capacity resolved",
+      "bench": "On the bench",
+      "rolloffs": "Rolling off",
+      "overallocated": "Overallocated weeks",
+      "utilization": "Utilization",
+      "utilizationUndefined": "No capacity recorded",
+      "utilizationSub": "{from} – {to}"
+    },
+    "tieout": {
+      "title": "Plan vs actual",
+      "hint": "Planned hours against approved time and net capacity.",
+      "empty": "No planned or approved hours in these weeks.",
+      "person": "Person",
+      "week": "Week",
+      "planned": "Planned",
+      "approved": "Approved",
+      "variance": "Variance",
+      "capacity": "Capacity",
+      "evidence": "Evidence",
+      "noCapacity": "No capacity",
+      "overallocated": "Over",
+      "assignments": "Booking",
+      "absences": "Leave",
+      "leaveRequest": "Leave request",
+      "holidays": "Holidays",
+      "scheduleTier": "Schedule"
+    },
+    "tabs": {
+      "overview": "Overview",
+      "board": "Staffing board",
+      "assignments": "Assignments",
+      "requests": "Resource requests",
+      "demand": "Staffing demand",
+      "retainers": "Retainers",
+      "reports": "Utilization forecast"
+    }
+  },
+  "busySeason": {
+    "title": "Busy season {year}",
+    "hint": "Seasonal spans: {spans}.",
+    "empty": "No department exceeds capacity in the seasonal spans.",
+    "noMarkers": "No seasonal plan markers this year: without generic plan rows there is no busy-season curve.",
+    "featureRemedy": "To create requests, turn on Resource requests on Company Settings → Features.",
+    "weekOf": "week of",
+    "gap": "Gap",
+    "demand": "Demand",
+    "capacity": "Capacity",
+    "plan": "Plan",
+    "evidence": "Evidence",
+    "staff": "Staff",
+    "opportunities": "Opportunities",
+    "requestAction": "New draft request",
+    "noProjects": "No active project in scope: create or activate one to request staff.",
+    "confirmTitle": "Request staff for {department}, {week}",
+    "projectLabel": "Project",
+    "confirm": "Create draft",
+    "created": "Draft request created:",
+    "requestFailed": "The draft request could not be created.",
+    "reason": "Busy-season gap in {department} for {week}: {gap} h over capacity."
+  },
+  "prefill": { "badge": "Planned {hours} h" },
+  "requests": {
+    "title": "Resource requests",
+    "description": "Request project staffing and route each proposal through approval.",
+    "newRequest": "New request",
+    "drawer": {
+      "title": "Resource request",
+      "newTitle": "New resource request",
+      "description": "Project staffing proposal and approval history.",
+      "unsaved": "Unsaved changes",
+      "requestFailed": "The request could not be saved. Review the details and try again.",
+      "decisionComment": "Decision comment",
+      "tabs": { "label": "Resource request sections", "details": "Details", "weeks": "Weeks", "approval": "Approval" },
+      "status": { "draft": "Draft", "submitted": "Submitted", "approved": "Approved", "rejected": "Rejected", "cancelled": "Cancelled" },
+      "fields": {
+        "project": "Project", "person": "Person", "jobTitle": "Job title", "requestFor": "Request for",
+        "firstWeek": "First week", "lastWeek": "Last week", "hoursPerWeek": "Hours per week",
+        "billable": "Billable", "billItem": "Bill item", "reason": "Reason", "choose": "Choose an option",
+        "yes": "Yes", "no": "No", "noBillItem": "No bill item"
+      },
+      "weeks": {
+        "week": "Week starting", "requested": "Requested hours", "netCapacity": "Net capacity",
+        "bookedHard": "Booked hard hours", "overallocation": "Overallocation", "unknown": "Unknown",
+        "over": "Over capacity", "within": "Within capacity", "empty": "There are no requested weeks.",
+        "saveFirst": "Save the draft to review its weekly capacity."
+      },
+      "approval": { "saveFirst": "Save the draft before opening its approval history." },
+      "actions": { "save": "Save", "saving": "Saving…", "submit": "Submit for approval", "cancelRequest": "Cancel request" },
+      "cancelReasonTitle": "Cancel resource request",
+      "cancelReasonLabel": "Reason for cancellation",
+      "cancelConfirmTitle": "Confirm cancellation",
+      "cancelConfirmMessage": "The request will be cancelled and its reason recorded.",
+      "continue": "Continue"
+    }
+  },
+  "demand": {
+    "basis": {
+      "manual": "Manual",
+      "pipeline": "Pipeline",
+      "excluded": "Excluded"
+    },
+    "exclusion": {
+      "won": "Opportunity won: staff it with a resource request",
+      "closed": "Opportunity closed",
+      "omitted": "Omitted from the forecast",
+      "inactive": "Opportunity inactive",
+      "out_of_scope": "Opportunity outside your subsidiaries"
+    },
+    "weightedHours": "Weighted hours",
+    "probability": "Probability"
+  },
+  "board": {
+    "title": "Staffing board",
+    "description": "Weekly hard and soft bookings, available capacity, and demand evidence.",
+    "noPeople": "No staffable people match these filters.",
+    "noCapacity": "No capacity",
+    "capacityRemedy": "Give this person a cycle schedule (Setup → Payroll → Work schedules).",
+    "hard": "Hard",
+    "soft": "Soft",
+    "available": "Available",
+    "week": "Week",
+    "person": "Person",
+    "project": "Project",
+    "departments": "Department",
+    "jobTitles": "Job title",
+    "skills": "Qualification",
+    "projects": "Project",
+    "all": "All",
+    "demandTitle": "Demand by week",
+    "generic": "Generic booking",
+    "excluded": "Excluded",
+    "manual": "Manual",
+    "pipeline": "Pipeline",
+    "release": "Release booking",
+    "addAssignment": "New assignment",
+    "page": "Page {page}; {total} people",
+    "backToPeople": "Back to people",
+    "noAssignments": "No assignments",
+    "dragToAssign": "Drag onto a person-week cell to prepare an assignment",
+    "weeks": "Weeks",
+    "startDate": "From",
+    "view": "View",
+    "excludedReasons": "Excluded demand",
+    "previousPage": "Previous people page",
+    "nextPage": "Next people page",
+    "excludedGenericAssignments": "{count} generic assignments are omitted by the department filter.",
+    "noDemand": "No generic bookings or demand lines in this window."
+  },
+  "assignments": {
+    "title": "Assignments",
+    "description": "Planned project bookings by person or job title and week.",
+    "new": "New assignment",
+    "notFound": "Assignment not found",
+    "notFoundDescription": "This assignment is unavailable or outside your subsidiary scope.",
+    "saveFailed": "The assignment could not be saved.",
+    "actionFailed": "The assignment action could not be completed.",
+    "deleteConfirm": "Delete this assignment? Actual time will be preserved and may block deletion.",
+    "delete": "Delete",
+    "tabs": "Assignment details",
+    "details": "Details",
+    "capacityEvidence": "Capacity evidence",
+    "actuals": "Actuals",
+    "project": "Project",
+    "chooseProject": "Choose a project",
+    "subjectType": "Assignment subject",
+    "person": "Person",
+    "jobTitle": "Job title",
+    "chooseJobTitle": "Choose a job title",
+    "choosePerson": "Choose a person",
+    "week": "Week starting Sunday",
+    "hours": "Planned hours",
+    "billItem": "Bill item",
+    "noBillItem": "No bill item",
+    "task": "Project task",
+    "noTask": "No task",
+    "booking": "Booking",
+    "hard": "Hard",
+    "soft": "Soft",
+    "billable": "Billable",
+    "source": "Source",
+    "request": "Resource request",
+    "noRequest": "No linked request",
+    "customFields": "Custom fields",
+    "capacityTier": "Capacity source",
+    "capacitySchedule": "Work schedule",
+    "capacityStandard": "Labor-costing standard",
+    "capacityMixed": "Mixed schedule and standard",
+    "capacityUnavailable": "Capacity unavailable",
+    "holidays": "Holidays",
+    "noHolidays": "No holidays apply to this week.",
+    "absences": "Absence rows",
+    "noAbsences": "No absences apply to this week.",
+    "netCapacity": "Net capacity",
+    "capacityOverage": "Absences and holidays exceed capacity",
+    "approvedActualHours": "Approved actual hours",
+    "noActuals": "No approved time entries for this person, project, and week.",
+    "close": "Close",
+    "release": "Release",
+    "saving": "Saving…",
+    "save": "Save"
+  },
+  "demandLines": {
+    "title": "Staffing demand",
+    "description": "Plan department needs by role and week, with opportunity weighting kept current.",
+    "actions": { "new": "New demand line" },
+    "tabs": { "aria": "Demand line sections", "details": "Details", "weighting": "Weighting" },
+    "fields": {
+      "department": "Department",
+      "jobTitle": "Job title",
+      "firstWeek": "First week (Sunday)",
+      "lastWeek": "Last week (Sunday)",
+      "hoursPerWeek": "Hours per week",
+      "note": "Note",
+      "opportunity": "Opportunity",
+      "manual": "Manual demand"
+    },
+    "departmentInactive": "inactive",
+    "drawer": {
+      "newTitle": "New staffing demand",
+      "deleteConfirm": "Delete this demand line? Its audit history will be retained.",
+      "unsavedChanges": "Unsaved demand line changes"
+    },
+    "weighting": {
+      "week": "Week",
+      "storedHours": "Stored hours",
+      "basis": "Basis",
+      "exclusion": "Exclusion reason",
+      "liveDescription": "Opportunity probability and forecast eligibility are read live. This view does not change the stored staffing ask.",
+      "empty": "No weekly demand rows are available."
+    },
+    "errors": {
+      "saveFailed": "The demand line could not be saved. Try again.",
+      "deleteFailed": "The demand line could not be deleted. Try again.",
+      "customFields": "Correct the highlighted custom fields."
+    }
+  },
+  "reports": {
+    "utilization": {
+      "title": "Utilization forecast",
+      "description": "Forecast billable utilization against net weekly capacity.",
+      "periodPhrase": "Weeks starting {from} through {to}",
+      "jobTitleSearch": "Search job titles",
+      "breakout": "Breakout",
+      "breakouts": {
+        "person": "Person",
+        "department": "Department",
+        "job_title": "Job title"
+      },
+      "measures": {
+        "utilization": "Utilization",
+        "booked": "Booked",
+        "gap": "Demand gap",
+        "fill": "Capacity fill",
+        "margin": "Margin",
+        "marginPercent": "Margin %",
+        "personCount": "People",
+        "unknownCapacity": "Unknown capacity person-weeks",
+        "unpricedCount": "Unpriced assignments",
+        "uncostedCount": "Uncosted assignments",
+        "pricedCount": "Priced assignments",
+        "costedCount": "Costed assignments"
+      },
+      "guards": {
+        "noCapacity": "No capacity recorded",
+        "noRevenue": "No revenue recorded",
+        "undefined": "Undefined for this group.",
+        "noCost": "No labor cost recorded"
+      }
+    },
+    "bench": {
+      "title": "Bench",
+      "description": "Weekly capacity with no hard bookings.",
+      "periodPhrase": "Weeks starting {from} through {to}",
+      "jobTitleSearch": "Search job titles",
+      "breakout": "Breakout",
+      "breakouts": {
+        "department": "Department",
+        "job_title": "Job title"
+      },
+      "measures": {
+        "utilization": "Utilization",
+        "booked": "Booked",
+        "gap": "Demand gap",
+        "fill": "Capacity fill",
+        "margin": "Margin",
+        "marginPercent": "Margin %",
+        "personCount": "People",
+        "unknownCapacity": "Unknown capacity person-weeks",
+        "unpricedCount": "Unpriced assignments",
+        "uncostedCount": "Uncosted assignments",
+        "pricedCount": "Priced assignments",
+        "costedCount": "Costed assignments"
+      },
+      "guards": {
+        "noCapacity": "No capacity recorded",
+        "noRevenue": "No revenue recorded",
+        "undefined": "Undefined for this group.",
+        "noCost": "No labor cost recorded"
+      }
+    },
+    "capacity-demand": {
+      "title": "Capacity versus demand",
+      "description": "Compare net capacity with named, generic, and weighted pipeline demand.",
+      "periodPhrase": "Weeks starting {from} through {to}",
+      "jobTitleSearch": "Search job titles",
+      "breakout": "Breakout",
+      "breakouts": {
+        "department": "Department",
+        "job_title": "Job title"
+      },
+      "measures": {
+        "utilization": "Utilization",
+        "booked": "Booked",
+        "gap": "Demand gap",
+        "fill": "Capacity fill",
+        "margin": "Margin",
+        "marginPercent": "Margin %",
+        "personCount": "People",
+        "unknownCapacity": "Unknown capacity person-weeks",
+        "unpricedCount": "Unpriced assignments",
+        "uncostedCount": "Uncosted assignments",
+        "pricedCount": "Priced assignments",
+        "costedCount": "Costed assignments"
+      },
+      "guards": {
+        "noCapacity": "No capacity recorded",
+        "noRevenue": "No revenue recorded",
+        "undefined": "Undefined for this group.",
+        "noCost": "No labor cost recorded"
+      }
+    },
+    "engagement": {
+      "title": "Engagement forecast",
+      "description": "Forecast assignment hours, revenue, labor cost, and margin by month and currency.",
+      "periodPhrase": "Months containing weeks from {from} through {to}",
+      "jobTitleSearch": "Search job titles",
+      "breakout": "Breakout",
+      "breakouts": {
+        "customer": "Customer",
+        "project": "Project"
+      },
+      "measures": {
+        "utilization": "Utilization",
+        "booked": "Booked",
+        "gap": "Demand gap",
+        "fill": "Capacity fill",
+        "margin": "Margin",
+        "marginPercent": "Margin %",
+        "personCount": "People",
+        "unknownCapacity": "Unknown capacity person-weeks",
+        "unpricedCount": "Unpriced assignments",
+        "uncostedCount": "Uncosted assignments",
+        "pricedCount": "Priced assignments",
+        "costedCount": "Costed assignments"
+      },
+      "guards": {
+        "noCapacity": "No capacity recorded",
+        "noRevenue": "No revenue recorded",
+        "undefined": "Undefined for this group.",
+        "noCost": "No labor cost recorded"
+      }
+    }
+  },
+  "retainers": {
+    "title": "Retainers",
+    "description": "Prepaid hours or fees drawn down against project work.",
+    "newRetainer": "New retainer",
+    "kpi": {
+      "balance": "Balance ({currency})",
+      "drawn": "Drawn ({currency})",
+      "expiring": "Expiring soon",
+      "expiringSub": "Active, ends within 30 days"
+    },
+    "drawer": {
+      "title": "Retainer",
+      "newTitle": "New retainer",
+      "description": "Prepaid terms, drawdowns, evidence and recognition.",
+      "saveFailed": "The retainer could not be saved. Review the details and try again.",
+      "unsaved": "Unsaved changes",
+      "balance": "Remaining balance",
+      "noInvoiceHint": "No retainer invoice yet. Create one to start billing.",
+      "activatesOnPost": "Activates when this invoice posts:",
+      "activatesHint": "A draft retainer. Drawdowns open once its retainer invoice posts.",
+      "noEligibleItem": "No service item has a matching recognition rule. Give the service item a usage (hours) or milestone (fees) recognition rule.",
+      "extendTitle": "Extend retainer",
+      "extendLabel": "New end date",
+      "closeConfirm": "Close this retainer? Its remaining balance must be zero.",
+      "tabs": {
+        "label": "Retainer sections",
+        "terms": "Terms",
+        "drawdowns": "Drawdowns",
+        "evidence": "Evidence",
+        "recognition": "Recognition"
+      },
+      "status": {
+        "draft": "Draft",
+        "active": "Active",
+        "exhausted": "Exhausted",
+        "expired": "Expired",
+        "closed": "Closed"
+      },
+      "fields": {
+        "project": "Project",
+        "customer": "Customer",
+        "kind": "Kind",
+        "totalAmount": "Total amount",
+        "totalHours": "Total hours",
+        "unitRate": "Unit rate",
+        "startsOn": "Starts on",
+        "endsOn": "Ends on",
+        "retainerItem": "Retainer item",
+        "choose": "Choose an option"
+      },
+      "kind": {
+        "hours": "Hours",
+        "fees": "Fees"
+      },
+      "actions": {
+        "save": "Save",
+        "saving": "Saving…",
+        "createInvoice": "Create retainer invoice",
+        "draftDrawdown": "Draft week…",
+        "post": "Post",
+        "extend": "Extend",
+        "close": "Close"
+      },
+      "drawdowns": {
+        "week": "Week starting",
+        "hours": "Hours",
+        "amount": "Amount",
+        "state": "State",
+        "empty": "No drawdowns yet.",
+        "weekTitle": "Draft drawdown week",
+        "weekLabel": "Sunday starting the week",
+        "amountTitle": "Drawdown amount",
+        "amountLabel": "Amount to draw"
+      },
+      "drawdownState": {
+        "draft": "Draft",
+        "posted": "Posted"
+      },
+      "evidence": {
+        "date": "Worked on",
+        "person": "Person",
+        "hours": "Hours",
+        "empty": "No time entries drawn yet."
+      },
+      "recognition": {
+        "month": "Month",
+        "amount": "Amount",
+        "posted": "Posted",
+        "hint": "Recognition events posted by the revenue run for this retainer's obligation.",
+        "runLink": "Open revenue recognition",
+        "empty": "No recognition events yet.",
+        "isPosted": "Posted",
+        "pending": "Pending",
+        "reversed": "Reversed"
+      }
+    }
+  }
+}

@@ -1,0 +1,107 @@
+import { defineRoute } from "@/lib/api/route";
+import { NextResponse } from "next/server";
+import { z } from "zod";
+import {
+  cancelCycle,
+  closeCycle,
+  cyclePacing,
+  getCycle,
+  listCycleLines,
+  openCycle,
+  pushCycle,
+  setCycleBudgets,
+  submitCycleForApproval,
+} from "@openbooks/engine/hrm/compensation/cycles";
+
+import { isUuid } from "../../../../../lib/list-params";
+import { compensationErrorResponse } from "../../compensation/_lib";
+import { meritCyclesPayrollRefusal } from "../_gate";
+import { compCyclePostBody } from "../../compensation/bodies";
+
+export const runtime = "nodejs";
+
+/**
+ * One merit cycle: GET reads the round with its lines and computed
+ * budget pacing, all fenced to the caller's subsidiary lens (hidden
+ * subsidiaries contribute no lines and no paced amounts; a round scoped
+ * to an invisible subsidiary reads as not-found); POST {action} moves it — open, submit (the Flows run),
+ * push (one wage write per approved line, idempotent), close, cancel,
+ * budgets. Reads ride comp.read; every move rides comp.manage (line
+ * decisions additionally need comp.approve in the service). The client
+ * checks res.ok before parsing.
+ */
+export const GET = defineRoute({
+  permission: "hrm.compensation.read",
+  feature: "hrmCompensation",
+  params: z.object({ id: z.string().min(1) }),
+  handler: async ({ authz: gate, params: routeParams }) => {
+    const payrollOff = await meritCyclesPayrollRefusal(gate.user.orgId);
+    if (payrollOff) return payrollOff;
+    const { id } = routeParams;
+    if (!isUuid(id)) return NextResponse.json({ error: "invalid cycle" }, { status: 400 });
+    try {
+      const cycle = await getCycle({
+        orgId: gate.user.orgId,
+        actorId: gate.user.id,
+        cycleId: id,
+      });
+      const lines = await listCycleLines({
+        orgId: gate.user.orgId,
+        actorId: gate.user.id,
+        cycleId: id,
+      });
+      const pacing = await cyclePacing(gate.user.orgId, gate.user.id, id);
+      return NextResponse.json({ cycle, lines, pacing });
+    } catch (e) {
+      return compensationErrorResponse(e);
+    }
+  },
+});
+
+export const POST = defineRoute({
+  permission: "hrm.compensation.manage",
+  feature: "hrmCompensation",
+  params: z.object({ id: z.string().min(1) }),
+  body: compCyclePostBody,
+  handler: async ({ authz: gate, params: routeParams, body: body }) => {
+    const payrollOff = await meritCyclesPayrollRefusal(gate.user.orgId);
+    if (payrollOff) return payrollOff;
+    const { id } = routeParams;
+    if (!isUuid(id)) return NextResponse.json({ error: "invalid cycle" }, { status: 400 });
+
+    try {
+      const q = { orgId: gate.user.orgId, actorId: gate.user.id, cycleId: id };
+      if ("budgets" in body) {
+        await setCycleBudgets({ ...q, budgets: body.budgets });
+        return NextResponse.json({ ok: true });
+      }
+      switch (body.action) {
+        case "open": {
+          const opened = await openCycle(q);
+          return NextResponse.json(opened, { status: 201 });
+        }
+        case "submit": {
+          const cycle = await submitCycleForApproval(q);
+          return NextResponse.json({ cycle });
+        }
+        case "push": {
+          const result = await pushCycle(q);
+          return NextResponse.json({ cycle: await getCycle(q), ...result });
+        }
+        case "close": {
+          const cycle = await closeCycle(q);
+          return NextResponse.json({ cycle });
+        }
+        case "cancel": {
+          if (!body.reason) return NextResponse.json({ error: "reason required" }, { status: 400 });
+          const cycle = await cancelCycle({ ...q, reason: body.reason });
+          return NextResponse.json({ cycle });
+        }
+        default:
+          return NextResponse.json({ error: "unknown action" }, { status: 400 });
+      }
+    } catch (e) {
+      return compensationErrorResponse(e);
+    }
+  },
+});

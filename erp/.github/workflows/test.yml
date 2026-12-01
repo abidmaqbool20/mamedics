@@ -1,0 +1,983 @@
+name: test
+
+# Routine updates run static checks. Comprehensive unit, database, browser,
+# and accounting simulation tests run independently on manual dispatch.
+# The publisher owns the focused financial release checks.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Deterministic non-production keys for token round-trip and encrypted-secret
+  # integration tests. Production credentials are supplied only by the
+  # deployment environment.
+  SESSION_SECRET: openbooks-ci-test-secret-not-production
+  OPENBOOKS_DATA_KEY: 000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f
+  ORG_COUNTRY: US
+  ORG_CURRENCY: USD
+
+jobs:
+  scope:
+    # What this push could possibly have broken.
+    #
+    # The comprehensive partitions below (unit, database, simulation, browser)
+    # run ONLY on manual workflow_dispatch. Ordinary pushes and PRs run the
+    # cheap typecheck job alone — contracts, lint, typechecks — so no push,
+    # however broad, dispatches the heavy matrices by itself. A manual dispatch
+    # still runs the entire suite with full-verification. The release stays
+    # safe because publish-container runs its own focused smoke set instead of
+    # trusting any test.yml run.
+    #
+    # Fails toward FULL. An unknown event, a force push, a missing base, or
+    # anything touching the build's own inputs runs everything on dispatch.
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      full: ${{ steps.decide.outputs.full }}
+      code: ${{ steps.decide.outputs.code }}
+      browser: ${{ steps.decide.outputs.browser }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+      - id: decide
+        shell: bash
+        run: |
+          set -euo pipefail
+          full=false
+          base="${{ github.event.before }}"
+          if [ "${{ github.event_name }}" != "push" ]; then full=true; fi
+          if [ -z "$base" ] || [ "$base" = "0000000000000000000000000000000000000000" ]; then full=true; fi
+          if [ "$full" != true ] && ! git cat-file -e "$base^{commit}" 2>/dev/null; then full=true; fi
+          if [ "$full" != true ] && git log -1 --format=%B "${{ github.sha }}" | grep -qF '[full-ci]'; then full=true; fi
+
+          if [ "$full" = true ]; then
+            changed=""
+          else
+            changed="$(git diff --name-only "$base" "${{ github.sha }}")"
+            # The build's own inputs: a change here can move any result, so
+            # nothing about it is scopable. Workflow files are deliberately
+            # NOT in this list: the typecheck job below is never scoped out
+            # and runs the workflow contract tests, so a workflow-only push is
+            # verified without launching every partition.
+            if grep -qE '^(package-lock\.json|package\.json|schema/|scripts/)' <<< "$changed"; then
+              full=true
+            fi
+          fi
+
+          if [ "$full" = true ]; then
+            code=true; browser=true
+          else
+            code=false; browser=false
+            grep -qE '^(engine/|web/|packages/|integrations/)' <<< "$changed" && code=true
+            grep -qE '^(e2e/|web/|packages/ui/)' <<< "$changed" && browser=true
+          fi
+          {
+            echo "full=$full"; echo "code=$code"; echo "browser=$browser"
+          } >> "$GITHUB_OUTPUT"
+          echo "full=$full code=$code browser=$browser"
+          # A here-string, not a pipe: under pipefail, `echo | head` fails the
+          # step with SIGPIPE whenever the list outgrows the pipe buffer.
+          head -n 40 <<< "$changed"
+
+  typecheck:
+    needs: scope
+    runs-on: ubuntu-latest
+    # Static checks, every workspace typecheck and lint run in sequence here;
+    # together they now exceed fifteen minutes on a hosted runner.
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Test workflow contract
+        run: node --import ./scripts/test-hooks.mjs --test scripts/test-workflow.test.mjs
+      - name: Complete repository admission
+        # Run every source guard before typechecking and test fan-out. A
+        # partial admission can otherwise launch the expensive jobs while
+        # unit partitions refuse the same source before selecting any tests.
+        run: npm run check:static
+        env:
+          OPENBOOKS_PRIVATE_FINGERPRINTS: ${{ secrets.OPENBOOKS_PRIVATE_FINGERPRINTS }}
+      - name: Tenant policy bypass guard
+        run: npm run check:rls-bypass-predicate
+      - name: Typecheck every workspace
+        # Fails the job if any workspace with a `typecheck` script errors;
+        # workspaces without one are skipped by --if-present.
+        run: npm run typecheck --workspaces --if-present
+      - name: Typecheck scripts
+        # scripts/ is not a workspace, so it needs its own gate: nothing
+        # checked scripts/*.ts before scripts/tsconfig.json existed.
+        run: npm run typecheck:scripts
+      - name: Lint
+        # Cheap, and it used to surface only after sixteen Postgres containers
+        # had already started. The zero-warning ceiling is the gate.
+        run: npm run lint
+      - name: Security-sensitive interface copy
+        run: npm run check:security-jsx-copy
+
+
+  unit:
+    needs: [scope, typecheck]
+    if: github.event_name == 'workflow_dispatch' && needs.scope.outputs.code == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5]
+    env:
+      OPENBOOKS_TEST_SHARD: ${{ matrix.shard }}/5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Install qpdf
+        run: |
+          bash scripts/prepare-ci-apt.sh "${{ runner.environment }}"
+          timeout --signal=TERM --kill-after=10s 4m sudo apt-get update
+          timeout --signal=TERM --kill-after=10s 4m sudo apt-get install -y qpdf poppler-utils
+      - name: Unit test partition
+        shell: bash
+        run: |
+          set -o pipefail
+          NODE_ENV=test OPENBOOKS_DB_URL= OPENBOOKS_BYPASS_DB_URL= OPENBOOKS_TRUSTED_TEST_BYPASS=1 timeout --signal=TERM --kill-after=10s 20m node scripts/test-suite.mjs unit 2>&1 | tee unit.txt
+      - name: Skips are declared, not silent
+        # A skipped control is an unrun control. Runs even when the partition
+        # failed, so a red partition cannot hide one that also stopped
+        # executing things.
+        if: always()
+        run: node scripts/assert-skip-budget.mjs unit unit.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: unit-${{ matrix.shard }}
+          include-hidden-files: true
+          path: |
+            unit.txt
+            .local/test-selection.json
+            .local/test-file-registration.jsonl
+
+  database:
+    needs: [scope, typecheck]
+    if: github.event_name == 'workflow_dispatch' && needs.scope.outputs.code == 'true'
+    runs-on: ubuntu-latest
+    # 15 was enough until the payroll and tax packs landed: ten installable
+    # countries and 41 tax packs added real work to every partition, and 11
+    # and 16 were cancelled mid fixture-pool reset at 15m06s and 15m18s while
+    # still making progress. Raised rather than re-partitioned because
+    # partition membership is derived from the file list, so changing the
+    # count moves every file and invalidates the per-partition receipts this
+    # campaign was verified on. 25 then held until the partition carrying the
+    # migration-replay proof reached the limit while still passing, so the
+    # ceiling moved again rather than reshuffling every partition just before
+    # a release. 35 held until every module gained its application-command
+    # integration files and sandbox clones gained bulk-load proofs; six
+    # partitions then reached the 30-minute inner bound while still passing,
+    # and the heaviest one then reached 45 minutes still passing.
+    timeout-minutes: 65
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+    services:
+      postgres:
+        image: postgres:16.9-alpine3.22@sha256:7c688148e5e156d0e86df7ba8ae5a05a2386aaec1e2ad8e6d11bdf10504b1fb7
+        env:
+          POSTGRES_USER: openbooks
+          POSTGRES_PASSWORD: openbooks
+          POSTGRES_DB: openbooks_test
+        ports:
+          - 5433:5432
+        options: >-
+          --health-cmd "pg_isready -U openbooks -d openbooks_test"
+          --health-interval 5s --health-timeout 5s --health-retries 12
+      redis:
+        image: redis:7.4.5-alpine3.21@sha256:bb186d083732f669da90be8b0f975a37812b15e913465bb14d845db72a4e3e08
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s --health-timeout 5s --health-retries 12
+    env:
+      OPENBOOKS_TEST_SHARD: ${{ matrix.shard }}/16
+      # Tests connect as the constrained runtime role, never as the service
+      # container's bootstrap superuser: superuser sessions bypass every RLS
+      # policy unconditionally, which made every isolation assertion through
+      # the app pool vacuous here. Bootstrap transfers ownership to this role
+      # (Load schema step, privileged URL below) so the test login owns what
+      # it must DDL while staying fully RLS-subject under FORCE.
+      # Tests connect as the constrained runtime role, never the bootstrap
+      # superuser. Superuser sessions bypass every RLS policy, which made
+      # isolation assertions vacuous -- and they also BREAK governed SQL:
+      # runUserSql's SECURITY DEFINER function is owned by openbooks_app and
+      # cannot read a superuser session's pg_temp context table.
+      OPENBOOKS_DB_URL: postgres://openbooks_app:openbooks-runtime-ci-password@localhost:5433/openbooks_test
+      OPENBOOKS_RUNTIME_DB_URL: postgres://openbooks_app:openbooks-runtime-ci-password@localhost:5433/openbooks_test
+      # Cross-tenant (bypass) work runs on its own login (engine/src/platform/db.ts);
+      # the service superuser holds BYPASSRLS.
+      OPENBOOKS_BYPASS_DB_URL: postgres://openbooks:openbooks@localhost:5433/openbooks_test
+      # A handful of migration-replay suites provision a throwaway database of
+      # their own (CREATE DATABASE, CREATE ROLE). That is bootstrap-superuser
+      # work; openbooks_app deliberately cannot do it and fails 42501. Those
+      # suites -- and only those -- read this URL. Product tests keep using the
+      # constrained URL above, so RLS and governed SQL stay honestly enforced.
+      OPENBOOKS_TEST_ADMIN_DB_URL: postgres://openbooks:openbooks@localhost:5433/openbooks_test
+      OPENBOOKS_DB_PASSWORD: openbooks-runtime-ci-password
+      OPENBOOKS_TEST_OWNERSHIP_TRANSFER: "1"
+      OPENBOOKS_REDIS_URL: redis://localhost:6379/0
+      # Pooling is permitted only for this explicitly provisioned disposable
+      # database. The marker is set by the provisioning step below and checked
+      # from pg_database by the fixture owner before any tenant is leased.
+      OPENBOOKS_TEST_DB_ISOLATED: "1"
+      OPENBOOKS_TEST_FIXTURE_POOL_SIZE: "4"
+      PGPASSWORD: openbooks-runtime-ci-password
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          # Parts of the suite read the repository's own history; a shallow
+          # checkout leaves them nothing to inspect and they degrade into
+          # passes that assert nothing.
+          fetch-depth: 0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Install qpdf
+        # Payroll ciphertext certification shells out to the real qpdf binary;
+        # without it the sender fail-closes on spawn ENOENT and the suite can
+        # never exercise the verified-ciphertext contract.
+        run: |
+          bash scripts/prepare-ci-apt.sh "${{ runner.environment }}"
+          timeout --signal=TERM --kill-after=10s 4m sudo apt-get update
+          timeout --signal=TERM --kill-after=10s 4m sudo apt-get install -y qpdf poppler-utils
+
+      - name: Load schema
+        # The production bootstrap is the authoritative provisioner: tracked
+        # canonical baseline, row-level security, and base seeds. It runs as
+        # the container superuser (extensions, roles, and the ownership
+        # transfer to the runtime role need the privilege); every later step
+        # connects as the transferred constrained owner.
+        env:
+          OPENBOOKS_DB_URL: postgres://openbooks:openbooks@localhost:5433/openbooks_test
+        run: npx tsx scripts/bootstrap.ts
+
+      - name: Mark database as the owned ephemeral fixture
+        # A caller-controlled OPENBOOKS_TEST_DB_ISOLATED flag is not authority.
+        # The fixture pool requires this database-side nonce, which is written
+        # only after the throwaway service is provisioned in this job.
+        shell: bash
+        run: |
+          set -euo pipefail
+          MARKER="openbooks-ci-ephemeral-$(uuidgen)"
+          psql "$OPENBOOKS_DB_URL" -v ON_ERROR_STOP=1 \
+            -c "comment on database openbooks_test is '$MARKER'"
+          echo "OPENBOOKS_TEST_DB_MARKER=$MARKER" >> "$GITHUB_ENV"
+
+      - name: Integration canary
+        # DB-backed tests self-skip when OPENBOOKS_DB_URL is missing, which
+        # would turn this job green while running nothing. Run one known
+        # integration file and hard-fail if anything skipped or nothing ran.
+        shell: bash
+        run: |
+          # `tee` exits 0, so without pipefail a failing suite greens the step.
+          set -o pipefail
+          node --import tsx --test --test-force-exit --test-reporter=tap \
+            engine/src/ledger/kernel-constraints.integration.test.ts 2>&1 | tee canary.tap
+          node -e 'const s=require("fs").readFileSync("canary.tap","utf8"); if (/# SKIP(?:\s|$)/im.test(s)) { console.error("FATAL: integration tests skipped — DB wiring is broken"); process.exit(1); } if (/^not ok \d+ - /m.test(s)) { console.error("FATAL: canary recorded a failing test"); process.exit(1); } if (!/^# fail 0$/m.test(s)) { console.error("FATAL: canary did not report zero failures"); process.exit(1); } if (!/^ok \d+ - /m.test(s)) { console.error("FATAL: canary ran zero tests"); process.exit(1); } console.log("canary ok: integration tests executed against the database");'
+
+      - name: Database test partition
+        shell: bash
+        env:
+          COLLECT_COVERAGE: ${{ github.event_name == 'workflow_dispatch' }}
+        run: |
+          set -o pipefail
+          coverage=()
+          if [ "$COLLECT_COVERAGE" = true ]; then
+            coverage=(--experimental-test-coverage --test-reporter=lcov --test-reporter-destination=lcov.info)
+          fi
+          # A stuck asynchronous test must fail by name and release the serial
+          # partition to later files. The outer bound leaves time to upload
+          # incomplete receipts when the process itself cannot finish.
+          timeout --signal=TERM --kill-after=10s 60m npm run test:integration -- "${coverage[@]}" \
+            --test-timeout=180000 --test-reporter=spec --test-reporter-destination=stdout 2>&1 | tee coverage.txt
+      - name: Skips are declared, not silent
+        # This partition HAS a database, so every `{ skip: !DB }` guard must
+        # resolve to run. A skip means the wiring broke and the partition
+        # reported green having executed nothing.
+        if: always()
+        run: node scripts/assert-skip-budget.mjs database coverage.txt
+
+      - name: Verify bounded fixture lifecycle receipt
+        # The single aggregator owner emits one immutable receipt after every
+        # lease has been released. Fail if full work multiplied by test files,
+        # or if a teardown/schema-wide verification was omitted.
+        shell: bash
+        run: |
+          node - <<'NODE'
+          const fs = require('node:fs');
+          // The receipt is written to a file by scripts/test-suite.mjs. It is also
+          // echoed to stdout, but that copy travels through `tee` and can be lost
+          // when the process exits before the pipe drains — which failed this gate
+          // while every test passed. Prefer the file, fall back to the stream.
+          const receiptPath = '.local/fixture-lifecycle-receipt.txt';
+          let line = fs.existsSync(receiptPath)
+            ? fs.readFileSync(receiptPath, 'utf8').split('\n').find((value) => value.startsWith('[fixture-lifecycle] '))
+            : undefined;
+          if (!line && fs.existsSync('coverage.txt')) {
+            line = fs.readFileSync('coverage.txt', 'utf8').split('\n').find((value) => value.startsWith('[fixture-lifecycle] '));
+          }
+          if (!line) throw new Error('missing fixture lifecycle receipt');
+          const metrics = JSON.parse(line.slice('[fixture-lifecycle] '.length));
+          const budget = Number(process.env.OPENBOOKS_TEST_FIXTURE_POOL_SIZE);
+          for (const key of ['fullBootstrap', 'fullTeardown', 'schemaWideVerification']) {
+            if (!Number.isInteger(metrics[key]) || metrics[key] > budget) throw new Error(`${key} exceeded pool budget: ${metrics[key]} > ${budget}`);
+          }
+          if (metrics.fullTeardown !== metrics.fullBootstrap || metrics.schemaWideVerification !== metrics.fullTeardown) throw new Error(`incomplete fixture lifecycle: ${JSON.stringify(metrics)}`);
+          if (metrics.activeLeases !== 0 || metrics.leakDetections !== 0) throw new Error(`fixture leak detected: ${JSON.stringify(metrics)}`);
+          console.log(`fixture lifecycle ok: ${JSON.stringify(metrics)}`);
+          NODE
+
+      - name: Publish coverage summary
+        if: always()
+        run: |
+          {
+            echo "# Test coverage"
+            echo ""
+            echo '```'
+            awk '/start of coverage report/,0' coverage.txt | sed 's/^ℹ //' | head -60 || tail -40 coverage.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload coverage artifacts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: coverage-${{ matrix.shard }}
+          include-hidden-files: true
+          path: |
+            lcov.info
+            coverage.txt
+            .local/test-selection.json
+            .local/fixture-lifecycle-receipt.txt
+            .local/test-file-registration.jsonl
+          if-no-files-found: ignore
+
+  simulation:
+    needs: [scope, typecheck]
+    if: github.event_name == 'workflow_dispatch' && needs.scope.outputs.code == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:16.9-alpine3.22@sha256:7c688148e5e156d0e86df7ba8ae5a05a2386aaec1e2ad8e6d11bdf10504b1fb7
+        env:
+          POSTGRES_USER: openbooks
+          POSTGRES_PASSWORD: openbooks
+          POSTGRES_DB: openbooks_test
+        ports:
+          - 5433:5432
+        options: >-
+          --health-cmd "pg_isready -U openbooks -d openbooks_test"
+          --health-interval 5s --health-timeout 5s --health-retries 12
+      redis:
+        image: redis:7.4.5-alpine3.21@sha256:bb186d083732f669da90be8b0f975a37812b15e913465bb14d845db72a4e3e08
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s --health-timeout 5s --health-retries 12
+    env:
+      OPENBOOKS_DB_URL: postgres://openbooks:openbooks@localhost:5433/openbooks_test
+      OPENBOOKS_RUNTIME_DB_URL: postgres://openbooks_app:openbooks-runtime-ci-password@localhost:5433/openbooks_test
+      # Cross-tenant (bypass) work runs on its own login (engine/src/platform/db.ts);
+      # the service superuser holds BYPASSRLS.
+      OPENBOOKS_BYPASS_DB_URL: postgres://openbooks:openbooks@localhost:5433/openbooks_test
+      OPENBOOKS_DB_PASSWORD: openbooks-runtime-ci-password
+      OPENBOOKS_REDIS_URL: redis://localhost:6379/0
+      PGPASSWORD: openbooks
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          # Parts of the suite read the repository's own history; a shallow
+          # checkout leaves them nothing to inspect and they degrade into
+          # passes that assert nothing.
+          fetch-depth: 0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Install qpdf
+        # Payroll ciphertext certification shells out to the real qpdf binary;
+        # without it the sender fail-closes on spawn ENOENT and the suite can
+        # never exercise the verified-ciphertext contract.
+        run: |
+          bash scripts/prepare-ci-apt.sh "${{ runner.environment }}"
+          timeout --signal=TERM --kill-after=10s 4m sudo apt-get update
+          timeout --signal=TERM --kill-after=10s 4m sudo apt-get install -y qpdf poppler-utils
+
+      - name: Load schema
+        # The production bootstrap is the authoritative provisioner: tracked
+        # canonical baseline, row-level security, and base seeds.
+        run: npx tsx scripts/bootstrap.ts
+
+      - name: Drive a seeded company through real activity
+        # The golden harness below is only meaningful over a ledger that real
+        # activity has stressed. The simulation provisions a deterministic,
+        # sim-tagged company and runs it through three months of transactions;
+        # without this, every harness tie-out would pass vacuously on the
+        # pristine bootstrap tenant and the gate would assert nothing. The sim
+        # refuses to run without OPENBOOKS_SIM=1 — that interlock is the point.
+        env:
+          OPENBOOKS_SIM: "1"
+        shell: bash
+        run: |
+          # The pipe reports the LAST command's status; without pipefail a
+          # failed provision that still printed JSON would read as success.
+          set -o pipefail
+          RUN=$(npm --prefix engine run --silent sim -- provision \
+            --profile general-contractor --seed 1 --start 2026-01-01 --end 2026-03-31 \
+            | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>console.log(JSON.parse(s).runDir))')
+          npm --prefix engine run --silent sim -- run "$RUN"
+          echo "SIM_RUN=$RUN" >> "$GITHUB_ENV"
+
+      - name: Golden harness asserts the ledger invariants
+        # The harness exits non-zero when any hard check fails (trial balance,
+        # subledger↔GL and inventory tie-outs), so a change that breaks a
+        # ledger invariant fails HERE, before merge. This is the SOLE harness
+        # run in CI; trust.yml consumes the checkpoint emitted below rather
+        # than recomputing it. Pinned by scripts/ci-pipeline-integrity.test.mjs
+        # so it cannot be dropped or duplicated.
+        run: |
+          ORG_ID=$(node -e '
+            const { readFileSync } = require("node:fs");
+            const { join } = require("node:path");
+            const manifest = JSON.parse(readFileSync(join(process.env.SIM_RUN, "manifest.json"), "utf8"));
+            if (!manifest.orgId) throw new Error("simulation manifest is missing orgId");
+            process.stdout.write(manifest.orgId);
+          ')
+          npm --prefix engine run --silent harness -- "$ORG_ID"
+
+      - name: Assert the simulated company exercised the required scenarios
+        # A simulation that never reached a period close or a customer payment
+        # proves nothing about the invariants asserted above, so the run is
+        # required to have exercised each listed document kind.
+        #
+        # The sim CLI refuses to run without OPENBOOKS_SIM=1 for every
+        # subcommand, including this read-only one; without the flag the step
+        # fails on the interlock rather than on coverage.
+        env:
+          OPENBOOKS_SIM: "1"
+        run: npm --prefix engine run --silent sim -- coverage "$SIM_RUN" --require vendor_bill,vendor_payment,customer_invoice,customer_payment,period_close,period_immutability
+
+      - name: Upload checkpoint for the trust evidence pipeline
+        # trust.yml publish consumes this artifact via workflow_run. Same-run
+        # provenance: it describes the exact harness run above, on this SHA.
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: checkpoint
+          path: engine/harness-checkpoints/
+          if-no-files-found: error
+
+      - name: Upload defect bundles (if the oracle halted)
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: sim-defects-integration
+          path: engine/sim-runs/**/defects/**
+          if-no-files-found: ignore
+
+
+  integration:
+    # Preserve the required check name and verify complete, disjoint execution.
+    # Manual runs only; always() keeps aggregation firing when a partition fails.
+    needs: [scope, unit, database, simulation]
+    if: github.event_name == 'workflow_dispatch' && always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Require every test partition
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+          FULL: ${{ needs.scope.outputs.full }}
+        run: |
+          # A partition may be SKIPPED only on a scoped run. This job runs on
+          # manual dispatch only, which is always a full run, so every
+          # partition must have executed and succeeded here. Treating 'skipped'
+          # as acceptable unconditionally is how a gate quietly stops gating.
+          node -e '
+            const jobs = JSON.parse(process.env.RESULTS);
+            const full = process.env.FULL === "true";
+            const allowed = full ? ["success"] : ["success", "skipped"];
+            const bad = Object.entries(jobs).filter(([, j]) => !allowed.includes(j.result));
+            if (bad.length) {
+              console.error(`partitions not ${allowed.join("/")}: ` +
+                bad.map(([n, j]) => `${n}=${j.result}`).join(", "));
+              process.exit(1);
+            }
+            console.log(full
+              ? "every partition executed and passed (full run)"
+              : "scoped run: " + Object.entries(jobs).map(([n, j]) => `${n}=${j.result}`).join(", "));
+          '
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          pattern: coverage-*
+          path: integration-evidence
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          pattern: unit-*
+          path: unit-evidence
+      - name: Verify every test file ran exactly once
+        run: |
+          node --input-type=module - <<'NODE'
+          import assert from 'node:assert/strict';
+          import { execFileSync } from 'node:child_process';
+          import { readFileSync, readdirSync } from 'node:fs';
+          import { testManifest, shardFiles } from './scripts/test-suite.mjs';
+          const manifest = testManifest();
+          for (const [suite, count, root, prefix, receipt] of [['integration',16,'integration-evidence','coverage','test-file-registration.jsonl'], ['unit',5,'unit-evidence','unit','test-file-registration.jsonl']]) {
+            const files = manifest[suite];
+            const dirs = readdirSync(root).sort();
+            assert.deepEqual(dirs, Array.from({length:count}, (_,i)=>`${prefix}-${i+1}`).sort());
+            const actual = [];
+            for (let i=1; i<=count; i++) {
+              const selection = JSON.parse(readFileSync(`${root}/${prefix}-${i}/.local/test-selection.json`, 'utf8'));
+              assert.equal(selection.suite, suite);
+              assert.equal(selection.shard, `${i}/${count}`);
+              assert.deepEqual(selection.files, shardFiles(files, `${i}/${count}`));
+              actual.push(...selection.files);
+              // A file reporting zero tests is a failure, not a pass: the
+              // runner exits zero both when a path matches nothing and when
+              // a file dies during load, so assert registration per file
+              // against the registration receipt (reporter text names only
+              // tests, never the files that passed).
+              execFileSync(process.execPath, ['scripts/verify-test-registration.mjs', `${root}/${prefix}-${i}/.local/test-selection.json`, `${root}/${prefix}-${i}/.local/${receipt}`], { stdio: 'inherit' });
+            }
+            assert.deepEqual(actual.sort(), files);
+            console.log(`All ${files.length} ${suite} files completed exactly once across ${count} isolated runners.`);
+          }
+          NODE
+
+  restore-drill:
+    # A backup export/destroy/restore rehearsal is a disaster-recovery drill,
+    # not a per-commit gate. On demand only.
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:16.9-alpine3.22@sha256:7c688148e5e156d0e86df7ba8ae5a05a2386aaec1e2ad8e6d11bdf10504b1fb7
+        env:
+          POSTGRES_USER: openbooks_owner
+          POSTGRES_PASSWORD: openbooks-owner-restore-test-password
+          POSTGRES_DB: openbooks_restore
+        ports:
+          - 5433:5432
+        options: >-
+          --health-cmd "pg_isready -U openbooks_owner -d openbooks_restore"
+          --health-interval 5s --health-timeout 5s --health-retries 20
+    env:
+      OPENBOOKS_DB_URL: postgres://openbooks_owner:openbooks-owner-restore-test-password@localhost:5433/openbooks_restore
+      OPENBOOKS_RUNTIME_DB_URL: postgres://openbooks_app:openbooks-runtime-restore-test-password@localhost:5433/openbooks_restore
+      # Cross-tenant (bypass) work runs on its own login (engine/src/platform/db.ts);
+      # the service superuser holds BYPASSRLS.
+      OPENBOOKS_BYPASS_DB_URL: postgres://openbooks_owner:openbooks-owner-restore-test-password@localhost:5433/openbooks_restore
+      OPENBOOKS_DB_PASSWORD: openbooks-runtime-restore-test-password
+      PGPASSWORD: openbooks-owner-restore-test-password
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Bootstrap restore-drill database
+        run: npx tsx scripts/bootstrap.ts
+      - name: Mark database as the owned ephemeral fixture
+        # Same authorization as every other database job: scratch-org fixtures
+        # fail closed on a database without this nonce, so without this step
+        # the drill below trips the interlock instead of rehearsing anything.
+        shell: bash
+        run: |
+          set -euo pipefail
+          MARKER="openbooks-ci-ephemeral-$(uuidgen)"
+          DB=$(psql "$OPENBOOKS_DB_URL" -Atc 'select current_database()')
+          psql "$OPENBOOKS_DB_URL" -v ON_ERROR_STOP=1 \
+            -c "comment on database \"$DB\" is '$MARKER'"
+          echo "OPENBOOKS_TEST_DB_MARKER=$MARKER" >> "$GITHUB_ENV"
+      - name: Export, destroy, restore, and verify an isolated backup
+        env:
+          OPENBOOKS_RESTORE_DRILL: "1"
+          OPENBOOKS_TRUSTED_TEST_BYPASS: "1"
+        run: >-
+          node --import tsx --import ./engine/src/testing/database-bypass.ts
+          --test --test-force-exit
+          engine/src/backup/restore.integration.test.ts
+
+  # The browser tests used to be one 24-minute serial job, and that job alone
+  # was the pipeline's critical path: every other partition finished inside 16
+  # minutes while this one built the app, ran the eight-spec `app` project, then
+  # ran ten workflow suites one after another. The work was already disjoint —
+  # the `app` project ignores e2e/workflows, and every workflow suite demands
+  # its own pristine tenant — so the serialisation bought no isolation it did
+  # not already have. Both halves now fan out.
+  #
+  # Every partition rebuilds the app instead of sharing one build artifact.
+  # The build is ~3.5 minutes, so funnelling the partitions through a single
+  # build job
+  # would add a dependency edge longer than the fan-out removes.
+  e2e-app:
+    needs: [scope, typecheck]
+    if: github.event_name == 'workflow_dispatch' && needs.scope.outputs.browser == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
+    services:
+      postgres:
+        image: postgres:16.9-alpine3.22@sha256:7c688148e5e156d0e86df7ba8ae5a05a2386aaec1e2ad8e6d11bdf10504b1fb7
+        env:
+          POSTGRES_USER: openbooks
+          POSTGRES_PASSWORD: openbooks
+          POSTGRES_DB: openbooks_e2e
+        ports:
+          - 5433:5432
+        options: >-
+          --health-cmd "pg_isready -U openbooks -d openbooks_e2e"
+          --health-interval 5s --health-timeout 5s --health-retries 12
+      redis:
+        image: redis:7.4.5-alpine3.21@sha256:bb186d083732f669da90be8b0f975a37812b15e913465bb14d845db72a4e3e08
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s --health-timeout 5s --health-retries 12
+    env:
+      OPENBOOKS_DB_URL: postgres://openbooks:openbooks@localhost:5433/openbooks_e2e
+      OPENBOOKS_RUNTIME_DB_URL: postgres://openbooks_app:openbooks-runtime-ci-password@localhost:5433/openbooks_e2e
+      # Cross-tenant (bypass) work runs on its own login (engine/src/platform/db.ts);
+      # the service superuser holds BYPASSRLS.
+      OPENBOOKS_BYPASS_DB_URL: postgres://openbooks:openbooks@localhost:5433/openbooks_e2e
+      OPENBOOKS_REDIS_URL: redis://localhost:6379/0
+      OPENBOOKS_DB_PASSWORD: openbooks-runtime-ci-password
+      PGPASSWORD: openbooks
+      ADMIN_EMAIL: e2e@openbooks.test
+      ADMIN_NAME: E2E Admin
+      ADMIN_PASSWORD: e2e-test-password-123
+      E2E_EMAIL: e2e@openbooks.test
+      E2E_PASSWORD: e2e-test-password-123
+      E2E_APPROVER_EMAIL: approver@openbooks.test
+      E2E_APPROVER_PASSWORD: approver-test-password-123
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+
+      - name: Load schema + seed admin
+        # bootstrap creates the first org, roles, calendars, and — because
+        # ADMIN_EMAIL is set — the admin login the specs authenticate with.
+        run: npx tsx scripts/bootstrap.ts
+
+      - name: Install Playwright browser
+        run: |
+          bash scripts/prepare-ci-apt.sh "${{ runner.environment }}"
+          timeout --signal=TERM --kill-after=10s 8m npx playwright install --with-deps chromium
+
+      - name: Generate ephemeral browser session secret
+        run: |
+          node --input-type=module <<'NODE'
+          import { randomBytes } from 'node:crypto';
+          import { appendFileSync } from 'node:fs';
+          const secret = randomBytes(48).toString('base64');
+          console.log(`::add-mask::${secret}`);
+          appendFileSync(process.env.GITHUB_ENV, `SESSION_SECRET=${secret}\n`);
+          NODE
+
+      - name: Restore Next compiler cache
+        # Restore-only. The previous key carried github.sha, so the primary key
+        # could never hit, a fresh entry was written on every green run, and the
+        # measured restore was 0s on every run inspected — the partitions were
+        # paying a cold 3.5-minute build each time. Keying on the web sources
+        # themselves makes an untouched frontend an exact hit, and one job owns
+        # the write so the partitions cannot race each other for it.
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: web/.next/cache
+          key: next-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-${{ hashFiles('web/**/*.ts', 'web/**/*.tsx', 'web/**/*.css', 'web/next.config.*') }}
+          restore-keys: |
+            next-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-
+
+      - name: Build browser application
+        # The production image's compiler and heap budget (Dockerfile): a
+        # cold build after a lockfile change stays within the runner.
+        env:
+          OPENBOOKS_DB_URL: ${{ env.OPENBOOKS_RUNTIME_DB_URL }}
+          NODE_OPTIONS: --max-old-space-size=12288
+        run: npm run build -w web
+
+      - name: Save Next compiler cache
+        # One writer, so eight partitions do not race to upload the same key.
+        if: always() && matrix.shard == 1
+        continue-on-error: true
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: web/.next/cache
+          key: next-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-${{ hashFiles('web/**/*.ts', 'web/**/*.tsx', 'web/**/*.css', 'web/next.config.*') }}
+
+      - name: Playwright app suite
+        env:
+          OPENBOOKS_DB_URL: ${{ env.OPENBOOKS_RUNTIME_DB_URL }}
+          E2E_PRODUCTION: "1"
+          E2E_IGNORE_HTTPS_ERRORS: "1"
+        run: npx playwright test --project app --shard=${{ matrix.shard }}/3
+
+      - name: Upload Playwright report
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: playwright-report-app-${{ matrix.shard }}
+          path: |
+            playwright-report/
+            test-results/
+            e2e-server.log
+          if-no-files-found: ignore
+
+  # One job per pair of workflow suites. The suites compose one cross-module
+  # year-end story but each provisions its own tenant profile (close-to-reporting
+  # provisions a USD base while quote-to-cash provisions CAD, and they share
+  # document sequences), so each still runs against its own pristine clone with
+  # serial workers — exactly as when they were steps. Pairs are balanced on
+  # measured runtime so no job is left holding the two slowest suites.
+  e2e-workflows:
+    name: e2e-workflows (${{ matrix.group }})
+    needs: [scope, typecheck]
+    if: github.event_name == 'workflow_dispatch' && needs.scope.outputs.browser == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # "<spec basename>:<database suffix>", balanced by observed runtime.
+          - group: close-and-procure
+            suites: "close-to-reporting:close procure-to-pay:procure"
+          - group: cash-and-tax
+            suites: "quote-to-cash:qtc fx-and-tax:fxtax"
+          # Payroll is deliberately NOT here. Its browser walk is long, it is
+          # the slowest suite in the repository, and it does not need to run on
+          # every commit — it moves only when a pack or the run wizard changes.
+          # It lives in .github/workflows/payroll-e2e.yml, which is
+          # workflow_dispatch only, so it is run on demand rather than as a
+          # merge gate. Do not add a payroll suite back into this matrix.
+          - group: bank
+            suites: "bank-to-books:bank"
+          - group: subscription-and-project
+            suites: "subscription-to-revenue:subrev project-cost-to-cash:w1"
+          - group: inventory-and-dashboard
+            suites: "inventory-to-cogs:inv dashboard:dash"
+    services:
+      postgres:
+        image: postgres:16.9-alpine3.22@sha256:7c688148e5e156d0e86df7ba8ae5a05a2386aaec1e2ad8e6d11bdf10504b1fb7
+        env:
+          POSTGRES_USER: openbooks
+          POSTGRES_PASSWORD: openbooks
+          POSTGRES_DB: openbooks_e2e
+        ports:
+          - 5433:5432
+        options: >-
+          --health-cmd "pg_isready -U openbooks -d openbooks_e2e"
+          --health-interval 5s --health-timeout 5s --health-retries 12
+      redis:
+        image: redis:7.4.5-alpine3.21@sha256:bb186d083732f669da90be8b0f975a37812b15e913465bb14d845db72a4e3e08
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s --health-timeout 5s --health-retries 12
+    env:
+      OPENBOOKS_DB_URL: postgres://openbooks:openbooks@localhost:5433/openbooks_e2e
+      OPENBOOKS_RUNTIME_DB_URL: postgres://openbooks_app:openbooks-runtime-ci-password@localhost:5433/openbooks_e2e
+      # Cross-tenant (bypass) work runs on its own login (engine/src/platform/db.ts);
+      # the service superuser holds BYPASSRLS.
+      OPENBOOKS_BYPASS_DB_URL: postgres://openbooks:openbooks@localhost:5433/openbooks_e2e
+      OPENBOOKS_REDIS_URL: redis://localhost:6379/0
+      OPENBOOKS_DB_PASSWORD: openbooks-runtime-ci-password
+      PGPASSWORD: openbooks
+      ADMIN_EMAIL: e2e@openbooks.test
+      ADMIN_NAME: E2E Admin
+      ADMIN_PASSWORD: e2e-test-password-123
+      E2E_EMAIL: e2e@openbooks.test
+      E2E_PASSWORD: e2e-test-password-123
+      E2E_APPROVER_EMAIL: approver@openbooks.test
+      E2E_APPROVER_PASSWORD: approver-test-password-123
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+
+      - name: Load schema + seed admin
+        run: npx tsx scripts/bootstrap.ts
+
+      - name: Seed workflow approver
+        # The close-to-reporting workflow requires a second actor: independent
+        # close approval and the controlled-reopen decision both refuse the
+        # requesting user, and no HTTP endpoint creates users. Both sessions log
+        # in through the real /api/login; the extra user is inert elsewhere.
+        env:
+          E2E_SEED_APPROVER: "1"
+          E2E_APPROVER_EMAIL: approver@openbooks.test
+          E2E_APPROVER_PASSWORD: approver-test-password-123
+        run: node --import tsx e2e/workflows/support/seed-e2e-approver.ts
+
+      - name: Install Playwright browser
+        run: |
+          bash scripts/prepare-ci-apt.sh "${{ runner.environment }}"
+          timeout --signal=TERM --kill-after=10s 8m npx playwright install --with-deps chromium
+
+      - name: Generate ephemeral browser session secret
+        run: |
+          node --input-type=module <<'NODE'
+          import { randomBytes } from 'node:crypto';
+          import { appendFileSync } from 'node:fs';
+          const secret = randomBytes(48).toString('base64');
+          console.log(`::add-mask::${secret}`);
+          appendFileSync(process.env.GITHUB_ENV, `SESSION_SECRET=${secret}\n`);
+          NODE
+
+      - name: Restore Next compiler cache
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: web/.next/cache
+          key: next-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-${{ hashFiles('web/**/*.ts', 'web/**/*.tsx', 'web/**/*.css', 'web/next.config.*') }}
+          restore-keys: |
+            next-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-
+
+      - name: Snapshot pristine workflow databases
+        # Snapshot the bootstrapped tenant once, right after seeding and before
+        # the build or any server can touch it, then clone one database per
+        # suite in this group. Template sources must have no sessions;
+        # PGDATABASE=postgres keeps our own session off the template source.
+        env:
+          PGDATABASE: postgres
+          SUITES: ${{ matrix.suites }}
+        shell: bash
+        run: |
+          set -o pipefail
+          psql "$OPENBOOKS_DB_URL" -c "CREATE DATABASE openbooks_e2e_tmpl TEMPLATE openbooks_e2e"
+          for pair in $SUITES; do
+            psql "$OPENBOOKS_DB_URL" -c "CREATE DATABASE openbooks_e2e_${pair##*:} TEMPLATE openbooks_e2e_tmpl"
+          done
+
+      - name: Build browser application
+        # The production image's compiler and heap budget (Dockerfile): a
+        # cold build after a lockfile change stays within the runner.
+        env:
+          OPENBOOKS_DB_URL: ${{ env.OPENBOOKS_RUNTIME_DB_URL }}
+          NODE_OPTIONS: --max-old-space-size=12288
+        run: npm run build -w web
+
+      - name: Playwright workflow suites
+        # Both suites in the group run even if the first fails, so one push
+        # reports every broken workflow rather than only the earliest. The
+        # group still gates the merge: any failure exits non-zero.
+        env:
+          SUITES: ${{ matrix.suites }}
+          E2E_PRODUCTION: "1"
+          E2E_IGNORE_HTTPS_ERRORS: "1"
+        shell: bash
+        run: |
+          set -o pipefail
+          status=0
+          for pair in $SUITES; do
+            spec="${pair%%:*}"
+            echo "::group::playwright workflows ${spec}"
+            # The runtime and bypass pools must stay on the SAME database.
+            # Since the runtime/bypass role split, cross-tenant reads (for example
+            # subscription bill-now resolving the owning org) go through the
+            # bypass pool while the suite's writes go through the runtime pool;
+            # overriding only OPENBOOKS_DB_URL left bypass on the shared
+            # template source, so bypass reads missed every row the suite had
+            # just written (422 "subscription not found"). Keep the bypass
+            # credential, swap only the dbname to this suite's clone.
+            OPENBOOKS_DB_URL="postgres://openbooks_app:${OPENBOOKS_DB_PASSWORD}@localhost:5433/openbooks_e2e_${pair##*:}" \
+            OPENBOOKS_BYPASS_DB_URL="${OPENBOOKS_BYPASS_DB_URL%/*}/openbooks_e2e_${pair##*:}" \
+            PLAYWRIGHT_HTML_OUTPUT_DIR="playwright-report/${spec}" \
+              npx playwright test --project workflows --workers=1 --output="test-results/${spec}" "e2e/workflows/${spec}.spec.ts" || status=1
+            if [ -f e2e-server.log ]; then
+              mkdir -p "test-results/${spec}"
+              cp e2e-server.log "test-results/${spec}/e2e-server.log"
+            fi
+            echo "::endgroup::"
+          done
+          exit $status
+
+      - name: Upload Playwright report
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: playwright-report-${{ matrix.group }}
+          path: |
+            playwright-report/
+            test-results/
+            e2e-server.log
+          if-no-files-found: ignore
+
+  full-verification:
+    # Manual full-suite attestation. Runs ONLY on workflow_dispatch full runs,
+    # and only if every partition and both browser tiers actually succeeded.
+    # It no longer clears releases — publish-container proves its own focused
+    # smoke set — but it remains the on-demand proof that the entire suite is
+    # green on one commit.
+    #
+    # Do not add `if: always()`. Its whole value is that it cannot exist
+    # unless everything it needs really passed.
+    needs: [scope, typecheck, unit, database, simulation, integration, restore-drill, e2e-app, e2e-workflows]
+    if: github.event_name == 'workflow_dispatch' && needs.scope.outputs.full == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24
+      - name: Record exhaustive verification
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/verification-receipt.mjs verification.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: full-verification
+          path: verification.json
+          if-no-files-found: error

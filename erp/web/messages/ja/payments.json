@@ -1,0 +1,347 @@
+{
+  "page": {
+    "title": "支払",
+    "description": "選択から決済まで、支払業務と銀行支払処理を管理します。",
+    "newPayment": "新規支払",
+    "newRun": "新規支払処理",
+    "tabs": {
+      "payments": "支払",
+      "runs": "支払処理"
+    }
+  },
+  "setup": {
+    "title": "お支払い方法を保存",
+    "intro": "{org}とのお取引のため、{party}様のお支払い方法を保存します。",
+    "providerLine": "{provider}による安全なセットアップ。",
+    "noChargeToday": "本日お支払いは発生しません。今後の請求書はこの方法で自動的にお支払いいただけます。",
+    "singleUse": "このリンクは1回限り有効です。途中で離れた場合は、送信者に新しいリンクを依頼してください。",
+    "continue": "{provider}へ進む",
+    "continueFailed": "セットアップを開始できませんでした。接続を確認して再試行するか、送信者に新しいリンクを依頼してください。",
+    "alreadySaved": "このお支払い方法はすでに保存されています。",
+    "alreadySavedDetail": "{brand}（下4桁 {last4}）は登録済みです。お手続きは不要です。このウィンドウを閉じてください。",
+    "alreadySavedNoDetail": "お支払い方法は登録済みです。お手続きは不要です。このウィンドウを閉じてください。",
+    "invalidTitle": "このセットアップリンクは無効です。",
+    "invalidDetail": "リンクの有効期限が切れているか、使用済みの可能性があります。送信者に新しいリンクを依頼してください。",
+    "withdrawnTitle": "このセットアップリンクは取り消されました。",
+    "withdrawnDetail": "お支払い方法を保存するには、送信者に新しいリンクを依頼してください。",
+    "savedTitle": "お支払い方法を保存しました",
+    "savedDetail": "{brand}（下4桁 {last4}）を{org}に登録しました。今後の請求書は自動的にお支払いいただけます。このウィンドウを閉じてください。",
+    "savedNoDetail": "お支払い方法を{org}に登録しました。今後の請求書は自動的にお支払いいただけます。このウィンドウを閉じてください。"
+  },
+  "list": {
+    "searchPlaceholder": "{side, select, ap {支払、仕入先、参照番号を検索…} other {支払、得意先、参照番号を検索…}}",
+    "newLabel": "{side, select, ap {新規支払} other {新規入金}}",
+    "columns": {
+      "document": "{side, select, ap {支払} other {入金}}",
+      "payment": "支払",
+      "bankAccount": "銀行勘定",
+      "ref": "参照番号"
+    },
+    "empty": {
+      "title": "{side, select, ap {支払がまだありません} other {入金がまだありません}}",
+      "description": "{side, select, ap {最初の仕入先への支払を記録して、未払の仕入請求書の消込を始めましょう。} other {最初の入金を記録して、未回収の請求書の消込を始めましょう。}}"
+    }
+  },
+  "newButton": {
+    "createDraftFailed": "下書きを作成できませんでした"
+  },
+  "drawer": {
+    "draftHint": "下書き — 変更は自動的に保存されます。",
+    "viewGlImpact": "総勘定元帳への影響を表示",
+    "postBlocked": {
+      "noParty": "{side, select, ap {仕入先を選択} other {得意先を選択}}",
+      "noBankAccount": "{side, select, ap {支払口座を選択} other {入金口座を選択}}",
+      "invalidRows": "転記する前に適用行を修正してください",
+      "noAllocations": "{side, select, ap {支払を少なくとも1件の請求書に適用} other {入金を少なくとも1件の請求書に適用するか、受領額を入力}}",
+      "generic": "転記する前に支払内容を入力してください"
+    },
+    "postAction": "{side, select, ap {支払して記帳} other {入金して記帳}}",
+    "bankAccount": "銀行勘定",
+    "selectPartyPlaceholder": "{side, select, ap {仕入先を選択…} other {得意先を選択…}}",
+    "selectBankAccountPlaceholder": "銀行勘定を選択…",
+    "referencePlaceholder": "小切手 / EFT 参照番号…",
+    "openItems": "{side, select, ap {未払の仕入請求書} other {未回収の請求書}}",
+    "amountReceived": "受領金額",
+    "receivedShort": "受取額が消込額を下回っています — 受取額を増やすか、消込を減らしてください。",
+    "receivedOnAccount": "消込を超えて受け取った {amount} {currency} は顧客のクレジットとして口座に残ります。",
+    "autoApply": "自動適用",
+    "reservedByRun": "支払実行 {runNumber} で予約済み",
+    "openItemAccount": "勘定 {account}",
+    "otherControlAccount": "別の勘定にあります — 別の支払で消し込んでください",
+    "autoApplyFailed": "適用案を提示できませんでした",
+    "autoApplyNone": "この金額に一致する未消込項目はありません",
+    "autoApplyDone": "{count, plural, one {# 件の項目} other {# 件の項目}}に適用しました（{strategy}）",
+    "autoApplyStrategy": {
+      "reference": "参照番号による",
+      "exact": "完全一致",
+      "fifo": "古い順",
+      "none": "なし"
+    },
+    "selectPartyHint": "{side, select, ap {仕入先を選択すると、未消込項目が一覧表示されます。} other {得意先を選択すると、未消込項目が一覧表示されます。}}",
+    "loadingOpenItems": "未消込項目を読み込み中…",
+    "noOpenItems": "{side, select, ap {この仕入先に未払の仕入請求書はありません。} other {この得意先に未回収の請求書はありません。}}",
+    "columns": {
+      "apply": "適用",
+      "document": "ドキュメント",
+      "due": "期日",
+      "original": "元の金額",
+      "appliedToDate": "適用済み累計",
+      "open": "未消込",
+      "appliedOn": "適用日",
+      "applied": "適用額",
+      "rateEvidence": "レート証憑"
+    },
+    "targetAmount": "消込額（{currency}）",
+    "sourceAmount": "支払額（{currency}）",
+    "settlementRate": "レート：{source} あたり {target}",
+    "rateReferencePlaceholder": "銀行通知または契約参照…",
+    "rateSource": { "manual": "手動レート", "contractual": "契約レート", "provider": "テナント為替レート" },
+    "applyAriaLabel": "{document} に適用",
+    "invalidAllocation": "金額は正数で未消込残高以内とし、証憑付き決済レートで正確に一致する必要があります。",
+    "appliedTo": "適用先",
+    "voidedNote": "この支払は取り消され、記帳が逆仕訳されました。",
+    "noLiveApplications": "有効な適用はありません。",
+    "kind": {
+      "vendorBill": "仕入請求書",
+      "customerInvoice": "請求書",
+      "expenseReport": "経費精算",
+      "journal": "仕訳",
+      "entry": "仕訳"
+    },
+    "saveState": {
+      "saved": "すべての変更を保存しました",
+      "error": "保存に失敗しました — 修正して再試行してください",
+      "dirty": "未保存の変更があります…"
+    },
+    "applyingSummary": "{count, plural, one {# 件の項目に適用中} other {# 件の項目に適用中}} · <total>合計 {amount}</total>",
+    "totalAmount": "合計 {amount}",
+    "toasts": {
+      "loadOpenItemsFailed": "未消込項目を読み込めませんでした",
+      "autosaveFailed": "自動保存に失敗しました",
+      "postFailed": "記帳に失敗しました",
+      "posted": "{side, select, ap {支払を記帳して適用しました} other {入金を記帳して適用しました}}"
+    },
+    "deleteConfirmTitle": "この支払を削除しますか？",
+    "deleteConfirmBody": "下書きの支払を完全に削除します。元に戻せません。",
+    "deleteConfirmAction": "削除する",
+    "deleted": "支払を削除しました",
+    "deleteFailed": "削除に失敗しました"
+  },
+  "eft": {
+    "notConfiguredTitle": "EFT 送金元が構成されていません",
+    "notConfiguredListDescription": "支払処理は引き続き組み立てられますが、管理者が EFT 送金元の設定を完了するまで銀行ファイルの出力は無効です。不足フィールド：{missing}。",
+    "notConfiguredDrawerDescription": "管理者が EFT 送金元の設定を完了するまで、銀行ファイルの出力は無効です。不足フィールド：{missing}。"
+  },
+  "configuration": {
+    "notConfiguredTitle": "支払設定が未完了です",
+    "notConfiguredDescription": "支払処理を組み立てる前に、<setup>支払・銀行設定</setup>で資金プロファイルを作成してください。",
+    "collectionsNotConfiguredTitle": "口座振替設定が未完了です",
+    "collectionsNotConfiguredDescription": "回収処理を組み立てる前に、<setup>支払・銀行設定</setup>で引落銀行プロファイルとマンデートを作成してください。",
+    "runNotReadyTitle": "この支払処理は準備ができていません",
+    "runNotReadyDescription": "ファイルを生成する前に、プロファイル構成を完了してください。不足または不正：{missing}。"
+  },
+  "runBuilder": {
+    "title": "新規支払処理",
+    "description": "資金勘定と仕入請求書を選択し、確認用の下書き処理を作成します。",
+    "collectionTitle": "新規口座振替処理",
+    "collectionDescription": "回収プロファイルと未回収の請求書を選択し、確認用の下書き処理を作成します。",
+    "noOpenBills": "未消込残高が一致する記帳済みの仕入請求書はありません。",
+    "noOpenInvoices": "未消込残高が一致する記帳済みの請求書はありません。",
+    "selectAllAriaLabel": "このページのすべての仕入請求書を選択",
+    "selectAriaLabel": "{document} を選択",
+    "columns": {
+      "bill": "仕入請求書",
+      "invoice": "請求書",
+      "due": "期日",
+      "ref": "参照番号",
+      "bankDetails": "銀行情報",
+      "mandate": "引落マンデート",
+      "openBalance": "未消込残高"
+    },
+    "bankApproved": "登録済み",
+    "bankMissing": "未登録",
+    "bankPending": "承認待ち",
+    "bankUndated": "承認日なし",
+    "bankPendingHint": "この銀行情報は承認待ちです。この仕入先への支払い前に承認センターで承認してください。",
+    "bankUndatedHint": "この銀行情報は承認済みとなっていますが承認日がないため、支払実行では使用できません。仕入先の銀行情報を開き、再度保存して承認し直してください。",
+    "bankMissingHint": "この仕入先には承認済みの銀行口座がありません。仕入先の銀行情報で口座を追加し、承認してください。",
+    "mandateActive": "有効",
+    "mandateMissing": "未登録",
+    "payFromBankAccount": "支払銀行プロファイル",
+    "selectBankAccountPlaceholder": "支払プロファイルを選択…",
+    "noBankAccounts": "有効な支払プロファイルがありません",
+    "fundsDate": "資金日付",
+    "captureDiscounts": "利用可能な早期支払割引を適用する",
+    "applyCredits": "利用可能な仕入先クレジットを適用する",
+    "selectedForPayment": "支払対象に選択",
+    "selectedForCollection": "回収対象に選択",
+    "selectionSummary": "{count, plural, one {# 件の仕入請求書} other {# 件の仕入請求書}} · <total>{amount}</total>",
+    "collectionSummary": "{count, plural, one {# 件の請求書} other {# 件の請求書}} · <total>{amount}</total>",
+    "createRun": "支払処理を作成",
+    "createCollectionRun": "回収処理を作成",
+    "toasts": {
+      "createFailed": "支払処理を作成できませんでした",
+      "created": "支払処理 {number} を作成しました"
+    }
+  },
+  "runs": {
+    "collectionRunsHeading": "口座振替処理",
+    "collectionDescription": "得意先の回収ファイルを承認・生成・送付・記帳・決済します。",
+    "openInvoicesHeading": "未回収の請求書",
+    "openInvoicesDescription": "選択前に、未回収の請求書と引落マンデートの準備状況を確認します。",
+    "invoicesSearchPlaceholder": "請求書または得意先を検索…",
+    "openBillsHeading": "支払対象の未払仕入請求書",
+    "openBillsDescription": "複数の仕入先にまたがって仕入請求書を選択します。仕入先ごとに1つの支払指図になります。",
+    "billsSearchPlaceholder": "仕入請求書、仕入先、参照番号を検索…",
+    "runsHeading": "支払処理",
+    "description": "下書きを確認し、銀行ファイルを出力して、記帳済みの支払を確定します。",
+    "searchPlaceholder": "処理または銀行勘定を検索…",
+    "noRunsYet": "支払処理はまだありません。仕入請求書の支払準備ができたら最初の処理を作成してください。",
+    "noCollectionRunsYet": "口座振替処理はまだありません。承認済みの請求書の回収準備ができたら最初の処理を作成してください。",
+    "columns": {
+      "run": "処理",
+      "bankAccount": "銀行勘定",
+      "method": "方法",
+      "fundsDate": "資金日付",
+      "payments": "支払"
+    },
+    "method": {
+      "eft": "EFT",
+      "ach": "ACH",
+      "sepa": "SEPA",
+      "wire": "電信送金",
+      "cheque": "小切手",
+      "direct_debit": "口座振替",
+      "positive_pay": "Positive Pay",
+      "custom": "カスタム"
+    },
+    "status": {
+      "confirmed": "確定済み",
+      "generated": "ファイル生成済み",
+      "delivered": "送付済み",
+      "settled": "決済済み",
+      "returned": "返却済み",
+      "partially_failed": "一部失敗",
+      "rejected": "却下",
+      "rolled_back": "ロールバック済み"
+    }
+  },
+  "runDrawer": {
+    "descriptionEft": "{bank} からの支払処理",
+    "descriptionEftWithDate": "{bank} からの支払処理 · 資金日付 {date}",
+    "bankAccountFallback": "銀行勘定",
+    "cancelRun": "処理を取り消し",
+    "downloadFile": "ファイルをダウンロード",
+    "downloadBlockedTitle": "先にプロファイルと銀行情報の問題を解決してください",
+    "submitRun": "支払処理を申請する",
+    "generateFile": "ファイルを生成",
+    "reprocess": "再処理",
+    "resolveDelivered": "銀行の受領を確認",
+    "resolveApproved": "再送のために解放",
+    "rollback": "ロールバック",
+    "postPayments": "支払を記帳",
+    "paymentsSummary": "{count, plural, one {# 件の支払} other {# 件の支払}} · <total>合計 {amount}</total>",
+    "payeesMissingBankDetails": "銀行情報が不正な取引相手",
+    "filesTitle": "支払ファイル",
+    "sourcesTitle": "元取引",
+    "instructionsTitle": "支払指図",
+    "searchInstructions": "指図を検索…",
+    "activityTitle": "最近のアクティビティ",
+    "systemActor": "システム",
+    "adjustments": "割引 {discount} · クレジット {credit}",
+    "reason": "理由",
+    "reasonRequired": "理由を入力してください。支払の監査証跡に保持されます。",
+    "bankAttestationHelp": "この支払実行のファイルは銀行に送信済みです。ロールバックすると請求書が再び支払対象になるため、まずファイルが処理されておらず今後も処理されないことを銀行に確認してください。",
+    "bankAttestationLabel": "銀行が送信済みファイルを処理していないことを証明するには {runNumber} と入力してください",
+    "recordOutcome": "結果を記録",
+    "outcome": { "title": "銀行の結果", "description": "{payee} の決済または返却を記録します。", "status": "結果", "settled": "決済済み", "returned": "返却済み", "rejected": "銀行により却下", "effectiveOn": "発効日", "bankReference": "銀行参照番号", "returnCode": "返却コード", "returnReason": "返却理由", "reversalWarning": "返却または却下は記帳済みの支払を逆仕訳し、対象の仕入請求書を再度未払に戻します。" },
+    "columns": {
+      "payee": "受取人",
+      "payment": "支払",
+      "bankDetails": "銀行情報"
+    },
+    "bankApproved": "登録済み",
+    "instructionStatus": {
+      "pending": "保留中",
+      "approved": "承認済み",
+      "generated": "生成済み",
+      "sent": "送信済み",
+      "settled": "決済済み",
+      "returned": "返却済み",
+      "rejected": "却下",
+      "failed": "失敗",
+      "reversed": "逆仕訳済み",
+      "cancelled": "取り消し済み"
+    },
+    "fileStatus": { "generated": "生成済み", "pending_approval": "承認待ち", "approved": "承認済み", "rejected": "却下", "delivered": "送付済み", "superseded": "置換済み", "voided": "無効化済み", "delivering": "送信中", "delivery_uncertain": "送信結果不明" },
+    "events": {
+      "run_created": "支払処理を作成しました", "run_submitted": "支払処理を申請しました", "run_approved": "支払処理を承認しました", "run_rejected": "支払処理を却下しました",
+      "file_generated": "支払ファイルを生成しました", "file_reprocessed": "支払ファイルを再処理しました", "file_approved": "支払ファイルを承認しました", "file_rejected": "支払ファイルを却下しました",
+      "file_downloaded": "支払ファイルをダウンロードしました", "file_delivered_sftp": "支払ファイルを SFTP で送付しました", "run_rolled_back": "支払処理をロールバックしました",
+      "run_posting_started": "支払処理の計上を開始しました", "run_posting_completed": "支払処理を計上しました",
+      "run_posting_failed": "支払処理の計上に失敗しました", "run_posting_recovered": "支払処理の計上を回復しました",
+      "run_cancelled": "支払処理を取り消しました",
+      "file_delivery_failed": "支払ファイルの送付に失敗しました",
+      "instruction_sent": "支払を送信しました", "instruction_settled": "支払を決済しました", "instruction_returned": "支払が返却されました", "instruction_rejected": "支払が却下されました"
+    },
+    "eventsDetail": {
+      "postingOutcome": "{posted}件送信 · {failed}件失敗 · {pending}件保留中"
+    },
+    "confirmPost": "{count, plural, one {# 件の支払} other {# 件の支払}}（合計 {total}）を総勘定元帳に記帳し、選択した仕入請求書に適用しますか？",
+    "toasts": {
+      "postFailed": "記帳に失敗しました",
+      "postedWithFailures": "{count} 件を記帳しました。失敗：{failures}",
+      "posted": "{count, plural, one {# 件の支払を記帳して適用しました} other {# 件の支払を記帳して適用しました}}",
+      "cancelFailed": "処理を取り消せませんでした",
+      "cancelled": "処理を取り消しました",
+      "deliverFailed": "ファイルを送付できませんでした",
+      "delivered": "{path} に送付しました"
+      ,"actionFailed": "支払アクションに失敗しました"
+      ,"submittedForApproval": "支払処理を承認申請しました"
+      ,"submittedApproved": "支払処理を申請し、承認しました（適用される承認フローはありません）"
+      ,"fileGenerated": "支払ファイルを生成しました"
+      ,"fileReprocessed": "支払ファイルを再処理しました"
+      ,"deliveryResolved": "配送の解決を記録しました"
+      ,"rolledBack": "支払処理をロールバックしました"
+      ,"outcomeFailed": "銀行の結果を記録できませんでした"
+      ,"outcomeSaved": "銀行の結果を記録しました"
+    },
+    "deliverSftp": "SFTP に送付",
+    "deliverHint": "この処理の支払ファイルを銀行またはパートナーの SFTP フォルダに送付し、取得してもらいます。",
+    "sftpServer": "SFTP ログイン",
+    "noSftpServers": "SFTP ログインがまだありません。設定 → SFTP で追加してください。"
+  },
+  "invoiceWriteOff": {
+    "title": "残高を貸倒償却",
+    "start": "貸倒償却",
+    "hint": "償却勘定を借方に計上し、未収残高を消し込む貸方メモを記録します。現金の動きはありません。この貸方メモを取り消すと残高は再び未収になります。",
+    "open": "未収 {amount}",
+    "amount": "償却金額",
+    "amountExpected": "金額",
+    "date": "償却日",
+    "reason": "理由",
+    "reasonPlaceholder": "回収不能と判断した理由",
+    "reasonRequired": "貸倒償却には理由が必要です。回収不能と判断した理由を入力してください。",
+    "aboveOpen": "償却金額は未収残高 {amount} を超えられません。",
+    "submit": "貸倒償却を記録",
+    "failed": "請求書を貸倒償却できませんでした"
+  },
+  "creditApplications": {
+    "title": "クレジットの充当",
+    "remaining": "残り {amount}",
+    "apply": "未決済項目に充当",
+    "confirmApply": "クレジットを充当",
+    "release": "解除",
+    "document": "伝票",
+    "openAmount": "未決済",
+    "applyAmount": "充当額",
+    "appliedOn": "充当日",
+    "noOpenItems": "この取引先には、クレジットを充当できる未決済項目がありません。",
+    "nothingSelected": "少なくとも 1 件の未決済項目に金額を入力してください。",
+    "applyFailed": "クレジットを適用できませんでした。",
+    "releaseFailed": "適用を解除できませんでした。",
+    "unappliedCreditTitle": "未充当入金",
+    "prepaymentTitle": "仕入先前払",
+    "unappliedRemaining": "未充当 {amount}"
+  }
+}

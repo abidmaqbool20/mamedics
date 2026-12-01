@@ -1,0 +1,379 @@
+{
+  "list": {
+    "title": "库存",
+    "description": "在库估值与库存变动 — 采用先进先出、移动平均或标准成本核算。",
+    "searchPlaceholder": "搜索物料或库位…",
+    "emptyTitle": "暂无库存",
+    "emptyDescription": "先在设置中配置物料的成本核算方案，再入库。",
+    "newButton": "新建变动",
+    "view": "查看"
+  },
+  "receive": {
+    "action": "按采购订单收货",
+    "title": "按采购订单收货",
+    "empty": "没有等待收货的采购订单。",
+    "openLines": "还有 {count} 行待收货"
+  },
+  "view": {
+    "onhand": "在库",
+    "movements": "变动",
+    "locations": "库位",
+    "bom": "物料清单",
+    "counts": "盘点",
+    "planning": "计划"
+  },
+  "bom": {
+    "columns": {
+      "effectiveFrom": "生效日期",
+      "effectiveTo": "失效日期",
+      "operationSeq": "工序顺序",
+      "scrapPct": "报废率 %",
+      "isByproduct": "行类型",
+      "outputCostWeight": "相对成本权重",
+      "effectiveRequirement": "每单位有效用量"
+    },
+    "values": {
+      "component": "组件",
+      "byproduct": "副产品",
+      "jointOutput": "联产品"
+    },
+    "refusals": {
+      "effectivityOverlap": "组件 {component} 的生效期间 {windows} 存在重叠。请调整日期，或在适用时指定不同的工序或副产品类型。",
+      "invalidDate": "请输入 YYYY-MM-DD 格式的真实日历日期。",
+      "invalidRange": "失效日期必须晚于生效日期。",
+      "invalidScrap": "报废率必须是大于或等于 0 且小于 100 的精确小数。",
+      "invalidOperation": "工序顺序必须是正整数。",
+      "manufacturingDisabled": "请在公司设置 → 功能中启用制造，以编辑工序和副产品设置。"
+    },
+    "jointOutputNote": "联产品按数量和每基本单位的相对权重分摊生产成本。主产品的权重为1。副产品仍单独按可变现净值计价。",
+    "help": {
+      "scrapPct": "在每单位用量上额外加上此百分比。若用量已包含损耗，请保持为 0。",
+      "effectiveRequirement": "父项目每一单位的需求量：用量 ×（1 + 报废率 %）。工单使用相同的计算。"
+    }
+  },
+  "labels": {
+    "item": "物料",
+    "location": "库位",
+    "quantity": "数量",
+    "avgCost": "平均成本",
+    "value": "价值",
+    "date": "日期",
+    "kind": "类型",
+    "unitCost": "单位成本"
+  },
+  "kind": {
+    "receipt": "入库",
+    "issue": "出库",
+    "transfer_out": "调出",
+    "transfer_in": "调入",
+    "adjustment": "调整",
+    "count": "盘点",
+    "assembly_build": "组装生产",
+    "assembly_consume": "组装领用",
+    "return": "退回",
+    "assembly_disassembly": "装配件拆解",
+    "assembly_recovery": "回收组件"
+  },
+  "drawer": {
+    "postingDate": "过账日期",
+    "title": "库存变动",
+    "post": "过账",
+    "action": "操作",
+    "actions": {
+      "receive": "入库",
+      "issue": "出库",
+      "adjust": "调整",
+      "transfer": "调拨",
+      "build": "组装生产",
+      "landed": "到岸成本",
+      "disassemble": "拆解库存",
+      "reverse": "冲销移动"
+    },
+    "hint": {
+      "receive": "按成本入库（借 库存 / 贷 对方科目）。",
+      "issue": "出库结转销售成本（借 销售成本 / 贷 库存）。",
+      "adjust": "针对调整科目修正在库数量。",
+      "transfer": "按结转成本在两个库位之间调拨库存。",
+      "build": "按物料清单领用组件，并按成本产出成品。",
+      "landed": "将运费/关税资本化计入物料的在库成本层。",
+      "disassemble": "从已记录的生产中回收组件。回收使用原始物料清单及成本证据；报废和其他成本差额计入配置的调整或差异科目。",
+      "reverse": "追加受控冲销。一次装配操作的所有移动一并冲销；请先冲销后续操作。"
+    },
+    "selectItem": "选择物料",
+    "selectLocation": "选择库位",
+    "selectAccount": "选择科目",
+    "quantityDelta": "数量（+/-）",
+    "offsetAccount": "对方科目",
+    "offsetHint": "入库时贷记的科目（清算、已收货未开票或期初余额）。",
+    "memoPlaceholder": "可选备注",
+    "missingFields": "物料、库位和数量为必填项",
+    "failed": "变动失败",
+    "posted": "已过账变动（{value}）",
+    "fromLocation": "调出库位",
+    "toLocation": "调入库位",
+    "assemblyItem": "组装物料",
+    "amount": "金额",
+    "freightAccount": "运费 / 关税科目",
+    "freightHint": "运费当前所在的科目；它将结转至库存。",
+    "basis": "分摊依据",
+    "bases": {
+      "value": "按价值",
+      "quantity": "按数量"
+    },
+    "sourceMovement": "来源移动",
+    "selectSourceMovement": "按物料、库位、日期或移动编号搜索",
+    "loadMovementsFailed": "无法加载来源移动",
+    "moreMovements": "加载更多来源移动",
+    "movementReason": "本次操作原因",
+    "reversed": "库存操作已冲销"
+  },
+  "advanced": {
+    "errors": {
+      "failed": "失败"
+    },
+    "toasts": {
+      "saved": "已保存"
+    },
+    "transfers": {
+      "newOrder": "新建调拨单",
+      "from": "调出",
+      "to": "调入",
+      "item": "物料",
+      "qty": "数量",
+      "inTransitAccount": "在途科目（可选覆盖）",
+      "useControlAccount": "使用统制科目",
+      "createDraft": "创建草稿",
+      "help": "发出按借记在途 / 贷记存货记账。接收方收货后冲销在途。如不覆盖，请设置 controlAccounts.inventoryInTransit。",
+      "table": {
+        "number": "单号",
+        "fromTo": "调出 → 调入",
+        "status": "状态",
+        "ordered": "已下单"
+      },
+      "ship": "发出",
+      "receive": "接收",
+      "noneYet": "尚无调拨单。"
+    },
+    "landed": {
+      "newVoucher": "多收货到岸成本凭证",
+      "amount": "金额",
+      "basis": "基准",
+      "basisValue": "按金额",
+      "basisQuantity": "按数量",
+      "basisWeight": "按重量",
+      "freightAccount": "运费科目",
+      "targetItem": "目标物料",
+      "location": "地点",
+      "addTarget": "添加目标",
+      "remove": "移除",
+      "postVoucher": "记账凭证",
+      "table": {
+        "number": "单号",
+        "date": "日期",
+        "basis": "基准",
+        "amount": "金额",
+        "status": "状态"
+      },
+      "noneYet": "尚无到岸成本凭证。",
+      "reverse": {
+        "openButton": "冲销到岸成本凭证",
+        "title": "冲销到岸成本凭证",
+        "description": "原凭证、分摊和日记账保持不变。冲销凭证冲回总账，负数分摊证据冲回成本层。",
+        "voucher": "凭证",
+        "selectVoucher": "选择一张已记账凭证",
+        "nonePosted": "没有已记账的到岸成本凭证。",
+        "voucherRequired": "需要一张已记账凭证",
+        "reversalDate": "冲销日期",
+        "reason": "原因",
+        "reasonPlaceholder": "该凭证需要冲销的原因（5-500个字符）",
+        "reasonLength": "冲销原因必须为5到500个字符",
+        "reverse": "冲销凭证",
+        "reversed": "到岸成本凭证已冲销",
+        "alreadyReversed": "该凭证已被冲销",
+        "reverseFailed": "凭证冲销失败",
+        "loadFailed": "无法加载到岸成本凭证"
+      }
+    },
+    "lots": {
+      "lotNumber": "批号",
+      "openRecallReport": "打开召回报表",
+      "table": {
+        "lot": "批次",
+        "item": "物料",
+        "expiry": "有效期"
+      },
+      "noneYet": "尚无批次——请收货时填写批号。"
+    }
+  },
+  "counts": {
+    "title": "循环盘点",
+    "description": "基于盘点单的实物盘点——快照库存、计数、复核，然后将差异过账为库存调整。",
+    "newButton": "新建盘点",
+    "empty": "暂无盘点单。新建一张以快照库存并开始计数。",
+    "emptyViewer": "尚无盘点。盘点由具有库存过账权限的人员发起——请其发起首次盘点。",
+    "failed": "盘点请求失败",
+    "created": "盘点单已创建",
+    "creating": "创建中…",
+    "updated": "盘点单已更新",
+    "columns": {
+      "date": "盘点日期",
+      "location": "地点",
+      "status": "状态",
+      "progress": "已计数",
+      "variance": "差异",
+      "memo": "备注",
+      "item": "物料",
+      "stockLocation": "库位",
+      "lot": "批次",
+      "expected": "预期数",
+      "counted": "实盘数",
+      "movement": "调整",
+      "foundUnitCost": "盘盈单位成本"
+    },
+    "statusNames": {
+      "draft": "草稿",
+      "counting": "计数中",
+      "review": "复核中",
+      "posted": "已过账",
+      "cancelled": "已取消"
+    },
+    "actions": {
+      "start": "开始计数",
+      "submit": "送复核",
+      "post": "过账调整",
+      "return": "退回计数",
+      "cancel": "取消盘点",
+      "record": "记录实数",
+      "save": "保存",
+      "recount": "重新快照",
+      "recountHint": "从当前库存重新快照预期数并清空已计数值",
+      "setDate": "设置日期",
+      "close": "关闭"
+    },
+    "create": {
+      "title": "新建循环盘点",
+      "submit": "创建盘点单",
+      "location": "业务地点",
+      "subsidiary": "所属子公司",
+      "selectLocation": "选择地点…",
+      "selectSubsidiary": "选择子公司…",
+      "selectItem": "选择物料…",
+      "selectStockLocation": "选择库位…",
+      "selectLot": "批次（如管理）…",
+      "missingFields": "请选择地点、子公司、日期并至少添加一行。",
+      "lineMissingItem": "第{line}行：请选择物料。",
+      "lineMissingStockLocation": "第{line}行：请选择库位。",
+      "noStockLocations": "此地点尚无库位。",
+      "manageStockLocations": "设置库位",
+      "needsCosting": "{count, plural, other {有 # 个有效物料没有成本档案，暂时无法盘点。请在物料记录中添加档案。}}",
+      "openItems": "打开物料",
+      "needsCostingNoGrant": "添加成本档案需要物料管理权限。",
+      "lines": "待盘点行",
+      "addLine": "添加行",
+      "removeLine": "移除"
+    },
+    "detail": {
+      "title": "盘点单",
+      "loading": "正在加载盘点单…",
+      "noLines": "该盘点单暂无行。",
+      "postedBadge": "已过账",
+      "unpostedBadge": "未过账"
+    },
+    "list": {
+      "showMore": "显示更多（共{total}条，已加载{loaded}条）",
+      "loadingMore": "正在加载…"
+    },
+    "secondCount": "保存第二次盘点",
+    "recordedQuantity": "已记录 {quantity}",
+    "observationContext": "{item}的观察背景（可选）",
+    "observationContextHint": "本次观察的来源或方法",
+    "secondReason": "第二次盘点实测",
+    "secondReasonHint": "第二次盘点与第一次不同。请说明差异原因（至少5个字符），以便与本次盘点一并记录。",
+    "secondNotRecorded": "未记录。与第一次不同的第二次盘点需先填写差异原因（至少{minLength}个字符）才能保存。"
+  },
+  "create": {
+    "subsidiary": "所属子公司",
+    "selectSubsidiary": "选择子公司…"
+  },
+  "controls": {
+    "holds": "库存冻结",
+    "cycles": "循环盘点计划",
+    "consignment": "寄售库存",
+    "layers": "成本层",
+    "consumptions": "成本层出库",
+    "action": "操作",
+    "hold": "冻结",
+    "release": "解除冻结",
+    "reasonRequired": "请输入库存冻结或解除冻结的原因（5–500个字符）。",
+    "identifier": "标识符",
+    "lot": "批次",
+    "serial": "序列号",
+    "held": "已冻结",
+    "newLot": "新建批次",
+    "newSerial": "新建序列号",
+    "expiry": "到期日期",
+    "expiryOptional": "可选。请输入YYYY-MM-DD，或取消以保持到期日期未设置。",
+    "loadFailed": "无法加载库存信息。",
+    "saveFailed": "无法保存库存操作。",
+    "retry": "重试",
+    "empty": "没有匹配的库存记录。",
+    "search": "搜索库存",
+    "records": "{count}条记录",
+    "previous": "上一页",
+    "next": "下一页",
+    "includeClosed": "包含已消耗的成本层",
+    "configurePolicies": "配置循环盘点策略",
+    "newReceipt": "新建寄售入库",
+    "custodyOperation": "寄售库存操作",
+    "take_ownership": "取得所有权",
+    "transfer": "转移托管库存",
+    "return": "退还所有者",
+    "entity": "法人实体",
+    "destination": "目标库位",
+    "custodyLocation": "寄售库位",
+    "offset": "所有权取得的对方科目",
+    "save": "保存",
+    "columns": {
+      "item": "物料",
+      "kind": "类型",
+      "identifier": "标识符",
+      "expiry": "到期",
+      "reason": "原因",
+      "location": "库位",
+      "ownership": "所有权",
+      "owner": "所有者",
+      "quantity": "数量",
+      "lot": "批次",
+      "serial": "序列号",
+      "date": "日期",
+      "class": "ABC分类",
+      "interval": "间隔（天）",
+      "tolerance": "差异容差",
+      "last_count": "上次盘点",
+      "due_on": "应盘点日期",
+      "status": "状态",
+      "received": "已入库",
+      "remaining": "剩余数量",
+      "unit_cost": "单位成本",
+      "value": "账面价值",
+      "source_kind": "来源",
+      "document": "入库或出库",
+      "journal_entry_id": "会计分录",
+      "original_cost": "原始成本",
+      "entity": "法人实体",
+      "source_movement_id": "来源库存变动",
+      "source_memo": "来源引用",
+      "movement_id": "出库库存变动"
+    },
+    "statuses": {
+      "configuration_required": "需要配置策略",
+      "due": "应进行盘点",
+      "scheduled": "已安排盘点"
+    },
+    "ownership": {
+      "owned": "企业自有",
+      "vendor": "供应商所有",
+      "customer": "客户所有"
+    }
+  }
+}

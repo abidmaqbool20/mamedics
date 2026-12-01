@@ -1,0 +1,595 @@
+{
+  "title": "Planification",
+  "description": "Planifiez des personnes et des ressources à la journée ou à l’heure sur des tableaux configurables. Les plannings de projet se trouvent dans les fiches projet.",
+  "views": {
+    "grid": "Grille",
+    "targets": "Par destination",
+    "timeline": "Chronologie",
+    "calendar": "Mois",
+    "gantt": "Diagramme de Gantt",
+    "progress": "Avancement",
+    "dispatch": "Répartition"
+  },
+  "kinds": {
+    "customer": "Client",
+    "project": "Projet",
+    "location": "Emplacement",
+    "code": "Code de planification"
+  },
+  "groupBy": {
+    "none": "Aucun regroupement",
+    "department": "Par département",
+    "trade": "Par corps de métier",
+    "jobTitle": "Par intitulé de poste"
+  },
+  "toolbar": {
+    "board": "Tableau",
+    "peopleBoards": "Tableaux du personnel",
+    "taskBoards": "Tableaux de tâches",
+    "views": "Vues",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "today": "Aujourd’hui",
+    "range": "Jours affichés",
+    "days": "{count, plural, one {# jour} other {# jours}}",
+    "search": "Rechercher personnes, ressources ou travaux",
+    "groupBy": "Regrouper les lignes",
+    "density": "Basculer les lignes compactes",
+    "undo": "Annuler",
+    "undoWhat": "Annuler {what}",
+    "redo": "Rétablir",
+    "settings": "Paramètres du tableau",
+    "newBoard": "Nouveau tableau",
+    "more": "Plus",
+    "details": "Détails",
+    "date": "Aller à la date",
+    "resourceBoards": "Ressources",
+    "manageBoards": "Gérer les tableaux",
+    "display": "Options d’affichage",
+    "showHoursColumn": "Afficher la colonne des heures réservées",
+    "email": "Envoyer le planning par courriel",
+    "openBoard": "Ouvrir le tableau",
+    "returnProject": "Retour au projet",
+    "retry": "Réessayer le chargement du planning"
+  },
+  "empty": {
+    "title": "Configurez votre premier tableau",
+    "description": "Un tableau est un planning pour une partie de votre activité : une équipe affectée à la journée, une équipe en quarts ou vos calendriers de projet.",
+    "create": "Créer un tableau",
+    "askAdmin": "Demandez à un administrateur de créer un tableau de planification dans Configuration."
+  },
+  "grid": {
+    "label": "Grille de planification",
+    "people": "{count, plural, one {# personne} other {# personnes}}",
+    "hours": "Heures",
+    "onSite": "Affecté",
+    "holiday": "Jour férié",
+    "ungrouped": "Non attribué",
+    "borrowed": "En renfort",
+    "fromElsewhere": "Affecté ici depuis {department}",
+    "fillHandle": "Faites glisser pour répéter la sélection",
+    "noPeople": "Aucune personne ni ressource dans le périmètre de ce tableau.",
+    "noMatch": "Aucune ligne ne correspond à la recherche.",
+    "selected": "{count} cellules sélectionnées — saisissez pour toutes les affecter, Suppr pour les vider, Ctrl+D ou Ctrl+R pour recopier",
+    "hint": "Cliquez sur une cellule et saisissez un code pour affecter. Faites glisser sur plusieurs cellules pour en affecter plusieurs à la fois ; collez directement depuis un tableur.",
+    "readOnly": "Vous pouvez consulter ce tableau. L’affectation nécessite l’autorisation de gérer les plannings.",
+    "saving": "Enregistrement…",
+    "clearSpotlight": "Afficher tous les chantiers",
+    "resources": "{count, plural, one {# ressource} other {# ressources}}",
+    "noPeopleEditScope": "Modifier qui ce tableau inclut",
+    "noPeopleAsk": "Les personnes affichées sur un tableau sont définies dans son périmètre par la personne qui gère les tableaux de planification. Demandez à votre administrateur de vous ajouter, vous ou votre équipe."
+  },
+  "chip": {
+    "unassigned": "Aucune destination",
+    "draft": "Pas encore publié",
+    "elsewhere": "Affecté sur {board}",
+    "leave": "{type} : {hours} heures d’absence",
+    "removal": "Retrait en attente de publication",
+    "closed": "Clôturé"
+  },
+  "picker": {
+    "placeholder": "Saisissez un code, un client, un projet ou un emplacement",
+    "results": "Destinations correspondantes",
+    "cells": "{count} cellules",
+    "detail": "Précision : {detail}",
+    "unavailable": "Ne travaille pas",
+    "searching": "Recherche…",
+    "none": "Aucun résultat. Vérifiez le code ou créez d’abord le client, le projet ou le code de planification.",
+    "hint": "Ajoutez /detail ou une plage horaire comme 6-14:30",
+    "keys": "↑↓ choisir · Enter affecter · Esc annuler"
+  },
+  "menu": {
+    "book": "Affecter…",
+    "details": "Modifier les précisions",
+    "split": "Diviser en deux demi-journées",
+    "copy": "Copier",
+    "cut": "Couper",
+    "paste": "Coller",
+    "fillDown": "Recopier vers le bas",
+    "fillRight": "Recopier vers la droite",
+    "clear": "Effacer les affectations"
+  },
+  "history": {
+    "book": "l’affectation à {target}",
+    "clear": "{count, plural, one {la suppression d’une affectation} other {la suppression de # affectations}}",
+    "paste": "{count, plural, one {le collage d’une cellule} other {le collage de # cellules}}",
+    "fill": "la recopie",
+    "copy": "la copie d’une affectation",
+    "move": "le déplacement vers {name}",
+    "split": "la division de la journée",
+    "edit": "la modification d’une affectation",
+    "reschedule": "la replanification",
+    "discard": "{count, plural, one {l’abandon d’une modification} other {l’abandon de # modifications}}"
+  },
+  "notices": {
+    "someRefused": "{count} modifications sur {total} n’ont pas été enregistrées : {reason}",
+    "skippedLeave": "{count, plural, one {Un jour avec une absence enregistrée a été ignoré.} other {# jours avec une absence enregistrée ont été ignorés.}}",
+    "skippedLeaveRemedy": "Modifiez l’absence via sa demande si la personne travaille.",
+    "copied": "{count, plural, one {Une cellule copiée.} other {# cellules copiées.}}",
+    "unknownCodes": "{count, plural, one {Ce code n’a pas été reconnu : {codes}.} other {# codes n’ont pas été reconnus : {codes}.}}",
+    "unknownCodesRemedy": "Ajoutez-les comme codes de planification, clients ou projets, puis collez à nouveau.",
+    "published": "{count, plural, one {Une modification publiée.} other {# modifications publiées.}}",
+    "dismiss": "Fermer"
+  },
+  "publish": {
+    "pending": "{count, plural, one {# modification non publiée} other {# modifications non publiées}} pour {people, plural, one {# ligne} other {# lignes}}",
+    "explain": "Les réservations publiées sont visibles par l’équipe.",
+    "action": "Publier",
+    "discard": "Abandonner les modifications",
+    "submit": "Soumettre pour publication",
+    "submitted": "{count, plural, one {Une modification soumise pour publication.} other {# modifications soumises pour publication.}}",
+    "flowExplain": "La publication soumet ces modifications aux Flows de votre organisation. Sans étape d’approbation, elles sont publiées immédiatement.",
+    "awaiting": "{count, plural, one {# modification attend} other {# modifications attendent}} la décision de publication.",
+    "awaitingFlow": "Un flux d’approbation décide cette publication dans Approbations. D’ici là, les modifications soumises restent verrouillées.",
+    "openApprovals": "Ouvrir Approbations"
+  },
+  "drawer": {
+    "title": "Affectation",
+    "save": "Enregistrer",
+    "remove": "Supprimer l’affectation",
+    "updatedBy": "Dernière modification par {name}",
+    "otherBoard": "Cette affectation appartient à {board}. Ouvrez ce tableau pour la modifier.",
+    "readOnly": "Vous pouvez consulter cette affectation. Sa modification nécessite l’autorisation de gérer les plannings.",
+    "draft": "Cette modification n’est pas encore publiée.",
+    "where": "Où",
+    "pickTarget": "Choisir la destination de la réservation",
+    "change": "Modifier",
+    "task": "Tâche",
+    "noTask": "Projet entier",
+    "detail": "Précision",
+    "detailPlaceholder": "Zone, unité ou consigne",
+    "when": "Quand",
+    "wholeDay": "Journée entière ({hours})",
+    "customHours": "Définir les heures",
+    "starts": "Début",
+    "ends": "Fin",
+    "break": "Pause (minutes)",
+    "overnight": "Se termine le lendemain.",
+    "booked": "{hours} affectées après la pause.",
+    "repeat": "Affecter aussi le",
+    "notes": "Remarques",
+    "notesPlaceholder": "Ce que l’équipe doit savoir",
+    "removalDraft": "Ce brouillon retire l’affectation publiée une fois sa publication appliquée.",
+    "awaitingApproval": "Cette modification fait partie d’une publication en attente de décision et ne peut pas être modifiée.",
+    "governed": "Publié sous publication encadrée. Les modifications créent une nouvelle révision publiée avec la publication suivante.",
+    "closedOn": "Clôturé le {date}. Un quart clôturé ne peut plus changer.",
+    "openRequest": {
+      "awaiting_counterpart": "Une demande ({kind}) attend la réponse du collègue.",
+      "pending": "Une demande ({kind}) attend une approbation."
+    },
+    "attendance": "Présence",
+    "noAttendance": "La présence de ce quart n’a pas encore été observée.",
+    "close": "Clôturer le quart",
+    "closeTitle": "Clôturer ce quart",
+    "closeExplain": "La clôture enregistre la présence du quart comme contrôlée. Un quart clôturé ne peut plus changer ensuite.",
+    "closed": "Le quart a été clôturé."
+  },
+  "targets": {
+    "where": "Destination",
+    "count": "{count} lignes réservées",
+    "add": "Ajouter une destination",
+    "empty": "Rien n’est encore affecté sur ces dates.",
+    "available": "Disponibles",
+    "allBooked": "Toutes les lignes sont réservées ou indisponibles ce jour."
+  },
+  "timeline": {
+    "zoomIn": "Zoom avant",
+    "zoomOut": "Zoom arrière"
+  },
+  "calendar": {
+    "person": "Personne ou ressource",
+    "everyone": "Tout le monde",
+    "onLeave": "{count} absents",
+    "more": "{count} de plus"
+  },
+  "tasks": {
+    "searchProjects": "Rechercher un projet",
+    "noCustomer": "Aucun client",
+    "noProjects": "Aucun projet actif ne fait partie du périmètre de ce tableau.",
+    "pickProject": "Choisissez un projet.",
+    "openInScheduling": "Ouvrir dans Planification",
+    "addTask": "Ajouter une tâche",
+    "taskName": "Nom de la tâche",
+    "addMilestone": "Ajouter un jalon"
+  },
+  "progress": {
+    "task": "Tâche",
+    "budget": "Heures budgétées",
+    "actual": "Heures réelles",
+    "complete": "Achèvement",
+    "completeFor": "Pourcentage d’achèvement de {task}",
+    "earned": "Heures acquises",
+    "factor": "Productivité",
+    "toComplete": "Heures restantes",
+    "estimate": "À l’achèvement",
+    "variance": "Écart",
+    "pending": "+{hours} en attente",
+    "used": "{percent} % des heures budgétées consommées",
+    "noTasks": "Ce projet n’a pas encore de tâches. Ajoutez-les dans le diagramme de Gantt ou dans la structure du projet.",
+    "explain": "Les heures acquises correspondent au pourcentage d’achèvement × les heures budgétées. La productivité correspond aux heures acquises ÷ les heures réelles : au-dessus de 1,00, le travail est en avance sur le budget. Les heures restantes supposent que le rythme actuel se maintient. Les heures réelles comptent le temps approuvé."
+  },
+  "newBoard": {
+    "title": "Nouveau tableau",
+    "description": "Choisissez la façon dont cette partie de l’entreprise planifie. Tout reste modifiable dans les paramètres du tableau.",
+    "presets": {
+      "dispatch": {
+        "title": "Répartition journalière",
+        "description": "Envoyez des personnes chez un client, sur un site ou sur un chantier pour la journée. Une grille de deux semaines dans laquelle vous saisissez directement ; les modifications s’appliquent immédiatement."
+      },
+      "shifts": {
+        "title": "Planning des quarts",
+        "description": "Quarts partiels à l’heure pour les magasins, cuisines et accueils. Préparez la semaine, puis publiez-la."
+      },
+      "continuous": {
+        "title": "Exploitation 24 h/24",
+        "description": "Quarts de jour et de nuit qui passent minuit, planifiés quatre semaines à la fois pour les usines et les équipes en continu."
+      },
+      "projects": {
+        "title": "Calendrier de projet",
+        "description": "Les tâches du projet dans un diagramme de Gantt avec dépendances et chemin critique, ainsi que l’avancement de la production."
+      },
+      "resources": {
+        "title": "Équipements et lieux",
+        "description": "Réservez des équipements ou des lieux partagés par jour ou par heure entre projets."
+      },
+      "roster": {
+        "title": "Planning de quarts géré",
+        "description": "Modèles de quarts récurrents, demandes de quarts des employés, approbation facultative de la publication et présence par pointeuse avec repères de retard, de départ anticipé et d’absence."
+      },
+      "service": {
+        "title": "Répartition des services",
+        "description": "Colonnes par technicien sur un axe horaire avec la file des visites à planifier ; les affectations sont publiées immédiatement."
+      }
+    },
+    "name": "Nom",
+    "namePlaceholder": "Équipes terrain",
+    "code": "Code court",
+    "subsidiary": "Entité juridique",
+    "allSubsidiaries": "Toutes les entités juridiques",
+    "department": "Département",
+    "allDepartments": "Tous les départements",
+    "location": "Emplacement",
+    "allLocations": "Tous les emplacements",
+    "project": "Projet",
+    "allProjects": "Tous les projets actifs",
+    "afterwards": "Les heures d’affectation, la publication et le préremplissage des feuilles de temps peuvent être modifiés à tout moment dans les paramètres du tableau.",
+    "cancel": "Annuler",
+    "create": "Créer le tableau",
+    "resourceKind": "Type de ressource",
+    "equipment": "Unités d’équipement",
+    "locations": "Lieux"
+  },
+  "errors": {
+    "load": "Le planning n’a pas pu être chargé.",
+    "save": "La modification n’a pas pu être enregistrée.",
+    "publish": "Le tableau n’a pas pu être publié.",
+    "search": "La recherche n’a pas pu aboutir."
+  },
+  "prefill": {
+    "fill": "Remplir depuis le planning",
+    "timesheetHint": "Ajoute aux jours vides les heures de vos affectations publiées. Vérifiez-les, puis enregistrez.",
+    "crewHint": "Ajoute les personnes affectées à ce projet ce jour-là. Vérifiez les heures, puis enregistrez les lignes.",
+    "ticketHint": "Ajoute l’équipe affectée à ce projet sur la période du bon. Vérifiez les heures, puis enregistrez.",
+    "nothing": "Chaque jour planifié a déjà des heures.",
+    "filled": "{count, plural, one {# jour rempli depuis le planning.} other {# jours remplis depuis le planning.}} {skipped, plural, =0 {} one {# jour avait déjà des heures.} other {# jours avaient déjà des heures.}} Vérifiez et enregistrez.",
+    "crewFilled": "{count, plural, one {# personne ajoutée depuis le planning.} other {# personnes ajoutées depuis le planning.}} Vérifiez les heures et enregistrez les lignes.",
+    "crewNothing": "Toutes les personnes affectées à ce projet aujourd’hui figurent déjà sur la feuille.",
+    "timeType": "Choisir le type de temps normal",
+    "reload": "Des personnes, tâches ou types de temps planifiés ont changé. Fermez puis rouvrez ce bon pour charger les choix actuels, puis préremplissez à nouveau."
+  },
+  "notify": {
+    "subject": "Votre planning a changé — {board}",
+    "intro": "Bonjour {name}, {count, plural, one {un jour de votre planning a changé.} other {# jours de votre planning ont changé.}}",
+    "booked": "{date} : affecté à {target} {hours}",
+    "changed": "{date} : désormais {target} {hours}",
+    "removed": "{date} : retiré de {target}",
+    "link": "Voir votre planning",
+    "footer": "Vous recevez ce message parce que {board} prévient les personnes lorsque leur planning change.",
+    "noTransport": "L’e-mail n’est pas configuré : les personnes ont donc été prévenues uniquement dans OpenBooks. Configurez l’e-mail dans Administration → E-mail.",
+    "nativeDistribution": "Envoyez les plannings par courriel via un Flow de distribution du planning vérifié."
+  },
+  "mine": {
+    "tab": "Planning",
+    "title": "Mon planning",
+    "description": "Où et quand vous êtes affecté, tel que publié par vos planificateurs.",
+    "summary": "{days, plural, one {# jour affecté} other {# jours affectés}} · {hours}",
+    "empty": "Aucune affectation pour vous du {from} au {through}.",
+    "request": {
+      "open": "Demander un changement",
+      "title": "Demander un changement de quart",
+      "submit": "Envoyer la demande",
+      "explain": "Si un flux d’approbation est configuré, il décide la demande ; sinon, elle s’applique dès l’envoi.",
+      "kind": "Demande",
+      "changeExplain": "Demander d’autres horaires le même jour.",
+      "swapExplain": "Proposer un échange avec le quart d’un collègue. Le collègue accepte d’abord.",
+      "releaseExplain": "Demander à être retiré de ce quart.",
+      "noCandidates": "Aucun collègue n’a de quart publié sur ce tableau dans les deux semaines pour un échange.",
+      "swapWith": "Quart du collègue",
+      "pickShift": "Choisir un quart",
+      "applied": "Votre demande a été appliquée au planning.",
+      "offered": "Votre proposition d’échange a été envoyée à {name}.",
+      "submitted": "Votre demande attend une approbation."
+    },
+    "requests": {
+      "title": "Demandes de quarts",
+      "empty": "Vous n’avez aucune demande de quart.",
+      "offer": "{name} propose un échange",
+      "offers": "{count, plural, one {Un collègue vous propose d’échanger des quarts.} other {# collègues vous proposent d’échanger des quarts.}}",
+      "review": "Examiner",
+      "accept": "Accepter",
+      "decline": "Refuser",
+      "withdraw": "Retirer",
+      "acceptTitle": "Accepter l’échange",
+      "declineTitle": "Refuser l’échange"
+    }
+  },
+  "source": {
+    "explanation": "Les données de planification importées sont en lecture seule. Elles conservent la date et les instructions sans créer de temps travaillé, modifier le statut du salarié ni réserver de disponibilité.",
+    "unknownHours": "La source ne fournit pas les heures.",
+    "hidden": "Cette ligne était masquée dans le tableau d’origine ; elle est conservée.",
+    "multiple": "La source conserve {count} enregistrements pour cette personne et cette date. Aucun remplacement n’est supposé.",
+    "select": "Choisir un enregistrement source",
+    "label": "Libellé source",
+    "result": "Description source",
+    "hours": "Heures",
+    "origin": "Source"
+  },
+  "boards": {
+    "description": "Lister, configurer et archiver les tableaux de planification.",
+    "return": "Retour au planning"
+  },
+  "recipients": {
+    "title": "Destinataires des ressources du tableau"
+  },
+  "distribution": {
+    "title": "Envoyer le planning par courriel",
+    "close": "Fermer",
+    "preview": "Aperçu du rapport",
+    "send": "Envoyer le planning vérifié",
+    "working": "Préparation…",
+    "refused": "La distribution du planning n’a pas pu être effectuée.",
+    "explanation": "Choisissez des rapports personnels ou un rapport de tableau complet pour chaque destinataire sélectionné. Les réservations publiées et les observations littérales des dates sources sont présentées séparément. L’envoi utilise votre Flow de distribution du planning activé et le fournisseur de courriel configuré.",
+    "everyone": "Tous les membres du public choisi",
+    "reason": "Motif de l’envoi",
+    "queued": "Le planning vérifié est en file d’attente pour l’envoi par courriel.",
+    "deliveryStatus": "En file d’attente ne signifie pas livré. Consultez l’exécution du Flow natif, le journal des courriels et l’audit de livraison pour connaître les résultats réels du fournisseur.",
+    "version": "Version vérifiée",
+    "recipients": "Destinataires exacts et plannings associés",
+    "missingEmail": "Courriel manquant",
+    "report": "Aperçu du rapport de planning du destinataire",
+    "flows": "Configurer les Flows natifs",
+    "contacts": "Contacts de livraison des ressources",
+    "sharing": "Partage du rapport",
+    "personal": "Planning et ressources propres à chaque destinataire",
+    "wholeBoard": "Le planning complet du tableau visible pour chaque destinataire",
+    "wholeBoardReview": "Chaque destinataire sélectionné recevra le rapport complet du tableau vérifié, y compris les autres personnes et ressources. Les paramètres du tableau doivent autoriser expressément ce partage au sein de l’entité juridique du tableau.",
+    "cohort": "Destinataires employés",
+    "cohorts": {
+      "scope": "Employés actifs du périmètre et empruntés",
+      "scheduled": "Employés actifs planifiés à ces dates",
+      "supervisors": "Superviseurs des employés concernés",
+      "self": "Mon planning"
+    },
+    "includePdf": "Joindre le PDF paysage",
+    "message": "Message du courriel",
+    "additionalContacts": "Contacts natifs supplémentaires",
+    "additionalHelp": "Ces contacts facultatifs reçoivent le rapport complet, même sans planning. Choisissez des contacts natifs visibles et vérifiez le partage avant l’envoi.",
+    "contactSearch": "Rechercher des contacts natifs",
+    "chooseContact": "Choisir un contact supplémentaire",
+    "refineSearch": "D’autres contacts correspondent. Affinez la recherche.",
+    "downloadPdf": "Télécharger le PDF vérifié",
+    "excludedHistory": "{count} personnes historiques restent dans le rapport mais sont exclues des destinataires employés actuels.",
+    "additionalRoles": "Destinataires par rôle ou groupe natif",
+    "roleHelp": "Les rôles facultatifs résolvent leurs membres actifs vers des contacts Personnes visibles à chaque envoi. Vérifiez le partage complet avant d’inclure un groupe.",
+    "chooseRole": "Choisir un rôle natif",
+    "recipientMode": "Sélection des destinataires",
+    "modes": {
+      "selected": "Destinataires natifs choisis uniquement",
+      "automatic": "Public automatique du tableau uniquement",
+      "combined": "Public automatique et destinataires choisis"
+    },
+    "nativeContacts": "Contacts natifs destinataires",
+    "pdfLayout": "Mise en page PDF",
+    "pdfFields": {
+      "paperSize": "Format du papier",
+      "orientation": "Orientation",
+      "marginMm": "Marges (mm)",
+      "density": "Espacement",
+      "daysPerSection": "Colonnes de dates par section (7 ou 14)",
+      "detail": "Détail des cellules",
+      "style": "Style visuel",
+      "accentColor": "Couleur d’accent",
+      "showLegend": "Afficher la légende des couleurs",
+      "shadeWeekends": "Ombrer les jours de fin de semaine configurés",
+      "colorTreatment": "Traitement des couleurs",
+      "colorIntensity": "Intensité de la teinte (%)"
+    },
+    "pdfOptions": {
+      "paperSize": {
+        "letter": "Lettre US",
+        "a4": "A4",
+        "legal": "Légal US",
+        "tabloid": "Tabloïd"
+      },
+      "orientation": {
+        "portrait": "Portrait",
+        "landscape": "Paysage"
+      },
+      "density": {
+        "standard": "Normal",
+        "compact": "Compact"
+      },
+      "detail": {
+        "assignments": "Affectations",
+        "hours": "Affectations et heures",
+        "full": "Preuves complètes"
+      },
+      "style": {
+        "modern": "Moderne",
+        "classic": "Classique"
+      },
+      "colorTreatment": {
+        "subtle": "Accents discrets",
+        "strong": "Aplats soutenus"
+      }
+    },
+    "editor": {
+      "bold": "Gras",
+      "italic": "Italique",
+      "underline": "Souligné",
+      "bullets": "Puces",
+      "numbered": "Liste numérotée",
+      "link": "Lien",
+      "linkAddress": "Adresse du lien",
+      "apply": "Appliquer le lien",
+      "invalid": "Utilisez au plus 4000 caractères et des liens sûrs."
+    }
+  },
+  "roster": {
+    "title": "Planning de quarts",
+    "reason": "Motif",
+    "tabs": {
+      "recurring": "Quarts récurrents",
+      "requests": "Demandes de quarts",
+      "attendance": "Présence"
+    },
+    "recurring": {
+      "explain": "Attribuez un modèle de quarts à une personne pour planifier ses quarts automatiquement. Les affectations modifiées à la main sont conservées ; les quarts commencés ne sont jamais touchés.",
+      "assign": "Attribuer un modèle",
+      "noPatterns": "Aucun modèle de quarts actif ne s’applique à ce tableau.",
+      "noPatternsRemedy": "Ajoutez-en un dans Paramétrage → Modèles de quarts, pour l’entité juridique de ce tableau ou pour toutes.",
+      "person": "Personne",
+      "pickPerson": "Choisir une personne",
+      "pattern": "Modèle",
+      "pickPattern": "Choisir un modèle",
+      "from": "Du",
+      "to": "Au (facultatif)",
+      "empty": "Personne sur ce tableau n’a encore de modèle de quarts récurrent.",
+      "window": "Du {from} au {to}",
+      "openWindow": "À partir du {from}",
+      "status": {
+        "active": "Actif",
+        "ended": "Terminé",
+        "cancelled": "Annulé"
+      },
+      "generatedThrough": "Planifié jusqu’au {date}",
+      "generated": "Généré jusqu’au {through} : {created} ajoutés, {revised} mis à jour, {removed} retirés, {kept} conservés car modifiés à la main.",
+      "generate": "Générer",
+      "omit": "Sauter un jour",
+      "end": "Terminer",
+      "cancel": "Annuler",
+      "endTitle": "Terminer le modèle de {name}",
+      "endExplain": "Choisissez la première date à laquelle le modèle ne planifie plus. Ses affectations futures à partir de cette date sont retirées.",
+      "cancelTitle": "Annuler le modèle de {name}",
+      "cancelExplain": "L’attribution s’arrête et ses affectations futures sont retirées. Les quarts commencés et passés restent inchangés.",
+      "omitTitle": "Sauter une occurrence",
+      "omitExplain": "Choisissez la date que le modèle ne doit pas planifier.",
+      "slot": "Quart",
+      "slotLabel": "Jour {day} du cycle : {starts}–{ends}",
+      "chooseTitle": "Utiliser ces heures",
+      "starts": "Heure de début",
+      "ends": "Heure de fin",
+      "useTimes": "Utiliser ces heures",
+      "omitted": "{date} sauté",
+      "selected": "{date} : de {starts} à {ends}",
+      "revoke": "Rétablir",
+      "revokeTitle": "Rétablir l’occurrence"
+    },
+    "requests": {
+      "explain": "Les employés demandent à céder, modifier ou échanger leurs quarts publiés depuis Mon planning. Un flux d’approbation configuré les décide dans Approbations ; sans flux, elles s’appliquent à l’envoi.",
+      "show": "Afficher",
+      "open": "Ouvertes",
+      "all": "Récentes",
+      "empty": "Aucune demande de quart à afficher.",
+      "kinds": {
+        "release": "Céder",
+        "change": "Modifier",
+        "swap": "Échanger"
+      },
+      "status": {
+        "awaiting_counterpart": "En attente du collègue",
+        "pending": "En attente d’approbation",
+        "approved": "Appliquée",
+        "declined": "Refusée",
+        "withdrawn": "Retirée"
+      },
+      "proposed": "Demandé : {span}",
+      "swapWith": "Échange avec {name} : {span}",
+      "noApproval": "Aucun flux d’approbation appliqué ; appliquée à l’envoi.",
+      "decidedBy": "Décidée par {name}",
+      "openApprovals": "Ouvrir dans Approbations"
+    },
+    "attendance": {
+      "observeTitle": "Observer la présence",
+      "observeExplain": "Compare les quarts publiés du {from} au {through} avec les pointages reçus jusqu’ici.",
+      "observe": "Observer la présence",
+      "report": "Écarts de présence",
+      "summary": "{present} présents, {absent} absents, {waiting} en attente d’un appareil, {refused} non observés.",
+      "importTitle": "Importer des pointages",
+      "importExplain": "Téléversez un export d’appareil en CSV avec les colonnes source_event_id, source_worker_id, kind (clock_in, clock_out, break_start, break_end ou void), occurred_at avec son décalage UTC et, en option, source_version. Chaque colonne est conservée comme preuve.",
+      "noDevices": "Aucun appareil de présence actif n’est enregistré pour vos entités juridiques.",
+      "noDevicesRemedy": "Enregistrez-en un dans Paramétrage → Appareils de présence et associez ses identifiants de travailleur.",
+      "device": "Appareil",
+      "file": "Fichier CSV",
+      "completeThrough": "Complet jusqu’au (facultatif)",
+      "completeThroughHelp": "L’instant, avec son décalage, jusqu’auquel l’appareil a envoyé tous les pointages ; l’horloge de l’appareil est en {zone}. Laissez vide si l’export peut être partiel.",
+      "badWatermark": "L’heure de complétude doit comporter une date, une heure et un décalage UTC.",
+      "parsed": "{count} pointages lus, {problems} lignes refusées.",
+      "admit": "Importer des pointages",
+      "admitted": "{count} pointages importés ; {replayed} étaient déjà enregistrés.",
+      "csv": {
+        "empty": "Le fichier ne contient aucune ligne de pointage.",
+        "missingColumn": "L’en-tête n’a pas de colonne {column}.",
+        "duplicate": "La ligne {line} répète l’événement et la version de la ligne {first}.",
+        "kind": "La ligne {line} a un type autre que clock_in, clock_out, break_start, break_end ou void.",
+        "time": "La ligne {line} doit donner occurred_at sous forme de date et d’heure avec son décalage UTC.",
+        "version": "La ligne {line} doit donner source_version sous forme d’entier d’au moins 1.",
+        "blank": "La ligne {line} n’a pas de source_event_id ou de source_worker_id.",
+        "columns": "La ligne {line} n’a pas le même nombre de colonnes que l’en-tête.",
+        "remedy": "Corrigez l’export et choisissez à nouveau le fichier ; rien n’a été importé."
+      }
+    }
+  },
+  "attendance": {
+    "status": {
+      "waiting_for_sync": "En attente de l’appareil",
+      "absent": "Absence",
+      "present": "Présent",
+      "voided": "Annulé"
+    },
+    "flags": {
+      "absent": "Absence constatée",
+      "late": "Arrivé en retard",
+      "leftEarly": "Parti tôt",
+      "overBreak": "Pause plus longue que prévu",
+      "waiting": "En attente des pointages de l’appareil"
+    },
+    "short": {
+      "absent": "Abs.",
+      "late": "Retard",
+      "leftEarly": "Tôt",
+      "overBreak": "Pause",
+      "waiting": "Synchro"
+    }
+  }
+}

@@ -1,0 +1,1121 @@
+{
+  "title": "期末決算",
+  "description": "データベースで強制される記帳統制のもと、期間ごとにモジュールを締めます。",
+  "workspaceDescription": "準備状況から公表まで、統制された証跡付きの決算を実行します。すべての承認は、承認対象となった元帳状態と常に紐付いています。",
+  "importedPeriodLockReason": "取り込まれた元システムの期間ステータス",
+  "searchPlaceholder": "期間を検索…",
+  "stageNavigation": "決算ステージ",
+  "continuousValidation": "元帳に対して継続的に検証 · 最終確認 {at}",
+  "runTitle": "{period}の決算",
+  "runDescription": "{book} · {blueprint} v{version}",
+  "filters": {
+    "book": "会計帳簿",
+    "fiscalYear": "会計年度",
+    "fyOption": "{year}年度",
+    "status": "ステータス"
+  },
+  "table": {
+    "period": "期間",
+    "range": "範囲",
+    "entries": "仕訳",
+    "debits": "借方",
+    "rangeValue": "{start} → {end}",
+    "status": "ステータス",
+    "readiness": "準備状況",
+    "closedBy": "締め担当",
+    "closedByDetail": "{name}（{date}）",
+    "action": "アクション",
+    "lockedDetail": "{modules}ロック中 · {book}"
+  },
+  "modules": {
+    "ar": "売掛金",
+    "ap": "買掛金",
+    "banking": "銀行",
+    "assets": "資産",
+    "tax": "税",
+    "gl": "総勘定元帳"
+  },
+  "status": {
+    "closed": "締め済み",
+    "open": "オープン"
+  },
+  "runStatus": {
+    "not_started": "未開始",
+    "draft": "下書き",
+    "in_progress": "進行中",
+    "review": "レビュー中",
+    "approved": "承認済み",
+    "closed": "締め済み",
+    "published": "公表済み",
+    "cancelled": "キャンセル"
+  },
+  "stages": {
+    "scope": "スコープ",
+    "readiness": "準備状況",
+    "execute": "実行",
+    "review": "レビュー",
+    "lock": "ロック",
+    "publish": "公表"
+  },
+  "actions": {
+    "start": "決算を開始",
+    "starting": "開始中…",
+    "manageBooks": "帳簿を管理",
+    "resume": "再開",
+    "backToPeriods": "期間一覧に戻る",
+    "revalidate": "再検証",
+    "runRevaluation": "為替評価替えを実行",
+    "runConsolidation": "連結処理を実行",
+    "startTask": "開始",
+    "complete": "完了",
+    "submitReview": "レビューに提出",
+    "approve": "承認",
+    "requestChanges": "変更を依頼",
+    "addEvidence": "証跡を追加",
+    "resolveException": "作業エリアを開く",
+    "takeAction": "対応する",
+    "requestApproval": "承認を依頼",
+    "attest": "証明して決算を承認する",
+    "reviewApprovals": "承認を確認",
+    "configureApprovalFlow": "承認フローを設定",
+    "documentation": "ドキュメント",
+    "lockPeriod": "期間をロック",
+    "publish": "パッケージを公表",
+    "downloadBinder": "改ざん不可の監査バインダーをダウンロード",
+    "viewReopenRequests": "再オープン依頼"
+  },
+  "errors": {
+    "actionFailed": "決算アクションを完了できませんでした"
+  },
+  "messages": {
+    "refresh": "決算状態を更新しました",
+    "request_approval": "決算を承認申請しました",
+    "attest": "担当者の証明を記録しました",
+    "close": "期間をロックしました",
+    "publish": "決算パッケージを公表しました",
+    "taskUpdated": "タスクを更新しました",
+    "revaluationPosted": "外貨建残高を評価替えしました",
+    "consolidationPosted": "持分調整、為替レート、消去仕訳を転記しました",
+    "consolidationReversed": "前期の消去仕訳を戻しました。この期間に有効な消去仕訳はありません",
+    "evidenceAdded": "証跡を添付しました",
+    "automationComplete": "決算の自動処理が完了しました"
+  },
+  "metrics": {
+    "readiness": "準備状況",
+    "liveLedger": "ライブ元帳統制",
+    "progress": "進捗",
+    "tasksComplete": "{total}件中{completed}件のタスク",
+    "criticalPath": "クリティカルパス",
+    "clear": "問題なし",
+    "historicalDays": "過去実績では{days}日目までに完了",
+    "noPredictedBlocker": "過去の障害要因なし"
+  },
+  "scope": {
+    "title": "決算スコープ",
+    "description": "この決算実行における変更不可のコンテキスト。",
+    "period": "会計期間",
+    "book": "会計帳簿",
+    "blueprint": "ブループリント",
+    "target": "目標決算日",
+    "entities": "エンティティ",
+    "selectedEntities": "{count, plural, one {# 件の選択済みエンティティ} other {# 件の選択済みエンティティ}}",
+    "allEntities": "すべてのエンティティ",
+    "package": "報告パッケージ",
+    "noPackage": "パッケージが選択されていません"
+  },
+  "rehearsal": {
+    "title": "決算リハーサル",
+    "description": "本番帳簿に触れずに、調整、連結、レポートをリハーサルするための基準日サンドボックスを作成します。",
+    "action": "サンドボックスでリハーサル"
+  },
+  "readiness": {
+    "title": "元帳の準備状況",
+    "description": "ライブ診断が障害要因を検出し、帳簿が変更された際には古い承認を無効化します。",
+    "score": "準備完了",
+    "clear": "決算を妨げる元帳の例外は残っていません。",
+    "affectedDocuments": "対象の伝票: {list}",
+    "periodRemedyNeedsCloseRun": "会計期間の追加には「締めタスクと検証を実行」権限が必要です。コントローラーまたは管理者に依頼してください。"
+  },
+  "diagnostics": {
+    "drafts-open": {
+      "title": "未記帳の活動が残っています",
+      "message": "{count, plural, one {期間内に # 件の下書きまたは承認待ちの取引が残っています。} other {期間内に # 件の下書きまたは承認待ちの取引が残っています。}}"
+    },
+    "posting-period-missing": {
+      "title": "取引に会計期間が必要です",
+      "message": "{count, plural, one {会計期間の特定参照を持たない取引が # 件あります。期間を締める前に割り当ててください。} other {会計期間の特定参照を持たない取引が # 件あります。期間を締める前に割り当ててください。}}"
+    },
+    "bank-unreconciled": {
+      "title": "現金勘定の消込が必要です",
+      "message": "{count, plural, one {# 件の消込可能な勘定が期末まで承認されていません。} other {# 件の消込可能な勘定が期末まで承認されていません。}}"
+    },
+    "depreciation-unposted": {
+      "title": "減価償却が未記帳のままです",
+      "message": "{count, plural, one {# 件の予定済み減価償却明細が未記帳のままです。} other {# 件の予定済み減価償却明細が未記帳のままです。}}"
+    },
+    "recognition-unposted": {
+      "title": "収益認識が未記帳のままです",
+      "message": "{count, plural, one {# 件の予定済み認識明細が未記帳のままです。} other {# 件の予定済み認識明細が未記帳のままです。}}"
+    },
+    "unbilled-revenue-unaccrued": {
+      "title": "未請求収益の見越計上が最新ではありません",
+      "message": "{count, plural, other {# 件のプロジェクト見越計上に転記または設定の修正が必要です。}}"
+    },
+    "fx-missing": {
+      "title": "為替レートが不足しています",
+      "message": "{count, plural, one {# 件の取引通貨に使用可能な期末スポットレートがありません。} other {# 件の取引通貨に使用可能な期末スポットレートがありません。}}"
+    },
+    "fx-unrevalued": {
+      "title": "外貨建残高が評価替えされていません",
+      "message": "{count, plural, one {# 件の外貨建貨幣性残高が期末レートで評価替えされていません。} other {# 件の外貨建貨幣性残高が期末レートで評価替えされていません。}}"
+    },
+    "fx-reversal-period-missing": {
+      "title": "評価替えの戻し用の次期がありません",
+      "message": "外貨建残高の評価替えが必要ですが、必須の戻しを計上できる次期の会計期間が存在しません。次の会計年度の期間を生成してから評価替えを実行してください。"
+    },
+    "intercompany-residual": {
+      "title": "会社間取引が消去されていません",
+      "message": "{count, plural, one {# 件の消去勘定にグループ残余がゼロでないものがあります。} other {# 件の消去勘定にグループ残余がゼロでないものがあります。}}"
+    },
+    "consolidated-rates-missing": {
+      "title": "連結為替レートが不足しています",
+      "message": "{count, plural, one {当期の連結レートを持たない外国エンティティの活動を含む消去勘定が # 件あります。消去の前に連結レートを導出してください。} other {当期の連結レートを持たない外国エンティティの活動を含む消去勘定が # 件あります。消去の前に連結レートを導出してください。}}"
+    },
+    "material-variances": {
+      "title": "重要な変動には説明が必要です",
+      "message": "{count, plural, one {# 件の勘定が設定された重要性の閾値を超えています。} other {# 件の勘定が設定された重要性の閾値を超えています。}}"
+    },
+    "project-loss-unassessed": {
+      "title": "損失契約には損失評価が必要です",
+      "message": "{count, plural, other {#件のプロジェクトで見積原価が契約金額を上回っていますが、当期に適用された損失評価がありません。引当金および偶発事項で見込損失を評価してください。}}"
+    },
+    "posting-effects-incomplete": {
+      "title": "転記後処理が未完了",
+      "message": "転記済み伝票の在庫または収益の後続処理が未完了です。エラーを解決し、最終失敗した処理を確認理由付きで伝票から再試行して、完了してから総勘定元帳を締めてください。"
+    },
+    "commerce-orders-incomplete": {
+      "title": "店舗売上が帳簿に不足しています",
+      "message": "{count, plural, one {# 件の不足または未転記のチャネル注文が決算前の対応を待っています。} other {# 件の不足または未転記のチャネル注文が決算前の対応を待っています。}}"
+    },
+    "commerce-storefront-unreachable": {
+      "title": "店舗に接続できませんでした",
+      "message": "{count, plural, one {# 日分のチャネル日次が店舗と照合できませんでした。} other {# 日分のチャネル日次が店舗と照合できませんでした。}}"
+    },
+    "commerce-payouts-unposted": {
+      "title": "未転記の精算があります",
+      "message": "{count, plural, one {# 件の精算バッチが転記または売上証憑を待っています。} other {# 件の精算バッチが転記または売上証憑を待っています。}}"
+    },
+    "commerce-clearing-residual": {
+      "title": "クリアリング勘定に残高があります",
+      "message": "{count, plural, one {# 件のクリアリング勘定が未決済の振込予定と一致しません。} other {# 件のクリアリング勘定が未決済の振込予定と一致しません。}}"
+    },
+    "commerce-stored-value-gap": {
+      "title": "ギフトカード負債が一致しません",
+      "message": "{count, plural, one {# 件の負債勘定が未使用残高と一致しません。} other {# 件の負債勘定が未使用残高と一致しません。}}"
+    },
+    "commerce-deferred-gap": {
+      "title": "前受収益が一致しません",
+      "message": "{count, plural, one {# 件の前受勘定が未認識計画と一致しません。} other {# 件の前受勘定が未認識計画と一致しません。}}"
+    },
+    "commerce-contract-cost-gap": {
+      "title": "資産化した契約コストが一致しません",
+      "message": "{count, plural, one {# 件のコスト資産が元帳と一致しません。} other {# 件のコスト資産が元帳と一致しません。}}"
+    },
+    "commerce-exceptions-open": {
+      "title": "チャネル例外が保留中です",
+      "message": "{count, plural, one {# 件の保留中の注文またはイベントが対応を待っています。} other {# 件の保留中の注文またはイベントが対応を待っています。}}"
+    },
+    "intercompany-unreconciled": {
+      "title": "法人間残高が一致しません",
+      "message": "{count, plural, one {# 組の法人間残高が一致していません。締め前に法人間残高照合を確認してください。} other {# 組の法人間残高が一致していません。締め前に法人間残高照合を確認してください。}}"
+    },
+    "period-end-journals-pending": {
+      "title": "期末決算仕訳が最新ではありません",
+      "message": "{count, plural, other {#件の法人またはポリシー条件で、期末決算仕訳の作成または修正が必要です。}}"
+    },
+    "book-replication-incomplete": {
+      "title": "フル帳簿に取引の欠落があります",
+      "message": "{count, plural, other {# 件の取引がフル帳簿に複製されていません。帳簿の複製で追いつきを記録してください。}}"
+    },
+    "prepaid-amortization-unposted": {
+      "title": "前払費用の配分が未記帳です",
+      "message": "{count, plural, one {期日到来の配分期間 # 件が未記帳です。} other {期日到来の配分期間 # 件が未記帳です。}}"
+    },
+    "equity-compensation-unposted": {
+      "title": "株式報酬が転記されていません",
+      "message": "{count} 件の法人で期末までの株式報酬が転記されていません。"
+    },
+    "equity-interest-unaccrued": {
+      "title": "ノート利息が計上されていません",
+      "message": "{count} 件の法人で期末までの転換社債の利息が計上されていません。"
+    },
+    "balancing-segment-residual": {
+      "title": "貸借均衡セグメントの残額",
+      "message": "{count} 件のセグメント値に元帳残額があります。締め処理の前に割り当てと有効な相殺方針を確認してください。"
+    },
+    "project-loss-owner-unresolved": {"title": "所属会社のない契約プロジェクト", "message": "{count, plural, other {#件の契約プロジェクトに子会社が設定されていないため、損失を測定・評価できません。プロジェクトで子会社を割り当ててください。}}"}
+  },
+  "severity": {
+    "info": "情報",
+    "warning": "警告",
+    "error": "エラー",
+    "critical": "重大"
+  },
+  "workstreams": {
+    "readiness": "準備状況",
+    "banking": "銀行",
+    "sales": "売上",
+    "ar": "売掛金",
+    "ap": "買掛金",
+    "assets": "固定資産",
+    "tax": "税",
+    "payroll": "給与",
+    "intercompany": "会社間",
+    "gl": "総勘定元帳",
+    "review": "レビュー",
+    "publish": "公表"
+  },
+  "gates": {
+    "none": "ゲートなし",
+    "soft": "ソフトゲート",
+    "hard": "ハードゲート"
+  },
+  "taskStatus": {
+    "blocked": "ブロック中",
+    "ready": "準備完了",
+    "in_progress": "進行中",
+    "submitted": "レビュー待ち",
+    "changes_requested": "変更依頼あり",
+    "complete": "完了",
+    "waived": "免除",
+    "invalidated": "再検証が必要"
+  },
+  "tasks": {
+    "dependencies": "依存関係：{dependencies}",
+    "notePlaceholder": "メモまたは証跡の概要を追加…",
+    "revalidateReason": "再レビューが必要です：{what, select, ledger {台帳} reconciliations {銀行照合} rates {レートまたはポリシー} other {帳簿}}が変更されました。"
+  },
+  "lock": {
+    "title": "統制された期間ロック",
+    "description": "業務補助元帳は総勘定元帳より先にロックされます。ロック適用後、データベースは記帳を拒否します。",
+    "blockedTitle": "承認がブロックされています",
+    "blockedDescription": "{count, plural, one {# 件のハードゲート付きタスクが残っています} other {# 件のハードゲート付きタスクが残っています}}。",
+    "approvalTitle": "承認とロック",
+    "approvalDescription": "必要な承認は組織の Flows で定義されます。承認後に元帳が変更されると、レビューが再開されます。",
+    "ownerTitle": "担当者の証明とロック",
+    "ownerDescription": "担当者主導の決算では、財務諸表を確認し、期間の準備が整っている理由を記録します。証明はこの元帳状態そのものに紐付けられます。",
+    "attestationLabel": "これらの帳簿が締めの準備ができている理由は何ですか?",
+    "attestationPlaceholder": "例:試算表、貸借対照表、損益計算書を確認済み。銀行取引は消込済みで、当期の既知の取引はすべて記帳済み。",
+    "confirmLock": "この期間の売掛金、買掛金、銀行、資産、税、総勘定元帳をロックしますか?統制された再オープンが承認されるまで、新規の記帳は拒否されます。",
+    "complete": "{name}が期間をロックしました"
+  },
+  "lockStates": {
+    "open": "オープン",
+    "soft_closed": "ソフトクローズ",
+    "closed": "締め済み"
+  },
+  "publish": {
+    "package": "決算報告パッケージ",
+    "description": "設定された成果物を確認し、証跡バインダーを凍結してパッケージを公表します。",
+    "confirm": "この決算パッケージと改ざん不可の監査バインダーを公表して凍結しますか?",
+    "complete": "{name}がパッケージを公表しました",
+    "lockFirst": "公表前に承認済みの期間ロックを適用してください。",
+    "awaitingApproval": "公表前に決算レビューと承認フローを完了してください。",
+    "noteLabel": "公表メモ",
+    "notePlaceholder": "この公表に関するメモを追加…",
+    "noteRequired": "修正済みパッケージの再公表は修正再表示にあたります。変更内容を説明してください。"
+  },
+  "timeline": {
+    "title": "改ざん不可の決算タイムライン",
+    "description": "タスク、証跡、無効化、承認、ロック、公表を1つの監査証跡に。",
+    "system": "システム"
+  },
+  "events": {
+    "run": {
+      "started": "決算実行を開始しました",
+      "data_changed": "元帳の変更により従前の作業が無効化されました",
+      "approval_requested": "決算承認を依頼しました",
+      "approval_withdrawn": "決算承認を取り下げました",
+      "owner_attested": "担当者が帳簿の準備完了を証明しました",
+      "approval_rejected": "決算承認が却下されました",
+      "approved": "決算が最終承認を受けました",
+      "closed": "期間ロックが適用されました",
+      "published": "決算パッケージを公表しました"
+    },
+    "task": {
+      "start": "タスクを開始しました",
+      "submit": "タスクを提出しました",
+      "complete": "タスクを完了しました",
+      "approve": "タスクを承認しました",
+      "request_changes": "変更を依頼しました",
+      "waive": "タスクを免除しました",
+      "evidence_added": "証跡を添付しました"
+    },
+    "automation": {
+      "completed": "自動処理が完了しました",
+      "failed": "自動処理に失敗しました"
+    }
+  },
+  "reports": {
+    "balance-sheet": "貸借対照表",
+    "pnl": "損益計算書",
+    "cash-flow": "キャッシュフロー計算書",
+    "trial-balance": "試算表",
+    "general-ledger": "総勘定元帳"
+  },
+  "defaultData": {
+    "calendar": {
+      "name": "標準会計カレンダー"
+    },
+    "blueprint": {
+      "name": "標準決算",
+      "description": "元帳ネイティブの月次、四半期、年度末決算"
+    },
+    "policies": {
+      "materialVariance": {
+        "name": "重要な差異のレビュー",
+        "description": "絶対額と割合の両方の閾値を超える勘定の変動をフラグ付けします。"
+      },
+      "independentApproval": {
+        "name": "独立した最終承認",
+        "description": "決算実行の開始者は最終的なコントローラー承認を付与できません。"
+      },
+      "controlledReopen": {
+        "name": "統制された再オープン",
+        "description": "再開には理由、組織の Flows による処理、有効期限が必要です。"
+      },
+      "sourceReconciliationEvidence": {
+        "name": "ソースシステム消込の証跡",
+        "description": "ミラーはソースシステムの消込済み日付まで銀行勘定を承認できます。取り込んだ明細を必須にするにはオフにしてください。"
+      }
+    },
+    "package": {
+      "name": "経営決算パッケージ",
+      "description": "主要財務諸表と決算証跡バインダー"
+    }
+  },
+  "defaultSteps": {
+    "drafts-cleared": {
+      "title": "未記帳および承認待ちの取引を解消する",
+      "description": "この期間に属する下書きの仕訳と取引を解消します。"
+    },
+    "bank-reconciled": {
+      "title": "すべての現金勘定を消込する",
+      "description": "すべての消込可能な勘定は期末まで承認されている必要があります。"
+    },
+    "ar-cutoff": {
+      "title": "売掛金の期間帰属を完了する",
+      "description": "請求の網羅性、未適用の入金、クレジット、年齢分析の例外を確認します。"
+    },
+    "ap-cutoff": {
+      "title": "買掛金の期間帰属を完了する",
+      "description": "仕入請求書の網羅性、未計上の負債、クレジット、支払の期間帰属を確認します。"
+    },
+    "depreciation-posted": {
+      "title": "固定資産の減価償却を記帳する",
+      "description": "予定済みの減価償却を実行し、例外を解消します。"
+    },
+    "recognition-posted": {
+      "title": "収益認識を記帳する",
+      "description": "予定済みの収益認識を実行し、例外を解消します。"
+    },
+    "unbilled-revenue-accrued": {
+      "title": "未請求収益を見越計上する",
+      "description": "期末までに実施済みで未請求のタイム＆マテリアル作業を見越計上します。翌期間の初日に自動で振り戻されます。"
+    },
+    "fx-ready": {
+      "title": "為替カバレッジを検証する",
+      "description": "すべての取引通貨に使用可能な期末レートが必要です。"
+    },
+    "fx-revalued": {
+      "title": "外貨建残高を評価替えする",
+      "description": "未消込の外貨建の銀行、売掛金、買掛金の残高を期末レートに再換算します。"
+    },
+    "intercompany-balanced": {
+      "title": "会社間取引を消込する",
+      "description": "消去の前に会社間勘定が均衡している必要があります。"
+    },
+    "consolidation": {
+      "title": "レートを導出し消去を記帳する",
+      "description": "複数エンティティ帳簿の連結調整を完了します。"
+    },
+    "variance-review": {
+      "title": "重要な変動を説明する",
+      "description": "前期に対する勘定の変動をレビューし、説明を保持します。"
+    },
+    "controller-approval": {
+      "title": "コントローラーの承認",
+      "description": "決算の準備状況、例外、証跡、レポートを確認します。"
+    },
+    "financial-review": {
+      "title": "財務諸表をレビューする",
+      "description": "レビューを完了する前に、試算表、貸借対照表、損益計算書の完全性と予期しない残高を確認します。"
+    },
+    "lock-subledgers": {
+      "title": "業務補助元帳をロックする",
+      "description": "総勘定元帳の前に、売掛金、買掛金、銀行、資産、税をロックします。"
+    },
+    "lock-gl": {
+      "title": "総勘定元帳をロックする",
+      "description": "すべての前提条件をパスした後、データベースで強制される総勘定元帳ロックを適用します。"
+    },
+    "publish-package": {
+      "title": "決算パッケージを公表する",
+      "description": "決算バインダーを凍結し、設定された報告パッケージを公表します。"
+    },
+    "commerce-complete": {
+      "title": "コマースの完全性を証明する",
+      "description": "すべての店舗売上は元帳にあります。注文は店舗と一致し、精算は転記済み、クリアリングはゼロ、負債の繰越は一致しています。"
+    },
+    "period-end-journals": {
+      "title": "期末決算仕訳を計上",
+      "description": "明示的な締め仕訳で会計年度の収益・費用勘定を利益剰余金へ締め、ポリシーが求める場合は翌年度を開始します。"
+    },
+    "book-replication-complete": {
+      "title": "フル帳簿の完全性を確認",
+      "description": "期末までのすべての取引が、完全複製の各帳簿に複製されています。"
+    },
+    "prepaid-amortized": {
+      "title": "前払費用を配分",
+      "description": "期間末日までに終わる有効な配分スケジュールの期間をすべて記帳します。"
+    },
+    "equity-compensation-posted": {
+      "title": "株式報酬を転記",
+      "description": "付与のある各法人について、期末までの株式報酬の実行を転記します：株式に基づく報酬費用と譲渡制限株式の解除。"
+    },
+    "equity-interest-accrued": {
+      "title": "転換社債の利息を計上",
+      "description": "転換社債のある各法人について、期末までのノート利息の実行を転記します。"
+    },
+    "asset-capitalization-reviewed": {
+      "title": "資産計上の確認",
+      "description": "保留中の資産計上候補を処理し、建設仮勘定を総勘定元帳の勘定と照合します。"
+    }
+  },
+  "setup": {
+    "title": "期間・決算",
+    "description": "会計カレンダーを設計し、期間を生成し、ロックと再オープンを統制し、決算ブループリントをバージョン管理し、統制、自動処理、報告パッケージを設定します。",
+    "simpleMode": "カレンダー、会計期間、ロック、変更できない公開記録を引き続き利用できます。承認は Flows で設定してください。",
+    "enableAdvanced": "高度な決算を確認",
+    "tabs": {
+      "calendars": "カレンダー",
+      "periods": "期間",
+      "blueprints": "ブループリント",
+      "policies": "ポリシー",
+      "automation": "自動処理",
+      "packages": "報告パッケージ"
+    },
+    "calendars": {
+      "title": "会計カレンダー",
+      "description": "会計年度がどのように記帳期間になるかを定義します。",
+      "startsMonth": "{month}月に開始",
+      "editTitle": "会計カレンダーを編集",
+      "newTitle": "新規会計カレンダー",
+      "formDescription": "元帳活動が存在すると、カレンダーの基本設定は保護されます。",
+      "anchorHint": "設定されたアンカー会計年度の開始日。",
+      "configurationHint": "anchorFiscalYearとleapWeekYears、またはカスタムの年度と期間の日付範囲を設定します。"
+    },
+    "periods": {
+      "title": "会計期間とロック",
+      "description": "帳簿とモジュール別に、生成、検索、ロック、ソフトクローズ、統制された再オープンの依頼を行います。",
+      "searchPlaceholder": "会計期間を検索…",
+      "generateTitle": "会計期間を生成",
+      "generateDescription": "会計カレンダーと年度の記帳期間を作成します。",
+      "moduleSummary": "{total}件中{closed}件のモジュールが締め済み",
+      "lockedOn": "{date}にロック",
+      "lockTitle": "期間ロックの確認",
+      "closeAllTitle": "すべてのモジュールを締める",
+      "closeAllDescription": "{period}。一つの理由でAR・AP・銀行・資産・税務・GLを順に締め、GLは最後です。失敗時はその場で停止し、モジュールを示します。 上流のサブモジュールが開いている間、GLは締まりません — 指名されたサブモジュールを先に締めるか、下でモジュールごとに締めてください。",
+      "closeAllOverrideHint": "モジュール別の理由（任意）— 空白は共通の理由を使います。",
+      "reasonRequired": "理由が必要です — 何も送信されませんでした。理由を入力して再度確定してください。",
+      "closeUnavailable": "期間または帳簿が選択されていません — 何も送信されませんでした。期間を開き直して再試行してください。",
+      "requestTimedOut": "応答前に要求がタイムアウトしました。ロックを確認してください：締め処理が適用済みの可能性があります。変更がなければ再試行してください。",
+      "unlockTitle": "ソフトクローズを解除",
+      "reopenTitle": "統制された再オープンを依頼",
+      "reopenIncludeGl": "総勘定元帳も再開する（終了済みの場合は必須）",
+      "reopenConflictNotice": "利益相反：この再開で変更可能になる {count} 件の記録にあなたが関与しています（{examples}）。別の承認者に決定を依頼してください。",
+      "reopenConflictAcknowledgementNotice": "この再オープンで解除される {count} 件の記録にあなたが記録されており（{examples}）、利益相反のない他の承認者がいません。利益相反の確認を記録したうえで承認できます。監査証跡に保存されます。",
+      "reopenSelfApprovalNotice": "この再オープンを決定できる他の適格な承認者がいないため、証明を添えてご自身の申請を承認できます。自己承認は監査証跡に記録されます。",
+      "reopenSelfAttestationLabel": "自己承認の証明",
+      "reopenSelfAttestationConfirm": "他に適格な承認者がおらず、この再オープンが必要であることを証明します。",
+      "reopenSelfAttestationNeeded": "承認するには、この再開が必要な理由（10文字以上）を入力し、証明にチェックを入れてください。",
+      "reopenOwnRequestNote": "ご自身が申請した再オープンです — 別の承認者が決定する必要があります。",
+      "reopenWithdraw": "依頼を取り下げ",
+      "reopenWithdrawTitle": "再開依頼の取り下げ",
+      "reopenRejectTitle": "再開依頼の却下",
+      "reopenReasonHint": "10〜500文字で理由を入力してください。監査証跡に記録されます。",
+      "reopenOwnRequestNamedNote": "ご自身が申請した再オープンです — {approvers} が「自分の承認」から決定できます。",
+      "closeConfirmTitle": "{period}の{module}を締めますか?",
+      "closeConfirmBody": "{module}への新しい記帳は、管理された再オープンが承認されるまで拒否されます。理由は不変の締め履歴に保持されます。",
+      "bankingCloseConfirmDetail": "進行中の照合: {inProgress}。未照合の明細行: {unmatched}。",
+      "earlierOpenWarning": "取引のある以前の期間 {count} 件で {module} がまだ開いています：{periods}。順序どおりに締めないと、それらの期間は引き続き計上可能なままです。",
+      "lockDescription": "{module} · {period}。理由は改ざん不可の決算履歴に保持されます。",
+      "reopenRequests": "再オープン依頼",
+      "requestedBy": "{name}が依頼",
+      "reopenActiveUntil": "{date} まで有効",
+      "activeReopenWindows": "有効な再オープン",
+      "requestReopenLink": "統制された再オープンを依頼する",
+      "reopenEntity": "エンティティ: {name}",
+      "approvedBy": "{name}が承認",
+      "selfApprovedNote": "単独承認者の証明による自己承認",
+      "rejectedBy": "{name}が却下",
+      "endedBy": "{name}が終了",
+      "reopenEndReason": "終了理由: {reason}",
+      "endReopenTitle": "この再オープンを終了する",
+      "endReopenHint": "終了すると、この期間で開いたすべてのモジュールが再び締められ、新しい再オープン依頼が可能になります。",
+      "endReopenReasonRequired": "再オープンを終了するには10文字以上の理由が必要です。",
+      "reopenRequestedUntil": "申請した期限：{date}",
+      "extendReopenTitle": "延長または範囲拡大を申請",
+      "extendReopenHint": "権限のある承認者が判断する新しい申請を送信します。承認されると、この期間が置き換えられます。現在の期限を維持する場合、追加時間は空欄または0にしてください。",
+      "extendByApproverOnly": "自分の期間を拡大・延長するには、この期間のすべてのモジュールと必要なモジュールを含む再オープン申請を1件提出してください。適格な承認者が判断し、承認されるとこの期間が置き換えられます。",
+      "extendHoursLabel": "追加時間",
+      "extendModulesLabel": "モジュールを追加",
+      "extendReopenReasonRequired": "再オープンを延長するには10文字以上の理由が必要です。",
+      "bankingReconTitle": "この期間までの銀行照合",
+      "bankingReconEmpty": "この期間に照合が必要な銀行口座はありません。",
+      "bankingReconUnavailable": "照合ステータスを読み込めませんでした。締め処理ではロック前に確認されます。",
+      "bankingReconSignedOff": "照合済み",
+      "bankingReconInProgress": "進行中",
+      "bankingReconNone": "なし",
+      "bankingReconThrough": "{date} まで",
+      "bankingReconDifference": "差異 {difference}",
+      "bankingReconStale": "{date} 以降失効、遅延影響 {effect}",
+      "bankingReconAckLabel": "照合の承認",
+      "bankingReconAckHint": "上記の未照合または失効した照合と、それでも締める理由を記入してください。"
+    },
+    "blueprints": {
+      "title": "決算ブループリント",
+      "description": "担当者、証跡、自動処理、ハードまたはソフトのゲートを備えた再利用可能な依存関係グラフを構築します。",
+      "stepCount": "{count, plural, one {# ステップ} other {# ステップ}}",
+      "newTitle": "新規決算ブループリント",
+      "newVersionTitle": "新しいブループリントバージョンを作成",
+      "versionHint": "公表済みの実行は元のバージョンを保持します。編集すると新しい変更不可のバージョンが作成されます。",
+      "steps": "依存関係グラフのステップ"
+    },
+    "policies": {
+      "title": "決算ポリシー",
+      "description": "重要性、ロック、レビュー、職務分掌、例外の統制を設定します。",
+      "formTitle": "ポリシー設定",
+      "rulesHint": "カスタムの重要性閾値を設定し、各ポリシーの適用先を制御します — 開発者の関与は不要です。",
+      "materialityFormTitle": "重要性ポリシー"
+    },
+    "automation": {
+      "title": "決算の自動処理",
+      "description": "決算イベントに対して、通知、割り当て、チェック、タスク、レポート、またはフローで対応します。",
+      "formTitle": "自動処理ルール"
+    },
+    "packages": {
+      "title": "報告パッケージ",
+      "description": "決算とともに公表する財務諸表、宛先、配信設定を定義します。",
+      "formTitle": "報告パッケージ",
+      "reportCount": "{count, plural, one {# レポート} other {# レポート}}",
+      "recipientsHint": "1行につき1宛先。",
+      "addReport": "レポートを追加…",
+      "noReports": "添付されたレポートはまだありません。",
+      "sendNowTitle": "今すぐ送信",
+      "sendNowHint": "決算の公表を待たずに、選択した期間向けに保存済みパッケージをすぐに配信します。",
+      "sendNow": "今すぐ送信",
+      "sending": "送信中…",
+      "sendQueued": "配信をキューに追加しました — パッケージは宛先にメールで送信されます。",
+      "sendPeriod": "期間",
+      "selectPeriod": "期間を選択…",
+      "sendNoPeriods": "送信前に会計期間を生成してください。"
+    },
+    "actions": {
+      "newCalendar": "新規カレンダー",
+      "newBlueprint": "新規ブループリント",
+      "newPolicy": "新規ポリシー",
+      "newAutomation": "新規自動処理",
+      "newPackage": "新規パッケージ",
+      "save": "保存",
+      "saving": "保存中…",
+      "saveVersion": "新しいバージョンを保存",
+      "generate": "期間を生成",
+      "addStep": "ステップを追加",
+      "remove": "削除",
+      "close": "締める",
+      "softClose": "ソフトクローズ",
+      "unlock": "ロック解除",
+      "reopen": "再オープン",
+      "requestReopen": "再オープンを依頼",
+      "confirmClose": "締めを確定",
+      "reviewClose": "締めを確認",
+      "closeAll": "期間を締める",
+      "approve": "承認",
+      "reject": "却下",
+      "back": "戻る",
+      "cancel": "キャンセル",
+      "manageBooks": "帳簿を管理",
+      "managePeriod": "{period}を管理",
+      "addRow": "追加",
+      "removeValue": "{value}を削除",
+      "endReopen": "再オープンを終了",
+      "extendReopen": "延長を申請"
+    },
+    "fields": {
+      "name": "名称",
+      "description": "説明",
+      "cadence": "頻度",
+      "yearStartMonth": "年度開始月",
+      "weekStartsOn": "週の開始曜日",
+      "anchorDate": "アンカー日付",
+      "timeZone": "タイムゾーン",
+      "adjustmentPeriod": "調整期間を生成",
+      "defaultCalendar": "デフォルト会計カレンダー",
+      "calendar": "会計カレンダー",
+      "book": "会計帳簿",
+      "fiscalYear": "会計年度",
+      "reason": "理由",
+      "periodType": "期間タイプ",
+      "stepKey": "安定ステップキー",
+      "stepTitle": "ステップ名",
+      "taskType": "タスクタイプ",
+      "dueOffset": "期日オフセット（営業日）",
+      "ownerRole": "デフォルト担当者ロールキー",
+      "reviewerRole": "デフォルトレビュアーロールキー",
+      "applicability": "適用ルール",
+      "workstream": "ワークストリーム",
+      "gate": "ゲート",
+      "completion": "完了",
+      "dependencies": "依存関係キー",
+      "evidenceRequired": "証跡必須",
+      "defaultBlueprint": "デフォルト決算ブループリント",
+      "code": "安定コード",
+      "policyType": "ポリシータイプ",
+      "rules": "ルール",
+      "trigger": "トリガー",
+      "action": "アクション",
+      "conditions": "条件",
+      "configuration": "設定",
+      "reports": "レポート",
+      "recipients": "宛先",
+      "delivery": "配信設定",
+      "defaultPackage": "デフォルト報告パッケージ",
+      "active": "有効"
+    },
+    "labels": {
+      "default": "デフォルト",
+      "active": "有効",
+      "inactive": "無効"
+    },
+    "cadences": {
+      "monthly": "暦月",
+      "four_four_five": "4-4-5週",
+      "four_five_four": "4-5-4週",
+      "five_four_four": "5-4-4週",
+      "thirteen_period": "13期間（4週間ずつ）",
+      "custom": "カスタム期間"
+    },
+    "weekdays": {
+      "0": "日曜日",
+      "1": "月曜日",
+      "2": "火曜日",
+      "3": "水曜日",
+      "4": "木曜日",
+      "5": "金曜日",
+      "6": "土曜日"
+    },
+    "states": {
+      "open": "オープン",
+      "soft_closed": "ソフトクローズ",
+      "partial": "一部締め済み",
+      "closed": "締め済み"
+    },
+    "modules": {
+      "ar": "売掛金",
+      "ap": "買掛金",
+      "banking": "銀行",
+      "assets": "資産",
+      "tax": "税",
+      "gl": "総勘定元帳"
+    },
+    "reopenStates": {
+      "superseded": "置き換え済み",
+      "requested": "依頼済み",
+      "approved": "承認済み",
+      "rejected": "却下",
+      "withdrawn": "取り下げ済み",
+      "expired": "期限切れ",
+      "reclosed": "再締め済み"
+    },
+    "periodTypes": {
+      "any": "任意の決算",
+      "month": "月次",
+      "quarter": "四半期末",
+      "year": "年度末",
+      "adjustment": "調整"
+    },
+    "workstreams": {
+      "readiness": "準備状況",
+      "banking": "銀行",
+      "sales": "売上",
+      "ar": "売掛金",
+      "ap": "買掛金",
+      "assets": "固定資産",
+      "tax": "税",
+      "payroll": "給与",
+      "intercompany": "会社間",
+      "gl": "総勘定元帳",
+      "review": "レビュー",
+      "publish": "公表"
+    },
+    "gates": {
+      "none": "ゲートなし",
+      "soft": "ソフトゲート",
+      "hard": "ハードゲート"
+    },
+    "completionModes": {
+      "manual": "手動",
+      "computed": "元帳計算",
+      "automatic": "自動"
+    },
+    "taskTypes": {
+      "check": "チェック",
+      "action": "アクション",
+      "reconciliation": "消込",
+      "journal": "仕訳",
+      "approval": "承認",
+      "report": "レポート",
+      "publish": "公表"
+    },
+    "policyTypes": {
+      "materiality": "重要性",
+      "lock": "ロック",
+      "review": "レビュー",
+      "segregation": "職務分掌",
+      "exception": "例外",
+      "evidence": "証跡"
+    },
+    "automationTriggers": {
+      "run_started": "実行開始",
+      "task_ready": "タスクが準備完了になった",
+      "exception_opened": "例外が発生した",
+      "deadline_approaching": "期限が近づいている",
+      "run_closed": "実行が締められた"
+    },
+    "automationActions": {
+      "notify": "通知",
+      "assign": "割り当て",
+      "run_check": "チェックを実行",
+      "complete_task": "タスクを完了",
+      "create_task": "タスクを作成",
+      "generate_report": "レポートを生成",
+      "start_flow": "フローを開始",
+      "run_allocation": "配賦を実行"
+    },
+    "reports": {
+      "balance-sheet": "貸借対照表",
+      "pnl": "損益計算書",
+      "cash-flow": "キャッシュフロー計算書",
+      "trial-balance": "試算表",
+      "general-ledger": "総勘定元帳"
+    },
+    "table": {
+      "period": "期間",
+      "range": "範囲",
+      "entries": "仕訳",
+      "status": "ステータス"
+    },
+    "empty": {
+      "calendars": "この検索に一致する会計カレンダーはありません。",
+      "periods": "これらのフィルターに一致する会計期間はありません。",
+      "blueprints": "この検索に一致する決算ブループリントはありません。",
+      "policies": "この検索に一致する決算ポリシーはありません。",
+      "automation": "この検索に一致する自動処理ルールはありません。",
+      "packages": "この検索に一致する報告パッケージはありません。"
+    },
+    "messages": {
+      "calendarSaved": "会計カレンダーを保存しました",
+      "periodsGenerated": "会計期間を生成しました",
+      "lockSaved": "期間ロックを保存しました",
+      "closeAllSaved": "すべてのモジュールで期間を締めました",
+      "closeAllPartial": "締められなかったモジュールがあります — 以下の結果を確認してください。",
+      "unlockSaved": "ソフトクローズを解除しました",
+      "reopenRequested": "再オープン依頼を提出しました",
+      "reopenApproved": "設定されたポリシーのもとで再オープン期間が承認されました",
+      "reopenRejected": "再オープン依頼が却下されました",
+      "reopenWithdrawn": "再開依頼を取り下げました",
+      "blueprintSaved": "決算ブループリントバージョンを保存しました",
+      "policySaved": "決算ポリシーを保存しました",
+      "automationSaved": "自動処理ルールを保存しました",
+      "packageSaved": "報告パッケージを保存しました",
+      "reopenEnded": "再オープン期間を終了しました。",
+      "reopenExtended": "再開期間の変更申請を送信しました。"
+    },
+    "errors": {
+      "actionFailed": "設定の変更を保存できませんでした",
+      "invalidConfiguration": "設定は有効かつ完全である必要があります"
+    },
+    "policyRules": {
+      "materialityIntro": "前期比の勘定変動は、両方のしきい値を超えた場合にのみレビュー対象としてフラグ付けされます。",
+      "amount": "金額のしきい値",
+      "amountHint": "基準通貨での絶対変動（例:10,000）。",
+      "percent": "割合のしきい値",
+      "percentHint": "前期に対する相対変動。",
+      "defaultHours": "既定の再オープン期間（時間）",
+      "maxHours": "最大の再オープン期間（時間）",
+      "advancedIntro": "このポリシータイプには組み込み設定がありません。ワークフローに必要な場合はカスタムのキー/値設定を追加してください。",
+      "noSettings": "このポリシータイプに追加設定は不要です。"
+    },
+    "conditions": {
+      "intro": "以下の条件がすべて満たされた場合にのみルールが実行されます。無視する条件は空欄にしてください。",
+      "runStatus": "決算実行のステータスが",
+      "workstream": "ワークストリームが",
+      "taskStatus": "タスクのステータスが",
+      "severity": "例外の重大度が",
+      "taskKey": "タスクキーが次のいずれか",
+      "taskKeyHint": "カンマ区切りの安定したタスクキー。",
+      "minReadiness": "準備状況スコアが少なくとも",
+      "maxReadiness": "準備状況スコアが最大で",
+      "withinDays": "目標決算までの残日数が最大で",
+      "readinessHint": "0–100。",
+      "any": "すべて"
+    },
+    "automationConfig": {
+      "notifyUsers": "通知する相手",
+      "notifyRoles": "…およびこれらのロールの全員",
+      "notifyHint": "誰も選択されていない場合、実行を開始した担当者に通知されます。",
+      "title": "通知タイトル",
+      "titlePlaceholder": "既定値はルール名",
+      "body": "メッセージ",
+      "bodyPlaceholder": "既定値は期間と帳簿",
+      "owner": "担当者を割り当て（個人）",
+      "ownerRole": "…またはロール内で対応可能な最初の担当者",
+      "reviewer": "レビュアーを割り当て（個人）",
+      "reviewerRole": "…またはロール内で対応可能な最初の担当者",
+      "assignHint": "割り当ての自動処理はタスクイベントで実行されます。",
+      "taskKey": "タスクキー",
+      "taskKeyPlaceholder": "ケバブケース（例:late-accrual-review）",
+      "taskTitle": "タスクタイトル",
+      "taskDescription": "タスクの説明",
+      "gate": "ゲート",
+      "evidenceRequired": "完了前に証跡を必須にする",
+      "report": "スナップショット対象のレポート",
+      "label": "証跡ラベル",
+      "subjectKind": "フロー対象種別",
+      "subjectId": "フローの実行対象",
+      "buttonId": "フローボタンID",
+      "none": "このアクションに追加設定は不要です。",
+      "allocHint": "この実行の期間と帳簿に対する、選択された期間モードの各ルールをプレビューします。記帳時は計算された明細も転記されます。",
+      "allocAllRules": "有効な期間ルールをすべて",
+      "allocRuleIds": "ルールID",
+      "allocRuleIdsHint": "カンマ区切りの配賦ルールUUID。「有効な期間ルールをすべて」がオフの場合にのみ使用されます。",
+      "allocPost": "計算された実行を記帳する（オフの場合はプレビューのみ）",
+      "sectionConditions": "条件（いつ）",
+      "sectionConfig": "設定（実行内容）"
+    },
+    "subjectRefs": {
+      "$run": "決算実行",
+      "$task": "トリガーとなったタスク"
+    },
+    "reportGroups": {
+      "built_in": "標準レポート",
+      "custom": "カスタムレポート"
+    },
+    "reportsEmpty": "定義されたレポートはまだありません。",
+    "delivery": {
+      "title": "配信",
+      "intro": "決算の公表時にこのパッケージを梱包・送信する方法。",
+      "format": "ファイル形式",
+      "formats": {
+        "pdf": "PDF",
+        "xlsx": "Excel",
+        "both": "PDF + Excel"
+      },
+      "combine": "すべてのレポートを1つのPDFに結合する",
+      "coverPage": "カバーページを含める",
+      "cadence": "配信タイミング",
+      "cadences": {
+        "on_publish": "決算の公表時",
+        "manual": "手動のみ"
+      },
+      "advanced": "高度な配信設定"
+    },
+    "kv": {
+      "key": "設定",
+      "value": "値",
+      "add": "設定を追加",
+      "empty": "カスタム設定はありません。"
+    },
+    "reportParams": {
+      "dateRange": "日付範囲",
+      "closePeriod": "決算期間",
+      "custom": "カスタム範囲",
+      "from": "開始",
+      "to": "終了",
+      "breakout": "内訳の軸",
+      "breakouts": {
+        "none": "内訳なし",
+        "department": "部門",
+        "location": "拠点",
+        "class": "クラス",
+        "project": "プロジェクト",
+        "month": "月",
+        "quarter": "四半期"
+      },
+      "filters": "フィルター",
+      "department": "部門",
+      "location": "拠点",
+      "class": "クラス",
+      "project": "プロジェクト",
+      "subsidiary": "子会社",
+      "anyValue": "すべて",
+      "definedDate": "日付範囲",
+      "definedBreakouts": "内訳",
+      "definedFilters": "フィルター",
+      "definedMeasures": "測定値",
+      "noDefined": "このレポートは配信時に日付範囲とフィルターを受け取ります。"
+    }
+  },
+  "postingPeriods": {
+    "title": "記帳期間を割り当て",
+    "description": "実効日から導出された、記帳期間のない承認済みドキュメント。プレビューを確認して割り当てます。",
+    "backToClose": "期間決算に戻る",
+    "previewTitle": "{count, plural, one {# 件のドキュメント} other {# 件のドキュメント}}",
+    "previewDescription": "割り当て可能なドキュメントのみが確定されます。ブロックされたドキュメントは理由を保持し、強制的に割り当てられることはありません。",
+    "loading": "プレビューを読み込み中…",
+    "empty": "記帳期間のない承認済みドキュメントはありません。",
+    "document": "ドキュメント",
+    "kind": "種別",
+    "effectiveDate": "実効日",
+    "period": "期間",
+    "status": "ステータス",
+    "assignable": "割り当て可能",
+    "assign": "{count, plural, one {# 件の期間を割り当て} other {# 件の期間を割り当て}}",
+    "assignAdjustment": "{count} 件を{name}に割当",
+    "blockedNote": "{count, plural, one {# 件のドキュメントがブロックされており、スキップされます。} other {# 件のドキュメントがブロックされており、スキップされます。}}",
+    "refusedNote": "{count, plural, one {# 件のドキュメントが確定時に拒否されました。} other {# 件のドキュメントが確定時に拒否されました。}}",
+    "skippedNote": "{count}件のドキュメントは他のユーザーが割り当てたため、このプレビューから削除しました。",
+    "previewFailed": "プレビューを読み込めませんでした。",
+    "commitFailed": "記帳期間を割り当てられませんでした。",
+    "committed": "{count, plural, one {# 件の記帳期間を割り当てました。} other {# 件の記帳期間を割り当てました。}}",
+    "needsBook": "元帳を選択して記帳期間を割り当てるには、決算実行からこのページを開いてください。"
+  },
+  "problems": {
+    "subsidiaryMissing": "子会社 {subsidiaryId} が存在しません。",
+    "entityFailed": "{name}：{detail}"
+  },
+  "unbilledAccrual": {
+    "loading": "未請求作業を計算しています…",
+    "loadFailed": "未請求収益の見越計上を計算できませんでした。",
+    "retry": "再試行",
+    "dates": "{period}：{accrualDate} に計上、{reversalDate} に振り戻し",
+    "datesNoReversal": "{period}：{accrualDate} に計上",
+    "empty": "期末時点で未請求のタイム＆マテリアル作業はありません。",
+    "unbilled": "期末時点の未請求額",
+    "toPost": "転記額",
+    "projectsLabel": "プロジェクト",
+    "projects": "{count, plural, other {# 件のプロジェクト}}",
+    "blocked": "転記前に解決してください",
+    "review": "確認",
+    "columns": {
+      "project": "プロジェクト",
+      "unbilled": "未請求",
+      "accrued": "計上済み",
+      "toPost": "転記額"
+    },
+    "post": "見越計上を転記",
+    "upToDate": "最新",
+    "posted": "未請求収益の見越計上を転記しました。",
+    "postFailed": "見越計上を転記できませんでした。",
+    "postPermission": "見越計上の転記には仕訳の転記権限が必要です。"
+  },
+  "periodEndJournals": {
+    "loading": "期末決算仕訳を計算しています…",
+    "loadFailed": "期末決算仕訳を計算できませんでした。",
+    "retry": "再試行",
+    "scope": "{year}会計年度（{from}～{to}）・{book}",
+    "closingPeriod": "締め仕訳の計上期間：{period}",
+    "openingPeriod": "開始仕訳の計上期間：{period}",
+    "policyRetainedEarnings": "収益と費用を{retained}へ締めます",
+    "policyIncomeSummary": "収益と費用を{summary}経由で{retained}へ締めます",
+    "policyBalanceSheet": "貸借対照表の締め仕訳と開始仕訳あり",
+    "policyEffective": "ポリシー発効日：{date}",
+    "blocked": "作成前に解決してください",
+    "openPolicy": "期末決算仕訳ポリシーを開く",
+    "empty": "この会計年度に締める取引がある法人はありません。",
+    "status": {
+      "not_generated": "未作成",
+      "current": "最新",
+      "stale": "再作成が必要",
+      "nothing_to_close": "締める対象なし",
+      "blocked": "準備未完了"
+    },
+    "fiscalYearEarnings": "当年度利益",
+    "priorUnclosedEarnings": "未締めの過年度利益",
+    "review": "仕訳を確認",
+    "journals": "{count, plural, other {#件の仕訳}}",
+    "kinds": {
+      "income_statement": "損益計算書の締め",
+      "income_summary": "損益集計勘定の締め",
+      "balance_sheet": "貸借対照表の締め",
+      "opening": "開始残高"
+    },
+    "columns": {
+      "account": "勘定",
+      "dimensions": "ディメンション",
+      "debit": "借方",
+      "credit": "貸方",
+      "entity": "法人",
+      "generation": "世代",
+      "status": "ステータス",
+      "generated": "作成",
+      "reversed": "取消",
+      "journals": "仕訳"
+    },
+    "dimensions": {
+      "department": "部門",
+      "class": "クラス",
+      "location": "拠点",
+      "project": "プロジェクト",
+      "segment": "セグメント"
+    },
+    "generate": "期末決算仕訳を作成",
+    "reverse": "期末決算仕訳を取り消す",
+    "generateReasonTitle": "期末決算仕訳を作成する",
+    "reverseReasonTitle": "期末決算仕訳を取り消す",
+    "reasonHint": "理由を記入してください。理由は仕訳とともに監査証跡に保存されます（10～500文字）。",
+    "reasonLabel": "理由",
+    "generated": "{count, plural, other {#件の法人の期末決算仕訳を計上しました。}}",
+    "unchanged": "期末決算仕訳はすでに最新です。計上は行われませんでした。",
+    "partiallyRefused": "{count, plural, other {#件の法人の準備が完了していません。}}",
+    "reversed": "{count, plural, other {#件の法人の期末決算仕訳を取り消しました。}}",
+    "generateFailed": "期末決算仕訳を作成できませんでした。",
+    "reverseFailed": "期末決算仕訳を取り消せませんでした。",
+    "runPermission": "期末決算仕訳の作成には締め実行の権限が必要です。",
+    "history": "履歴",
+    "generations": "{count, plural, other {#世代}}",
+    "historyEmpty": "この会計年度の期末決算仕訳はまだ作成されていません。",
+    "setStatus": {
+      "posted": "計上済み",
+      "reversed": "取消済み"
+    },
+    "by": "{name}（{at}）",
+    "system": "システム"
+  },
+  "revaluationEvidence": {
+      "title": "記録済み決算レート",
+      "reload": "再読み込み",
+      "loading": "読み込み中…",
+      "loadFailed": "外貨ポジションを読み込めませんでした。",
+      "empty": "この選択に対する未決済の外貨ポジションはありません。",
+      "position": "{foreign} · 簿価 {carrying} · レート日 {date}",
+      "recordedRate": "記録済み: {rate}（バージョン {version}）",
+      "organizationRate": "組織レート: {rate}",
+      "rateMissing": "レートなし",
+      "recordRate": "レートを記録",
+      "recordSuccessor": "後継レートを記録",
+      "drawerTitle": "決算レートを記録",
+      "cancel": "キャンセル",
+      "legalEntity": "法人",
+      "account": "勘定科目",
+      "conversion": "換算",
+      "rateDate": "レート日",
+      "currentQuote": "現在のレート: {rate}（バージョン {version}）— 出典: {source}。後継レートはこれを変更せずに置き換えます。",
+      "rate": "為替レート",
+      "source": "出典",
+      "reason": "理由",
+      "recorded": "決算レートを記録しました。",
+      "recordFailed": "決算レートを記録できませんでした。"
+  }
+}

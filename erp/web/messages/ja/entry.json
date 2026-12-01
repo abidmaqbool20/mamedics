@@ -1,0 +1,119 @@
+{
+  "moreDetails": "詳細を表示",
+  "noPaymentTermsVendor": "{name} に支払条件がありません — 仕入先に支払条件を設定するか、会社の既定値を設定してください",
+  "partyDefault": {
+    "configured": "新しい明細行には {party} の既定勘定である {account} が使用されます。",
+    "history": "新しい明細行には {account} が使用されます。{party} の{count, plural, one {最近の伝票 # 件} other {最近の伝票 # 件}}で使用された勘定です。",
+    "taxConfigured": "新しい明細行には {party} の既定税コードである {tax} が適用されます。",
+    "taxHistory": "新しい明細行には {tax} が適用されます。{party} の{count, plural, one {最近の伝票 # 件} other {最近の伝票 # 件}}で使用された税コードです。"
+  },
+  "controlTotal": {
+    "label": "照合合計",
+    "help": "仕入先の書類に印字された合計を入力してください。明細行の合計がこの金額と一致するまで保存されません。",
+    "off": "差額 {difference}",
+    "mismatch": "明細行の合計がまだ照合合計と一致しません。差額は {difference} です。明細行を修正するか、照合合計をクリアしてください。",
+    "invalid": "照合合計が金額ではありません。1250.00 のような数値を入力するか、クリアしてください。"
+  },
+  "postAfterSave": {
+    "posted": "{number} を保存して転記しました",
+    "pending": "{number} を保存して承認に提出しました"
+  },
+  "buttons": {
+    "saveDraft": "下書きを保存",
+    "saveHint": "下書きとして保存します (⌘S / Ctrl+S)",
+    "saveAndNew": "保存して新規",
+    "saveAndNewHint": "保存して次の伝票を開始します (⌃⌥S / Ctrl+Alt+S)",
+    "postAndNew": "転記して新規",
+    "postAndNewHint": "保存・転記して次の伝票を開始します (⌘↵ / Ctrl+Enter)",
+    "post": "転記",
+    "postHint": "保存して転記します (⌘⇧↵ / Ctrl+Shift+Enter)"
+  },
+  "createParty": {
+    "vendor": "仕入先「{name}」を作成",
+    "customer": "得意先「{name}」を作成",
+    "failed": "取引先を作成できませんでした。"
+  },
+  "duplicate": {
+    "title": "この仕入先には、この請求書番号の仕入請求書がすでにあります",
+    "match": "{number} · {date} · {total} · {status}"
+  },
+  "recall": {
+    "offer": "この取引先の前回の伝票: {number} · {date} · {total} · {lines, plural, one {# 行} other {# 行}}",
+    "use": "この明細を使用",
+    "shortcut": "前回の伝票の明細を使用",
+    "shortcutHint": "この取引先の前回の伝票から明細を入力します (⌃⌥L / Ctrl+Alt+L)",
+    "applied": "{number} から明細を入力しました。異なる箇所を変更してください。",
+    "undo": "元に戻す"
+  },
+  "preferences": {
+    "saveFailed": "設定を保存できませんでした。もう一度お試しください。",
+    "enterMovesToNextField": {
+      "label": "Enter で次の項目へ移動",
+      "help": "デスクトップ会計ソフトと同様に、Enter で明細行の項目を順に移動し、次の行へ進みます。オフの場合、Enter で列の下へ移動します。"
+    },
+    "autoDecimal": {
+      "label": "小数点を自動で挿入",
+      "help": "金額欄で 1785 と入力すると 17.85 になります（テンキー入力向け）。小数点を入力した場合も通常どおり機能します。"
+    },
+    "keepDateOnNew": {
+      "label": "保存して新規でも日付を保持",
+      "help": "次の伝票は直前に使用した日付で始まります。"
+    },
+    "keepPartyOnNew": {
+      "label": "保存して新規でも仕入先・得意先を保持",
+      "help": "同じ取引先の伝票を続けて入力する場合に使用します。"
+    },
+    "recallLastDocument": {
+      "label": "仕入先または得意先を選択したとき",
+      "help": "同じ種類の直近の伝票から明細を入力できます。",
+      "suggest": "前回の明細を提案",
+      "apply": "前回の伝票から入力",
+      "off": "呼び出さない"
+    }
+  },
+  "keys": {
+    "title": "明細行・一覧・金額",
+    "preferencesTitle": "データ入力の設定",
+    "gridEnter": "次の行（設定により次の項目）",
+    "gridShiftEnter": "前の行",
+    "gridArrows": "行間を移動",
+    "gridTab": "次の項目。最後の項目の後は新しい行",
+    "gridInsertBelow": "下に行を挿入",
+    "gridInsertAbove": "上に行を挿入",
+    "gridCopyAbove": "上の行の項目をコピー",
+    "gridDuplicate": "行を複製",
+    "gridRemove": "行を削除",
+    "gridMove": "行を上下に移動",
+    "gridMenu": "行メニュー",
+    "gridPaste": "スプレッドシートからコピーした行を貼り付け",
+    "pickerType": "入力して一覧を検索（名前とコード）",
+    "pickerTab": "明確に一致する名前またはコードを確定して次へ移動",
+    "pickerOpen": "一覧を開く",
+    "pickerClose": "リストを閉じて値を保持します",
+    "pickerCreate": "入力した仕入先または得意先を作成します",
+    "pickerClear": "任意のリスト項目をクリアします",
+    "amountMath": "金額欄での計算 (200+47.83)"
+  },
+  "bulk": {
+    "selectAll": "このページをすべて選択",
+    "selectRow": "{number} を選択",
+    "selected": "{count, plural, one {# 件選択中} other {# 件選択中}}",
+    "post": "{count, plural, one {# 件の伝票} other {# 件の伝票}}を転記",
+    "submit": "{count, plural, one {# 件の下書き} other {# 件の下書き}}を提出",
+    "clear": "クリア",
+    "dismiss": "閉じる",
+    "running": "処理中… {total} 件中 {done} 件",
+    "summary": "転記 {posted} 件 · 承認依頼 {pending} 件 · 拒否 {refused} 件",
+    "refusedFallback": "伝票を処理できませんでした。",
+    "confirmPostTitle": "{count, plural, one {# 件の伝票} other {# 件の伝票}}を転記しますか？",
+    "confirmPostBody": "各伝票は必要に応じて提出され、それぞれのチェックを経て転記されます。承認ワークフローが適用される伝票は、代わりに承認に回されます。拒否された伝票は理由とともに選択されたままになります。",
+    "confirmSubmitTitle": "{count, plural, one {# 件の下書き} other {# 件の下書き}}を提出しますか？",
+    "confirmSubmitBody": "各下書きはそれぞれのチェックを経て提出されます。承認ワークフローが適用されない下書きは承認済みとなり、転記できる状態になります。",
+    "keys": {
+      "next": "次の行",
+      "previous": "前の行",
+      "toggle": "行を選択または選択解除",
+      "extend": "選択範囲を拡張"
+    }
+  }
+}

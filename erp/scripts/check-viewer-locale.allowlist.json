@@ -1,0 +1,57 @@
+[
+  {
+    "path": "web/lib/cash/core.ts",
+    "fn": "categoryWeekly",
+    "reason": "Reader default; all four UI position builders pass the viewer locale explicitly — the default serves the engine unit tests (core.test.ts asserts en-US week labels)"
+  },
+  {
+    "path": "web/lib/cash/core.ts",
+    "fn": "weekLabel",
+    "reason": "Reader default; the timeline builders pass the viewer locale explicitly — the default serves the engine unit tests (core.test.ts asserts Sep 7 / fr septembre)"
+  },
+  {
+    "path": "web/lib/cash/core.ts",
+    "fn": "forecastCategoryOrUnavailable",
+    "reason": "Reader default; all four UI position builders pass the viewer locale explicitly — the default serves direct engine consumers, whose labels only surface through the callers' locale"
+  },
+  {
+    "path": "web/lib/cash/ap-position.ts",
+    "fn": "apPosition",
+    "reason": "Reader default; the AP loader passes getLocale() — the default serves the label-agnostic ap_position agent-tool caller"
+  },
+  {
+    "path": "web/lib/cash/ar-position.ts",
+    "fn": "arPosition",
+    "reason": "Reader default (parity with apPosition); the AR loader passes getLocale() — the default serves the label-agnostic ar_position agent-tool caller"
+  },
+  {
+    "path": "web/lib/cash/cash-position.ts",
+    "fn": "buildTimeline",
+    "reason": "Reader default; all four timeline builders (ar/ap/cash positions, analytics cashflow) pass the viewer locale explicitly — the default serves direct engine consumers"
+  },
+  {
+    "path": "web/lib/cash/cash-position.ts",
+    "fn": "cashPosition",
+    "reason": "Reader default; the banking cash loader passes getLocale() — the default serves the entries-only API route, vitals/metrics aggregates, engine tests, and agent callers, none of which surface labels"
+  },
+  {
+    "path": "web/lib/analytics/cashflow-data.ts",
+    "fn": "cashflowData",
+    "reason": "Reader default; the analytics cashflow loader passes getLocale() — the default serves the label-agnostic agent-tool caller"
+  },
+  {
+    "path": "web/lib/data-io/export-cap.ts",
+    "fn": "ExportRowLimitError",
+    "reason": "refusal-text contract: export-row-limit.test.ts pins /50,000/ in the refusal message — localizing the count breaks the asserted refusal"
+  },
+  {
+    "path": "web/lib/data-io/record-resources.ts",
+    "fn": "(top-level)",
+    "reason": "machine canonicalization (useGrouping:false, significant digits) for import comparison against CSV/JSON export vocabulary — localizing breaks the round-trip, not a viewer label"
+  },
+  {
+    "path": "web/app/(app)/admin/setup/wizard/time-zone-default.ts",
+    "fn": "resolve",
+    "reason": "Canonicalizes a time-zone identifier through resolvedOptions().timeZone; nothing is formatted or shown, so no viewer locale applies"
+  }
+]

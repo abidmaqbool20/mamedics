@@ -1,0 +1,8 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    // Solely so engine tests importing the real installApp hook resolve web's transitive @/ graph (precedent: close.test.ts); no non-test engine file imports web.
+    "paths": { "@/*": ["../web/*"] }
+  },
+  "include": ["src"]
+}

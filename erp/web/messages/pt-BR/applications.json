@@ -1,0 +1,72 @@
+{
+  "title": "Solicitações de pagamento",
+  "description": "Faturamento de projetos por planilhas de valores, solicitações cumulativas, ordens de alteração e retenções.",
+  "project": "Projeto",
+  "loading": "Carregando dados controlados de faturamento…",
+  "workspace": {
+    "sectionsAria": "Seções de faturamento de solicitações"
+  },
+  "errors": {
+    "load": "Não foi possível carregar as solicitações de pagamento",
+    "action": "A ação falhou",
+    "notFound": "O projeto ou registro não foi encontrado. Pode estar fora do seu acesso — recarregue e tente novamente.",
+    "notApplicationsBilling": "Este projeto não utiliza solicitações de pagamento. Ative um tipo de projeto com solicitações de pagamento e atribua-o ao projeto.",
+    "featureOff": "O recurso de projetos está desativado. Ative-o em Configuração → Funcionalidades antes de faturar.",
+    "incomeAccountNotFound": "A conta de receita não foi encontrada. Escolha outra conta e tente novamente.",
+    "sovDescriptionValueRequired": "Informe uma descrição e um valor programado positivo.",
+    "retainageRange": "O percentual de retenção deve estar entre 0 e 100.",
+    "sortOrderWhole": "A ordem deve ser um número inteiro.",
+    "lockedAfterBilling": "O faturamento já começou — altere o valor do contrato por meio de uma ordem de alteração aprovada.",
+    "sovLineNotFound": "A linha do cronograma não foi encontrada. Recarregue e tente novamente.",
+    "controlledLineDelete": "Uma linha controlada do cronograma não pode ser excluída. Use uma ordem de alteração de reversão.",
+    "immutableLine": "Esta linha do cronograma é imutável após o uso. Use uma ordem de alteração.",
+    "changeOrderNumberAmountRequired": "Informe o número da ordem de alteração e um valor diferente de zero.",
+    "deductiveNeedsLine": "Uma ordem de alteração dedutiva deve identificar a linha do cronograma que reduz.",
+    "duplicateChangeOrderNumber": "Já existe uma ordem de alteração com este número para este projeto. Use outro número.",
+    "targetLineOutsideProject": "A linha de cronograma de destino não pertence a este projeto.",
+    "changeOrderNotFound": "A ordem de alteração não foi encontrada ou não é mais um rascunho. Recarregue e tente novamente.",
+    "selfApproval": "Quem preparou a ordem de alteração não pode aprová-la. Peça a outro aprovador.",
+    "changeOrderOutOfRange": "O valor da ordem de alteração não cabe no razão. Informe um valor menor.",
+    "contractBelowZero": "Aprovar esta ordem de alteração deixaria o valor do contrato abaixo de zero.",
+    "applicationInProgress": "Conclua ou anule a solicitação atual antes de aprovar uma ordem de alteração.",
+    "targetLineGone": "A linha de cronograma de destino não existe mais. Recarregue e tente novamente.",
+    "unallocatedAdditive": "Uma ordem de alteração não alocada deve ser aditiva (positiva).",
+    "onlyDraftVoid": "Somente uma ordem de alteração em rascunho pode ser anulada.",
+    "laterApplicationsOpen": "A solicitação nº {number} não pode ser anulada enquanto houver solicitações posteriores não anuladas ({later}). Anule primeiro as solicitações posteriores, começando pela mais recente; para uma solicitação faturada, anule ou exclua a fatura e depois anule a solicitação."
+  },
+  "empty": { "title": "Nenhum projeto elegível", "description": "Ative um tipo de projeto que use solicitações de pagamento e atribua-o a um projeto.", "manageProjectTypes": "Gerenciar tipos de projeto" },
+  "summary": { "contractSum": "Valor do contrato", "retainageHeld": "Retenção mantida", "committedCost": "Custo comprometido (pedidos abertos)" },
+  "sov": {
+    "title": "Planilha de valores", "item": "Item", "itemPlaceholder": "Nº do item", "description": "Descrição", "scheduledValue": "Valor programado", "retainagePercent": "Retenção %", "default": "padrão", "delete": "Excluir", "deleteConfirm": "Excluir a linha “{description}”?", "empty": "Ainda não há linhas na planilha de valores.", "defaultIncomeAccount": "Conta de receita padrão", "addLine": "Adicionar linha", "editLine": "Editar linha", "lockedValuesHint": "Após o início do faturamento, os campos de valor ficam controlados — somente a conta de receita pode ser alterada aqui.", "lockedHint": "O faturamento começou — o valor do contrato agora só muda por meio de uma ordem de alteração aprovada.",
+    "incomeAccount": "Conta de receita",
+    "workspaceHint": "A planilha de valores que controla o faturamento acumulado deste projeto.",
+    "formHint": "Adicione uma linha de contrato sem sair do espaço de faturamento do projeto.",
+    "cancel": "Cancelar"
+  },
+  "changeOrders": {
+    "title": "Ordens de alteração", "number": "Nº da ordem", "description": "Descrição", "amount": "Valor", "applyTo": "Aplicar a", "incomeAccount": "Conta de receita", "defaultIncomeAccount": "Conta de receita padrão", "newScheduleLine": "Nova linha (alteração aditiva)", "deductiveHint": "Alterações dedutivas devem reduzir uma linha existente.", "additiveHint": "Escolha uma linha para revisar ou crie uma nova linha aditiva.", "adjusts": "Ajusta {description}", "approve": "Aprovar", "approvalBlockedHint": "Conclua ou anule a medição em aberto primeiro", "void": "Anular", "voidConfirm": "Anular a ordem {number}? O histórico de auditoria será preservado.", "add": "Adicionar ordem", "empty": "Nenhuma ordem de alteração.", "status": { "draft": "Rascunho", "approved": "Aprovada", "void": "Anulada" },
+    "statusLabel": "Status",
+    "workspaceHint": "Alterações aprovadas revisam a planilha de valores sem reescrever seu histórico.",
+    "formHint": "Registre um aumento ou uma redução do contrato e envie pelos Flows do locatário.",
+    "cancel": "Cancelar"
+  },
+  "payApplications": {
+    "title": "Solicitações de pagamento", "applicationNumber": "Solicitação nº {number}", "retainage": "Retenção", "enterDraws": "Informar medição", "hideDraws": "Ocultar medição", "approve": "Aprovar", "createInvoice": "Criar fatura", "void": "Anular", "voidConfirm": "Anular a solicitação nº {number}? A medição e o histórico de auditoria serão preservados.", "item": "Item", "description": "Descrição", "workThisPeriod": "Trabalho do período", "materialsStored": "Materiais armazenados", "submit": "Enviar para aprovação", "submittedMessage": "Enviado pelos Flows do locatário", "billedMessage": "Faturada {number} — valor atual {currentDue}, retenção {retainage}", "empty": "Nenhuma solicitação.", "periodEnding": "Fim do período", "newApplication": "Nova solicitação", "status": { "draft": "Rascunho", "submitted": "Enviada", "approved": "Aprovada", "invoiced": "Faturada", "posted": "Faturada", "void": "Anulada" },
+    "application": "Solicitação",
+    "workspaceHint": "Cada solicitação avança da entrada de medição pela aprovação até a fatura de cliente vinculada.",
+    "newHint": "Inicie a próxima solicitação acumulada para o período de faturamento deste projeto.",
+    "drawHint": "Informe a atividade de faturamento acumulada para o período encerrado em {periodEnd}.",
+    "statusLabel": "Status",
+    "invoice": "Fatura",
+    "openInvoice": "Fatura em aberto",
+    "amount": "Valor",
+    "create": "Criar",
+    "cancel": "Cancelar"
+  },
+  "retainage": { "notConfigured": "Nenhuma conta de retenções a receber está configurada; o faturamento com retenção ficará bloqueado até sua configuração nas contas de controle.", "title": "Liberar retenção", "description": "Fatura a retenção mantida como contas a receber. Mantida: {held}", "amount": "Valor", "release": "Liberar", "createdMessage": "Fatura de liberação {number} no valor de {amount} criada",
+    "periodEnding": "Fim do período",
+    "heldLabel": "Retenção mantida",
+    "workspaceHint": "Libere os valores retidos por meio de uma fatura de cliente controlada quando o contrato permitir.",
+    "cancel": "Cancelar"
+  }
+}

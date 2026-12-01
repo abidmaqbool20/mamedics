@@ -1,0 +1,41 @@
+{
+  "list": {
+    "title": "Pedidos de Venda",
+    "description": "Pedidos de clientes confirmados — emita e depois converta em fatura conforme você fatura.",
+    "searchPlaceholder": "Buscar pedidos de venda, clientes, memorando…",
+    "converted": "Convertido",
+    "emptyTitle": "Nenhum pedido de venda ainda",
+    "emptyDescription": "Crie um pedido de venda ou converta um a partir de um orçamento.",
+    "newButton": "Novo pedido de venda",
+    "createHintAction": "pedidos de venda",
+    "createDraftFailed": "Não foi possível criar um pedido de venda rascunho"
+  },
+  "agency": {
+    "title": "Avaliar a função de principal ou agente",
+    "hint": "Avalie se a empresa controla os bens antes da transferência. Envie a avaliação pelos Flows do locatário antes de liberar o envio ou a fatura. Um agente reconhece sua comissão de intermediação e o direito do fornecedor como um passivo de repasse.",
+    "line": "Linha vinculada do pedido de venda",
+    "choose": "Escolher…",
+    "date": "Data de vigência",
+    "control": "A empresa controla esses bens antes da transferência ao cliente?",
+    "principal": "Sim — principal, receita bruta",
+    "agent": "Não — agente, comissão líquida de intermediação",
+    "account": "Conta de passivo de repasse ao fornecedor",
+    "evidence": "Evidências contratuais de controle",
+    "reason": "Motivo da avaliação",
+    "propose": "Preparar proposta de aprovação",
+    "failed": "Não foi possível preparar a avaliação de controle"
+  },
+  "promotion": {
+    "apply": "Aplicar promoção",
+    "chip": "Promoção",
+    "selectTitle": "Aplicar promoção",
+    "selectLabel": "Escolha uma promoção",
+    "enterCode": "Digitar um código…",
+    "codeTitle": "Aplicar código promocional",
+    "codeLabel": "Código promocional",
+    "applied": "{code} aplicada: {amount} de desconto em {count, plural, one {# linha} other {# linhas}}",
+    "precisionUnknown": "O desconto foi aplicado, mas seu valor não pode ser exibido para {currency}: {currency} não tem precisão no registro ISO de moedas (dados de referência somente leitura). Revise as linhas de promoção no documento.",
+    "loadFailed": "Não foi possível carregar as promoções",
+    "applyFailed": "Não foi possível aplicar a promoção"
+  }
+}

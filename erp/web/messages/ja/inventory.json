@@ -1,0 +1,379 @@
+{
+  "list": {
+    "title": "在庫",
+    "description": "手持在庫の評価額と在庫変動 — 原価計算は先入先出、移動平均、または標準原価。",
+    "searchPlaceholder": "品目または拠点を検索…",
+    "emptyTitle": "在庫はまだありません",
+    "emptyDescription": "セットアップで品目の原価計算プロファイルを構成してから、在庫を入荷します。",
+    "newButton": "新規変動",
+    "view": "表示"
+  },
+  "receive": {
+    "action": "発注書に対する入庫",
+    "title": "発注書に対する入庫",
+    "empty": "入庫待ちの発注書がありません。",
+    "openLines": "未入庫 {count} 明細"
+  },
+  "view": {
+    "onhand": "手持在庫",
+    "movements": "変動",
+    "locations": "保管場所",
+    "bom": "部品表",
+    "counts": "カウント",
+    "planning": "計画"
+  },
+  "bom": {
+    "columns": {
+      "effectiveFrom": "有効開始日",
+      "effectiveTo": "有効終了日",
+      "operationSeq": "作業順序",
+      "scrapPct": "仕損率 %",
+      "isByproduct": "明細種別",
+      "outputCostWeight": "相対原価ウェイト",
+      "effectiveRequirement": "単位あたりの実効量"
+    },
+    "values": {
+      "component": "構成品",
+      "byproduct": "副産物",
+      "jointOutput": "連産品"
+    },
+    "refusals": {
+      "effectivityOverlap": "構成品 {component} の有効期間 {windows} が重複しています。日付を修正するか、必要に応じて異なる作業順序または副産物区分を指定してください。",
+      "invalidDate": "実在する日付を YYYY-MM-DD 形式で入力してください。",
+      "invalidRange": "有効終了日は有効開始日より後の日付にしてください。",
+      "invalidScrap": "仕損率は 0 以上 100 未満の正確な小数で入力してください。",
+      "invalidOperation": "作業順序には正の整数を入力してください。",
+      "manufacturingDisabled": "作業順序と副産物の設定を編集するには、会社設定 → 機能で製造を有効にしてください。"
+    },
+    "jointOutputNote": "連産品には、数量と基本単位ごとの相対ウェイトに応じて製造原価を配賦します。主製品のウェイトは1です。副産物には正味実現可能価額による個別の評価を適用します。",
+    "help": {
+      "scrapPct": "数量あたりにこの割合を上乗せします。数量にすでにロスが含まれている場合は 0 のままにしてください。",
+      "effectiveRequirement": "親品目1単位あたりの必要量：数量 ×（1 + スクラップ率 %）。作業指示も同じ計算を使います。"
+    }
+  },
+  "labels": {
+    "item": "品目",
+    "location": "拠点",
+    "quantity": "数量",
+    "avgCost": "平均原価",
+    "value": "評価額",
+    "date": "日付",
+    "kind": "種別",
+    "unitCost": "単位原価"
+  },
+  "kind": {
+    "receipt": "入荷",
+    "issue": "出庫",
+    "transfer_out": "移動出庫",
+    "transfer_in": "移動入庫",
+    "adjustment": "調整",
+    "count": "棚卸",
+    "assembly_build": "組立生産",
+    "assembly_consume": "組立消費",
+    "return": "返品",
+    "assembly_disassembly": "組立品の分解",
+    "assembly_recovery": "回収部品"
+  },
+  "drawer": {
+    "postingDate": "計上日",
+    "title": "在庫変動",
+    "post": "記帳",
+    "action": "アクション",
+    "actions": {
+      "receive": "入荷",
+      "issue": "出庫",
+      "adjust": "調整",
+      "transfer": "移動",
+      "build": "組立を生産",
+      "landed": "付帯費用",
+      "disassemble": "在庫を分解",
+      "reverse": "移動を反対仕訳"
+    },
+    "hint": {
+      "receive": "原価で在庫を追加します(借方 在庫 / 貸方 相手勘定)。",
+      "issue": "在庫を売上原価に振り替えて減らします(借方 売上原価 / 貸方 在庫)。",
+      "adjust": "調整勘定に対して手持数量を修正します。",
+      "transfer": "簿価のまま2つの拠点間で在庫を移動します。",
+      "build": "部品表(BOM)に従って構成部品を消費し、完成品を原価で生産します。",
+      "landed": "運賃や関税を品目の手持在庫レイヤーに資産計上します。",
+      "disassemble": "記録済み製造から部品を回収します。回収には元の部品表と原価証拠を使用し、廃棄やその他の原価差額は設定済みの調整・差異勘定に転記します。",
+      "reverse": "統制された反対仕訳を追加します。組立処理内の全移動をまとめて取り消します。先に後続の処理を取り消してください。"
+    },
+    "selectItem": "品目を選択",
+    "selectLocation": "拠点を選択",
+    "selectAccount": "勘定を選択",
+    "quantityDelta": "数量(+/-)",
+    "offsetAccount": "相手勘定",
+    "offsetHint": "入荷に対して貸方計上される勘定(クリアリング、検収未請求、または期首残高)。",
+    "memoPlaceholder": "任意のメモ",
+    "missingFields": "品目、拠点、数量は必須です",
+    "failed": "変動に失敗しました",
+    "posted": "変動を記帳しました({value})",
+    "fromLocation": "移動元拠点",
+    "toLocation": "移動先拠点",
+    "assemblyItem": "組立品目",
+    "amount": "金額",
+    "freightAccount": "運賃 / 関税勘定",
+    "freightHint": "現在運賃が計上されている勘定。在庫へ振り替えられます。",
+    "basis": "配賦基準",
+    "bases": {
+      "value": "金額按分",
+      "quantity": "数量按分"
+    },
+    "sourceMovement": "元の移動",
+    "selectSourceMovement": "品目、場所、日付、移動IDで検索",
+    "loadMovementsFailed": "元の移動を読み込めませんでした",
+    "moreMovements": "元の移動をさらに読み込む",
+    "movementReason": "この処理の理由",
+    "reversed": "在庫処理を取消済み"
+  },
+  "advanced": {
+    "errors": {
+      "failed": "失敗"
+    },
+    "toasts": {
+      "saved": "保存しました"
+    },
+    "transfers": {
+      "newOrder": "新規振替オーダー",
+      "from": "出庫元",
+      "to": "入庫先",
+      "item": "品目",
+      "qty": "数量",
+      "inTransitAccount": "輸送中勘定（上書きは任意）",
+      "useControlAccount": "統制勘定を使用する",
+      "createDraft": "下書きを作成する",
+      "help": "出庫は借方輸送中／貸方在庫で記帳します。入庫で入庫先の輸送中を消し込みます。上書きしない場合は controlAccounts.inventoryInTransit を設定してください。",
+      "table": {
+        "number": "番号",
+        "fromTo": "出庫元 → 入庫先",
+        "status": "ステータス",
+        "ordered": "発注済み"
+      },
+      "ship": "出庫する",
+      "receive": "入庫する",
+      "noneYet": "振替オーダーはまだありません。"
+    },
+    "landed": {
+      "newVoucher": "複数受入の仕入諸掛証憑",
+      "amount": "金額",
+      "basis": "基準",
+      "basisValue": "金額基準",
+      "basisQuantity": "数量基準",
+      "basisWeight": "重量基準",
+      "freightAccount": "運賃勘定",
+      "targetItem": "対象品目",
+      "location": "倉庫",
+      "addTarget": "対象を追加する",
+      "remove": "削除する",
+      "postVoucher": "証憑を記帳する",
+      "table": {
+        "number": "番号",
+        "date": "日付",
+        "basis": "基準",
+        "amount": "金額",
+        "status": "ステータス"
+      },
+      "noneYet": "仕入諸掛証憑はまだありません。",
+      "reverse": {
+        "openButton": "仕入諸掛証憑を取り消す",
+        "title": "仕入諸掛証憑の取消",
+        "description": "元の証憑、配賦および仕訳はそのまま残ります。逆仕訳が総勘定元帳を取り消し、マイナスの配賦証跡がレイヤーを取り消します。",
+        "voucher": "証憑",
+        "selectVoucher": "記帳済みの証憑を選択",
+        "nonePosted": "記帳済みの仕入諸掛証憑はありません。",
+        "voucherRequired": "記帳済みの証憑が必要です",
+        "reversalDate": "取消日",
+        "reason": "理由",
+        "reasonPlaceholder": "この証憑を取り消す理由（5〜500文字）",
+        "reasonLength": "取消理由は5〜500文字で入力してください",
+        "reverse": "証憑を取り消す",
+        "reversed": "仕入諸掛証憑を取り消しました",
+        "alreadyReversed": "その証憑は既に取り消されています",
+        "reverseFailed": "証憑の取消に失敗しました",
+        "loadFailed": "仕入諸掛証憑を読み込めませんでした"
+      }
+    },
+    "lots": {
+      "lotNumber": "ロット番号",
+      "openRecallReport": "リコールレポートを開く",
+      "table": {
+        "lot": "ロット",
+        "item": "品目",
+        "expiry": "有効期限"
+      },
+      "noneYet": "ロットはまだありません — ロット番号付きで在庫を受け入れてください。"
+    }
+  },
+  "counts": {
+    "title": "循環棚卸",
+    "description": "棚卸カウントによる実地棚卸 — 在庫をスナップショットし、数えて、確認して、差異を在庫調整として計上します。",
+    "newButton": "新規カウント",
+    "empty": "カウントはまだありません。在庫をスナップショットして数え始めるには、新規作成してください。",
+    "emptyViewer": "まだ棚卸がありません。棚卸は在庫計上アクセスを持つ人が開始します — 最初の棚卸の開始を依頼してください。",
+    "failed": "棚卸カウントの要求に失敗しました",
+    "created": "カウントを開始しました",
+    "creating": "開始中…",
+    "updated": "カウントを更新しました",
+    "columns": {
+      "date": "カウント日",
+      "location": "ロケーション",
+      "status": "ステータス",
+      "progress": "カウント済み",
+      "variance": "差異",
+      "memo": "メモ",
+      "item": "品目",
+      "stockLocation": "保管場所",
+      "lot": "ロット",
+      "expected": "予定数",
+      "counted": "実数",
+      "movement": "調整",
+      "foundUnitCost": "発見分の単価"
+    },
+    "statusNames": {
+      "draft": "下書き",
+      "counting": "カウント中",
+      "review": "確認中",
+      "posted": "計上済み",
+      "cancelled": "中止"
+    },
+    "actions": {
+      "start": "カウント開始",
+      "submit": "確認に送る",
+      "post": "調整を計上",
+      "return": "カウントに戻す",
+      "cancel": "カウントを中止",
+      "record": "カウントを記録",
+      "save": "保存",
+      "recount": "数え直す",
+      "recountHint": "現在の在庫から予定数を再取得し、カウント値を消去します",
+      "setDate": "日付を設定",
+      "close": "閉じる"
+    },
+    "create": {
+      "title": "新規循環棚卸",
+      "submit": "カウントを開く",
+      "location": "事業所",
+      "subsidiary": "所有子会社",
+      "selectLocation": "ロケーションを選択…",
+      "selectSubsidiary": "子会社を選択…",
+      "selectItem": "品目を選択…",
+      "selectStockLocation": "保管場所を選択…",
+      "selectLot": "ロット（管理対象のみ）…",
+      "missingFields": "ロケーション、子会社、日付、明細を1件以上指定してください。",
+      "lineMissingItem": "行{line}: 品目を選択してください。",
+      "lineMissingStockLocation": "行{line}: 保管場所を選択してください。",
+      "noStockLocations": "このロケーションにはまだ保管場所がありません。",
+      "manageStockLocations": "保管場所を設定する",
+      "needsCosting": "{count, plural, one {原価プロファイルのない有効な品目が # 件あり、まだカウントできません。} other {原価プロファイルのない有効な品目が # 件あり、まだカウントできません。}}品目レコードでプロファイルを追加してください。",
+      "openItems": "品目を開く",
+      "needsCostingNoGrant": "原価プロファイルを追加するには品目管理アクセスが必要です。",
+      "lines": "カウント対象明細",
+      "addLine": "明細を追加",
+      "removeLine": "削除"
+    },
+    "detail": {
+      "title": "棚卸カウント",
+      "loading": "カウントを読込中…",
+      "noLines": "このカウントに明細はありません。",
+      "postedBadge": "計上済み",
+      "unpostedBadge": "未計上"
+    },
+    "list": {
+      "showMore": "さらに表示（{total}件中{loaded}件）",
+      "loadingMore": "読込中…"
+    },
+    "secondCount": "二次棚卸を保存",
+    "recordedQuantity": "記録済み {quantity}",
+    "observationContext": "{item}の観測情報（任意）",
+    "observationContextHint": "この観測の情報源または方法",
+    "secondReason": "二次棚卸の実測",
+    "secondReasonHint": "二次棚卸の数量が初回と異なります。差異の理由を5文字以上で入力すると、この棚卸と一緒に記録されます。",
+    "secondNotRecorded": "未記録です。初回と異なる二次棚卸は、保存前に差異の理由（{minLength}文字以上）が必要です。"
+  },
+  "create": {
+    "subsidiary": "所有子会社",
+    "selectSubsidiary": "子会社を選択…"
+  },
+  "controls": {
+    "holds": "在庫保留",
+    "cycles": "循環棚卸予定",
+    "consignment": "委託在庫",
+    "layers": "原価レイヤー",
+    "consumptions": "レイヤー出庫",
+    "action": "操作",
+    "hold": "保留する",
+    "release": "解除する",
+    "reasonRequired": "在庫の保留または解除理由を入力してください（5～500文字）。",
+    "identifier": "識別子",
+    "lot": "ロット",
+    "serial": "シリアル番号",
+    "held": "保留中",
+    "newLot": "新しいロット",
+    "newSerial": "新しいシリアル番号",
+    "expiry": "有効期限",
+    "expiryOptional": "任意です。YYYY-MM-DDで入力するか、キャンセルして有効期限を未設定にします。",
+    "loadFailed": "在庫情報を読み込めませんでした。",
+    "saveFailed": "在庫操作を保存できませんでした。",
+    "retry": "再試行",
+    "empty": "一致する在庫レコードはありません。",
+    "search": "在庫を検索",
+    "records": "{count}件",
+    "previous": "前へ",
+    "next": "次へ",
+    "includeClosed": "消費済みレイヤーを含める",
+    "configurePolicies": "循環棚卸方針を設定",
+    "newReceipt": "新しい委託在庫入庫",
+    "custodyOperation": "委託在庫操作",
+    "take_ownership": "所有権を取得",
+    "transfer": "受託在庫を移動",
+    "return": "所有者へ返却",
+    "entity": "法人",
+    "destination": "移動先保管場所",
+    "custodyLocation": "委託在庫保管場所",
+    "offset": "所有権取得の相手勘定",
+    "save": "保存",
+    "columns": {
+      "item": "品目",
+      "kind": "種類",
+      "identifier": "識別子",
+      "expiry": "有効期限",
+      "reason": "理由",
+      "location": "保管場所",
+      "ownership": "所有区分",
+      "owner": "所有者",
+      "quantity": "数量",
+      "lot": "ロット",
+      "serial": "シリアル番号",
+      "date": "日付",
+      "class": "ABC分類",
+      "interval": "間隔（日）",
+      "tolerance": "差異許容値",
+      "last_count": "前回棚卸",
+      "due_on": "実施予定日",
+      "status": "状態",
+      "received": "入庫数量",
+      "remaining": "残数量",
+      "unit_cost": "単位原価",
+      "value": "帳簿価額",
+      "source_kind": "発生元",
+      "document": "入庫または出庫",
+      "journal_entry_id": "仕訳",
+      "original_cost": "当初原価",
+      "entity": "法人",
+      "source_movement_id": "元の在庫移動",
+      "source_memo": "発生元参照",
+      "movement_id": "出庫移動"
+    },
+    "statuses": {
+      "configuration_required": "方針の設定が必要",
+      "due": "棚卸実施期限",
+      "scheduled": "棚卸予定済み"
+    },
+    "ownership": {
+      "owned": "自社所有",
+      "vendor": "仕入先所有",
+      "customer": "顧客所有"
+    }
+  }
+}

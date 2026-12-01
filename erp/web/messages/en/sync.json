@@ -1,0 +1,851 @@
+{
+  "title": "Migrations & Mirror",
+  "description": "Manage source connections and keep your books synchronized. Review progress and verification in History.",
+  "connections": {
+    "heading": "Connections",
+    "add": "Add connection",
+    "loading": "Loading…",
+    "empty": {
+      "title": "No connections yet.",
+      "hint": "Add an accounting source to start a migration."
+    },
+    "status": {
+      "active": "Active",
+      "paused": "Paused",
+      "error": "Error",
+      "unconfigured": "Not configured"
+    },
+    "mirrorBadge": "Mirror: {schedule}",
+    "schedule": "Mirror schedule",
+    "incrementalHint": "Each sync includes your selected content. Missing or changed transaction attachments are imported; unchanged files are skipped.",
+    "mirrorHealth": "Mirror",
+    "attachmentHealth": "Attachments",
+    "sourceDeletions": "Source deletions awaiting reconciliation",
+    "sourceDeletionHint": "The mirror automatically reverses and voids source-deleted transactions and preserves their audit history. Payment links are unapplied automatically. If reconciliation is blocked, correct the reported cause and retry the mirror.",
+    "sourceDeletionCount": "{count} transactions pending automatic reconciliation",
+    "schedules": {
+      "hourly": "Hourly",
+      "every_6_hours": "Every 6 hours",
+      "daily": "Daily",
+      "weekly": "Weekly"
+    },
+    "lastRun": "Last run: {lastRun} · Synced through: {cursor}"
+  },
+  "actions": {
+    "connect": "Connect",
+    "reconnect": "Reconnect",
+    "test": "Test",
+    "mirrorNow": "Mirror now",
+    "syncNow": "Sync now",
+    "more": "More actions for {name}",
+    "retryMirror": "Retry mirror",
+    "syncAttachments": "Sync attachments",
+    "syncProjectFinancials": "Sync project financials",
+    "preflight": "Verify before sync",
+    "runMigration": "Run migration",
+    "pauseMirror": "Pause mirror",
+    "enableMirror": "Enable mirror",
+    "edit": "Edit",
+    "remove": "Remove connection \"{name}\"",
+    "removing": "Removing connection \"{name}\"…",
+    "downloadQwc": "Download Web Connector",
+    "retainDeletion": "Retain with evidence",
+    "voidDeletion": "Reverse and void"
+  },
+  "runs": {
+    "heading": "Recent runs",
+    "history": "History",
+    "empty": "No runs yet. Start a sync from Connections.",
+    "features": {
+      "crm": "CRM",
+      "fixedAssets": "Fixed Assets"
+    },
+    "columns": {
+      "started": "Started",
+      "kind": "Kind",
+      "status": "Status",
+      "trigger": "Trigger",
+      "result": "Result"
+    },
+    "kind": {
+      "full_migration": "Full migration",
+      "incremental": "Incremental",
+      "attachments": "Attachments",
+      "full_preflight": "Full preflight",
+      "project_financials": "Project financials",
+      "targeted_repair": "Targeted repair",
+      "mirror": "Mirror"
+    },
+    "status": {
+      "ok": "Succeeded",
+      "ok_with_errors": "OK with errors",
+      "failed": "Failed",
+      "running": "Running"
+    },
+    "progress": {
+      "attachments": "Inventorying and importing source attachments"
+    },
+    "stats": {
+      "nonpostingSettlements": "{count} nonposting source transactions excluded from settlement",
+      "contentExcluded": "{content}: excluded by connection settings",
+      "crm": "CRM: {accounts} accounts · {opportunities} opportunities",
+      "fixedAssets": "{count} fixed assets",
+      "featureDisabled": "{feature}: feature disabled",
+      "incrementalAttachments": "attachments: {created} new · {changed} updated · {skipped} unchanged",
+      "attachments": "{files} source files · {links} transaction links · {created} new files",
+      "projectFinancials": "{projects} source projects ({projectChanges} changed) · {source} source time entries · {exact} exact · {changed} billing states reconciled",
+      "docs": "+{new} docs · {amended} amended · {unchanged} unchanged",
+      "applied": "{count} applied",
+      "partyMerges": "{count} parties merged",
+      "partyHolds": "{count} parties held for review",
+      "tb": "TB {matches}/{accounts}",
+      "tbOff": "({count} off)",
+      "openItems": "open items {matches}/{checked}",
+      "periods": "periods {matches}/{checked}",
+      "projectPeriods": "project/account periods {matches}/{checked}",
+      "preflightDocs": "{source} source docs · {new} new · {amended} changed · {unchanged} exact",
+      "sourceBook": "{kind} {ref}",
+      "preflightBlockers": "{count} blockers"
+    }
+  },
+  "toast": {
+    "loadFailed": "Failed to load connections (HTTP {status})",
+    "authorized": "Connection authorized",
+    "authDenied": "Authorization was declined",
+    "authFailed": "Authorization failed ({status})",
+    "queuingMigration": "Queuing full migration…",
+    "queuingPreflight": "Queuing read-only full-population verification…",
+    "queuingMirror": "Queuing mirror…",
+    "queuingAttachments": "Queuing attachment sync…",
+    "queuingProjectFinancials": "Queuing project-financial sync…",
+    "migrationQueued": "Migration queued — we'll run it in the background",
+    "preflightQueued": "Verification queued — no accounting or documents will be changed",
+    "mirrorQueued": "Mirror queued — running in the background",
+    "attachmentsQueued": "Attachment sync queued — running in the background",
+    "projectFinancialsQueued": "Project-financial sync queued — documents, GL, files, and PDFs will not be changed",
+    "runFailed": "Could not queue the run (HTTP {status})",
+    "runErrors": {
+      "CONNECTION_NOT_FOUND": "The connection no longer exists.",
+      "CONNECTION_UNCONFIGURED": "Add credentials before running this connection.",
+      "INVALID_MODE": "Choose a valid migration action.",
+      "ATTACHMENTS_UNSUPPORTED": "This connection does not support attachment migration.",
+      "PROJECT_FINANCIALS_UNSUPPORTED": "This connection does not expose project-financial input synchronization.",
+      "RUN_ALREADY_ACTIVE": "A run of this type is already active for this connection."
+    },
+    "testing": "Testing connection…",
+    "connected": "Connected",
+    "connectedDetail": "Connected — {detail}",
+    "testFailed": "Connection failed: {error}",
+    "unknownError": "unknown error",
+    "removed": "Connection removed",
+    "created": "Connection created",
+    "updated": "Connection updated",
+    "copied": "Redirect URI copied",
+    "copyFailed": "Could not copy — select and copy the text manually",
+    "deletionRetained": "Source deletion retained with controller evidence",
+    "deletionVoided": "Source-deleted transaction reversed and voided",
+    "saveFailed": "Could not save the connection"
+  },
+  "confirmDelete": "Delete connection \"{name}\"? Migrated data stays; only the link is removed.",
+  "confirmRetainSourceDeletion": "Retain source-deleted transaction {ref} in OpenBooks and record this as the controller's decision?",
+  "confirmVoidSourceDeletion": "Reverse and void source-deleted transaction {ref}? This posts an accounting reversal and cannot be undone from this screen.",
+  "drawer": {
+    "addTitle": "Add connection",
+    "editTitle": "Edit connection",
+    "description": "Connect an external accounting system. Credentials are encrypted at rest and never shown again.",
+    "cancel": "Cancel",
+    "saving": "Saving…",
+    "saveChanges": "Save changes",
+    "create": "Create connection",
+    "system": "System",
+    "selectSystem": "Select a system…",
+    "name": "Connection name",
+    "select": "Select…",
+    "credentials": "Credentials (encrypted at rest, never displayed again)",
+    "keepCurrent": "Leave blank to keep current",
+    "tabsLabel": "Connection settings",
+    "tabs": {
+      "general": "Connection",
+      "content": "Sync content",
+      "mappings": "Mappings"
+    },
+    "syncContent": {
+      "core": "Accounting and required reference data",
+      "required": "Always included",
+      "coreHelp": "Native transactions, payment links, accounting controls and their required master data stay together.",
+      "unavailable": "Not available",
+      "unavailableHelp": "This connector does not currently expose this population.",
+      "preservesData": "Turning content off preserves imported data. Re-enabling it catches up the supported population on the next sync. Organization feature permissions still apply.",
+      "invalid": "Saved sync content is invalid.",
+      "restoreSupported": "Restore supported defaults",
+      "help": "Choose the additional content included in manual and scheduled syncs.",
+      "labels": {
+        "attachments": "Sync transaction documents and files",
+        "projectFinancials": "Project financial inputs",
+        "crm": "Customer relationships",
+        "fixedAssets": "Fixed assets"
+      },
+      "hints": {
+        "attachments": "Imports files attached to transactions, including vendor bill PDFs and expense receipts. Enabling this catches up previously synced transactions; later runs add new files and versions without duplicate files.",
+        "projectFinancials": "Reconcile project commercial data and time-entry billing states.",
+        "crm": "Import supported opportunities, activities and customer relationship records when CRM is enabled.",
+        "fixedAssets": "Import the supported asset register and source history when Fixed Assets is enabled."
+      },
+      "unavailableReasons": {
+        "desktopProtocol": "QuickBooks Desktop does not expose transaction file content through its connector protocol.",
+        "notImplemented": "This connector does not provide a transaction-file reader."
+      }
+    },
+    "mappings": {
+      "areas": "Mapping resources",
+      "automatic": "This connector maps its supported records automatically and exposes no custom field overrides.",
+      "unreadable": "Saved mappings cannot be read. Reset them only if you intend to replace the existing overrides.",
+      "unsupported": "These saved mappings are unsupported. Remove them or use a connector version that supports them before saving.",
+      "remove": "Remove",
+      "sourceIdentifier": "Source field or record ID",
+      "childHelp": "Field on the source record configured in {parent}.",
+      "useDefault": "Use default",
+      "valueRequired": "Choose a unique source value and its target before adding.",
+      "taxUse": "Tax use",
+      "sourceValue": "Source value",
+      "sourceTaxCode": "Source tax code",
+      "targetValue": "Native value",
+      "select": "Select…",
+      "noOverrides": "Using standard source values.",
+      "addValue": "Add value mapping",
+      "removeValue": "Remove mapping for {source}",
+      "invalidValue": "Invalid saved value",
+      "discardDraft": "Discard draft",
+      "finishDraft": "Finish or discard each unfinished value mapping before saving.",
+      "reset": "Reset mappings",
+      "resetConfirm": "Reset all saved field mappings for this connection? Existing imported records are preserved.",
+      "help": "Standard mappings are automatic. Add only the source-specific overrides you need; choose a resource, then its fields or value mappings.",
+      "groups": {
+        "projects": "Projects",
+        "transactionLines": "Transaction lines",
+        "items": "Items",
+        "parties": "People and companies",
+        "timeTypes": "Time types",
+        "timeEntries": "Time entries",
+        "crm": "Customer relationships",
+        "taxes": "Taxes"
+      },
+      "fields": {
+        "projectForemanField": "Project foreman",
+        "projectPurchaseOrderField": "Customer purchase order",
+        "projectStatuses": "Project status values",
+        "projectBillingTypes": "Project billing type values",
+        "lineMarkupField": "Rebill markup",
+        "lineBillableField": "Billable line flag",
+        "itemCategoryField": "Item category",
+        "customerShortCodeField": "Customer short code",
+        "employeeBenefitsField": "Employee benefits",
+        "timeTypeRecord": "Time-type source record",
+        "timeTypeMultiplierField": "Time-type multiplier",
+        "timeEntryTypeField": "Time-entry type",
+        "timeEntryFieldTicketNumberField": "Originating field ticket number",
+        "crmProbabilityField": "Opportunity probability",
+        "taxCodeFallbacks": "Tax-code fallbacks"
+      },
+      "targets": {
+        "active": "Active",
+        "awarded": "Awarded",
+        "substantially_complete": "Substantially complete",
+        "closed": "Closed",
+        "cancelled": "Cancelled",
+        "time_and_materials": "Time and materials",
+        "fixed_price": "Fixed price",
+        "cost_plus": "Cost plus",
+        "not_to_exceed": "Not to exceed",
+        "sales": "Sales",
+        "purchase": "Purchases"
+      },
+      "nativeRecords": "Accounts, items, entities and their references are matched automatically by source identity. These optional mappings select custom source fields and translate source values.",
+      "saveFirst": "Save the connection first, then reopen Mappings to choose fields from the source.",
+      "choicesFailed": "Could not load source choices. Check the connection and its read permissions, then retry.",
+      "savedChoice": "Saved choice: {value}",
+      "searchChoices": "Search source choices…",
+      "retryChoices": "Retry choices",
+      "parentChangeConfirm": "Changing the source record clears its child-field override. Continue?"
+    },
+    "postedChanges": {
+      "label": "Changes to posted source transactions",
+      "review": "Stop and require review",
+      "automatic": "Append reversal and replacement automatically",
+      "help": "Automatic corrections never rewrite posted history. OpenBooks retains the original, posts a linked reversal and replacement, transfers eligible applications, and still stops for reconciliations, closed periods, inventory, revenue recognition, or downstream documents."
+    },
+    "outOfPeriodDates": {
+      "label": "Source dates outside their posting period",
+      "refuse": "Refuse until the source date is corrected",
+      "periodBoundary": "Post on the nearest date of the source period",
+      "help": "Some sources accept a transaction dated outside the posting period it names. Refusing keeps it out of the mirror until the date is corrected at the source. Posting on the period boundary keeps the source's period, posts on the period date nearest the source date, keeps the source date as the document date and records both."
+    },
+    "structuredRequired": "This setting needs a structured editor. Update the connector configuration before editing it.",
+    "entityMappings": {
+      "workspace": "Mapping workspace",
+      "entityRules": "Entity mappings",
+      "sourceOptions": "Source options",
+      "help": "Choose an entity, then add field mappings, value translations or explicit defaults. Unmapped fields keep the connector’s standard behavior.",
+      "entity": "Entity",
+      "childEntity": "Related entities",
+      "chooseEntity": "Choose an entity",
+      "metadataFailed": "Mapping metadata is unavailable. Check source read access and retry.",
+      "invalid": "Complete the mapping with supported fields and values.",
+      "saveFirst": "Save the connection first to load its source and native fields.",
+      "retry": "Retry",
+      "addField": "Add field mapping",
+      "standard": "No overrides. This entity uses the standard connector mappings.",
+      "defaultOnly": "Default only",
+      "valueCount": "{count} value mappings",
+      "defaultDisplay": "Default: {value}",
+      "edit": "Edit",
+      "remove": "Remove",
+      "newRule": "New mapping for {entity}",
+      "editRule": "Edit mapping for {entity}",
+      "sourceField": "Source field",
+      "sourceHelp": "Choose a field exposed by this connector. Custom source fields require source read permission.",
+      "nativeField": "Native field",
+      "targetHelp": "Choose a native field or an active custom field. Sync retains native validation and permissions.",
+      "chooseField": "Choose a field",
+      "missing": "Missing or unmapped value",
+      "missingHelp": "Choose what happens when a source field is empty or a value translation has no match. Refusal stops the record; keeping preserves the standard mapping.",
+      "refuse": "Refuse the record",
+      "keep": "Keep the standard mapping",
+      "useDefault": "Use the explicit default",
+      "defaultValue": "Default value",
+      "defaultHelp": "A default is used only by the selected missing-value policy, or when no source field is selected.",
+      "values": "Value translations",
+      "valuesHelp": "Translate individual source values. Source values must be unique. Native values must match the chosen field’s type.",
+      "sourceValue": "Source value",
+      "nativeValue": "Native value",
+      "addValue": "Add value mapping",
+      "apply": "Apply mapping",
+      "discard": "Discard draft",
+      "chooseRecord": "Choose a native record",
+      "none": "No default",
+      "yes": "Yes",
+      "no": "No",
+      "entities": {
+        "accounts": "Accounts",
+        "subsidiaries": "Legal entities",
+        "departments": "Departments",
+        "payment_terms": "Payment terms",
+        "time_types": "Time types",
+        "tax_codes": "Tax codes",
+        "items": "Items",
+        "parties": "People and companies",
+        "customers": "Customers",
+        "vendors": "Vendors",
+        "employees": "Employees",
+        "projects": "Projects",
+        "addresses": "Addresses",
+        "contacts": "Contacts",
+        "time_entries": "Time entries",
+        "transactions": "Transactions",
+        "transactionLines": "Transaction lines",
+        "accounting_periods": "Accounting periods",
+        "crmAccountStatuses": "CRM account statuses",
+        "crmAccounts": "CRM accounts",
+        "crmActivities": "CRM activities",
+        "crmOpportunities": "CRM opportunities",
+        "fixedAssets": "Fixed assets",
+        "assetCategories": "Asset categories",
+        "assetHistory": "Asset history",
+        "files": "Files"
+      },
+      "fields": {
+        "name": "Name",
+        "displayName": "Display name",
+        "email": "Email",
+        "phone": "Phone",
+        "website": "Website",
+        "legalName": "Legal name",
+        "isActive": "Active",
+        "number": "Account number",
+        "code": "Code",
+        "category": "Category",
+        "unit": "Unit",
+        "defaultCost": "Default cost",
+        "defaultRate": "Default rate",
+        "netDays": "Net days",
+        "dueDayOfMonth": "Due day of month",
+        "discountDays": "Discount days",
+        "discountPercent": "Discount percent",
+        "costMultiplier": "Cost multiplier",
+        "appliesTo": "Applies to",
+        "customerPoNumber": "Customer purchase order",
+        "startsOn": "Start date",
+        "endsOn": "End date",
+        "status": "Status",
+        "billingMethod": "Billing method",
+        "label": "Label",
+        "line1": "Address line 1",
+        "line2": "Address line 2",
+        "city": "City",
+        "region": "Region",
+        "postalCode": "Postal code",
+        "country": "Country",
+        "firstName": "First name",
+        "lastName": "Last name",
+        "title": "Title",
+        "role": "Role",
+        "mobilePhone": "Mobile phone",
+        "fax": "Fax",
+        "workedOn": "Work date",
+        "hours": "Hours",
+        "costRate": "Cost rate",
+        "billRate": "Bill rate",
+        "isBillable": "Billable",
+        "memo": "Memo",
+        "referenceNumber": "Reference number",
+        "dueDate": "Due date",
+        "description": "Description",
+        "markupPercent": "Markup percent",
+        "type": "Account type",
+        "kind": "Kind",
+        "contractValue": "Contract value",
+        "ratePercent": "Tax rate",
+        "lifecycleStage": "Lifecycle stage",
+        "qualificationScore": "Qualification score",
+        "subject": "Subject",
+        "body": "Body",
+        "serialNumber": "Serial number",
+        "customerRole": {
+          "arAccountRef": "Receivables account",
+          "termsRef": "Payment terms"
+        },
+        "vendorRole": {
+          "apAccountRef": "Payables account",
+          "termsRef": "Payment terms",
+          "defaultExpenseAccountRef": "Default expense account"
+        },
+        "employeeRole": {
+          "employeeNumber": "Employee number",
+          "hiredOn": "Hire date",
+          "terminatedOn": "Termination date",
+          "hasBenefits": "Benefits"
+        }
+      },
+      "protectedFields": "Source identities, posted amounts and governed lifecycle fields keep their native controls. Define custom fields in Setup to offer additional native targets.",
+      "customFields": "Manage custom fields",
+      "unavailableRules": "Unavailable saved rules",
+      "unavailableRulesHelp": "These saved rules are read-only because this connector cannot apply them. Their original values are preserved. Remove each rule explicitly before saving; valid rules remain in the structured controls.",
+      "emptySavedValue": "Empty saved value"
+    }
+  },
+  "oauth": {
+    "title": "One-time app setup in the <link>{portal}</link>",
+    "redirectLabel": "Redirect URI to register:",
+    "copy": "Copy"
+  },
+  "netsuite": {
+    "setupTitle": "NetSuite extraction bridge",
+    "setupHint": "Install the read-only RESTlet and Map/Reduce bundle, then test this connection. No script is attached to transaction records.",
+    "documentation": "Documentation"
+  },
+  "qbd": {
+    "setupTitle": "QuickBooks Desktop setup",
+    "setupHint": "After saving, download the Web Connector file from the connection card. Import it on the Windows computer running QuickBooks, approve read-only access as the QuickBooks administrator, and enter this password in Web Connector.",
+    "lastContact": "Web Connector last contacted: {time}",
+    "notConnected": "Web Connector has not connected yet",
+    "capture": "Capture {status}: {completed}/{total} requests",
+    "captureStatus": {
+      "queued": "queued",
+      "running": "running",
+      "complete": "complete",
+      "failed": "failed",
+      "cancelled": "cancelled"
+    },
+    "documentation": "Documentation",
+    "qwcDescription": "Read-only accounting migration and reconciliation connector"
+  },
+  "sources": {
+    "netsuite": {
+      "blurb": "Install the read-only extraction bridge, then connect with a dedicated token-based role. Transactions, applications, accounting controls and deletions are mirrored through proof-gated imports.",
+      "fields": {
+        "account": {
+          "label": "Account ID",
+          "help": "The NetSuite account realm."
+        },
+        "host": {
+          "label": "SuiteTalk host"
+        },
+        "baseCurrency": {
+          "label": "Base currency"
+        },
+        "bridgeScriptId": {
+          "label": "Bridge script ID",
+          "help": "Leave blank to use customscript_openbooks_bridge_rl."
+        },
+        "bridgeDeploymentId": {
+          "label": "Bridge deployment ID",
+          "help": "Leave blank to use customdeploy_openbooks_bridge_rl."
+        },
+        "mappingJson": {
+          "label": "Custom field and value mappings",
+          "help": "Choose custom fields and value mappings in the Mappings tab."
+        },
+        "consumerKey": {
+          "label": "Consumer key"
+        },
+        "consumerSecret": {
+          "label": "Consumer secret"
+        },
+        "tokenKey": {
+          "label": "Token ID"
+        },
+        "tokenSecret": {
+          "label": "Token secret"
+        }
+      }
+    },
+    "odoo": {
+      "blurb": "Connect with your Odoo URL, database, user and an API key (Settings → My Profile → Account Security → API Keys). Invoices, bills, payments and journals migrate and mirror natively through the real posting engine."
+    },
+    "erpnext": {
+      "blurb": "Connect with your ERPNext URL and an API key + secret (User → Settings → API Access). Invoices, bills, payment entries and journals migrate and mirror natively through the real posting engine."
+    },
+    "qbd": {
+      "blurb": "Connect QuickBooks Desktop through Intuit's Web Connector. QuickBooks must be open for the one-time authorization and while captures run; no inbound Windows firewall rule is required.",
+      "options": {
+        "US": "United States",
+        "CA": "Canada",
+        "UK": "United Kingdom",
+        "AU": "Australia",
+        "NZ": "New Zealand"
+      },
+      "fields": {
+        "historyStartDate": {
+          "label": "History start date",
+          "help": "The earliest posting date to migrate. Each mirror rechecks this complete range so historical edits and deletions are detected."
+        },
+        "region": {
+          "label": "QuickBooks region"
+        },
+        "baseCurrency": {
+          "label": "Base currency"
+        },
+        "companyFile": {
+          "label": "Company file path (optional)",
+          "help": "Leave blank to use whichever company is open when Web Connector runs."
+        },
+        "webConnectorPassword": {
+          "label": "Web Connector password",
+          "help": "Enter this password once in QuickBooks Web Connector after importing the .QWC file."
+        }
+      }
+    },
+    "qbo": {
+      "blurb": "Enter your Intuit app's Client ID + Secret (developer.intuit.com → Keys & credentials), save, then click Connect to authorize a company. Invoices, bills, payments, credits, journals and deposits migrate and mirror natively.",
+      "steps": [
+        "Create an app (QuickBooks Online and Payments) with the com.intuit.quickbooks.accounting scope.",
+        "Under Keys & credentials, add the Redirect URI shown below (use Development keys for a sandbox company, Production keys for a live one).",
+        "Copy the Client ID and Client Secret into this form, save, then click Connect."
+      ]
+    },
+    "xero": {
+      "blurb": "Enter your Xero app's Client ID + Secret (developer.xero.com → My Apps), save, then click Connect to authorize an organisation. Invoices, bills, credit notes, payments, journals and bank transactions migrate and mirror natively.",
+      "steps": [
+        "Create a new app (integration type: Web app); the company URL can be this site's address.",
+        "Add the Redirect URI shown below to the app's OAuth 2.0 redirect URIs.",
+        "Copy the Client ID, generate a Client Secret, paste both into this form, save, then click Connect."
+      ]
+    }
+  },
+  "migrationAssistant": {
+    "title": "Migration assistant",
+    "placeholder": "Tell me where your books live today, or drop an export file…",
+    "entry": {
+      "plan": "Plan the migration",
+      "cutover": "Start the guided cutover",
+      "sync": "Ask the migration assistant"
+    },
+    "cutover": {
+      "title": "Move your books",
+      "description": "Bring your balances, open invoices and bills, assets, and bank starting points across step by step, in any order. Nothing here needs the AI assistant.",
+      "anyOrder": "Work the steps in any order, and skip what does not apply — only go-live checks its requirements.",
+      "progress": "{done} of {total} steps complete",
+      "save": "Save",
+      "saving": "Saving…",
+      "saved": "Saved.",
+      "requestFailed": "The request failed. Try again.",
+      "state": {
+        "complete": "Done",
+        "current": "Now",
+        "upcoming": "Waiting"
+      },
+      "helper": {
+        "title": "Want help with the move?",
+        "description": "The migration assistant answers questions about your books and drafts the same entries and imports this page describes. Nothing changes until you approve it.",
+        "action": "Open the migration assistant"
+      },
+      "setup": {
+        "title": "Your move",
+        "description": "How your books arrive, and the date that separates the old books from these.",
+        "path": "How the books arrive",
+        "paths": {
+          "spreadsheet": "From spreadsheets",
+          "cutover": "From a connected system, then cut over",
+          "mirror": "Mirrored from a connected system",
+          "fresh": "Starting fresh, no history"
+        },
+        "pathHint": "Spreadsheets suit manual books. A connected system migrates through Migration & Sync.",
+        "source": "Previous system",
+        "sourcePlaceholder": "e.g. spreadsheets, desktop ledger",
+        "cutoverDate": "Cutover date",
+        "cutoverDateHint": "First day kept in these books rather than the previous system.",
+        "clearing": "Opening clearing account",
+        "clearingHint": "Open invoices, bills, and the trial balance offset here until both sides tie out. Optional.",
+        "none": "None",
+        "connector": "This path loads on Migration & Sync — connect the source, rehearse, and load history there, then return here for the final checks.",
+        "openSync": "Open Migration & Sync",
+        "freshNote": "No history to bring: set the cutover date, then run the final checks below."
+      },
+      "steps": {
+        "title": "Cutover checklist",
+        "plan": {
+          "title": "Choose how the books arrive",
+          "description": "Pick the spreadsheet path above, or connect the previous system.",
+          "action": "Review the plan"
+        },
+        "cutoverDate": {
+          "title": "Set the cutover date",
+          "description": "The first day kept in these books. Opening balances are dated the day before.",
+          "action": "Set the date"
+        },
+        "opening": {
+          "title": "Post the opening trial balance",
+          "description": "From the staged trial balance below: a balanced native journal dated the day before cutover. An unbalanced file is refused, never plugged.",
+          "action": "Draft the opening journal"
+        },
+        "receivables": {
+          "title": "Import open customer invoices",
+          "description": "Unpaid invoices as of cutover, with original dates and due dates, coded to the clearing account. Pick the customer invoices template on Import.",
+          "action": "Open Import"
+        },
+        "payables": {
+          "title": "Import open vendor bills",
+          "description": "Unpaid bills as of cutover, with original dates and due dates, coded to the clearing account. Pick the vendor bills template on Import.",
+          "action": "Open Import"
+        },
+        "assets": {
+          "title": "Import fixed assets",
+          "description": "Each asset with its cost, in-service date, and accumulated depreciation as of cutover. Pick the fixed assets template on Import.",
+          "action": "Open Import"
+        },
+        "bank": {
+          "title": "Set bank starting points",
+          "description": "Bank balances arrive with the opening trial balance. Then import the first statement and start the first reconciliation, which proves the opening.",
+          "action": "Open Banking"
+        },
+        "checks": {
+          "title": "Run the final checks and go live",
+          "description": "Every required check must pass before these books go live from the cutover date.",
+          "action": "Review the checks"
+        }
+      },
+      "stepDetail": {
+        "journalDraft": "Journal {number} · draft — review and post it from the journal.",
+        "journalPosted": "Journal {number} · posted.",
+        "noJournal": "No opening journal yet.",
+        "imported": "{count, plural, one {# list imported} other {# lists imported}} — run the final checks to prove them.",
+        "notImported": "Nothing imported yet.",
+        "bankReady": "{count, plural, one {# bank account} other {# bank accounts}} ready.",
+        "noBank": "No bank accounts yet — add them under Banking or the chart of accounts.",
+        "blockers": "{count, plural, one {# required check is open.} other {# required checks are open.}}",
+        "live": "Live since {date}.",
+        "ready": "Every required check passes — ready to go live."
+      },
+      "opening": {
+        "title": "Opening trial balance",
+        "description": "Stage the trial-balance export on Import, pick it here, map its columns, and preview exactly what would post. Drafting creates a native draft journal you review and post yourself.",
+        "upload": "Upload the file on Import",
+        "staged": "{name} · {rows, plural, one {# row} other {# rows}}",
+        "noFile": "Pick the staged file, or upload it on Import first.",
+        "columnAccount": "Account column",
+        "columnDebit": "Debit column",
+        "columnCredit": "Credit column",
+        "columnAmount": "Signed amount column",
+        "columnAmountHint": "Use either debit and credit columns or one signed, debit-positive amount column — not both.",
+        "columnDescription": "Description column (optional)",
+        "documentDate": "Balances as of",
+        "documentDateHint": "The day before the cutover date.",
+        "memo": "Journal memo (optional)",
+        "receivablesLine": "Receivables control line, as written in the file",
+        "payablesLine": "Payables control line, as written in the file",
+        "remapHint": "Control lines re-point to the clearing account above, because the imported invoices and bills rebuild those balances.",
+        "equity": "Equity account for a difference",
+        "equityHint": "Leave empty to refuse an unbalanced file. Name an equity account only when you approve booking the difference there.",
+        "preview": "Preview",
+        "previewing": "Previewing…",
+        "draft": "Draft the journal",
+        "drafting": "Drafting…",
+        "needsPermission": "Drafting the opening journal needs the posting and import permissions. Ask an admin to grant them.",
+        "needsCutover": "Set the cutover date above first — the journal is dated the day before it.",
+        "totals": "Debits {debits} · credits {credits}",
+        "lines": "{count, plural, one {# line} other {# lines}} · {skipped, plural, one {# zero row skipped} other {# zero rows skipped}}",
+        "drafted": "Draft journal {number} created.",
+        "openDraft": "Review and post the draft in the journal",
+        "issues": "Needs attention"
+      },
+      "goLive": {
+        "record": "Record go-live",
+        "recording": "Recording…",
+        "confirm": "Record that these books are live from {date}? This is recorded once, with the measured checks as evidence.",
+        "reason": "Confirmation for the audit record",
+        "reasonPlaceholder": "e.g. balances and open items verified against the previous system",
+        "recorded": "These books are live since {date}. Later corrections go through the native journal workflow."
+      }
+    },
+    "attach": {
+      "label": "Attach an export file",
+      "unsupported": "Attach a CSV, Excel (.xlsx) or JSON file.",
+      "noImport": "Your role cannot import records, so files cannot be staged here.",
+      "uploading": "Uploading {name}…",
+      "reading": "Reading {name}…",
+      "message": "I attached “{name}” (import file {id}, {rows, plural, one {# row} other {# rows}}).",
+      "messageStillReading": "I attached “{name}” (import file {id}); it is still being read.",
+      "failed": "{name} could not be read: {reason}"
+    },
+    "welcome": {
+      "kicker": "Migration assistant",
+      "title": "Let’s move your books in",
+      "description": "Tell me what you use today. I’ll set up the connection or the spreadsheet imports, rehearse the move, verify every balance against your previous system, and take you through cutover. You approve every change.",
+      "fromWizard": "You told the setup wizard you’re bringing existing books. Pick how they should arrive.",
+      "start": "Start",
+      "dropHint": "Drop a CSV or Excel export into the conversation at any time.",
+      "unsure": {
+        "label": "Not sure? Help me choose",
+        "prompt": "I’m not sure which migration approach fits us. Ask me what you need to know and recommend one."
+      },
+      "paths": {
+        "cutover": {
+          "title": "Switch over on a cutover date",
+          "description": "Migrate history through a connector, verify it to the cent, then go live.",
+          "prompt": "We want to switch to OpenBooks completely on a cutover date. Walk me through the migration."
+        },
+        "mirror": {
+          "title": "Mirror my current system",
+          "description": "Keep these books synchronized with the system you use now while you evaluate or run in parallel.",
+          "prompt": "I’d like to mirror our current accounting system into OpenBooks while we evaluate. Help me set it up."
+        },
+        "spreadsheet": {
+          "title": "Bring my data from spreadsheets",
+          "description": "For any system: export your lists and balances, and I’ll map, validate and import them.",
+          "prompt": "Our current system has no connector. Help me migrate from spreadsheet exports."
+        },
+        "fresh": {
+          "title": "Start fresh",
+          "description": "No history to bring. Set up the foundation and opening balances, then go live.",
+          "prompt": "We’re starting fresh with no history to migrate. What do we need to go live?"
+        }
+      }
+    },
+    "plan": {
+      "title": "Your migration",
+      "toggle": "Plan",
+      "refresh": "Refresh the plan",
+      "loadFailed": "The migration plan could not be loaded.",
+      "source": "From",
+      "cutover": "Cutover",
+      "notSet": "Not set",
+      "spreadsheetSource": "Spreadsheet exports",
+      "live": "Live since {date}",
+      "measuredAt": "Measured at {time}",
+      "path": {
+        "none": "Choose how your books arrive",
+        "mirror": "Mirror the current system",
+        "cutover": "Connector migration and cutover",
+        "spreadsheet": "Spreadsheet migration",
+        "fresh": "Fresh start"
+      }
+    },
+    "stages": {
+      "plan": "Plan the move",
+      "foundation": "Company foundation",
+      "sourceConnector": "Connect the previous system",
+      "sourceFiles": "Import master data",
+      "rehearse": "Rehearse the migration",
+      "loadConnector": "Load the history",
+      "loadFiles": "Opening balances",
+      "verify": "Verify against the source",
+      "mirror": "Keep mirroring",
+      "cutover": "Final checks and cutover",
+      "live": "Live"
+    },
+    "stageState": {
+      "current": "Now"
+    },
+    "stageOpen": "Open",
+    "runStatus": {
+      "none": "Not run yet",
+      "running": "Running…",
+      "ok": "Completed and verified",
+      "ok_with_errors": "Completed with errors",
+      "failed": "Failed"
+    },
+    "connectionStatus": {
+      "unconfigured": "awaiting credentials",
+      "active": "connected",
+      "paused": "paused",
+      "error": "needs attention"
+    },
+    "journalStatus": {
+      "draft": "draft",
+      "posted": "posted"
+    },
+    "schedules": {
+      "hourly": "hourly",
+      "every_6_hours": "every 6 hours",
+      "daily": "daily",
+      "weekly": "weekly"
+    },
+    "details": {
+      "planEmpty": "Tell the assistant what you use today.",
+      "foundationReady": "{accounts, plural, one {# account} other {# accounts}} ready",
+      "foundationWaiting": "Finish the company setup and control accounts.",
+      "connection": "{name} · {status}",
+      "noConnection": "No connection yet.",
+      "imports": "{count, plural, one {# list imported} other {# lists imported}}",
+      "noImports": "No lists imported yet.",
+      "postedEntries": "{count, plural, one {# posted entry} other {# posted entries}}",
+      "openingJournal": "Journal {number} · {status}",
+      "noOpeningJournal": "No opening balance journal yet.",
+      "verification": "{matches} of {accounts} accounts match · {openMatches} of {openChecked} open items match",
+      "verifyFiles": "Receivables, payables and the clearing account must tie out.",
+      "mirrorOn": "Mirroring {schedule}",
+      "mirrorOff": "Mirror off",
+      "noCutover": "Set the cutover date."
+    },
+    "checks": {
+      "title": "Final checks",
+      "run": "Run checks",
+      "rerun": "Run again",
+      "running": "Measuring…",
+      "hint": "Measures the ledger against everything go-live requires.",
+      "required": "Required",
+      "advisory": "Recommended",
+      "ready": "Every required check passes. Ask the assistant to record go-live.",
+      "blocked": "{count, plural, one {# required check is open.} other {# required checks are open.}}",
+      "live": "Go-live is recorded with these checks.",
+      "state": {
+        "pass": "Passed",
+        "fail": "Needs attention",
+        "pending": "Not measurable yet",
+        "not_applicable": "Not applicable"
+      },
+      "items": {
+        "foundation": "Company foundation is complete",
+        "cutoverDate": "Cutover date is set",
+        "sourceVerified": "Latest source run verified exactly",
+        "syncedThroughCutover": "Source captured through the cutover date",
+        "mirrorStopped": "Mirror stopped",
+        "openingJournalPosted": "Opening balance journal posted",
+        "openingClearingZero": "Opening clearing account is zero",
+        "receivablesTie": "Receivables tie to open invoices",
+        "payablesTie": "Payables tie to open bills",
+        "periodsLocked": "Periods before the cutover are locked"
+      }
+    }
+  }
+}

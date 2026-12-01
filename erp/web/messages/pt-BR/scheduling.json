@@ -1,0 +1,595 @@
+{
+  "title": "Programação",
+  "description": "Planeje pessoas e recursos por dia ou hora em quadros configuráveis. Os cronogramas de projeto ficam nos registros dos projetos.",
+  "views": {
+    "grid": "Grade",
+    "targets": "Por destino",
+    "timeline": "Linha do tempo",
+    "calendar": "Mês",
+    "gantt": "Gráfico de Gantt",
+    "progress": "Andamento",
+    "dispatch": "Despacho"
+  },
+  "kinds": {
+    "customer": "Cliente",
+    "project": "Projeto",
+    "location": "Local",
+    "code": "Código de programação"
+  },
+  "groupBy": {
+    "none": "Sem agrupamento",
+    "department": "Por departamento",
+    "trade": "Por ofício",
+    "jobTitle": "Por cargo"
+  },
+  "toolbar": {
+    "board": "Quadro",
+    "peopleBoards": "Quadros de pessoas",
+    "taskBoards": "Quadros de tarefas",
+    "views": "Visualizações",
+    "previous": "Anterior",
+    "next": "Próximo",
+    "today": "Hoje",
+    "range": "Dias exibidos",
+    "days": "{count, plural, one {# dia} other {# dias}}",
+    "search": "Buscar pessoas, recursos ou trabalhos",
+    "groupBy": "Agrupar linhas",
+    "density": "Alternar linhas compactas",
+    "undo": "Desfazer",
+    "undoWhat": "Desfazer {what}",
+    "redo": "Refazer",
+    "settings": "Configurações do quadro",
+    "newBoard": "Novo quadro",
+    "more": "Mais",
+    "details": "Detalhes",
+    "date": "Ir para a data",
+    "resourceBoards": "Recursos",
+    "manageBoards": "Gerenciar quadros",
+    "display": "Opções de exibição",
+    "showHoursColumn": "Mostrar a coluna de horas alocadas",
+    "email": "Enviar escala por e-mail",
+    "openBoard": "Abrir quadro",
+    "returnProject": "Voltar ao projeto",
+    "retry": "Tentar carregar a escala novamente"
+  },
+  "empty": {
+    "title": "Configure seu primeiro quadro",
+    "description": "Um quadro é a programação de uma parte do seu negócio: uma equipe alocada por dia, um time em turnos ou seus cronogramas de projetos.",
+    "create": "Criar um quadro",
+    "askAdmin": "Peça a um administrador que crie um quadro de programação em Configuração."
+  },
+  "grid": {
+    "label": "Grade de programação",
+    "people": "{count, plural, one {# pessoa} other {# pessoas}}",
+    "hours": "Horas",
+    "onSite": "Alocado",
+    "holiday": "Feriado",
+    "ungrouped": "Sem grupo",
+    "borrowed": "Em apoio",
+    "fromElsewhere": "Alocado aqui a partir de {department}",
+    "fillHandle": "Arraste para repetir a seleção",
+    "noPeople": "Não há pessoas ou recursos no escopo deste quadro.",
+    "noMatch": "Nenhuma linha corresponde à pesquisa.",
+    "selected": "{count} células selecionadas — digite para alocar todas, Delete para limpar, Ctrl+D ou Ctrl+R para preencher",
+    "hint": "Clique em uma célula e digite um código para alocar. Arraste sobre várias células para alocar muitas de uma vez; cole diretamente de uma planilha.",
+    "readOnly": "Você pode visualizar este quadro. Para alocar, é preciso ter permissão para gerenciar programações.",
+    "saving": "Salvando…",
+    "clearSpotlight": "Mostrar todos os serviços",
+    "resources": "{count, plural, one {# recurso} other {# recursos}}",
+    "noPeopleEditScope": "Editar quem este quadro inclui",
+    "noPeopleAsk": "Quem aparece em um quadro é definido no escopo dele por quem gerencia os quadros de programação. Peça ao seu administrador para adicionar você ou sua equipe."
+  },
+  "chip": {
+    "unassigned": "Sem destino",
+    "draft": "Ainda não publicado",
+    "elsewhere": "Alocado em {board}",
+    "leave": "{type}: {hours} horas de ausência",
+    "removal": "Remoção aguardando publicação",
+    "closed": "Encerrado"
+  },
+  "picker": {
+    "placeholder": "Digite um código, cliente, projeto ou local",
+    "results": "Destinos correspondentes",
+    "cells": "{count} células",
+    "detail": "Detalhe: {detail}",
+    "unavailable": "Sem expediente",
+    "searching": "Buscando…",
+    "none": "Nenhum resultado. Verifique o código ou cadastre primeiro o cliente, o projeto ou o código de programação.",
+    "hint": "Adicione /detail ou um intervalo de horário como 6-14:30",
+    "keys": "↑↓ escolher · Enter alocar · Esc cancelar"
+  },
+  "menu": {
+    "book": "Alocar…",
+    "details": "Editar detalhes",
+    "split": "Dividir em dois meios períodos",
+    "copy": "Copiar",
+    "cut": "Recortar",
+    "paste": "Colar",
+    "fillDown": "Preencher para baixo",
+    "fillRight": "Preencher para a direita",
+    "clear": "Limpar alocações"
+  },
+  "history": {
+    "book": "a alocação em {target}",
+    "clear": "{count, plural, one {a remoção de uma alocação} other {a remoção de # alocações}}",
+    "paste": "{count, plural, one {a colagem de uma célula} other {a colagem de # células}}",
+    "fill": "o preenchimento",
+    "copy": "a cópia de uma alocação",
+    "move": "a movimentação para {name}",
+    "split": "a divisão do dia",
+    "edit": "a edição de uma alocação",
+    "reschedule": "a reprogramação",
+    "discard": "{count, plural, one {o descarte de uma alteração} other {o descarte de # alterações}}"
+  },
+  "notices": {
+    "someRefused": "{count} de {total} alterações não foram salvas: {reason}",
+    "skippedLeave": "{count, plural, one {Um dia com ausência registrada foi ignorado.} other {# dias com ausência registrada foram ignorados.}}",
+    "skippedLeaveRemedy": "Altere a ausência pela respectiva solicitação se a pessoa estiver trabalhando.",
+    "copied": "{count, plural, one {Uma célula copiada.} other {# células copiadas.}}",
+    "unknownCodes": "{count, plural, one {Este código não foi reconhecido: {codes}.} other {# códigos não foram reconhecidos: {codes}.}}",
+    "unknownCodesRemedy": "Cadastre-os como códigos de programação, clientes ou projetos e cole novamente.",
+    "published": "{count, plural, one {Uma alteração publicada.} other {# alterações publicadas.}}",
+    "dismiss": "Dispensar"
+  },
+  "publish": {
+    "pending": "{count, plural, one {# alteração não publicada} other {# alterações não publicadas}} para {people, plural, one {# linha} other {# linhas}}",
+    "explain": "As reservas publicadas ficam visíveis para a equipe.",
+    "action": "Publicar",
+    "discard": "Descartar alterações",
+    "submit": "Enviar para publicação",
+    "submitted": "{count, plural, one {Uma alteração enviada para publicação.} other {# alterações enviadas para publicação.}}",
+    "flowExplain": "A publicação envia estas alterações aos Flows da sua organização. Sem etapas de aprovação, elas são publicadas imediatamente.",
+    "awaiting": "{count, plural, one {# alteração aguarda} other {# alterações aguardam}} a decisão sobre a publicação.",
+    "awaitingFlow": "Um fluxo de aprovação decide esta publicação em Aprovações. Até lá, as alterações enviadas ficam bloqueadas.",
+    "openApprovals": "Abrir Aprovações"
+  },
+  "drawer": {
+    "title": "Alocação",
+    "save": "Salvar",
+    "remove": "Remover alocação",
+    "updatedBy": "Última alteração por {name}",
+    "otherBoard": "Esta alocação pertence a {board}. Abra esse quadro para alterá-la.",
+    "readOnly": "Você pode visualizar esta alocação. Para alterá-la, é preciso ter permissão para gerenciar programações.",
+    "draft": "Esta alteração ainda não foi publicada.",
+    "where": "Onde",
+    "pickTarget": "Escolher o destino da reserva",
+    "change": "Alterar",
+    "task": "Tarefa",
+    "noTask": "Projeto inteiro",
+    "detail": "Detalhe",
+    "detailPlaceholder": "Área, unidade ou instrução",
+    "when": "Quando",
+    "wholeDay": "Dia inteiro ({hours})",
+    "customHours": "Definir horário",
+    "starts": "Início",
+    "ends": "Término",
+    "break": "Intervalo (minutos)",
+    "overnight": "Termina no dia seguinte.",
+    "booked": "{hours} alocadas após o intervalo.",
+    "repeat": "Alocar também em",
+    "notes": "Observações",
+    "notesPlaceholder": "O que a equipe precisa saber",
+    "removalDraft": "Este rascunho remove a alocação publicada quando sua publicação for aplicada.",
+    "awaitingApproval": "Esta alteração está em uma publicação aguardando decisão e não pode ser editada.",
+    "governed": "Publicado sob publicação controlada. Alterações criam uma nova revisão que é publicada na próxima publicação.",
+    "closedOn": "Encerrado em {date}. Um turno encerrado não pode mudar.",
+    "openRequest": {
+      "awaiting_counterpart": "Uma solicitação ({kind}) aguarda a resposta do colega.",
+      "pending": "Uma solicitação ({kind}) aguarda aprovação."
+    },
+    "attendance": "Presença",
+    "noAttendance": "A presença deste turno ainda não foi observada.",
+    "close": "Encerrar turno",
+    "closeTitle": "Encerrar este turno",
+    "closeExplain": "O encerramento registra a presença do turno como revisada. Um turno encerrado não pode mudar depois.",
+    "closed": "O turno foi encerrado."
+  },
+  "targets": {
+    "where": "Destino",
+    "count": "{count} linhas reservadas",
+    "add": "Adicionar um destino",
+    "empty": "Nada foi alocado nessas datas ainda.",
+    "available": "Disponíveis",
+    "allBooked": "Todas as linhas estão reservadas ou indisponíveis neste dia."
+  },
+  "timeline": {
+    "zoomIn": "Ampliar",
+    "zoomOut": "Reduzir"
+  },
+  "calendar": {
+    "person": "Pessoa ou recurso",
+    "everyone": "Todos",
+    "onLeave": "{count} ausentes",
+    "more": "Mais {count}"
+  },
+  "tasks": {
+    "searchProjects": "Buscar um projeto",
+    "noCustomer": "Sem cliente",
+    "noProjects": "Não há projetos ativos no escopo deste quadro.",
+    "pickProject": "Escolha um projeto.",
+    "openInScheduling": "Abrir em Programação",
+    "addTask": "Adicionar tarefa",
+    "taskName": "Nome da tarefa",
+    "addMilestone": "Adicionar marco"
+  },
+  "progress": {
+    "task": "Tarefa",
+    "budget": "Horas orçadas",
+    "actual": "Horas reais",
+    "complete": "Concluído",
+    "completeFor": "Percentual concluído de {task}",
+    "earned": "Horas agregadas",
+    "factor": "Produtividade",
+    "toComplete": "Horas para concluir",
+    "estimate": "Na conclusão",
+    "variance": "Variação",
+    "pending": "+{hours} pendentes",
+    "used": "{percent}% das horas orçadas utilizadas",
+    "noTasks": "Este projeto ainda não tem tarefas. Adicione-as no gráfico de Gantt ou na estrutura analítica do projeto.",
+    "explain": "Horas agregadas são o percentual concluído × as horas orçadas. Produtividade é horas agregadas ÷ horas reais: acima de 1,00 o trabalho está adiantado em relação ao orçamento. As horas para concluir supõem que o ritmo atual se mantém. As horas reais contam o tempo aprovado."
+  },
+  "newBoard": {
+    "title": "Novo quadro",
+    "description": "Escolha como esta parte do negócio faz a programação. Tudo continua ajustável nas configurações do quadro.",
+    "presets": {
+      "dispatch": {
+        "title": "Despacho diário",
+        "description": "Envie pessoas a um cliente, obra ou serviço durante o dia. Uma grade de duas semanas para digitar diretamente; as alterações valem assim que são feitas."
+      },
+      "shifts": {
+        "title": "Escala de turnos",
+        "description": "Turnos parciais por hora para lojas, cozinhas e recepções. Monte a semana e depois publique."
+      },
+      "continuous": {
+        "title": "Operação 24 horas",
+        "description": "Turnos diurnos e noturnos que atravessam a meia-noite, planejados de quatro em quatro semanas para fábricas e equipes que operam sem parar."
+      },
+      "projects": {
+        "title": "Cronograma de projeto",
+        "description": "Tarefas do projeto em um gráfico de Gantt com dependências e caminho crítico, além do andamento da produção."
+      },
+      "resources": {
+        "title": "Equipamentos e locais",
+        "description": "Reserve equipamentos ou locais compartilhados por dia ou hora entre projetos."
+      },
+      "roster": {
+        "title": "Escala de turnos gerenciada",
+        "description": "Padrões de turnos recorrentes, solicitações de turno dos funcionários, aprovação opcional da publicação e presença por relógio de ponto com avisos de atraso, saída antecipada e ausência."
+      },
+      "service": {
+        "title": "Despacho de serviço",
+        "description": "Colunas por técnico em um eixo de horário com a fila de visitas a agendar; as atribuições são publicadas na hora."
+      }
+    },
+    "name": "Nome",
+    "namePlaceholder": "Equipes de campo",
+    "code": "Código",
+    "subsidiary": "Entidade jurídica",
+    "allSubsidiaries": "Todas as entidades jurídicas",
+    "department": "Departamento",
+    "allDepartments": "Todos os departamentos",
+    "location": "Local",
+    "allLocations": "Todos os locais",
+    "project": "Projeto",
+    "allProjects": "Todos os projetos ativos",
+    "afterwards": "O horário das alocações, a publicação e o preenchimento prévio das folhas de horas podem ser alterados a qualquer momento nas configurações do quadro.",
+    "cancel": "Cancelar",
+    "create": "Criar quadro",
+    "resourceKind": "Tipo de recurso",
+    "equipment": "Unidades de equipamento",
+    "locations": "Locais"
+  },
+  "errors": {
+    "load": "Não foi possível carregar a programação.",
+    "save": "Não foi possível salvar a alteração.",
+    "publish": "Não foi possível publicar o quadro.",
+    "search": "Não foi possível concluir a busca."
+  },
+  "prefill": {
+    "fill": "Preencher pela programação",
+    "timesheetHint": "Adiciona aos dias vazios as horas das suas alocações publicadas. Revise-as e depois salve.",
+    "crewHint": "Adiciona as pessoas alocadas a este projeto neste dia. Revise as horas e depois salve as linhas.",
+    "ticketHint": "Adiciona a equipe alocada a este projeto no período do boletim. Revise as horas e depois salve.",
+    "nothing": "Todos os dias programados já têm horas.",
+    "filled": "{count, plural, one {# dia preenchido pela programação.} other {# dias preenchidos pela programação.}} {skipped, plural, =0 {} one {# dia já tinha horas.} other {# dias já tinham horas.}} Revise e salve.",
+    "crewFilled": "{count, plural, one {# pessoa adicionada pela programação.} other {# pessoas adicionadas pela programação.}} Revise as horas e salve as linhas.",
+    "crewNothing": "Todas as pessoas alocadas hoje a este projeto já estão na folha.",
+    "timeType": "Escolher o tipo de tempo regular",
+    "reload": "Algumas pessoas, tarefas ou tipos de tempo agendados mudaram. Feche e reabra este boletim para carregar as opções atuais e preencha novamente."
+  },
+  "notify": {
+    "subject": "Sua programação mudou — {board}",
+    "intro": "Olá, {name}. {count, plural, one {Um dia da sua programação mudou.} other {# dias da sua programação mudaram.}}",
+    "booked": "{date}: alocado em {target} {hours}",
+    "changed": "{date}: agora {target} {hours}",
+    "removed": "{date}: removido de {target}",
+    "link": "Ver sua programação",
+    "footer": "Você recebe esta mensagem porque {board} avisa as pessoas quando a programação delas muda.",
+    "noTransport": "O e-mail não está configurado, então as pessoas foram avisadas somente no OpenBooks. Configure o e-mail em Administração → E-mail.",
+    "nativeDistribution": "Envie escalas por e-mail por meio de um Fluxo revisado de distribuição de escala."
+  },
+  "mine": {
+    "tab": "Programação",
+    "title": "Minha programação",
+    "description": "Onde e quando você está alocado, conforme publicado pelos seus programadores.",
+    "summary": "{days, plural, one {# dia alocado} other {# dias alocados}} · {hours}",
+    "empty": "Não há nada alocado para você de {from} a {through}.",
+    "request": {
+      "open": "Solicitar alteração",
+      "title": "Solicitar uma alteração de turno",
+      "submit": "Enviar solicitação",
+      "explain": "Se houver um fluxo de aprovação configurado, ele decide a solicitação; caso contrário, ela é aplicada assim que você a envia.",
+      "kind": "Solicitação",
+      "changeExplain": "Pedir outro horário no mesmo dia.",
+      "swapExplain": "Oferecer uma troca com o turno de um colega. O colega aceita primeiro.",
+      "releaseExplain": "Pedir para ser retirado deste turno.",
+      "noCandidates": "Nenhum colega tem um turno publicado neste quadro nas próximas duas semanas para trocar.",
+      "swapWith": "Turno do colega",
+      "pickShift": "Escolha um turno",
+      "applied": "Sua solicitação foi aplicada à programação.",
+      "offered": "Sua oferta de troca foi enviada para {name}.",
+      "submitted": "Sua solicitação aguarda aprovação."
+    },
+    "requests": {
+      "title": "Solicitações de turno",
+      "empty": "Você não tem solicitações de turno.",
+      "offer": "{name} oferece uma troca",
+      "offers": "{count, plural, one {Um colega pediu para trocar turnos com você.} other {# colegas pediram para trocar turnos com você.}}",
+      "review": "Revisar",
+      "accept": "Aceitar",
+      "decline": "Recusar",
+      "withdraw": "Retirar",
+      "acceptTitle": "Aceitar a troca",
+      "declineTitle": "Recusar a troca"
+    }
+  },
+  "source": {
+    "explanation": "Os dados importados são somente leitura. Preservam a data e as instruções sem criar horas trabalhadas, alterar o status do funcionário ou reservar disponibilidade.",
+    "unknownHours": "A origem não forneceu as horas.",
+    "hidden": "Esta linha estava oculta no quadro original; ela foi preservada.",
+    "multiple": "A origem mantém {count} registros para esta pessoa e data. Não se presume que um substitua outro.",
+    "select": "Selecionar registro de origem",
+    "label": "Rótulo de origem",
+    "result": "Descrição de origem",
+    "hours": "Horas",
+    "origin": "Origem"
+  },
+  "boards": {
+    "description": "Listar, configurar e arquivar quadros de agendamento.",
+    "return": "Voltar à agenda"
+  },
+  "recipients": {
+    "title": "Destinatários de recursos do quadro"
+  },
+  "distribution": {
+    "title": "Enviar escala por e-mail",
+    "close": "Fechar",
+    "preview": "Pré-visualizar relatório",
+    "send": "Enviar escala revisada",
+    "working": "Preparando…",
+    "refused": "Não foi possível concluir a distribuição da escala.",
+    "explanation": "Escolha relatórios pessoais ou um relatório do quadro inteiro para cada destinatário selecionado. As reservas publicadas e as observações literais das datas de origem são exibidas separadamente. O envio usa o seu Fluxo ativado de distribuição de escala e o provedor de e-mail configurado.",
+    "everyone": "Todos no público escolhido",
+    "reason": "Motivo do envio",
+    "queued": "A escala revisada está na fila para envio por e-mail.",
+    "deliveryStatus": "Na fila não significa entregue. Acompanhe a execução do Fluxo nativo, o log de e-mails e a auditoria de entrega para ver os resultados reais do provedor.",
+    "version": "Versão revisada",
+    "recipients": "Destinatários exatos e escalas associadas",
+    "missingEmail": "E-mail ausente",
+    "report": "Prévia do relatório de escala do destinatário",
+    "flows": "Configurar Fluxos nativos",
+    "contacts": "Contatos de envio de recursos",
+    "sharing": "Compartilhamento do relatório",
+    "personal": "Escala/recursos do próprio destinatário",
+    "wholeBoard": "A escala completa do quadro visível para cada destinatário",
+    "wholeBoardReview": "Todos os destinatários selecionados receberão o relatório completo e revisado do quadro, incluindo outras pessoas/recursos. As Configurações do quadro devem permitir explicitamente esse compartilhamento dentro da entidade legal do quadro.",
+    "cohort": "Público de funcionários",
+    "cohorts": {
+      "scope": "Funcionários atuais do escopo e emprestados",
+      "scheduled": "Funcionários atuais escalados nestas datas",
+      "supervisors": "Supervisores dos funcionários relevantes",
+      "self": "Minha própria escala"
+    },
+    "includePdf": "Anexar PDF em paisagem",
+    "message": "Mensagem do e-mail",
+    "additionalContacts": "Contatos nativos adicionais",
+    "additionalHelp": "Contatos opcionais recebem todo o relatório revisado, mesmo sem escala. Escolha contatos visíveis e revise o compartilhamento antes do envio.",
+    "contactSearch": "Buscar contatos nativos",
+    "chooseContact": "Escolher contato adicional",
+    "refineSearch": "Há mais contatos. Refine a busca.",
+    "downloadPdf": "Baixar PDF revisado",
+    "excludedHistory": "{count} pessoas históricas permanecem no relatório, mas ficam fora do envio aos funcionários atuais.",
+    "additionalRoles": "Destinatários por função ou grupo nativo",
+    "roleHelp": "Funções opcionais resolvem membros ativos em contatos visíveis de Pessoas a cada envio. Revise o compartilhamento completo antes de incluir um grupo.",
+    "chooseRole": "Escolher função nativa",
+    "recipientMode": "Seleção de destinatários",
+    "modes": {
+      "selected": "Somente destinatários nativos selecionados",
+      "automatic": "Somente público automático do quadro",
+      "combined": "Público automático e destinatários selecionados"
+    },
+    "nativeContacts": "Contatos nativos destinatários",
+    "pdfLayout": "Layout do PDF",
+    "pdfFields": {
+      "paperSize": "Tamanho do papel",
+      "orientation": "Orientação",
+      "marginMm": "Margens (mm)",
+      "density": "Espaçamento",
+      "daysPerSection": "Colunas de datas por seção (7 ou 14)",
+      "detail": "Detalhe das células",
+      "style": "Estilo visual",
+      "accentColor": "Cor de destaque",
+      "showLegend": "Mostrar legenda de cores",
+      "shadeWeekends": "Sombrear os fins de semana configurados",
+      "colorTreatment": "Tratamento das cores",
+      "colorIntensity": "Intensidade da tonalidade (%)"
+    },
+    "pdfOptions": {
+      "paperSize": {
+        "letter": "Carta (EUA)",
+        "a4": "A4",
+        "legal": "Ofício (EUA)",
+        "tabloid": "Tabloide"
+      },
+      "orientation": {
+        "portrait": "Retrato",
+        "landscape": "Paisagem"
+      },
+      "density": {
+        "standard": "Normal",
+        "compact": "Compacto"
+      },
+      "detail": {
+        "assignments": "Atribuições",
+        "hours": "Atribuições e horas",
+        "full": "Evidência completa"
+      },
+      "style": {
+        "modern": "Moderno",
+        "classic": "Clássico"
+      },
+      "colorTreatment": {
+        "subtle": "Destaques sutis",
+        "strong": "Preenchimentos fortes"
+      }
+    },
+    "editor": {
+      "bold": "Negrito",
+      "italic": "Itálico",
+      "underline": "Sublinhado",
+      "bullets": "Marcadores",
+      "numbered": "Lista numerada",
+      "link": "Link",
+      "linkAddress": "Endereço do link",
+      "apply": "Aplicar link",
+      "invalid": "Use no máximo 4000 caracteres e links seguros."
+    }
+  },
+  "roster": {
+    "title": "Escala",
+    "reason": "Motivo",
+    "tabs": {
+      "recurring": "Turnos recorrentes",
+      "requests": "Solicitações de turno",
+      "attendance": "Presença"
+    },
+    "recurring": {
+      "explain": "Atribua um padrão de turnos a uma pessoa para alocar seus turnos automaticamente. Alocações alteradas manualmente são mantidas; turnos iniciados nunca são alterados.",
+      "assign": "Atribuir padrão",
+      "noPatterns": "Nenhum padrão de turnos ativo se aplica a este quadro.",
+      "noPatternsRemedy": "Adicione um em Configuração → Padrões de turnos, para a entidade legal deste quadro ou para todas.",
+      "person": "Pessoa",
+      "pickPerson": "Escolha uma pessoa",
+      "pattern": "Padrão",
+      "pickPattern": "Escolha um padrão",
+      "from": "De",
+      "to": "Até (opcional)",
+      "empty": "Ninguém neste quadro tem ainda um padrão de turnos recorrente.",
+      "window": "De {from} a {to}",
+      "openWindow": "A partir de {from}",
+      "status": {
+        "active": "Ativo",
+        "ended": "Encerrado",
+        "cancelled": "Cancelado"
+      },
+      "generatedThrough": "Alocado até {date}",
+      "generated": "Gerado até {through}: {created} adicionados, {revised} atualizados, {removed} removidos, {kept} mantidos por alteração manual.",
+      "generate": "Gerar",
+      "omit": "Pular um dia",
+      "end": "Encerrar",
+      "cancel": "Cancelar",
+      "endTitle": "Encerrar o padrão de {name}",
+      "endExplain": "Escolha a primeira data em que o padrão deixa de alocar. As alocações futuras a partir dessa data são removidas.",
+      "cancelTitle": "Cancelar o padrão de {name}",
+      "cancelExplain": "A atribuição para e suas alocações futuras são removidas. Turnos iniciados e passados permanecem como estão.",
+      "omitTitle": "Pular uma ocorrência",
+      "omitExplain": "Escolha a data que o padrão não deve alocar.",
+      "slot": "Turno",
+      "slotLabel": "Dia {day} do ciclo: {starts}–{ends}",
+      "chooseTitle": "Usar estes horários",
+      "starts": "Horário de início",
+      "ends": "Horário de término",
+      "useTimes": "Usar estes horários",
+      "omitted": "{date} pulado",
+      "selected": "{date}: das {starts} às {ends}",
+      "revoke": "Restaurar",
+      "revokeTitle": "Restaurar a ocorrência"
+    },
+    "requests": {
+      "explain": "Os funcionários pedem para liberar, alterar ou trocar seus turnos publicados em Minha programação. Um fluxo de aprovação configurado decide em Aprovações; sem ele, as solicitações são aplicadas ao serem enviadas.",
+      "show": "Mostrar",
+      "open": "Abertas",
+      "all": "Recentes",
+      "empty": "Nenhuma solicitação de turno para mostrar.",
+      "kinds": {
+        "release": "Liberar",
+        "change": "Alterar",
+        "swap": "Trocar"
+      },
+      "status": {
+        "awaiting_counterpart": "Aguardando o colega",
+        "pending": "Aguardando aprovação",
+        "approved": "Aplicada",
+        "declined": "Recusada",
+        "withdrawn": "Retirada"
+      },
+      "proposed": "Solicitado: {span}",
+      "swapWith": "Troca com {name}: {span}",
+      "noApproval": "Nenhum fluxo de aprovação aplicado; aplicada ao ser enviada.",
+      "decidedBy": "Decidida por {name}",
+      "openApprovals": "Abrir em Aprovações"
+    },
+    "attendance": {
+      "observeTitle": "Observar presença",
+      "observeExplain": "Compara os turnos publicados de {from} a {through} com os registros de ponto recebidos até agora.",
+      "observe": "Observar presença",
+      "report": "Exceções de presença",
+      "summary": "{present} presentes, {absent} ausentes, {waiting} aguardando um dispositivo, {refused} não observados.",
+      "importTitle": "Importar registros de ponto",
+      "importExplain": "Envie uma exportação do dispositivo em CSV com as colunas source_event_id, source_worker_id, kind (clock_in, clock_out, break_start, break_end ou void), occurred_at com seu deslocamento UTC e, opcionalmente, source_version. Cada coluna é mantida como evidência.",
+      "noDevices": "Nenhum dispositivo de presença ativo está registrado para suas entidades legais.",
+      "noDevicesRemedy": "Registre um em Configuração → Dispositivos de presença e mapeie seus identificadores de trabalhador.",
+      "device": "Dispositivo",
+      "file": "Arquivo CSV",
+      "completeThrough": "Completo até (opcional)",
+      "completeThroughHelp": "O instante, com seu deslocamento, até o qual o dispositivo enviou todos os registros; o relógio do dispositivo está em {zone}. Deixe vazio se a exportação puder ser parcial.",
+      "badWatermark": "O horário de completude precisa de data, hora e deslocamento UTC.",
+      "parsed": "{count} registros lidos, {problems} linhas recusadas.",
+      "admit": "Importar registros de ponto",
+      "admitted": "{count} registros importados; {replayed} já estavam registrados.",
+      "csv": {
+        "empty": "O arquivo não tem linhas de registro de ponto.",
+        "missingColumn": "O cabeçalho não tem a coluna {column}.",
+        "duplicate": "A linha {line} repete o evento e a versão da linha {first}.",
+        "kind": "A linha {line} tem um tipo diferente de clock_in, clock_out, break_start, break_end ou void.",
+        "time": "A linha {line} precisa de occurred_at como data e hora com seu deslocamento UTC.",
+        "version": "A linha {line} precisa de source_version como número inteiro de pelo menos 1.",
+        "blank": "A linha {line} não tem source_event_id ou source_worker_id.",
+        "columns": "A linha {line} tem um número de colunas diferente do cabeçalho.",
+        "remedy": "Corrija a exportação e escolha o arquivo novamente; nada foi importado."
+      }
+    }
+  },
+  "attendance": {
+    "status": {
+      "waiting_for_sync": "Aguardando dispositivo",
+      "absent": "Ausente",
+      "present": "Presente",
+      "voided": "Anulado"
+    },
+    "flags": {
+      "absent": "Ausente",
+      "late": "Chegou atrasado",
+      "leftEarly": "Saiu mais cedo",
+      "overBreak": "Intervalo maior que o previsto",
+      "waiting": "Aguardando registros do dispositivo"
+    },
+    "short": {
+      "absent": "Ausente",
+      "late": "Atraso",
+      "leftEarly": "Cedo",
+      "overBreak": "Intervalo",
+      "waiting": "Sinc."
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "MA Medics",
+  "tagline": "Human and Veterinary Ultrasound Systems and Service",
+  "domain": "mamedics.com",
+  "phone": "+92 335 4212002",
+  "phoneHref": "+923354212002",
+  "whatsapp": "923354212002",
+  "phone2": "+92 300 4216602",
+  "phone2Href": "+923004216602",
+  "whatsapp2": "923004216602",
+  "email": "info@{domain}",
+  "street": "H. No. 41, Y-Block, 105 Road, Near Govt. Comprehensive School, Main Green Belt Road, Faisalabad",
+  "city": "Faisalabad",
+  "region": "Punjab",
+  "country": "Pakistan",
+  "hours": "Mon to Sat, 9:00 AM to 7:00 PM",
+  "mapLat": "31.416189",
+  "mapLng": "73.123703",
+  "mapLink": "https://maps.app.goo.gl/WS9J7S1LzuSRUTwdA",
+  "facebook": "https://www.facebook.com/people/MA-Medics/61591085741910/"
+}

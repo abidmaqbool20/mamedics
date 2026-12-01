@@ -1,0 +1,185 @@
+{
+  "home": {
+    "title": "Almacén",
+    "description": "Almacenes, existencias pendientes de ubicar y valor en existencia conciliado con las cuentas de control de inventario.",
+    "vitals": {
+      "active": "Almacenes activos",
+      "suspended": "Almacenes suspendidos",
+      "staged": "Líneas pendientes de ubicar"
+    }
+  },
+  "status": {
+    "draft": "Borrador",
+    "active": "Activo",
+    "suspended": "Suspendido",
+    "retired": "Retirado"
+  },
+  "warehouses": {
+    "empty": "Aún no hay almacenes. Cree uno para empezar a recibir existencias.",
+    "unassigned": "Fuera de cualquier almacén",
+    "actionsFor": "Acciones para {code}",
+    "columns": {
+      "code": "Código",
+      "name": "Nombre",
+      "status": "Estado",
+      "value": "Valor en existencia",
+      "actions": "Acciones"
+    },
+    "availabilityFor": "Disponibilidad en {code}"
+  },
+  "tieOut": {
+    "title": "Existencias por almacén",
+    "hint": "Valor en existencia de cada almacén junto al saldo contabilizado de las cuentas de control de inventario.",
+    "layers": "Valor en existencia",
+    "control": "Saldo de control de inventario",
+    "difference": "Diferencia",
+    "tiesOut": "Cuadra"
+  },
+  "lifecycle": {
+    "reason": "Motivo",
+    "failed": "No se pudo cambiar el estado del almacén.",
+    "activate": {
+      "action": "Activar",
+      "done": "{code} está activo."
+    },
+    "suspend": {
+      "action": "Suspender",
+      "title": "Suspender {code}",
+      "confirm": "Suspender",
+      "done": "{code} está suspendido y no admite entradas."
+    },
+    "retire": {
+      "action": "Retirar",
+      "title": "Retirar {code}",
+      "confirm": "Retirar",
+      "done": "{code} está retirado."
+    }
+  },
+  "putaway": {
+    "title": "Existencias pendientes de ubicar",
+    "hint": "Existencias en ubicaciones de preparación. Ubicar las mueve al hueco que eligen las reglas de ubicación.",
+    "empty": "No hay nada esperando en una ubicación de preparación.",
+    "action": "Ubicar",
+    "failed": "No se pudieron ubicar las existencias.",
+    "done": "{item} ubicado en {bin}.",
+    "columns": {
+      "warehouse": "Almacén",
+      "staging": "Ubicación de preparación",
+      "item": "Artículo",
+      "quantity": "Cantidad",
+      "action": "Acción"
+    }
+  },
+  "create": {
+    "new": "Nuevo almacén",
+    "title": "Nuevo almacén",
+    "description": "El almacén empieza en borrador y no admite existencias hasta que lo active.",
+    "save": "Crear almacén",
+    "missing": "Introduzca un código y un nombre, y elija una ubicación.",
+    "noLocations": "Aún no hay ubicaciones de negocio.",
+    "createLocationLink": "Crear una ubicación en Configuración",
+    "failed": "No se pudo crear el almacén."
+  },
+  "fields": {
+    "code": "Código",
+    "name": "Nombre",
+    "location": "Ubicación",
+    "chooseLocation": "Elija una ubicación",
+    "addressLine1": "Dirección, línea 1",
+    "addressLine2": "Dirección, línea 2",
+    "city": "Ciudad",
+    "region": "Región o provincia",
+    "postalCode": "Código postal",
+    "country": "Código de país"
+  },
+  "setup": {
+    "warehouses": "Datos del almacén",
+    "rules": "Reglas de ubicación",
+    "carriers": "Transportistas"
+  },
+  "availability": {
+    "title": "Disponibilidad",
+    "description": "Existencias, cantidad comprometida con pedidos de venta emitidos y cantidad disponible para prometer, por artículo.",
+    "hubDescription": "Existencias, comprometido, disponible y demanda sin asignar por artículo, por almacén y entidad legal.",
+    "note": "Las cantidades están en la unidad base de cada artículo. Comprometido es la cantidad pendiente de las líneas de pedidos de venta emitidos en estas ubicaciones; sin asignar es la demanda pendiente en líneas sin ubicación de existencias, que ninguna ubicación puede compensar.",
+    "search": "Buscar artículos",
+    "warehouse": "Almacén",
+    "allLocations": "Todas las ubicaciones",
+    "empty": "Ningún artículo inventariable tiene existencias ni demanda pendiente aquí.",
+    "columns": {
+      "item": "Artículo",
+      "unit": "Unidad",
+      "onHand": "Existencias",
+      "committed": "Comprometido",
+      "available": "Disponible",
+      "unallocated": "Sin asignar"
+    },
+    "releasable": {
+      "title": "Pedidos pendientes liberables",
+      "note": "Las existencias de cada almacén se asignan a sus líneas pendientes por fecha de pedido y luego por número de documento. Es solo una propuesta: no se asigna ni se reserva nada.",
+      "empty": "Ninguna línea de pedido pendiente puede cubrirse con las existencias.",
+      "orderLine": "{number} línea {line}",
+      "columns": {
+        "order": "Línea de pedido",
+        "date": "Fecha del pedido",
+        "customer": "Cliente",
+        "open": "Pendiente",
+        "releasable": "Liberable"
+      }
+    }
+  },
+  "replenishment": {
+    "title": "Reabastecimiento",
+    "description": "Suministro previsto frente al punto de pedido de cada artículo y la cantidad que restablece su nivel de existencias preferido.",
+    "hubDescription": "Propuestas de pedido a partir de existencias, demanda comprometida y cantidades pedidas, con la evidencia de cada línea.",
+    "note": "El suministro previsto son las existencias menos la demanda comprometida y sin asignar, más la cantidad pendiente de las órdenes de compra emitidas. Los artículos sin ambos niveles se muestran pero nunca se proponen. Crear órdenes de compra genera borradores para revisar; nada se pide automáticamente.",
+    "search": "Buscar artículos",
+    "empty": "No hay artículos inventariables activos.",
+    "selected": "{count, plural, =0 {Ninguna línea seleccionada} one {# línea seleccionada} other {# líneas seleccionadas}}",
+    "createOrders": "Crear órdenes de compra",
+    "memo": "Propuesta de reabastecimiento",
+    "noVendor": "No hay proveedor al que pedir para: {items}. Anule su selección y cree sus órdenes de compra en Órdenes de compra.",
+    "refused": "Se rechazó la orden de compra para {vendor}: {reason} {created, plural, =0 {No se creó ninguna orden.} one {Se creó # orden antes; volver a crear con la misma selección crea solo las restantes.} other {Se crearon # órdenes antes; volver a crear con la misma selección crea solo las restantes.}}",
+    "failed": "No se pudieron crear las órdenes de compra.",
+    "created": "{count, plural, one {Se creó # borrador de orden de compra.} other {Se crearon # borradores de órdenes de compra.}}",
+    "columns": {
+      "item": "Artículo",
+      "unit": "Unidad",
+      "onHand": "Existencias",
+      "committed": "Comprometido",
+      "unallocated": "Sin asignar",
+      "onOrder": "Pedido",
+      "projected": "Previsto",
+      "reorderPoint": "Punto de pedido",
+      "preferred": "Nivel preferido",
+      "proposed": "Propuesto",
+      "vendor": "Último proveedor",
+      "status": "Estado"
+    },
+    "status": {
+      "reorder": "Volver a pedir",
+      "covered": "Cubierto",
+      "no_reorder_point": "Sin punto de pedido",
+      "points_inverted": "Nivel preferido inferior al punto de pedido"
+    }
+  },
+  "supply": {
+    "hint": "Posición de existencias de {entity}.",
+    "stocked": "Artículos con existencias",
+    "short": "Faltantes",
+    "releasable": "Líneas liberables",
+    "openAvailability": "Abrir disponibilidad",
+    "toReorder": "Por pedir",
+    "noPoints": "Sin punto de pedido",
+    "onOrder": "Artículos pedidos",
+    "openReplenishment": "Abrir reabastecimiento"
+  },
+  "fulfillment": {
+    "title": "Cumplimiento",
+    "hint": "Listas de preparación y envíos pendientes de terminar.",
+    "openPickLists": "Listas de preparación abiertas",
+    "openPickListsHint": "Aún no enviadas ni anuladas",
+    "shipmentsToComplete": "Envíos por completar",
+    "shipmentsToCompleteHint": "Borradores a la espera de transportista y cierre"
+  }
+}

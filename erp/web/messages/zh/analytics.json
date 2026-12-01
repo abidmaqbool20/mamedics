@@ -1,0 +1,4582 @@
+{
+  "hub": {
+    "title": "分析",
+    "description": "为企业各个领域提供实时分析。打造您自己的分析工作区。",
+    "searchPlaceholder": "搜索分析…",
+    "noMatches": "没有仪表板符合您的搜索。",
+    "planned": "计划中",
+    "groups": {
+      "profitability": "盈利能力与业绩",
+      "operations": "现金与运营",
+      "relationships": "客户与供应商",
+      "forensics": "风险与取证"
+    },
+    "cards": {
+      "financialHealthTitle": "财务健康",
+      "financialHealthDesc": "带综合健康评分的利润率与比率记分卡",
+      "trueCostTitle": "真实成本",
+      "trueCostDesc": "间接费用负担吸收与销售定价构建器",
+      "utilizationTitle": "利用率",
+      "utilizationDesc": "可计费工时、利用率与服务项目利润",
+      "customerTitle": "客户智能",
+      "customerDesc": "客户分层、生命周期价值与客户盈利能力",
+      "vendorTitle": "供应商绩效",
+      "vendorDesc": "采购集中度、付款行为与供应商记分卡",
+      "sentinelTitle": "Sentinel",
+      "sentinelDesc": "取证式交易完整性与异常检测",
+      "spendVelocityTitle": "支出速率",
+      "spendVelocityDesc": "支出加速、订阅蔓延与影子 IT",
+      "cashflowTitle": "现金流",
+      "cashflowDesc": "每周现金预测、资金续航与应付/应收账龄",
+      "resourceCapacityTitle": "资源容量",
+      "resourceCapacityDesc": "预测人员容量、已确认分配和销售机会带来的需求",
+      "receivablesTitle": "应收账款洞察",
+      "receivablesDesc": "客户付款习惯、催收回收与信用敞口"
+    },
+    "addAnalytics": "添加分析",
+    "libraryTitle": "您的分析库",
+    "libraryDescription": "选择在首页显示的仪表板。这些偏好仅适用于您；公司功能设置和访问权限仍然有效。",
+    "overviewTitle": "企业概览",
+    "visibleCount": "已显示 {available} 个仪表板中的 {visible} 个",
+    "personalLayout": "个人工作区",
+    "all": "所有分析",
+    "browseGroups": "分析分组",
+    "refresh": "刷新指标",
+    "explore": "查看详情",
+    "loading": "正在加载实时指标…",
+    "loadError": "无法加载指标。请刷新指标或打开仪表板重试。",
+    "noneVisible": "此分组中没有可见的仪表板。请添加分析以自定义工作区。",
+    "saved": "偏好已保存",
+    "saving": "正在保存偏好…",
+    "unsaved": "更改尚未保存",
+    "showAll": "全部显示",
+    "retry": "重试保存",
+    "visible": "已显示",
+    "hidden": "已隐藏",
+    "snapshot": "当前快照",
+    "reportRows": "报表行数",
+    "forecastWeeks": "{weeks} 周预测",
+    "utilizationRate": "可计费利用率",
+    "riskScore": "风险评分",
+    "openForCurrency": "查看报表",
+    "currencyNotice": "打开报表以查看金额及其对应币种。",
+    "base": "ERP 基础功能",
+    "sections": {
+      "finance": "财务绩效",
+      "cash": "现金与营运资金",
+      "customers": "客户与收入",
+      "projects": "项目与服务",
+      "people": "人员与薪资",
+      "supply": "采购与商务",
+      "industry": "行业分析",
+      "risk": "风险与控制"
+    },
+    "packs": {
+      "professional_services": "专业服务",
+      "engineering_architecture": "工程与建筑设计",
+      "accounting_firm": "会计师事务所",
+      "construction_contractor": "建筑业",
+      "wholesale_distribution": "批发与分销",
+      "manufacturing": "制造业",
+      "it_software_saas": "软件与 SaaS",
+      "property_management": "物业管理",
+      "nonprofit": "非营利组织"
+    },
+    "capabilities": {
+      "projects": "项目",
+      "timeTracking": "工时记录",
+      "allocations": "分摊",
+      "crm": "客户关系管理",
+      "resourcing": "资源规划",
+      "payroll": "薪资核算",
+      "fixedAssets": "固定资产",
+      "salesChannels": "销售渠道",
+      "storedValue": "储值",
+      "saasMetrics": "SaaS 指标",
+      "revenueRecognition": "收入确认",
+      "manufacturing": "制造",
+      "propertyManagement": "物业管理",
+      "grantManagement": "补助金",
+      "onlinePayments": "在线支付",
+      "autopay": "自动支付",
+      "salesManagement": "销售管理",
+      "subscriptionBilling": "订阅",
+      "hrm": "人力资源"
+    },
+    "retryMetrics": "重试加载不可用指标",
+    "statesShown": "显示的生命周期状态",
+    "calculatedAt": "截至 {time}"
+  },
+  "preview": {
+    "busy": "分析指标仍在计算中，请稍后重试。",
+    "unavailable": "分析仪表板预览不可用"
+  },
+  "financialHealth": {
+    "title": "财务健康",
+    "description": "带综合健康评分的盈利能力、效率与经营比率。",
+    "backToHub": "分析",
+    "tabs": {
+      "overview": "概览",
+      "margin": "利润率",
+      "items": "项目",
+      "segments": "分层",
+      "forecast": "预测",
+      "scenarios": "情景",
+      "budget": "预算",
+      "drivers": "驱动因素",
+      "ratios": "比率",
+      "configuration": "配置"
+    },
+    "forecast": {
+      "domainCaveatTitle": "预测超出指标取值范围",
+      "domainCaveat": "{metric}不能为负，但{model}预测自{month}起跌破零，因为模型将近期的下降延续下去。请将之后的期间视为趋势含义，而非可达到的{metric}；阻尼趋势ETS变体使下降趋平，而非延续。",
+      "domainTableNote": "自{month}起的期间预测为负，超出本指标的取值范围。",
+      "domainGrowthNote": "预测增长率基于超出{metric}范围的值计算——见上文警示。",
+      "title": "多指标预测",
+      "total": "{count}个期间合计",
+      "monthN": "第{count}个期间",
+      "growth": "预计增长",
+      "detail": "预测明细",
+      "table": {
+        "month": "期间",
+        "forecast": "预测",
+        "low": "下限",
+        "high": "上限",
+        "conf": "置信度"
+      },
+      "settings": "预测设置",
+      "field": {
+        "method": "方法",
+        "horizon": "期限",
+        "confidence": "置信度",
+        "seasonality": "季节性",
+        "adjustment": "调整"
+      },
+      "horizonMonths": "{count}个期间",
+      "diagnostics": "模型诊断",
+      "diag": {
+        "trend": "趋势",
+        "seasonality": "季节性",
+        "mape": "MAPE",
+        "rmse": "RMSE",
+        "r2": "R²"
+      },
+      "trend": {
+        "up": "上升",
+        "down": "下降",
+        "flat": "持平"
+      },
+      "seasonDetected": "已检测（{period}个期间）",
+      "seasonNone": "无",
+      "emptyTitle": "历史数据不足",
+      "emptyDescription": "预测需要在所选期间至少3个期间的业务活动。",
+      "unknownLevel": "未知的{field}“{level}”——有效值：{levels}。",
+      "noFuturePeriods": "会计日历未声明未来期间，预测没有期间名称可显示。请在会计日历中声明未来期间，然后重新打开预测。",
+      "shortFuturePeriods": "会计日历仅声明了{have}个未来期间，但{need}个期间的预测跨度需要{need}个名称。请在会计日历中声明更多未来期间。",
+      "shortHorizonHint": "请在预测设置中选择至多 {have} 个期间。",
+      "declarePeriods": "声明期间"
+    },
+    "scenarios": {
+      "kpi": {
+        "revenue": "收入",
+        "grossMargin": "毛利率",
+        "operatingIncome": "营业利润",
+        "safetyMargin": "安全边际"
+      },
+      "baselineSub": "无可比基准",
+      "builder": "情景构建器",
+      "template": "模板",
+      "custom": "自定义情景",
+      "revenueGroup": "收入",
+      "costsGroup": "成本",
+      "fields": {
+        "growth": "增长率％",
+        "price": "价格Δ％",
+        "cogs": "销售成本Δ％",
+        "opex": "运营费用Δ％"
+      },
+      "reset": "重置为基准",
+      "impact": "预计影响",
+      "thresholds": "关键阈值",
+      "risk": "风险等级",
+      "threshold": {
+        "breakeven": "盈亏平衡收入",
+        "safety": "安全边际",
+        "net": "净利润"
+      },
+      "riskLevels": {
+        "low": "低",
+        "moderate": "中等",
+        "high": "高",
+        "critical": "严重",
+        "unknown": "未知"
+      },
+      "chart": {
+        "revenue": "收入",
+        "grossProfit": "毛利",
+        "opIncome": "营业利润",
+        "netIncome": "净利润",
+        "baseline": "基准",
+        "scenario": "情景"
+      },
+      "invalidInput": "{field}必须是简单数字——修正之前情景不可用。",
+      "templates": {
+        "recession": "衰退",
+        "growth": "增长推动",
+        "cost_cut": "成本削减",
+        "price_war": "价格战",
+        "expansion": "扩张",
+        "stagflation": "滞胀"
+      }
+    },
+    "margin": {
+      "kpi": {
+        "grossMargin": "毛利率",
+        "operatingMargin": "营业利润率",
+        "netMargin": "净利润率",
+        "cogsRatio": "销售成本率"
+      },
+      "flow": "利润流分析",
+      "flowHint": "收入 → 净利润",
+      "summary": "利润概要",
+      "bridge": "同比利润桥",
+      "bridgeHint": "销量差＝Δ收入×上期毛利率・利率差＝收入×Δ毛利率（{from} → {to}）",
+      "bridgeNoPrior": "分解销量差与利率差需要当期和上期收入。",
+      "bridgeNoCurrent": "需要当期收入才能拆分数量效应和费率效应。",
+      "bridgeSteps": {
+        "prior": "上期毛利",
+        "volume": "销量差",
+        "rate": "利率差",
+        "current": "当期毛利",
+        "residual": "舍入残差"
+      },
+      "trends": "利润趋势（12个期间）",
+      "series": {
+        "gross": "毛利",
+        "operating": "营业"
+      },
+      "allocation": "收入分配",
+      "allocationNames": {
+        "cogs": "销售成本",
+        "opex": "运营费用",
+        "other": "其他费用",
+        "net": "净利润"
+      },
+      "noAllocation": "无分配数据。"
+    },
+    "kpi": {
+      "revenue": "收入",
+      "grossProfit": "毛利",
+      "grossMargin": "毛利率",
+      "operatingIncome": "营业利润",
+      "breakeven": "盈亏平衡"
+    },
+    "kpiSub": {
+      "growth": "同比 {pct}",
+      "grossProfit": "毛利：{amount}",
+      "opex": "运营费用：{amount}",
+      "noPriorYear": "上年同期无收入",
+      "forPeriod": "本期所需收入",
+      "noBreakeven": "需要正的毛利率"
+    },
+    "score": {
+      "title": "财务健康评分",
+      "overall": "总体",
+      "excellent": "优秀",
+      "good": "良好",
+      "average": "一般",
+      "needsWork": "有待改进",
+      "notScored": "本期暂无可评级的项目。",
+      "unscored": "未评分"
+    },
+    "categories": {
+      "profitability": "盈利能力",
+      "efficiency": "效率",
+      "operating": "运营",
+      "liquidity": "流动性",
+      "solvency": "偿债能力"
+    },
+    "subKpi": {
+      "roic": "ROIC",
+      "ebitdaMargin": "EBITDA 利润率",
+      "opLeverage": "经营杠杆",
+      "rule40": "40 法则"
+    },
+    "subKpiSub": {
+      "returnOnCapital": "投入资本回报率",
+      "earningsMargin": "盈利利润率",
+      "sensitivity": "敏感度",
+      "growthProfit": "增长 + 利润"
+    },
+    "gridHint": "点击任意比率查看详情",
+    "pnl": {
+      "title": "损益汇总",
+      "lineItem": "明细项",
+      "amount": "金额",
+      "pctRevenue": "占收入 %",
+      "revenue": "收入",
+      "cogs": "销售成本",
+      "grossProfit": "毛利",
+      "opex": "营业费用",
+      "excludeOtherIncome": "剔除其他收入",
+      "operatingIncome": "营业利润",
+      "otherIncome": "其他收入",
+      "otherExpense": "其他费用",
+      "netIncome": "净利润"
+    },
+    "budget": {
+      "measuredAgainst": "对照 <strong>{name}</strong>（{year} 财年，{status}）衡量——所选范围内的预算行。在 <link>预算</link>中管理情景。",
+      "totalBudget": "预算总额",
+      "budgetedAccounts": "{count, plural, one {# 个已编列预算的科目} other {# 个已编列预算的科目}}",
+      "totalActual": "实际总额",
+      "normalizedIncome": "收入符号已标准化",
+      "overBudget": "超预算",
+      "onWatch": "{count} 项关注",
+      "coverage": "覆盖率",
+      "coverageSub": "有预算行的科目",
+      "toleranceNote": "正常：有利或在预算±{onTrack}以内·关注：在±{watch}以内·超支（支出）／未达（收入）：超过±{watch}",
+      "tableTitle": "预算与实际对比（{count}）",
+      "search": "搜索科目…",
+      "csv": "CSV",
+      "all": "全部",
+      "status": {
+        "on-track": "正常",
+        "watch": "关注",
+        "over": "超支",
+        "under": "未达",
+        "no-budget": "无预算"
+      },
+      "columns": {
+        "account": "科目",
+        "type": "类型",
+        "budget": "预算",
+        "actual": "实际",
+        "progress": "进度",
+        "variance": "差异",
+        "variancePct": "差异 %",
+        "status": "状态"
+      },
+      "showing": "显示第 {from}–{to} 项，共 {total} 个科目",
+      "previous": "上一页",
+      "next": "下一页",
+      "noBudgetTitle": "本期间没有正式预算",
+      "noBudgetDescription": "创建并批准一个预算情景，以查看真实的科目级差异。此仪表板不以合成的基准目标替代。",
+      "createBudget": "创建预算"
+    },
+    "findings": {
+      "operatingLoss": {
+        "title": "营业亏损",
+        "detail": "营业利润为{amount}——其他项目之前已在亏损。"
+      },
+      "gmCritical": {
+        "title": "毛利率严重偏低",
+        "detail": "毛利率为{actual}%——不到{target}%目标的一半。"
+      },
+      "gmWellBelow": {
+        "title": "毛利率远低于目标",
+        "detail": "毛利率为{actual}%，目标为{target}%。"
+      },
+      "gmBelow": {
+        "title": "毛利率低于目标",
+        "detail": "毛利率为{actual}%，基准为{target}%。"
+      },
+      "opmCritical": {
+        "title": "营业利润率严重偏低",
+        "detail": "营业利润率为{actual}%——不到{target}%目标的一半。"
+      },
+      "opmBelow": {
+        "title": "营业利润率低于目标",
+        "detail": "营业利润率为{actual}%，基准为{target}%。"
+      },
+      "netLoss": {
+        "title": "本期净亏损",
+        "detail": "净利润为{amount}。"
+      },
+      "revFalling": {
+        "title": "营收同比大幅下滑",
+        "detail": "营收同比下降{pct}%。"
+      },
+      "revDeclined": {
+        "title": "营收同比下滑",
+        "detail": "营收同比下降{pct}%。"
+      },
+      "revTrendingDown": {
+        "title": "营收呈下降趋势",
+        "detail": "过去三个活跃期间营收下降{pct}%。"
+      },
+      "marginCompression": {
+        "title": "利润率被压缩",
+        "detail": "过去三个活跃期间毛利率下滑{pp}pp。"
+      },
+      "belowBreakeven": {
+        "title": "低于盈亏平衡点",
+        "detail": "期间平均营收低于约{amount}的盈亏平衡点。"
+      },
+      "thinMargin": {
+        "title": "安全边际过薄",
+        "detail": "距离盈亏平衡点仅剩期间营收的{pct}%。"
+      },
+      "heavyOverhead": {
+        "title": "间接费用过重",
+        "detail": "营业费用占营收的{pct}%（>40%）。"
+      },
+      "healthyGM": {
+        "title": "毛利率健康",
+        "detail": "直接成本控制良好——请保持定价。"
+      },
+      "trimOpex": {
+        "title": "压缩营业费用",
+        "detail": "毛利率良好，与营业利润率的差距在间接费用——请复核运营费用。"
+      },
+      "posLeverage": {
+        "title": "正向经营杠杆",
+        "detail": "营业利润以营收{x}倍的速度增长——请聚焦增长。"
+      },
+      "rule40": {
+        "title": "达到40法则",
+        "detail": "增长率＋利润率＝{n}。"
+      },
+      "marginOutlier": {
+        "title": "{month}利润率异常",
+        "detail": "毛利率{actual}%，平均{avg}%。"
+      },
+      "revenueSpike": {
+        "title": "{month}营收骤增/骤降",
+        "detail": "营收{amount}，平均{avg}。"
+      }
+    },
+    "labels": {
+      "unassignedSegment": "未分配"
+    },
+    "ratios": {
+      "gross_margin": {
+        "label": "毛利率",
+        "formula": "毛利润 / 营收",
+        "desc": "扣除直接成本后剩余的营收份额。",
+        "interpret": "越高越好；不同行业的典型水平差异很大，请设定适合您的目标。"
+      },
+      "operating_margin": {
+        "label": "营业利润率",
+        "formula": "营业利润 / 营收",
+        "desc": "核心业务盈利能力，扣除利息和非经营项目之前。",
+        "interpret": "越高越好；请与您设定的目标比较。"
+      },
+      "ebitda_margin": {
+        "label": "EBITDA利润率",
+        "formula": "（营业利润＋折旧＋摊销）/ 营收",
+        "desc": "扣除非现金费用和融资之前的经营盈利能力。",
+        "interpret": "便于比较资本结构不同的企业；请与您设定的目标比较。"
+      },
+      "net_margin": {
+        "label": "净利润率",
+        "formula": "净利润 / 营收",
+        "desc": "扣除一切之后的底线利润占营收份额。",
+        "interpret": "越高越好；请与您设定的目标比较。"
+      },
+      "roa": {
+        "label": "总资产收益率",
+        "formula": "净利润 / 总资产",
+        "desc": "资产创造利润的效率，不足一年的期间按年化计算。",
+        "interpret": "越高越好；请与您设定的目标比较。"
+      },
+      "roe": {
+        "label": "净资产收益率",
+        "formula": "净利润 / 净资产",
+        "desc": "股东权益回报，不足一年的期间按年化计算。权益为负时无意义。",
+        "interpret": "越高越好；请与您设定的目标比较。"
+      },
+      "roic": {
+        "label": "投入资本回报率",
+        "formula": "NOPAT / 投入资本",
+        "desc": "全部投入资本的回报。NOPAT = 营业利润 ×（1 − 税率），税率采用本期已入账的实际税率，否则采用税务设置中的法定税率。投入资本 = 所有者权益 + 您分类的有息负债。",
+        "interpret": "高于资本成本即创造价值；请与您设定的目标比较。"
+      },
+      "roce": {
+        "label": "已动用资本回报率",
+        "formula": "营业利润 /（总资产 − 流动负债）",
+        "desc": "企业所用长期资本的税前营业回报，不足一年的期间按年化计算。",
+        "interpret": "越高越好；请与您设定的目标比较。"
+      },
+      "rev_per_employee": {
+        "label": "人均营收",
+        "formula": "年化收入 / 期末员工人数",
+        "desc": "员工的销售生产力。",
+        "interpret": "基准因行业、地区和币种而异；仅在您设定目标后才会评级。"
+      },
+      "gp_per_employee": {
+        "label": "人均毛利",
+        "formula": "年化毛利 / 期末员工人数",
+        "desc": "扣除直接成本后每位员工贡献的价值。",
+        "interpret": "比人均营收更纯粹的生产力信号。"
+      },
+      "asset_turnover": {
+        "label": "资产周转率",
+        "formula": "营收 / 总资产",
+        "desc": "每单位资产产生的收入，不足一年的期间按年化计算。",
+        "interpret": "高于 1.0× 表示资产每年周转一次以上。"
+      },
+      "cogs_ratio": {
+        "label": "销售成本率",
+        "formula": "销售成本 / 营收",
+        "desc": "直接成本占营收份额，越低越好。",
+        "interpret": "毛利率的反面——请保持在目标以下。"
+      },
+      "opex_ratio": {
+        "label": "运营费用率",
+        "formula": "营业费用 / 营收",
+        "desc": "间接费用占营收份额，越低越好。",
+        "interpret": "控制它是连接毛利率与营业利润率的杠杆。"
+      },
+      "operating_leverage": {
+        "label": "经营杠杆",
+        "formula": "Δ营业利润% / Δ营收%",
+        "desc": "营收变化时营业利润的变动幅度。",
+        "interpret": "超过1.0倍意味着利润增速快于营收。"
+      },
+      "interest_coverage": {
+        "label": "利息保障倍数",
+        "formula": "营业利润 / 利息费用",
+        "desc": "营业利润可覆盖您归类为利息的科目利息费用的倍数。",
+        "interpret": "越高越安全；请与您设定的目标及贷款方契约比较。"
+      },
+      "rule_of_40": {
+        "label": "40法则",
+        "formula": "营收增长率% ＋ 营业利润率%",
+        "desc": "用一个数字平衡增长与盈利。",
+        "interpret": "在增长与利润率之间权衡；请与您设定的目标比较。"
+      },
+      "current_ratio": {
+        "label": "流动比率",
+        "formula": "流动资产 / 流动负债",
+        "desc": "每单位一年内到期债务可用的短期资产。",
+        "interpret": "低于 1.0× 表示流动负债超过流动资产。"
+      },
+      "quick_ratio": {
+        "label": "速动比率",
+        "formula": "（现金 + 应收账款）/ 流动负债",
+        "desc": "仅凭现金和应收账款（不出售存货）覆盖一年内到期债务的能力。",
+        "interpret": "达到或高于 1.0× 表示无需存货即可覆盖短期债务。"
+      },
+      "working_capital": {
+        "label": "营运资本",
+        "formula": "流动资产 − 流动负债",
+        "desc": "偿付一年内到期债务后剩余的短期资源。",
+        "interpret": "营运资本为负表示流动负债超过流动资产。"
+      },
+      "debt_to_equity": {
+        "label": "债务权益比",
+        "formula": "有息负债 / 所有者权益",
+        "desc": "财务杠杆：基于您分类的负债科目，每单位所有者权益对应的借款。越低越安全。",
+        "interpret": "越低越安全；请与您设定的目标及贷款方契约比较。"
+      },
+      "liabilities_to_equity": {
+        "label": "负债权益比",
+        "formula": "负债总额 / 所有者权益",
+        "desc": "每单位所有者权益对应的全部负债。越低越安全。",
+        "interpret": "越低越安全；请与您设定的目标比较。"
+      }
+    },
+    "ratioNotes": {
+      "noDA": "存在固定资产余额，但本期未找到折旧或摊销",
+      "noBalanceSheet": "无资产负债表数据",
+      "noHeadcount": "无在职员工记录",
+      "noInterestExpense": "无利息费用",
+      "unavailable": "暂无数据",
+      "perEmployees": "{revenue} / {count, plural, one {# 人} other {# 人}}",
+      "noRevenue": "本期无收入",
+      "noCurrentLiabilities": "期末无流动负债",
+      "noPriorComparison": "需要上年同期的收入",
+      "equityNotPositive": "所有者权益为零或负数",
+      "investedCapitalNotPositive": "投入资本为零或负数",
+      "debtNotClassified": "请在“财务健康 → 配置”中选择您的有息负债科目",
+      "interestNotClassified": "请在“财务健康 → 配置”中选择您的利息费用科目",
+      "noTaxRate": "本期未计提所得税，也未设置所得税税率 — 请在“设置 → 税务 → 所得税税率”中添加",
+      "mixedTaxRates": "当前范围内的实体适用不同的法定税率；本期所得税入账后，投入资本回报率将使用实际税率",
+      "annualized": "按{yearDays}天中的{periodDays}天年化",
+      "effectiveTaxRate": "实际税率 {rate}",
+      "statutoryTaxRate": "法定税率 {rate}"
+    },
+    "config": {
+      "fields": {
+        "grossMarginTarget": {
+          "label": "毛利率目标（%）",
+          "help": "毛利率评级的基准"
+        },
+        "operatingMarginTarget": {
+          "label": "营业利润率目标（%）",
+          "help": "营业利润率评级的基准"
+        },
+        "ebitdaMarginTarget": {
+          "label": "EBITDA 利润率目标（%）",
+          "help": "EBITDA 利润率评级的基准"
+        },
+        "netMarginTarget": {
+          "label": "净利率目标（%）",
+          "help": "最终盈利能力的基准"
+        },
+        "roaTarget": {
+          "label": "资产回报率目标（%）",
+          "help": "ROA 评级的基准（需要资产负债表数据）"
+        },
+        "roeTarget": {
+          "label": "净资产收益率目标（%）",
+          "help": "ROE 评级的基准（需要资产负债表数据）"
+        },
+        "roicTarget": {
+          "label": "投入资本回报率目标（%）",
+          "help": "ROIC 评级的基准（需要资产负债表数据）"
+        },
+        "revenuePerEmployee": {
+          "label": "人均收入目标（{currency}）",
+          "help": "每名员工的年度金额；留空则只显示比率不评级"
+        },
+        "gpPerEmployee": {
+          "label": "人均毛利目标（{currency}）",
+          "help": "每名员工的年度金额；留空则只显示比率不评级"
+        },
+        "roceTarget": {
+          "label": "已动用资本回报率目标（%）",
+          "help": "ROCE 评级的基准（需要资产负债表数据）"
+        },
+        "currentRatioTarget": {
+          "label": "流动比率目标（倍）",
+          "help": "视为达标的每单位流动负债对应的流动资产"
+        },
+        "quickRatioTarget": {
+          "label": "速动比率目标（倍）",
+          "help": "视为达标的每单位流动负债对应的现金及应收账款"
+        },
+        "debtToEquityTarget": {
+          "label": "债务权益比上限（倍）",
+          "help": "越低越好：等于或低于此值视为达标"
+        },
+        "liabilitiesToEquityTarget": {
+          "label": "负债权益比上限（倍）",
+          "help": "越低越好：等于或低于此值视为达标"
+        },
+        "interestCoverageTarget": {
+          "label": "利息保障倍数目标（倍）",
+          "help": "营业利润应覆盖利息费用的倍数"
+        },
+        "assetTurnoverTarget": {
+          "label": "资产周转率目标（倍）",
+          "help": "视为达标的每单位资产年收入"
+        },
+        "cogsRatioTarget": {
+          "label": "销售成本上限（占收入 %）",
+          "help": "越低越好：等于或低于此值视为达标"
+        },
+        "opexRatioTarget": {
+          "label": "营业费用上限（占收入 %）",
+          "help": "越低越好：等于或低于此值视为达标"
+        },
+        "operatingLeverageTarget": {
+          "label": "经营杠杆目标（倍）",
+          "help": "每单位收入增长对应的营业利润增长"
+        },
+        "ruleOf40Target": {
+          "label": "40 法则目标（分）",
+          "help": "视为达标的收入增长率与营业利润率之和"
+        },
+        "gradeDPercent": {
+          "label": "D 级起点（目标的 %）",
+          "help": "获得该等级所需的目标达成度（越低越好的比率取倒数）；低于 D 为 F"
+        },
+        "gradeCPercent": {
+          "label": "C 级起点（目标的 %）",
+          "help": "获得该等级所需的目标达成度（越低越好的比率取倒数）；低于 D 为 F"
+        },
+        "gradeBPercent": {
+          "label": "B 级起点（目标的 %）",
+          "help": "获得该等级所需的目标达成度（越低越好的比率取倒数）；低于 D 为 F"
+        },
+        "gradeAPercent": {
+          "label": "A 级起点（目标的 %）",
+          "help": "获得该等级所需的目标达成度（越低越好的比率取倒数）；低于 D 为 F"
+        },
+        "scoreAverage": {
+          "label": "“一般”分数下限",
+          "help": "获得该标签所需的总体健康分（0–100）"
+        },
+        "scoreGood": {
+          "label": "“良好”分数下限",
+          "help": "获得该标签所需的总体健康分（0–100）"
+        },
+        "scoreExcellent": {
+          "label": "“优秀”分数下限",
+          "help": "获得该标签所需的总体健康分（0–100）"
+        },
+        "insightCriticalPercent": {
+          "label": "低于此值为严重问题（目标的 %）",
+          "help": "利润率低于其目标的此比例时报告为严重"
+        },
+        "insightWarningPercent": {
+          "label": "低于此值为警告（目标的 %）",
+          "help": "利润率低于其目标的此比例时报告为显著低于目标"
+        },
+        "revenueDeclineAlertPercent": {
+          "label": "收入下降警报（%）",
+          "help": "较上年同期下降超过此值时报告为收入下滑"
+        },
+        "revenueTrendAlertPercent": {
+          "label": "三个期间收入趋势警报（%）",
+          "help": "最近三个期间下降超过此值时报告为下降趋势"
+        },
+        "marginCompressionPoints": {
+          "label": "利润率压缩警报（百分点）",
+          "help": "最近三个期间毛利率下降超过此百分点数"
+        },
+        "breakevenSafetyPercent": {
+          "label": "盈亏平衡安全边际（%）",
+          "help": "收入仅高出盈亏平衡点此比例以内时报告为利润微薄"
+        },
+        "breakevenComfortPercent": {
+          "label": "舒适安全边际（％）",
+          "help": "收入高出盈亏平衡点这么多即为舒适边际"
+        },
+        "forecastMethod": {
+          "label": "预测方法",
+          "help": "收入预测背后的统计模型"
+        },
+        "forecastHorizon": {
+          "label": "预测期限",
+          "help": "打开选项卡时显示的预测期间数"
+        },
+        "forecastConfidence": {
+          "label": "预测置信度",
+          "help": "预测区间的置信水平"
+        },
+        "forecastSeasonality": {
+          "label": "预测季节性",
+          "help": "模型寻找的季节周期"
+        },
+        "forecastAdjustment": {
+          "label": "预测调整",
+          "help": "应用于每个预测期间的宏观调整"
+        },
+        "forecastEtsAlpha": {
+          "label": "ETS平滑（α）",
+          "help": "最新观测值的权重"
+        },
+        "forecastEtsBeta": {
+          "label": "ETS趋势（β）",
+          "help": "最新趋势变化的权重"
+        },
+        "forecastEtsGamma": {
+          "label": "ETS季节性（γ）",
+          "help": "最新季节变化的权重"
+        },
+        "forecastDampedPhi": {
+          "label": "阻尼趋势（φ）",
+          "help": "每期间衰减率；1为无阻尼"
+        },
+        "forecastMa1": {
+          "label": "ARIMA冲击持续",
+          "help": "上次冲击的延续程度"
+        },
+        "forecastSeasonalityMinCorr": {
+          "label": "季节性阈值",
+          "help": "视为季节性的最小滞后相关"
+        },
+        "forecastSeasonalityMinPeriods": {
+          "label": "季节性历史",
+          "help": "自动检测前所需的最少历史点数"
+        },
+        "budgetOnTrackPercent": {
+          "label": "预算正常容忍度（％）",
+          "help": "差异在此预算比例以内即为正常"
+        },
+        "budgetWatchPercent": {
+          "label": "预算关注容忍度（％）",
+          "help": "超出正常但在此比例以内的差异即为关注"
+        },
+        "segmentHhiWarning": {
+          "label": "分部集中度警告（HHI）",
+          "help": "收入集中度达到或超过该指数即为中度集中"
+        },
+        "segmentHhiCritical": {
+          "label": "分部集中度危险（HHI）",
+          "help": "收入集中度达到或超过该指数即为高度集中"
+        },
+        "anomalySigma": {
+          "label": "异常阈值（σ）",
+          "help": "偏离均值超过此标准差数的期间报告为异常"
+        }
+      },
+      "groups": {
+        "profitability": "盈利能力目标",
+        "liquiditySolvency": "流动性与偿债能力目标",
+        "efficiencyOperating": "效率与经营目标",
+        "grading": "等级与分数区间",
+        "findings": "发现阈值",
+        "budget": "预算容忍度",
+        "segments": "分部集中度",
+        "model": "预测模型"
+      },
+      "options": {
+        "forecastMethod": {
+          "ets": "指数平滑（ETS）",
+          "ets_damped": "ETS阻尼趋势",
+          "linear": "线性回归",
+          "seasonal": "季节分解",
+          "moving_avg": "移动平均",
+          "arima": "ARIMA式"
+        },
+        "forecastHorizon": {
+          "3": "3个期间",
+          "6": "6个期间",
+          "12": "12个期间",
+          "24": "24个期间"
+        },
+        "forecastSeasonality": {
+          "auto": "自动检测",
+          "none": "无",
+          "monthly": "年度周期",
+          "quarterly": "季度周期"
+        },
+        "forecastAdjustment": {
+          "neg10": "衰退（−10%）",
+          "neg05": "悲观（−5%）",
+          "zero": "无",
+          "pos05": "乐观（＋5%）",
+          "pos10": "高增长（＋10%）"
+        }
+      }
+    },
+    "ratioCard": {
+      "notAvailable": "不适用",
+      "ungraded": "无目标",
+      "noTarget": "未设定目标 — 不评级",
+      "target": "目标：{target}",
+      "versusTarget": "对比目标 {target}",
+      "formula": "公式",
+      "meaning": "含义",
+      "interpretation": "解读",
+      "thisPeriod": "本期"
+    },
+    "dupont": {
+      "title": "杜邦分析",
+      "hint": "ROE = 净利率 × 资产周转率 × 权益乘数",
+      "netMargin": "净利率",
+      "netMarginSub": "净利润 ÷ 收入",
+      "assetTurnover": "资产周转率",
+      "assetTurnoverSub": "年化收入 ÷ 总资产",
+      "equityMultiplier": "权益乘数",
+      "equityMultiplierSub": "总资产 ÷ 所有者权益（杠杆）",
+      "roe": "净资产收益率"
+    },
+    "grading": {
+      "title": "等级如何计算",
+      "body": "每个比率都与其目标比较。达到目标的 {a} 及以上为 A，{b} 为 B，{c} 为 C，{d} 为 D，低于此为 F。对于越低越好的比率（成本、杠杆），比较方向相反。没有目标或缺少所需数据的比率会显示但不评级。",
+      "labels": "健康分为已评级类别的平均值：{excellent} 及以上为优秀，{good} 及以上为良好，{average} 及以上为一般，低于此为需改进。所有这些数值均在“阈值”中设置。"
+    },
+    "ratioInputs": {
+      "title": "比率输入",
+      "hint": "杠杆比率读取的科目",
+      "notDecided": "尚未选择 — 依赖此项的比率会显示不可用的原因。",
+      "add": "添加科目…",
+      "remove": "移除 {account}",
+      "save": "保存",
+      "saved": "已保存 — 比率将重新计算。",
+      "saveFailed": "无法保存该分类。",
+      "loadFailed": "无法加载分类。",
+      "interest_expense": {
+        "title": "利息费用",
+        "help": "记录借款利息的费用科目。利息保障倍数用营业利润除以其合计。",
+        "none": "无利息费用科目 — 利息保障倍数不适用。",
+        "confirmNone": "我们没有利息费用"
+      },
+      "interest_bearing_debt": {
+        "title": "有息负债",
+        "help": "记录贷款、信贷额度、债券等借款的负债科目（含流动和长期部分）。债务权益比和投入资本回报率读取其余额。",
+        "none": "无有息负债 — 债务权益比为零。",
+        "confirmNone": "我们没有有息负债"
+      }
+    },
+    "overview": {
+      "trendRevenue": "收入趋势",
+      "revTab": "收入",
+      "marginTab": "利润",
+      "series": {
+        "revenue": "收入",
+        "grossProfit": "毛利",
+        "operatingIncome": "营业利润",
+        "grossMargin": "毛利率",
+        "operatingMargin": "营业利润率"
+      },
+      "trendMargin": "利润趋势",
+      "trendOpinc": "营业利润趋势",
+      "trendOpMargin": "营业利润率",
+      "table": {
+        "item": "项目",
+        "current": "当期",
+        "prior": "上期",
+        "change": "变动",
+        "changePct": "变动率"
+      },
+      "groups": {
+        "issues": "问题",
+        "recs": "建议",
+        "anomalies": "异常"
+      },
+      "empty": "无标记事项。",
+      "severity": {
+        "critical": "严重",
+        "warn": "关注",
+        "anomaly": "异常",
+        "info": "信息"
+      },
+      "pnlSummary": "损益摘要"
+    },
+    "segments": {
+      "kpi": {
+        "revenue": "收入",
+        "operatingIncome": "营业利润",
+        "bestMargin": "最高利润率",
+        "concentration": "集中度"
+      },
+      "kpiSub": {
+        "rows": "{count, plural, =1 {1个分部} other {#个分部}}"
+      },
+      "hhi": {
+        "high": "集中",
+        "mid": "中度",
+        "low": "分散"
+      },
+      "hhiValue": "HHI {value}",
+      "title": "分部业绩",
+      "dim": {
+        "department": "按部门",
+        "class": "按类别",
+        "location": "按地点"
+      },
+      "table": {
+        "segment": "分部",
+        "revenue": "收入",
+        "share": "占比",
+        "grossMargin": "毛利率",
+        "opMargin": "营业利润率",
+        "yoy": "同比"
+      },
+      "empty": "无分部数据。",
+      "chart": {
+        "revenueBy": "分部收入",
+        "marginsBy": "分部利润",
+        "grossProfit": "毛利",
+        "operatingIncome": "营业利润"
+      }
+    },
+    "drivers": {
+      "kpi": {
+        "topRevenue": "最大收入动因",
+        "topCost": "最大成本动因",
+        "revNet": "收入变动",
+        "costNet": "成本变动"
+      },
+      "kpiSub": {
+        "vsPrior": "同比上期",
+        "net": "年度净变动"
+      },
+      "movers": "变动最大（绝对值）",
+      "revenueTitle": "收入动因",
+      "costTitle": "成本动因",
+      "table": {
+        "driver": "动因",
+        "current": "当期",
+        "change": "变动",
+        "changePct": "变动率",
+        "share": "Δ占比"
+      },
+      "emptyRevenue": "无收入动因。",
+      "emptyCost": "无成本动因。"
+    },
+    "items": {
+      "kpi": {
+        "topGainer": "最大增长",
+        "lines": "收入明细",
+        "total": "总收入",
+        "net": "净变动"
+      },
+      "movers": "变动最大（绝对值）",
+      "detail": "科目明细",
+      "table": {
+        "account": "科目",
+        "current": "当期",
+        "change": "变动",
+        "changePct": "变动率",
+        "share": "Δ占比",
+        "prior": "上期"
+      },
+      "empty": "暂无明细项目。",
+      "kpiSub": {
+        "lines": "收入科目",
+        "total": "当期",
+        "net": "同比"
+      },
+      "gainers": "涨幅最大",
+      "decliners": "跌幅最大",
+      "none": "无。"
+    }
+  },
+  "customer": {
+    "title": "客户智能",
+    "backToHub": "分析",
+    "insights": {
+      "churnInactive": "{days, plural, one {# 天} other {# 天}}无交易",
+      "churnDeclining": "互动下降",
+      "churnBelowPattern": "低于常规购买模式",
+      "churnSingle": "单次交易客户",
+      "churnLowFrequency": "交易频率低",
+      "recMaintain": "继续当前的客户互动策略",
+      "recFriction": "{count, plural, one {摩擦较高：# 笔贷项——请立即处理} other {摩擦较高：# 笔贷项——请立即处理}}",
+      "recOverdue": "订单逾期{overdue, plural, one {# 天} other {# 天}}（平均周期：{cycle, plural, one {# 天} other {# 天}}）",
+      "recWinBack": "存在流失风险——需要立即跟进",
+      "recNurture": "高价值客户——优先维护关系",
+      "recOnboard": "新客户——聚焦成功上手",
+      "recReprice": "营收高但利润率低（{pct}%）——请复核定价",
+      "recReview": "互动度低——请评估账户策略",
+      "scoreExcellent": "优秀",
+      "scoreVeryGood": "很好",
+      "scoreGood": "良好",
+      "scoreFair": "一般",
+      "scoreNeedsAttention": "需要关注",
+      "projectedClv": {
+        "title": "预测客户价值",
+        "message": "来自{count, plural, one {# 个客户} other {# 个客户}}未来{years, plural, one {# 年} other {# 年}}的预测CLV {amount}"
+      },
+      "churnRisk": {
+        "title": "流失风险预警",
+        "message": "{count, plural, one {# 个客户} other {# 个客户}}处于高/严重流失风险，涉及营收 {amount}",
+        "action": "对风险客户发起挽回活动"
+      },
+      "champions": {
+        "title": "冠军客户",
+        "message": "{count, plural, one {# 个冠军客户带来} other {# 个冠军客户带来}} {amount}",
+        "action": "保持VIP待遇和推荐计划"
+      },
+      "concentration": {
+        "title": "营收集中风险",
+        "message": "最大客户占营收的{share}%。HHI：{hhi}",
+        "action": "多元化客户基础以降低依赖"
+      },
+      "declining": {
+        "title": "营收下降趋势",
+        "message": "月均增长率 {growth}%",
+        "action": "复核客户获取与留存策略"
+      },
+      "growing": {
+        "title": "强劲增长势头",
+        "message": "月均增长{growth}%，新增客户{count, plural, one {# 个} other {# 个}}"
+      },
+      "overdue": {
+        "title": "逾期发票",
+        "message": "{count, plural, one {# 张逾期发票需要} other {# 张逾期发票需要}}处理",
+        "action": "复核催收流程和付款条件"
+      }
+    },
+    "labels": {
+      "unknownCustomer": "未知",
+      "untitledProject": "未命名项目"
+    },
+    "chart": {
+      "projectedClv": "预测CLV"
+    },
+    "clvHow": {
+      "annualBold": "年价值",
+      "annualTail": " ＝ 平均发票 ×（发票数 ÷ 活跃年数，下限{floorMonths}个月）。 ",
+      "clvBold": "预测CLV",
+      "clvTail": " ＝ 年价值 × {years}年 × 留存率。\n",
+      "retentionBold": "留存系数",
+      "retentionHead": " ＝ {base}·e",
+      "retentionSup": "−距上次交易天数 ÷ {decay}",
+      "retentionTail": "，限制在{min}–{max}%。 ",
+      "tiersNote": "层级按预测CLV排名：前{platinum}%为铂金，接着{gold}%为黄金，再接着{silver}%为白银，后{bronze}%为青铜。"
+    },
+    "config": {
+      "fields": {
+        "churnCritical": {
+          "help": "综合流失评分达到该值即视为严重风险",
+          "label": "流失——严重（评分）"
+        },
+        "churnHigh": {
+          "help": "综合流失评分达到该值即视为高风险",
+          "label": "流失——高（评分）"
+        },
+        "churnMedium": {
+          "help": "综合流失评分达到该值即视为中风险",
+          "label": "流失——中（评分）"
+        },
+        "clvYears": {
+          "help": "生命周期价值预测包含的未来价值年数",
+          "label": "CLV预测期（年）"
+        },
+        "hhiCritical": {
+          "help": "赫芬达尔指数达到该值即标记为严重集中",
+          "label": "集中度严重（HHI）"
+        },
+        "hhiWarning": {
+          "help": "赫芬达尔指数达到该值即标记为集中预警",
+          "label": "集中度预警（HHI）"
+        },
+        "healthWeightRecency": {
+          "label": "健康度 — 近度权重（％）",
+          "help": "来自近度子评分的健康度配分"
+        },
+        "healthWeightFrequency": {
+          "label": "健康度 — 频度权重（％）",
+          "help": "来自频度子评分的健康度配分"
+        },
+        "healthWeightMonetary": {
+          "label": "健康度 — 金额权重（％）",
+          "help": "来自金额子评分的健康度配分"
+        },
+        "healthWeightPayment": {
+          "label": "健康度 — 回款权重（％）",
+          "help": "来自回款子评分的健康度配分"
+        },
+        "intelWeightChampions": {
+          "label": "综合 — 标杆权重（％）",
+          "help": "来自标杆占比的综合配分"
+        },
+        "intelWeightRetention": {
+          "label": "综合 — 留存权重（％）",
+          "help": "来自平均留存的综合配分"
+        },
+        "intelWeightConcentration": {
+          "label": "综合 — 集中度权重（％）",
+          "help": "来自集中度的综合配分"
+        },
+        "intelWeightPayment": {
+          "label": "综合 — 回款率权重（％）",
+          "help": "来自回款率的综合配分"
+        },
+        "gradeAPlus": {
+          "label": "等级 — A+线（分）",
+          "help": "达到该分即为A+"
+        },
+        "gradeA": {
+          "label": "等级 — A线（分）",
+          "help": "达到该分即为A"
+        },
+        "gradeB": {
+          "label": "等级 — B线（分）",
+          "help": "达到该分即为B"
+        },
+        "gradeC": {
+          "label": "等级 — C线（分）",
+          "help": "达到该分即为C"
+        },
+        "gradeD": {
+          "label": "等级 — D线（分）",
+          "help": "达到该分即为D，低于则为F"
+        },
+        "recencyGoodDays": {
+          "label": "近度 — 良好以内（天）",
+          "help": "该天数以内记5分"
+        },
+        "recencyWarningDays": {
+          "label": "近度 — 转淡以内（天）",
+          "help": "该天数以内记3分"
+        },
+        "recencyCriticalDays": {
+          "label": "近度 — 转冷以内（天）",
+          "help": "该天数以内记2分，超出记1分"
+        },
+        "churnHighDays": {
+          "label": "流失 — 长期无交易（天）",
+          "help": "超出即加记严重无交易分"
+        },
+        "churnMediumDays": {
+          "label": "流失 — 无交易（天）",
+          "help": "超出即加记高度无交易分"
+        },
+        "churnInactiveLowDays": {
+          "label": "流失 — 短期无交易（天）",
+          "help": "超出即加记轻度无交易分"
+        },
+        "churnInactiveCriticalPoints": {
+          "label": "流失 — 长期无交易分",
+          "help": "超出长期无交易天数加记的分数"
+        },
+        "churnInactiveHighPoints": {
+          "label": "流失 — 无交易分",
+          "help": "超出无交易天数加记的分数"
+        },
+        "churnInactiveLowPoints": {
+          "label": "流失 — 短期无交易分",
+          "help": "超出短期无交易天数加记的分数"
+        },
+        "churnCadenceHighMultiple": {
+          "label": "流失 — 周期中断（倍）",
+          "help": "超出常规周期该倍数即加记高度周期分"
+        },
+        "churnCadenceLowMultiple": {
+          "label": "流失 — 周期放缓（倍）",
+          "help": "超出常规周期该倍数即加记低度周期分"
+        },
+        "churnCadenceHighPoints": {
+          "label": "流失 — 周期中断分",
+          "help": "超出高度周期倍数时加记的分数"
+        },
+        "churnCadenceLowPoints": {
+          "label": "流失 — 周期放缓分",
+          "help": "超出低度周期倍数时加记的分数"
+        },
+        "churnSingleMaxTxns": {
+          "label": "流失 — 单次交易上限（单）",
+          "help": "该单数以内加记单次交易分"
+        },
+        "churnFewMaxTxns": {
+          "label": "流失 — 少频上限（单）",
+          "help": "该单数以内加记低频分"
+        },
+        "churnSinglePoints": {
+          "label": "流失 — 单次交易分",
+          "help": "为单次交易客户加记的分数"
+        },
+        "churnFewPoints": {
+          "label": "流失 — 低频分",
+          "help": "为低频客户加记的分数"
+        },
+        "clvMinYears": {
+          "label": "CLV — 最短合作时长（年）",
+          "help": "不足部分按该年数年化"
+        },
+        "clvRetentionBase": {
+          "label": "CLV — 留存基数（％）",
+          "help": "衰减前的留存系数（百分比）"
+        },
+        "clvRetentionDecayDays": {
+          "label": "CLV — 留存衰减（天）",
+          "help": "除留存指数的无交易天数"
+        },
+        "clvRetentionMinPct": {
+          "label": "CLV — 留存下限（％）",
+          "help": "留存率不低于该百分比"
+        },
+        "clvRetentionMaxPct": {
+          "label": "CLV — 留存上限（％）",
+          "help": "留存率不高于该百分比"
+        },
+        "tierPlatinumPct": {
+          "label": "分层 — 铂金头部（％）",
+          "help": "获评铂金的排序客户占比"
+        },
+        "tierGoldPct": {
+          "label": "分层 — 黄金及以上（％）",
+          "help": "黄金及以上的排序客户占比"
+        },
+        "tierSilverPct": {
+          "label": "分层 — 白银及以上（％）",
+          "help": "白银及以上的排序客户占比"
+        },
+        "concentrationCriticalShare": {
+          "label": "集中度 — 严重线（％）",
+          "help": "营收占比达到该值即为严重集中"
+        },
+        "concentrationHighShare": {
+          "label": "集中度 — 高线（％）",
+          "help": "营收占比达到该值即为高度集中"
+        },
+        "concentrationMediumShare": {
+          "label": "集中度 — 中线（％）",
+          "help": "营收占比达到该值即为中度集中"
+        },
+        "concentrationCoverageShare": {
+          "label": "集中度 — 覆盖率（％）",
+          "help": "计入覆盖客户数的累计营收占比"
+        },
+        "topSharePct": {
+          "label": "集中度 — 头部分层（％）",
+          "help": "主要集中指标中的头部客户分层"
+        },
+        "concentrationHealthHigh": {
+          "label": "集中度 — 高集中得分",
+          "help": "集中度高时的智能得分"
+        },
+        "concentrationHealthModerate": {
+          "label": "集中度 — 中集中得分",
+          "help": "集中度中等时的智能得分"
+        },
+        "concentrationHealthLow": {
+          "label": "集中度 — 低集中得分",
+          "help": "集中度低时的智能得分"
+        },
+        "velocityUrgencyHighMultiple": {
+          "label": "流速 — 高紧急阈值（倍）",
+          "help": "逾期超过订购周期该比例即判定为高度紧急"
+        },
+        "velocityDueSoonDays": {
+          "label": "流速 — 即将到期（天）",
+          "help": "预计在这些天内的订单判定为即将到期"
+        },
+        "frictionPointsPerCredit": {
+          "label": "摩擦 — 每贷项记分",
+          "help": "每张贷项单据的摩擦分数"
+        },
+        "frictionPenaltyCritical": {
+          "label": "摩擦 — 严重扣分",
+          "help": "严重摩擦下的健康度扣分"
+        },
+        "frictionPenaltyHigh": {
+          "label": "摩擦 — 高度扣分",
+          "help": "高度摩擦下的健康度扣分"
+        },
+        "frictionPenaltyMedium": {
+          "label": "摩擦 — 中度扣分",
+          "help": "中度摩擦下的健康度扣分"
+        },
+        "frictionCriticalRate": {
+          "label": "摩擦 — 严重线（％）",
+          "help": "贷项率达到该值即为严重"
+        },
+        "frictionHighRate": {
+          "label": "摩擦 — 高线（％）",
+          "help": "贷项率达到该值即为高度"
+        },
+        "frictionMediumRate": {
+          "label": "摩擦 — 中线（％）",
+          "help": "贷项率达到该值即为中度"
+        },
+        "paymentDsoHighDays": {
+          "label": "回款 — 缓慢DSO（天）",
+          "help": "超出即适用高度DSO扣分"
+        },
+        "paymentDsoHighPenalty": {
+          "label": "回款 — 缓慢DSO扣分",
+          "help": "超出缓慢DSO档位的扣分"
+        },
+        "paymentDsoMediumDays": {
+          "label": "回款 — 迟缓DSO（天）",
+          "help": "超出即适用中度DSO扣分"
+        },
+        "paymentDsoMediumPenalty": {
+          "label": "回款 — 迟缓DSO扣分",
+          "help": "超出迟缓DSO档位的扣分"
+        },
+        "paymentDsoLowDays": {
+          "label": "回款 — 拖延DSO（天）",
+          "help": "超出即适用轻度DSO扣分"
+        },
+        "paymentDsoLowPenalty": {
+          "label": "回款 — 拖延DSO扣分",
+          "help": "超出拖延DSO档位的扣分"
+        },
+        "paymentOverduePerInvoice": {
+          "label": "回款 — 每逾期单扣分",
+          "help": "每张逾期发票的扣分"
+        },
+        "paymentOverdueCap": {
+          "label": "回款 — 逾期扣分上限",
+          "help": "逾期发票扣分上限"
+        },
+        "paymentRatingExcellent": {
+          "label": "回款 — 优秀线（分）",
+          "help": "达到该分即为优秀"
+        },
+        "paymentRatingGood": {
+          "label": "回款 — 良好线（分）",
+          "help": "达到该分即为良好"
+        },
+        "paymentRatingFair": {
+          "label": "回款 — 一般线（分）",
+          "help": "达到该分即为一般，低于则为差"
+        },
+        "profitHighMargin": {
+          "label": "利润 — 高线（％）",
+          "help": "达到该利润率即为高"
+        },
+        "profitMediumMargin": {
+          "label": "利润 — 中线（％）",
+          "help": "达到该利润率即为中"
+        },
+        "profitLowMargin": {
+          "label": "利润 — 低线（％）",
+          "help": "达到该利润率即为低，零以上为微利"
+        },
+        "profitLeakMarginTarget": {
+          "label": "利润漏损 — 低于（％）",
+          "help": "候选利润率低于该目标"
+        },
+        "profitLeakRevenueSharePct": {
+          "label": "利润漏损 — 营收占比（％）",
+          "help": "候选至少占期间营收该比例"
+        },
+        "nurtureMinHealth": {
+          "label": "培育 — 健康度线（分）",
+          "help": "候选达到该健康度分"
+        },
+        "nurtureClvPercentile": {
+          "label": "培育 — CLV分位",
+          "help": "候选达到该CLV分位及以上"
+        },
+        "growthMaturityFloorPct": {
+          "label": "增长 — 成熟下限（％）",
+          "help": "低于中位数该比例的月份视为爬坡期"
+        },
+        "growthMomCapUp": {
+          "label": "增长 — 环比上限（％）",
+          "help": "月环比增长不高于该值"
+        },
+        "growthMomCapDown": {
+          "label": "增长 — 环比下限（％）",
+          "help": "月环比降幅不低于负该值"
+        },
+        "growthTrendPct": {
+          "label": "增长 — 趋势带（％）",
+          "help": "超出即判定为增长或下滑"
+        },
+        "growthTrendWindowMonths": {
+          "label": "增长 — 趋势窗口（月）",
+          "help": "比较近期与前期窗口时每侧的月数"
+        },
+        "yoyRecentMonths": {
+          "label": "增长 — 同比窗口（月）",
+          "help": "与上年相同月份比较的最近月数"
+        },
+        "cohortActiveMonths": {
+          "label": "同期群 — 活跃期（月）",
+          "help": "在此月数内下过单的客户计为活跃"
+        },
+        "overdueInsightCount": {
+          "label": "提示 — 逾期超（张）",
+          "help": "逾期发票超出该数即提示回款"
+        },
+        "frictionCriticalPoints": {
+          "label": "摩擦 — 严重线（分）",
+          "help": "达到该分数即为严重"
+        },
+        "frictionHighPoints": {
+          "label": "摩擦 — 高线（分）",
+          "help": "达到该分数即为高度"
+        },
+        "frictionMediumPoints": {
+          "label": "摩擦 — 中线（分）",
+          "help": "达到该分数即为中度"
+        }
+      },
+      "groups": {
+        "scores": "评分与权重",
+        "grades": "等级阶梯",
+        "recency": "近期性分段",
+        "churn": "流失与流速",
+        "payment": "回款及时性",
+        "clv": "生命周期价值与层级",
+        "concentration": "集中度",
+        "friction": "摩擦",
+        "profit": "盈利能力",
+        "growth": "增长、同期群与洞察"
+      }
+    },
+    "csv": {
+      "churn": "流失",
+      "grade": "评级",
+      "payment": "回款",
+      "projectedClv": "预测CLV",
+      "recommendation": "建议措施",
+      "download": "导出CSV",
+      "segment": "细分"
+    },
+    "customersCount": "{count}个客户",
+    "daysAgo": "{days}天前",
+    "drill": {
+      "invoicesRevenue": "{invoices}张发票 · {revenue}"
+    },
+    "empty": {
+      "noAtRisk": "没有高风险客户——留存状况健康。",
+      "noFriction": "本期没有贷项摩擦。",
+      "noOverdue": "没有客户超出常规订购周期。",
+      "noProjectProfitability": "本期没有带项目标记的盈利数据。",
+      "noSignals": "本期没有值得关注的信号。"
+    },
+    "fakeChampionTitle": "营收高但利润率低——请复核定价",
+    "fakeChampionTitleShort": "高营收、低利润",
+    "groupBy": {
+      "churn": "按流失风险",
+      "grade": "按健康评级",
+      "none": "不分组",
+      "segment": "按细分",
+      "tier": "按CLV层级"
+    },
+    "groupSummary": "{count}个客户 · {revenue}",
+    "jobsCount": "{count}个任务",
+    "kpi": {
+      "atRisk": "高风险",
+      "atRiskRevenue": "风险营收",
+      "avgHealth": "平均健康度",
+      "avgMargin": "平均利润率",
+      "avgMonthly": "月均",
+      "champions": "冠军",
+      "critical": "严重",
+      "excellent": "优秀",
+      "grossProfit": "毛利",
+      "highFriction": "高摩擦",
+      "medianMonthly": "月度中位数",
+      "newCustomers": "新客户",
+      "overdueOrders": "逾期订单",
+      "periodRevenue": "本期营收",
+      "totalInvoiced": "已开票总额",
+      "profitLeaks": "利润流失",
+      "projectedClv": "预测CLV",
+      "recencyRisk": "近期风险",
+      "retentionRate": "留存率",
+      "totalCosts": "总成本",
+      "totalCustomers": "客户总数",
+      "totalProjectedClv": "预测CLV合计",
+      "totalRevenue": "营收合计",
+      "warning": "预警",
+      "yoyGrowth": "同比增长"
+    },
+    "lastActive": "上次：{days}",
+    "margin": {
+      "excellent": "优秀",
+      "fair": "一般",
+      "good": "良好",
+      "loss": "亏损",
+      "low": "偏低",
+      "profit": "盈利",
+      "noRevenue": "本期无收入"
+    },
+    "metrics": {
+      "avgDso": "平均DSO",
+      "avgValue": "平均金额",
+      "monthlyGrowth": "月增长率",
+      "paymentRate": "回款率",
+      "retention": "留存率",
+      "top10Share": "前{pct}%占比"
+    },
+    "metricsSub": {
+      "avgMoM": "平均环比（成熟月份）",
+      "daysToPay": "回款天数",
+      "noHistory": "暂无付款历史",
+      "ofRevenue": "占营收比",
+      "paidInFull": "已全额支付的发票",
+      "perCustomer": "单客户",
+      "retentionProb": "平均留存概率",
+      "noPaymentHistory": "暂无付款历史",
+      "noRetentionData": "本期暂无客户"
+    },
+    "overdueBanner": {
+      "count": "{count}张逾期发票",
+      "rest": " 在本期出现——催收风险可能掩盖增长。请查看流失风险选项卡。"
+    },
+    "pager": {
+      "next": "下一页",
+      "nounCustomers": "客户",
+      "prev": "上一页",
+      "showing": "第{from}–{to}条，共{total}条"
+    },
+    "panels": {
+      "atRiskCustomers": "高风险客户（{count}）",
+      "atRiskHint": "流失评分：近期性0–{recMax}（超{highDays}天/超{medDays}天/超{lowDays}天）+频率下滑0–{cadMax}（自身均值的{highX}倍/{lowX}倍）+低互动0–{engMax}（≤{singleTxns}/≤{fewTxns}单）",
+      "clvRanking": "生命周期价值排名",
+      "cohortHint": "按首次下单财年 · 活跃=近{months}个月内下过单",
+      "cohortRetention": "同期群留存",
+      "customerHealth": "客户健康度（{count}）",
+      "customerHealthHint": "加权：近度{recency}％・频度{frequency}％・金额{monetary}％・回款{payment}％并扣除摩擦分",
+      "customerProfitability": "客户盈利能力",
+      "customersBySegment": "按细分划分客户（{count}）",
+      "dataSources": "数据来源与推导",
+      "frictionHint": "贷项×2分（本账簿没有退货授权单据，因此退货项恒为0）",
+      "frictionSignals": "摩擦信号",
+      "howClvProjected": "CLV预测方法",
+      "insights": "智能洞察",
+      "keyMetrics": "关键指标",
+      "monthlyDetails": "月度明细",
+      "monthlyDetailsHint": "环比封顶+{up}/−{down}%；“—”表示从不成熟月份起步",
+      "monthlyRevenueTrend": "月度营收趋势",
+      "overdueHint": "超出各客户自身平均订购周期的天数",
+      "overdueOrders": "逾期订单",
+      "profitabilityHint": "点击客户可展开任务 · ⚠️表示利润流失（营收占比≥{share}％，利润率<{margin}％）",
+      "revenueByTier": "按CLV层级划分营收",
+      "rfmHint": "R/F/M评分：5最优，1最差——近期性采用{good}/{warning}/{critical}天阈值，频率/金额采用33/66分位数",
+      "rfmSegments": "RFM细分",
+      "scoringModel": "评分模型",
+      "scoringModelHint": "综合评分的构建方式",
+      "segmentCustomers": "{segment}（{count}）",
+      "segmentMix": "细分组分",
+      "segmentPerformance": "细分表现",
+      "tierDistribution": "CLV层级分布",
+      "topByRevenue": "按营收排名的客户",
+      "healthNoPaymentNote": "有{count}位客户在无付款数据下评分"
+    },
+    "profitTier": {
+      "high": "高",
+      "loss": "亏损",
+      "low": "低",
+      "marginal": "边缘",
+      "medium": "中"
+    },
+    "rec": {
+      "maintain": "保持",
+      "nurture": "培育",
+      "onboard": "上手引导",
+      "reactivate": "重新激活",
+      "reprice": "重定价",
+      "resolve-issues": "解决问题",
+      "review": "复核",
+      "win-back": "挽回"
+    },
+    "recon": {
+      "title": "营收对账",
+      "tax": "开票总额中的销售税",
+      "credits": "贷项通知单",
+      "deferred": "递延至以后期间",
+      "recognized": "以前开票在本期确认",
+      "voids": "作废调整",
+      "other": "其他账簿分录"
+    },
+    "risk": {
+      "critical": "严重",
+      "high": "高",
+      "low": "低",
+      "medium": "中"
+    },
+    "scoring": {
+      "clvRetention": {
+        "label": "CLV留存",
+        "value": "留存率 {base}·e^(−天数/{decay})，限制在{min}–{max}%"
+      },
+      "clvTiers": {
+        "label": "CLV层级",
+        "value": "前{platinum}%为铂金 · 接着{gold}%为黄金 · 再接着{silver}%为白银 · 后{bronze}%为青铜"
+      },
+      "frictionPenalty": {
+        "label": "摩擦罚分",
+        "value": "严重 −{critical} · 高 −{high} · 中 −{medium}"
+      },
+      "healthGrades": {
+        "label": "健康评级",
+        "value": "A+ ≥{aPlus} · A ≥{a} · B ≥{b} · C ≥{c} · D ≥{d} · F为{d}以下"
+      },
+      "healthWeights": {
+        "label": "健康度权重",
+        "value": "近度{recency}% · 频度{frequency}% · 金额{monetary}% · 回款{payment}%"
+      },
+      "paymentScore": {
+        "label": "回款评分",
+        "value": "100 − DSO超{highDays}天扣{highPenalty}・超{medDays}天扣{medPenalty}・超{lowDays}天扣{lowPenalty} − min({cap}, 逾期×{per})"
+      },
+      "rfmFrequency": {
+        "label": "RFM频率/金额",
+        "value": "33/66分位数切分 → 1 / 3 / 5"
+      },
+      "rfmRecency": {
+        "label": "RFM近期性阈值",
+        "value": "≤{good}天 → 5 · ≤{warning}天 → 3 · ≤{critical}天 → 2 · 其余1"
+      }
+    },
+    "segment": {
+      "at-risk": "高风险",
+      "champions": "冠军",
+      "hibernating": "休眠",
+      "lost": "流失",
+      "loyal": "忠诚",
+      "new": "新客户",
+      "potential": "潜力",
+      "regular": "常规"
+    },
+    "segmentDesc": {
+      "at-risk": "近期性和频率偏低（R≤2 F≤2）",
+      "champions": "近期、高频、高消费（R≥4 F≥4 M≥4）",
+      "hibernating": "有价值但不活跃（R≤2 F≥3 M≥3）",
+      "lost": "不活跃、低价值（R≤2 M≤2）",
+      "loyal": "持续高消费（R≥3 F≥3 M≥4）",
+      "new": "近期首次购买（R≥4 F≤2）",
+      "potential": "近期且价值稳定（R≥3 M≥3）",
+      "regular": "中等互动"
+    },
+    "sources": {
+      "cohortsBold": "同期群：",
+      "cohortsTail": " 按首次下单财年分组的终身发票历史；活跃=近6个月内下过单。",
+      "frictionBold": "摩擦：",
+      "frictionTail": " 仅贷项——本账簿没有退货授权单据，因此退货项恒为0。",
+      "intelligenceBold": "智能评分：",
+      "intelligenceTail": " 冠军占比{champions}%（客户的{saturation}%即满分）+平均留存概率{retention}%+集中健康度{concentration}%+回款率{payment}%——得分{score}（{grade}）。",
+      "newCustomersBold": "新客户：",
+      "newCustomersTail": " 首次交易当月之前终身无发票和销售订单。",
+      "paymentBold": "回款行为：",
+      "paymentTail": " 已付=发票已全额核销；回款天数=最终核销日期−发票日期；逾期=已过到期日且未全额核销。",
+      "profitabilityBold": "盈利能力：",
+      "profitabilityTail": " 带项目标记的总账分录按任务→客户汇总；无项目标记活动的客户不显示利润率（从不估算）。",
+      "recencyBold": "近期性：",
+      "recencyTail": " 以当日（查看历史时以期末）为准，从不用未来的财年末。",
+      "revenueBold": "营收口径：",
+      "revenueTail": " 已确认营收——净收入科目记账，与损益表口径一致。已开票为开票总额；客户钻取会调节两者。"
+    },
+    "sub": {
+      "activeLastMonths": "近{months}个月活跃",
+      "avgPerCustomer": "平均{amount}/客户",
+      "clvBase": "历史CLV基准",
+      "creditHeavy": "贷项较多的账户",
+      "customersCount": "{count}个客户",
+      "firstOrderInPeriod": "期内首次下单",
+      "highCriticalAccounts": "高中严重账户",
+      "highCriticalChurn": "高中严重流失",
+      "highRevenueLowMargin": "营收占比≥{share}％、利润率<{margin}％",
+      "jobsCount": "{count}个任务",
+      "last3moVsLy": "近3个月（去年同期比）",
+      "marginPct": "利润率{pct}%",
+      "newInPeriod": "期内新增{count}个",
+      "pastUsualCycle": "超出常规周期",
+      "revenue": "营收",
+      "invoiced": "本期开票总额",
+      "rfmChampions": "RFM冠军客群",
+      "threeYearProjection": "{years}年预测",
+      "trend": "趋势：{trend}",
+      "weightedRfm": "加权R/F/M/回款",
+      "scoreHigh": "评分≥{cutoff}",
+      "scoreMid": "评分{low}–{high}",
+      "scoreLow": "评分<{cutoff}",
+      "daysShort": "{days}天"
+    },
+    "table": {
+      "active": "活跃",
+      "annualValue": "年价值",
+      "avgCycle": "平均周期",
+      "avgLifetimeRev": "平均终身营收",
+      "avgPerCustomer": "单客户平均",
+      "churn": "流失",
+      "cohort": "同期群",
+      "costs": "成本",
+      "creditValue": "贷项金额",
+      "credits": "贷项",
+      "customer": "客户",
+      "customerJob": "客户 / 任务",
+      "customers": "客户",
+      "daysInactive": "无交易天数",
+      "f": "F",
+      "health": "健康度",
+      "invoices": "发票",
+      "issueRate": "问题率",
+      "level": "级别",
+      "m": "M",
+      "margin": "利润率",
+      "mom": "环比",
+      "month": "月份",
+      "new": "新增",
+      "overdue": "逾期",
+      "payment": "回款",
+      "profit": "利润",
+      "projectedClv": "预测CLV",
+      "r": "R",
+      "recency": "近期性",
+      "recommendation": "建议措施",
+      "retention": "留存率",
+      "retentionProb": "留存概率",
+      "revShare": "营收占比",
+      "revenue": "营收",
+      "invoiced": "已开票",
+      "risk": "风险",
+      "riskFactors": "风险因素",
+      "score": "评分",
+      "segment": "细分",
+      "tier": "层级",
+      "txns": "交易",
+      "urgency": "紧急度"
+    },
+    "tabs": {
+      "churn": "流失风险",
+      "configuration": "配置",
+      "growth": "增长",
+      "health": "健康评分",
+      "lifetime": "生命周期价值",
+      "overview": "概览",
+      "profitability": "盈利能力",
+      "segmentation": "客户分层"
+    },
+    "tier": {
+      "bronze": "青铜",
+      "gold": "黄金",
+      "platinum": "铂金",
+      "silver": "白银"
+    },
+    "txnsCount": "{count}笔交易",
+    "errors": {
+      "paymentStatsUnavailable": "未能加载客户付款统计信息。请重新加载此仪表板。",
+      "scoringWeightsInvalid": "权重{keys}合计为{actual}而非{total}。请在客户智能 → 配置中修正。",
+      "scoringWeightsUnreadable": "权重{keys}并非全为数字。请在客户智能 → 配置中修正。",
+      "intelligenceUnavailable": "按配置的权重，没有客户智能输入被评分，请在此仪表板的配置中修正。"
+    },
+    "rating": {
+      "excellent": "优秀",
+      "good": "良好",
+      "fair": "一般",
+      "poor": "差",
+      "unknown": "未知"
+    },
+    "urgency": {
+      "critical": "严重",
+      "high": "高",
+      "medium": "中",
+      "due-soon": "即将到期",
+      "on-track": "正常"
+    },
+    "trend": {
+      "growing": "增长",
+      "declining": "下滑",
+      "stable": "平稳"
+    }
+  },
+  "vendor": {
+    "title": "供应商绩效",
+    "backToHub": "分析",
+    "labels": {
+      "unknownVendor": "未知",
+      "unrated": "未评级"
+    },
+    "chart": {
+      "spend": "支出",
+      "tooltipOnTime": "按时：{pct}",
+      "tooltipSpend": "支出：{amount}",
+      "xAxis": "支出（对数）→",
+      "yAxis": "按时率"
+    },
+    "csv": {
+      "onTimePct": "按时率",
+      "sharePct": "占比",
+      "export": "CSV"
+    },
+    "days": "{days}天",
+    "drill": {
+      "billsSpend": "{bills}张账单 · 支出{spend}"
+    },
+    "empty": {
+      "noLatePaid": "没有逾期支付的支出。",
+      "noSpend": "本期没有供应商支出。"
+    },
+    "gauge": {
+      "balanced": "均衡",
+      "concentrated": "集中",
+      "diversified": "分散"
+    },
+    "info": {
+      "body": "OTIF（按时足量交付）、交期可靠性、采购价格差异及偏离采购（无订单）支出都需要采购订单→收货→账单行级联动，而当前数据不具备该链路（无单据关联，账单无行级明细）。付款行为、集中度与关系记分卡基于完整数据计算。",
+      "title": "本账簿无法衡量的指标："
+    },
+    "kpi": {
+      "activeVendors": "活跃供应商",
+      "avgBill": "平均账单",
+      "avgDaysToPay": "平均付款天数",
+      "hhi": "集中度（HHI）",
+      "latePaidSpend": "逾期支付额",
+      "onTimeRate": "按时付款率",
+      "top5Share": "前五大占比",
+      "topVendor": "最大供应商",
+      "totalSpend": "支出合计",
+      "vendorsPaid": "已付款供应商"
+    },
+    "panels": {
+      "allVendors": "全部供应商（{count}）",
+      "leverageHint": "支出（影响力）×付款可靠性（表现）——气泡大小=支出",
+      "leverageMatrix": "杠杆矩阵",
+      "mostLatePaid": "逾期付款最多的供应商",
+      "paymentBehaviour": "供应商付款行为",
+      "scorecard": "供应商记分卡",
+      "scorecardHint": "关系价值——支出重要性、合作紧密度与稳定性",
+      "spendByTier": "按层级划分支出",
+      "spendTrend12mo": "支出趋势（12个月）",
+      "topBySpend": "按支出排名的供应商"
+    },
+    "quadrant": {
+      "commodity": {
+        "desc": "支出大但关系紧张——重新谈判或引入双货源",
+        "label": "常规品"
+      },
+      "niche": {
+        "desc": "支出小但可靠——重点维护",
+        "label": "利基"
+      },
+      "strategic": {
+        "desc": "支出大且可靠——战略合作并保护",
+        "label": "战略"
+      },
+      "transactional": {
+        "desc": "支出小且合作少——自动化/整合",
+        "label": "交易型"
+      },
+      "unrated": {
+        "label": "未评级",
+        "desc": "尚无付款记录，或已结算账单没有到期日"
+      }
+    },
+    "sub": {
+      "billsCount": "{count}张账单",
+      "diversified": "分散",
+      "fromBillToPayment": "从账单到付款",
+      "highlyConcentrated": "高度集中",
+      "inPeriod": "本期内",
+      "moderate": "适中",
+      "onTimeBills": "到期前支付的账单",
+      "paidAfterDue": "逾期后支付",
+      "perBill": "单张",
+      "top5Concentration": "支出集中度",
+      "withPaymentHistory": "有付款历史",
+      "yoy": "同比 {pct}"
+    },
+    "table": {
+      "avgDays": "平均天数",
+      "bills": "账单",
+      "grade": "评级",
+      "lateSpend": "逾期支出",
+      "onTime": "按时",
+      "paid": "已付",
+      "score": "评分",
+      "share": "占比",
+      "spend": "支出",
+      "tier": "层级",
+      "vendor": "供应商",
+      "yoy": "同比"
+    },
+    "tabs": {
+      "matrix": "杠杆矩阵",
+      "overview": "概述",
+      "payment": "付款行为",
+      "scorecard": "记分卡",
+      "vendors": "供应商",
+      "configuration": "配置"
+    },
+    "tier": {
+      "core": "核心",
+      "strategic": "战略",
+      "tactical": "战术",
+      "tail": "长尾"
+    },
+    "config": {
+      "fields": {
+        "engagementCapBills": {
+          "label": "往来上限（账单数）",
+          "help": "获得往来满分所需的账单数"
+        },
+        "engagementMaxPoints": {
+          "label": "往来分数",
+          "help": "关系评分中完整往来的分数"
+        },
+        "stabilityMaxPoints": {
+          "label": "稳定性分数",
+          "help": "关系评分中完全稳定的支出的分数"
+        },
+        "gradeA": {
+          "label": "A级分数线",
+          "help": "达到该关系评分即为A级"
+        },
+        "gradeB": {
+          "label": "B级分数线",
+          "help": "达到该关系评分即为B级"
+        },
+        "gradeC": {
+          "label": "C级分数线",
+          "help": "达到该关系评分即为C级"
+        },
+        "gradeD": {
+          "label": "D级分数线",
+          "help": "达到该关系评分即为D级"
+        },
+        "hhiCritical": {
+          "label": "HHI严重线",
+          "help": "供应商集中度超过该值即为高度集中"
+        },
+        "hhiWarning": {
+          "label": "HHI预警线",
+          "help": "供应商集中度超过该值即为中度集中"
+        },
+        "highPerformanceScore": {
+          "label": "高绩效标准",
+          "help": "达到该值的付款健康度在矩阵中视为高"
+        },
+        "highSpendPercentile": {
+          "label": "高支出分位数",
+          "help": "达到该分位数的支出在矩阵中视为高"
+        },
+        "neutralStabilityScore": {
+          "label": "中性稳定性",
+          "help": "无上期可比时的稳定性得分"
+        },
+        "onTimeGoodRate": {
+          "label": "良好准时率（%）",
+          "help": "准时付款率达到该值即视为健康"
+        },
+        "significanceCore": {
+          "label": "核心层权重",
+          "help": "核心层的记分卡分值"
+        },
+        "significanceStrategic": {
+          "label": "战略层权重",
+          "help": "战略层的记分卡分值"
+        },
+        "significanceTactical": {
+          "label": "战术层权重",
+          "help": "战术层的记分卡分值"
+        },
+        "significanceTail": {
+          "label": "长尾层权重",
+          "help": "长尾层的记分卡分值"
+        },
+        "slowPayDays": {
+          "label": "付款缓慢（天）",
+          "help": "平均付款天数超过该值即视为缓慢"
+        },
+        "tierCorePct": {
+          "label": "核心层（%）",
+          "help": "排名在该占比以内的为核心层"
+        },
+        "tierStrategicPct": {
+          "label": "战略层（%）",
+          "help": "排名在该供应商数量占比以内的为战略层"
+        },
+        "tierTacticalPct": {
+          "label": "战术层（%）",
+          "help": "排名在该占比以内的为战术层"
+        }
+      },
+      "groups": {
+        "grading": "评级",
+        "tiers": "层级",
+        "scorecard": "评分卡",
+        "concentration": "集中度",
+        "paymentMarks": "付款标准"
+      }
+    },
+    "payment": {
+      "undatedNote": "已排除{count}张无到期日或付款条件的账单",
+      "noHistory": "尚无付款记录"
+    },
+    "matrix": {
+      "unratedNoPaymentsNote": "{count}家供应商尚无付款记录，未在图中绘制——结算账单后评级",
+      "unratedUndatedNote": "{count}家供应商的已结算账单没有到期日，未在图中绘制——添加到期日或付款条件后评级"
+    }
+  },
+  "cashflow": {
+    "title": "现金流",
+    "backToHub": "分析",
+    "asOf": "截至 {date}",
+    "tabs": {
+      "overview": "概览",
+      "category": "分类分析"
+    },
+    "kpi": {
+      "currentCash": "当前现金",
+      "projectedEnd": "期末预测",
+      "lowestPoint": "最低点",
+      "inflows": "流入",
+      "outflows": "流出",
+      "netSub": "{change} 净额"
+    },
+    "vitals": {
+      "burnRate": "消耗率",
+      "burnHint": "周平均流出",
+      "burnBadge": "每周",
+      "arCoverage": "应收覆盖率",
+      "arHint": "(现金 + 应收) / 应付",
+      "cashCycle": "平均结算天数",
+      "cashCycleHint": "收款 / 付款",
+      "netFlow": "期间净流量",
+      "netFlowHint": "流入 - 流出",
+      "runway": "现金跑道",
+      "runwayCritical": "严重",
+      "runwayCaution": "注意",
+      "runwayHealthy": "健康",
+      "refusedNote": "预测不含 {names} — 暂无预测，指标低估了支出。"
+    },
+    "panels": {
+      "bridge": "现金桥",
+      "forecast": "现金预测",
+      "ar": "应收账款",
+      "ap": "应付账款",
+      "forecastCategories": "预测分类",
+      "forecastCatHint": "非应收/应付流量在配置选项卡中设置",
+      "agingHint": "{amount} · {pct} 正常"
+    },
+    "series": {
+      "endingCash": "期末现金"
+    },
+    "catTable": {
+      "category": "分类",
+      "method": "方法",
+      "logic": "预测逻辑",
+      "perWeek": "每周(平均)",
+      "horizonTotal": "期合计",
+      "unavailableCardThreshold": "信用卡分类“{name}”没有任何付款历史，也没有设置大额付款阈值 — 请在分类编辑器中设置一个，以便预测知道哪些付款算作最后一笔付款",
+      "unavailableMissingRate": "{date}或之前没有{func}→{base}的即期汇率 — 请在Setup → 汇率中添加，以便折算历史数据",
+      "unavailableFormulaTax": "公式分类\"{name}\"没有可用的所得税率 — 请在Setup → 税费 → 所得税率中设置，以便计算 {TAX_RATE}。"
+    },
+    "toggle": {
+      "outflowsAp": "流出 (AP)",
+      "inflowsAr": "流入 (AR)"
+    },
+    "footnote": {
+      "text": "按往来方分组的 {weeks} 周预测{flow}。每笔金额按其预测收付日期计入相应周。",
+      "flowAp": "对供应商付款",
+      "flowAr": "从客户收款"
+    },
+    "partyPanel": {
+      "byParty": "按往来方的{side}",
+      "payables": "应付",
+      "receivables": "应收"
+    },
+    "partyTable": {
+      "party": "往来方",
+      "items": "笔数",
+      "amount": "金额",
+      "share": "占比"
+    },
+    "footer": {
+      "pre": "请在以下位置处理这些数字：",
+      "cashCockpit": "资金驾驶舱",
+      "mid": "(按周下钻 + 预测配置)和",
+      "apCockpit": "应付驾驶舱",
+      "post": "(付款计划 + 选择规则)。"
+    },
+    "horizon": {
+      "label": "期限",
+      "aria": "预测期限",
+      "weeks": "{count, plural, one {# 周} other {# 周}}"
+    },
+    "config": {
+      "fields": {
+        "defaultHorizonWeeks": {
+          "label": "默认预测期（周）",
+          "help": "未选择期间时现金流量看板、资金页面和首页磁贴预测的周数"
+        },
+        "runwayCautionWeeks": {
+          "label": "资金预警（周）",
+          "help": "资金周数低于此值时显示为注意而非健康"
+        },
+        "paymentHistoryMonths": {
+          "label": "付款历史（月）",
+          "help": "收款与付款预测依据的已结算付款往月数"
+        },
+        "settleBufferSigma": {
+          "label": "结算缓冲（σ）",
+          "help": "加到往来方平均结算天数上的标准差"
+        },
+        "overduePushShortDays": {
+          "label": "逾期顺延・短期（天）",
+          "help": "逾期至中期阈值项目的顺延天数"
+        },
+        "overduePushMidDays": {
+          "label": "逾期顺延・中期（天）",
+          "help": "逾期介于中长期阈值项目的顺延天数"
+        },
+        "overduePushLongDays": {
+          "label": "逾期顺延・长期（天）",
+          "help": "逾期超过长期阈值项目的顺延天数"
+        },
+        "overdueMidThresholdDays": {
+          "label": "逾期中期阈值（天）",
+          "help": "超过此天数的逾期适用中期顺延"
+        },
+        "overdueLongThresholdDays": {
+          "label": "逾期长期阈值（天）",
+          "help": "超过此天数的逾期适用长期顺延"
+        },
+        "collectibilityHorizonDays": {
+          "label": "可收回期限（天）",
+          "help": "逾期超过此天数的应收款不计入预计收款，而是单独列为未预测"
+        },
+        "cardTrajectoryTolerance": {
+          "label": "卡片轨迹容差",
+          "help": "中位数付款相对偏差在此范围内时采用轨迹预测"
+        },
+        "cardMedianBlendWeight": {
+          "label": "卡片中位数权重",
+          "help": "与轨迹合成时中位数付款的权重（其余归轨迹）"
+        },
+        "vendorOutlierSigma": {
+          "label": "供应商异常值过滤（σ）",
+          "help": "偏离均值超过此倍数的付款不计入自动平均"
+        },
+        "cardStatementCloseDays": {
+          "label": "卡片结账（天）",
+          "help": "预测增长计至上次卡片付款后此天数"
+        },
+        "cardDefaultPayDay": {
+          "label": "卡片付款日",
+          "help": "无历史卡片假定付款的月份日期"
+        },
+        "cardStalePaymentDays": {
+          "label": "卡片付款陈旧（天）",
+          "help": "未见显著卡片付款时报告的距上次付款天数"
+        }
+      },
+      "groups": {
+        "forecast": "预测范围",
+        "scheduling": "付款排期",
+        "prediction": "预测日期模型",
+        "cards": "信用卡模型"
+      }
+    },
+    "unplacedAr": "有{count}张发票既无到期日又无付款历史 · {total}未纳入预测。",
+    "unplacedAp": "有{count}张应付单既无到期日又无付款历史 · {total}未纳入预测。",
+    "notForecastAr": "逾期超过 {days} 天的应收款 {count} 笔 · {total} 不计入预计收款。"
+  },
+  "trueCost": {
+    "title": "真实成本",
+    "backToHub": "分析",
+    "configureInSetup": "在设置中配置 →",
+    "openReport": "打开报告",
+    "openAnalytics": "打开分析",
+    "scenarios": {
+      "hire": "以 {util}% 的利用率增加{count, plural, one {# 名员工} other {# 名员工}}，每月可计费小时增加 {hours} 小时。",
+      "terminate": "减少{count, plural, one {# 名员工} other {# 名员工}}可节省 {savings} 间接费用，但会损失 {hours} 可计费小时。",
+      "winContract": "赢得合同每月增加 {hours} 小时，间接费用将分摊到更大的业务量上。",
+      "loseContract": "失去合同每月减少 {hours} 小时，间接费用将集中到更少的时间上。",
+      "costChange": "间接费用{direction, select, decrease {减少} other {增加}} {amount}。",
+      "utilizationChange": "利用率从 {from}% 变为 {to}%，可计费小时{direction, select, up {增加} other {减少}}。"
+    },
+    "labels": {
+      "timeCategory": "不可计费时间",
+      "unknownEmployee": "未知",
+      "defaultProfile": "默认",
+      "formulaError": "公式结果无效",
+      "absorptionNoAccount": "未配置间接费用应用科目 — 请在 Setup → Overhead 中设置。",
+      "absorptionNoPostings": "已配置的间接费用应用科目在本期无已应用记账 — 请批准本期的项目时间（批准将转移间接费用），或在Setup → Overhead Model中用Backfill结转过去时间。",
+      "absorptionNoCards": "本期无已应用间接费用 — 请在Setup → Overhead Model（Publish）中发布间接费用费率，以便实际项目工时按卡片定价。"
+    },
+    "refusals": {
+      "mixedUnits": "无法在同一综合费率中混合{formats}（{categories}） — 请在Setup → Overhead Model中为每个包含的类别设置相同的费率格式，或将异常类别从综合费率中排除。",
+      "cascadingNoLabor": "级联综合费率需要劳务费率，但本期无已计成本的劳务时间且配置文件未设置基准劳务费率 — 请批准本期的已计成本时间，或在Setup → Overhead Model → Configuration中设置基准劳务费率。",
+      "cascadingNoLaborDept": "级联综合费率需要{dept}的劳务费率，但本期该部门无已计成本的劳务时间且配置文件未设置基准劳务费率 — 请批准本期的已计成本时间，或在Setup → Overhead Model → Configuration中设置基准劳务费率。",
+      "perFteNoHours": "“{category}”使用货币/FTE，但无法结算年度FTE工时 — 请在员工劳务成本费率中登记年度工时，或在工作时间表中登记周工时。",
+      "perFteNoHoursDept": "“{category}”使用货币/FTE，但无法结算{dept}的年度FTE工时 — 请在该部门劳务成本费率中登记年度工时，或在工作时间表中登记周工时。",
+      "missingBase": "“{category}”无法计算{format}：其{base}基准缺失或非正数 — 请检查类别的分配基准与本期记账。",
+      "formulaReference": "“{category}”引用了{reference}，无法结算 — 请在Setup → Overhead Model → Configuration中修正公式或派生项。",
+      "formulaNegative": "“{category}”计算结果为{amount}，间接费用类别不能为负 — 请在Setup → Overhead Model → Configuration中修正公式。",
+      "unreadableAmount": "“{category}”含有无法读取的已保存金额 — 请在Setup → Overhead Model → Configuration中修正类别金额。"
+    },
+    "formats": {
+      "perHour": "{amount}/小时",
+      "perFte": "{amount}/FTE",
+      "perUnit": "{amount}/单位"
+    },
+    "tabs": {
+      "overview": "概览",
+      "categories": "类别",
+      "matrix": "矩阵",
+      "absorption": "吸收",
+      "selling": "销售费率",
+      "trends": "趋势",
+      "config": "配置"
+    },
+    "hero": {
+      "compositeRate": "综合费率",
+      "compositeSubDefault": "间接费用 ÷ 可计费工时",
+      "vsPrior": "{arrow} 较上期 {change}",
+      "totalOverhead": "间接费用总额",
+      "accountsCount": "{count, plural, one {# 个科目} other {# 个科目}}",
+      "overheadApplied": "已分摊间接费用",
+      "recovered": "已回收",
+      "absorption": "吸收率",
+      "underAbsorbed": "▲ 吸收不足",
+      "overAbsorbed": "吸收过度",
+      "billedHours": "可计费工时",
+      "utilizationPct": "利用率 {pct}",
+      "notAvailable": "不可用"
+    },
+    "summary": {
+      "compositeRate": "综合间接费用费率",
+      "periodBurden": "本期间接费用负担",
+      "billedHours": "可计费工时",
+      "categories": "类别"
+    },
+    "actions": {
+      "unassigned": "未分配",
+      "manage": "管理",
+      "viewFullMatrix": "查看完整矩阵 →",
+      "newCategory": "新建类别",
+      "reset": "重置"
+    },
+    "cards": {
+      "typeExpense": "费用",
+      "typeTime": "工时",
+      "typeCustom": "自定义",
+      "period": "期间",
+      "accounts": "科目",
+      "source": "来源",
+      "base": "分摊基础",
+      "baseHours": "工时",
+      "timesheets": "工时表",
+      "type": "类型"
+    },
+    "footer": {
+      "departments": "{count, plural, one {# 个部门} other {# 个部门}}",
+      "employees": "{count, plural, one {# 名员工} other {# 名员工}}",
+      "hoursWorked": "{count, plural, one {总计工作 # 小时} other {总计工作 # 小时}}"
+    },
+    "panels": {
+      "rateComposition": "费率构成",
+      "rateByDepartment": "各部门费率",
+      "overheadCategories": "间接费用类别",
+      "unassignedAccounts": "未分配科目",
+      "rateMatrix": "间接费用费率矩阵",
+      "recoveryPlan": "回收计划",
+      "sellingBuilder": "销售费率生成器",
+      "marginExplorer": "利润率分析器",
+      "costBreakdown": "成本明细",
+      "compositeTrend": "综合费率趋势",
+      "biggestMovers": "变动最大项",
+      "deptScorecard": "部门评分卡",
+      "compositeProfiles": "综合方法与配置文件",
+      "modelAssumptions": "模型与假设",
+      "howItWorks": "费率引擎的工作原理",
+      "customCategories": "自定义类别"
+    },
+    "hints": {
+      "clickToInspect": "点击类别可查看详情、编辑规则和管理科目",
+      "assignToCategory": "分配到类别；固定分配优先于自动匹配规则",
+      "movers": "类别费率变动，最近一个月与上月对比",
+      "scorecard": "按综合间接费用费率排序（越低越精益）",
+      "customTypes": "手动、派生或基于公式的类别"
+    },
+    "bases": {
+      "billed_hours": "可计费工时",
+      "total_hours": "总工时",
+      "labor_dollars": "人工成本",
+      "headcount": "员工人数",
+      "revenue": "收入",
+      "direct_cost": "直接成本",
+      "square_feet": "面积（平方英尺）",
+      "units": "生产数量",
+      "custom": "自定义指标",
+      "hoursFallback": "工时"
+    },
+    "allocation": {
+      "title": "分摊",
+      "base": "分摊基础",
+      "method": "方法",
+      "rateFormat": "费率格式",
+      "includeInComposite": "计入综合费率",
+      "rateFormula": "费率 = 费用 ÷ {base}（{method}）→ {rate}",
+      "rateByDepartment": "按部门计算费率",
+      "simple": "简单除法",
+      "weighted": "加权",
+      "stepped": "阶梯式/分级",
+      "perHour": "{currency}/小时",
+      "percentLabor": "人工成本占比（%）",
+      "percentCost": "成本占比（%）",
+      "perFte": "{currency}/FTE",
+      "perUnit": "{currency}/单位"
+    },
+    "drawer": {
+      "description": "{total} · {rateDisplay} · 分摊基础: {base} · {method}",
+      "definition": "类别定义",
+      "hide": "隐藏",
+      "edit": "编辑",
+      "colourAria": "类别颜色",
+      "namePlaceholder": "类别名称",
+      "autoMatchRule": "自动匹配规则 — 科目名称正则表达式（不区分大小写）。固定分配优先于该规则。",
+      "patternPlaceholder": "租金|房产税|建筑",
+      "saving": "正在保存…",
+      "save": "保存",
+      "computedBurden": "这是一个计算得出的间接费用负担类别。",
+      "noteTime": "根据工时记录自动计算：将不可计费工时的人工成本（Σ 工时 × 成本费率）分摊到可计费工时，以便从可计费工作中回收不可计费工时成本。",
+      "noteManual": "这是一个手动录入类别，其总额直接在“配置”选项卡中设置。",
+      "noteDerived": "这是一个派生类别，其总额按另一类别的一定比例计算。",
+      "noteFormula": "这是一个公式类别，其总额通过自定义表达式计算。"
+    },
+    "accountsPanel": {
+      "included": "已包含 {count, plural, one {# 个科目} other {# 个科目}}",
+      "viewTransactions": "查看交易",
+      "pinned": "已固定",
+      "rule": "规则",
+      "unpin": "取消固定",
+      "unpinTitle": "取消固定（恢复使用规则）",
+      "moveTo": "移至…",
+      "moveAria": "移动 {name}",
+      "assignTo": "分配至…",
+      "assignAria": "分配 {name}",
+      "addUnassigned": "添加未分配科目",
+      "add": "+ 添加",
+      "noCategories": "尚无间接费用类别。类别是 `burden` 维度的科目组——请先创建一个，再将这些科目分配给它。"
+    },
+    "deptFlyout": {
+      "description": "部门间接费用负担明细 · {billed, plural, one {# 个可计费工时} other {# 个可计费工时}}（{total, plural, one {总计 # 小时} other {总计 # 小时}}）",
+      "colCategory": "类别",
+      "colExpense": "费用",
+      "colRate": "费率",
+      "composite": "综合"
+    },
+    "cellFlyout": {
+      "description": "此矩阵单元格的计算方式",
+      "expenseInDept": "部门内费用",
+      "deptBilledHours": "部门可计费工时",
+      "rate": "费率",
+      "expenseMath": "直接记入 {dept} 的 {direct} + 从未标记费用中分摊的 {allocated}（按 {base} 分摊占比 {share}），再除以{billed, plural, one {# 个可计费工时} other {# 个可计费工时}}。",
+      "colAccount": "科目",
+      "colDeptTagged": "已标记部门",
+      "colAllocated": "已分摊",
+      "colTotal": "总计",
+      "colRateHr": "每小时费率",
+      "timeMath": "{dept} 中不可计费工作的人工成本（Σ 工时 × 成本费率），除以该部门的{billed, plural, one {# 个可计费工时} other {# 个可计费工时}}。",
+      "otherMath": "分摊至 {dept} 的 {amount}，除以该部门的{billed, plural, one {# 个可计费工时} other {# 个可计费工时}}。"
+    },
+    "presets": {
+      "full_rate": "费率 100%",
+      "full_hours": "工时 100%",
+      "full_cut": "削减 100%",
+      "balanced": "均衡",
+      "rate_hours": "50/50",
+      "conservative": "保守"
+    },
+    "matrix": {
+      "belowAvg": "低于平均值",
+      "average": "平均值",
+      "aboveAvg": "高于平均值",
+      "csv": "CSV",
+      "colOverall": "总体",
+      "deptWithCurrency": "{name}（{currency}/小时）",
+      "overallWithCurrency": "总体（{currency}/小时）",
+      "cellBase": "工时",
+      "cellTitle": "{cat} × {dept} — 点击查看计算过程",
+      "totalBurden": "间接费用负担总额",
+      "footnote": "点击任意单元格可查看其科目和费率计算过程。已标记部门的费用保留在对应部门，未标记费用按可计费工时占比分摊。"
+    },
+    "absorption": {
+      "avgChargedRate": "平均收费费率",
+      "breakEven": "盈亏平衡点: {rate}",
+      "gap": "缺口",
+      "gapMath": "{hours, plural, one {# 小时} other {# 小时}} × {depts, plural, one {# 个部门} other {# 个部门}}",
+      "gapPerHour": "每小时缺口",
+      "perBilledHour": "每个可计费工时",
+      "fullyAbsorbed": "本期间接费用已全部吸收，无需对缺口建模。",
+      "quickScenarios": "快速方案:",
+      "leverRaiseLabel": "提高费率",
+      "leverRaiseDesc": "通过收取附加费回收成本",
+      "leverHoursLabel": "增加可计费工时",
+      "leverHoursDesc": "通过增加可计费工作量回收成本",
+      "leverCutLabel": "削减间接费用",
+      "leverCutDesc": "通过降低成本回收缺口",
+      "leverUtilLabel": "提高利用率",
+      "leverUtilDesc": "将不可计费工时转为可计费工时",
+      "suffixOfGap": "缺口占比（%）",
+      "suffixPpGained": "个百分点提升",
+      "impactRate": "可计费工作增加 {value}",
+      "impactHours": "按综合费率增加 {count, plural, one {# 小时} other {# 小时}}",
+      "impactCost": "间接费用减少 {value}",
+      "impactUtil": "回收 {value}",
+      "planRecovered": "已回收",
+      "planRemainingGap": "剩余缺口",
+      "planNewAbsorption": "新吸收率",
+      "planRateSurcharge": "费率附加费",
+      "planExtraBillableHrs": "额外可计费工时",
+      "gapCoverage": "缺口覆盖率",
+      "gapOf": "缺口 {amount}",
+      "timeline": "回收时间表",
+      "monthShort": "{months}个月",
+      "monthCell": "第 {n} 月",
+      "contributionByDept": "各部门缺口贡献",
+      "hrsShort": "{count, plural, one {# 小时} other {# 小时}}",
+      "pricedFromCards": "按已发布标准费率定价 — 本期无已应用记账。"
+    },
+    "selling": {
+      "sellingRate": "销售费率",
+      "costMultiple": "成本的 {multiple} 倍",
+      "totalCost": "总成本",
+      "costStack": "人工成本 + 间接费用 + 附加成本",
+      "profitPerHour": "每小时利润",
+      "per1kHours": "每 1,000 小时 {money}",
+      "grossMargin": "毛利率",
+      "markupPct": "加价率 {markup}",
+      "directLabor": "直接人工成本",
+      "manualEntry": "手动录入",
+      "weightedFrom": "根据 {count, plural, one {# 名员工} other {# 名员工}}加权计算（{min}–{max}）",
+      "noMatchingEmployees": "没有匹配的员工",
+      "labourSource": "人工成本来源",
+      "fromEmployees": "取自员工数据",
+      "manualEntryOption": "手动录入",
+      "departmentFilter": "部门筛选",
+      "allDepts": "所有部门",
+      "labourClassFilter": "人工类别筛选",
+      "allLabourClasses": "所有人工类别",
+      "aggregation": "汇总方式",
+      "average": "平均值",
+      "median": "中位数",
+      "weighted": "加权平均",
+      "employeesCount": "{count, plural, one {# 名员工} other {# 名员工}}",
+      "perHour": "/小时",
+      "overheadBurden": "间接费用负担",
+      "allDepartments": "所有部门",
+      "allDepartmentsRate": "所有部门（{rate}）",
+      "manual": "手动",
+      "overheadSource": "间接费用来源",
+      "additionalCosts": "附加成本",
+      "gaFees": "G&A、手续费和附加费",
+      "defaultAdditionalName": "G&A",
+      "namePlaceholder": "名称",
+      "costBasis": "成本基础",
+      "percentSubtotal": "小计占比（%）",
+      "flatPerHour": "{currency}/小时",
+      "addCostComponent": "+ 添加成本项",
+      "removeCostComponent": "移除 {name}",
+      "unnamedCostComponent": "未命名成本项",
+      "targetMargin": "目标利润率",
+      "marginMode": "利润模式",
+      "margin": "利润率",
+      "markup": "加价率",
+      "segLabor": "人工成本",
+      "segOverhead": "间接费用",
+      "segPlusCosts": "+附加成本",
+      "segProfit": "利润",
+      "legendAdditional": "附加成本",
+      "rowLaborCost": "人工成本",
+      "rowOverheadCost": "间接费用成本",
+      "rowAdditionalCosts": "附加成本",
+      "rowTotalCost": "总成本",
+      "rowProfitMargin": "利润 / 利润率",
+      "bannerSubMargin": "毛利率 {margin}",
+      "bannerSubMarkup": "成本加价率 {margin}",
+      "overtime": "加班",
+      "doubleTime": "双倍工资工时",
+      "presetHint": "来自工时类型的预设",
+      "presetTitle": "使用{name} ×{multiplier}",
+      "explorerTarget": "目标{mode}",
+      "markupPctLabel": "加价率（%）",
+      "per1kLabel": "每 1,000 小时"
+    },
+    "trends": {
+      "currentRate": "当前费率",
+      "latestMonth": "最近一个月",
+      "monthChange": "月度变动",
+      "vsPriorMonth": "较上月",
+      "periodAverage": "期间平均值",
+      "monthsCount": "{count, plural, one {# 个月} other {# 个月}}",
+      "range": "范围",
+      "monthlyComposite": "月度综合费率",
+      "modeComposite": "综合",
+      "modeByCategory": "按类别",
+      "modeByDepartment": "按部门",
+      "seriesComposite": "综合费率",
+      "seriesForecast": "预测",
+      "notEnoughHistory": "月度历史数据不足"
+    },
+    "config": {
+      "compositeMethod": "综合方法",
+      "methodSum": "求和 — 将所有类别费率相加",
+      "methodWeighted": "加权 — 按费用金额加权",
+      "methodCascading": "层叠 — 每一层应用于累计费率",
+      "valueSum": "求和",
+      "valueWeighted": "加权",
+      "valueCascading": "层叠",
+      "currentComposite": "当前综合费率: {rate}",
+      "activeProfile": "当前配置文件",
+      "newProfilePlaceholder": "新配置文件名称",
+      "duplicateActive": "+ 复制当前配置",
+      "profileNote": "配置文件包含综合方法、各类别分摊设置和自定义类别。",
+      "itemMethod": "综合方法",
+      "itemCategories": "间接费用类别",
+      "itemCentres": "间接费用中心",
+      "itemBases": "分摊基础",
+      "itemNonBillable": "不可计费工时",
+      "itemDirectLabour": "直接人工成本",
+      "itemAbsorptionModel": "吸收模型",
+      "itemLabourRates": "人工费率",
+      "categoryCount": "{count, number}",
+      "departmentCount": "{count, number}",
+      "noteMethod": "类别费率合并为主要费率的方式（求和 / 加权 / 层叠）",
+      "noteCategories": "Account Groups（`burden` 维度）+ 内置的不可计费工时类别 + 任意自定义手动、派生或公式类别",
+      "noteCentres": "有可计费工时的部门；已标记部门的费用保留在该部门，未标记费用按工时占比分摊",
+      "basesValue": "支持 {count, number} 种",
+      "noteBases": "按类别使用可计费/总工时、人工成本、员工人数、收入、直接成本，并支持手动输入平方英尺、单位和自定义指标",
+      "nonBillableIncluded": "已计入",
+      "noteNonBillable": "不可计费工时的人工成本（Σ 工时 × 成本费率）作为内置间接费用负担类别，从可计费工时中回收",
+      "directExcluded": "已排除",
+      "noteDirect": "可计费的工资/薪资成本（`cost_pool` 维度）属于直接成本，不计入间接费用负担；销货成本属于直接成本",
+      "glApplied": "GL 实际分摊",
+      "noteAbsorptionGl": "配置的间接费用应用科目中的已应用分录",
+      "labourRatesValue": "{count, plural, one {# 名员工} other {# 名员工}}",
+      "noteLabourRates": "每条记录的成本费率（{min}–{max}），加权平均 {weighted}",
+      "howIntro": "此仪表板上的所有费率均根据总账实时计算:",
+      "howCategories": "类别",
+      "howCategoriesBody": "Account Groups（`burden` 维度）: 规则自动对科目分类，固定分配优先；两者均可在类别浮层中编辑。",
+      "howMatrix": "费率矩阵",
+      "howMatrixBody": "已标记部门的 GL 费用 ÷ 部门可计费工时；每个单元格均可深入查看科目及其计算过程。",
+      "howLabourRates": "人工费率",
+      "howLabourRatesBody": "使用每条工时表记录的成本费率，而不是单一的员工主数据字段。",
+      "howGapModeler": "缺口建模器",
+      "howGapModelerBody": "四项回收措施针对基于利用率计算的缺口；当间接费用负担 GL 科目存在过账记录时，吸收额会自动切换为实际分摊金额。",
+      "baseLaborRate": "基准劳务费率（每小时）",
+      "baseLaborRateHelp": "本期无已计成本劳务时间时的备选小时费率。留空则拒绝，而非假设费率。",
+      "baseLaborRatePlaceholder": "例如：45.00",
+      "baseLaborRateSave": "保存费率",
+      "groups": {
+        "performance": "绩效区间"
+      },
+      "fields": {
+        "matrixUnderperform": {
+          "label": "矩阵低迷区间 (pp)",
+          "help": "突出显示平均值该区间之外的部门"
+        }
+      }
+    },
+    "custom": {
+      "remove": "移除",
+      "empty": "没有自定义类别；仅科目组费用类别计入计算。",
+      "typeManual": "手动",
+      "typeDerived": "派生",
+      "typeFormula": "公式",
+      "fixedTotalPlaceholder": "固定总额（{currency}，按可计费工时分摊）",
+      "sourceCategory": "来源类别…",
+      "pctOfSource": "来源占比（%）",
+      "formulaPlaceholder": "例如: base.revenue * 0.03",
+      "add": "添加类别",
+      "formulaHelpPre": "公式支持对以下项目进行算术运算: ",
+      "formulaHelpAnd": "和"
+    },
+    "drill": {
+      "accountSub": "科目 {number}"
+    },
+    "categories": {
+      "notInComposite": "未计入综合费率",
+      "unratedNote": "不含 {hours, number} 小时无费率时间 — 该时间缺少成本费率。"
+    }
+  },
+  "utilization": {
+    "title": "利用率",
+    "backToHub": "分析",
+    "alerts": {
+      "belowTarget": "可计费率低于 {target}% 的目标",
+      "costSpike": "不可计费成本激增 {amount}",
+      "unratedHours": "非计费成本不含 {hours, number} 小时无费率时间 — 请为该时间记录成本费率。"
+    },
+    "labels": {
+      "noTitle": "无标题",
+      "unknownName": "未知"
+    },
+    "allDepartments": "全部部门",
+    "anomalyNote": "异常检测不含无计费预期的部门员工。",
+    "chart": {
+      "billable": "可计费",
+      "forecast": "预测",
+      "historical": "历史",
+      "nonBillable": "不可计费",
+      "target": "目标"
+    },
+    "config": {
+      "fields": {
+        "costSpike": {
+          "help": "不可计费成本较上一区间上涨超过该金额时预警",
+          "label": "成本飙升提醒 ({currency})"
+        },
+        "minHours": {
+          "help": "低于该工时的员工不纳入异常/同级分析",
+          "label": "最低工时"
+        },
+        "targetBillable": {
+          "help": "全公司利用率基准",
+          "label": "目标可计费率"
+        },
+        "reallocWarn": {
+          "label": "低于目标时警告 (pp)",
+          "help": "低于目标的部门在情景中提供人员"
+        },
+        "reallocAction": {
+          "label": "低于目标时行动 (pp)",
+          "help": "建议调动此线以下的人员"
+        },
+        "watchBand": {
+          "label": "低于目标进入观察 (百分点)",
+          "help": "低于目标此数值则显示为观察"
+        },
+        "warnBand": {
+          "label": "低于目标进入风险 (百分点)",
+          "help": "低于此数值则显示为风险"
+        },
+        "anomalyDrop": {
+          "label": "骤降阈值 (百分点)",
+          "help": "超过此降幅则标记为骤降"
+        },
+        "overtimeGap": {
+          "label": "加班低计费差距 (百分点)",
+          "help": "可计费率低于目标此数值时计入加班"
+        },
+        "titleDrift": {
+          "label": "角色漂移阈值 (百分点)",
+          "help": "平均降幅超过此值且全员下滑的角色视为漂移"
+        },
+        "peerSigma": {
+          "label": "同行异常灵敏度 (σ)",
+          "help": "超过平均值此标准差数则为异常"
+        },
+        "peerSpreadWarn": {
+          "label": "分布观察 (百分点)",
+          "help": "超过此分布则显示为观察"
+        },
+        "peerSpreadAction": {
+          "label": "分布行动 (百分点)",
+          "help": "超过此分布则显示为行动"
+        },
+        "peerMin": {
+          "label": "比较最少人数",
+          "help": "人数更少的角色跳过比较分析"
+        }
+      },
+      "historyNote": "过去{months}个月的滚动区间，用于趋势与预测",
+      "historyPeriods": "历史区间",
+      "priorRange": "上一区间",
+      "priorRangeNote": "所选区间紧邻的前一段同等时长区间",
+      "groups": {
+        "targets": "目标",
+        "floors": "下限与最小值",
+        "scenarioBands": "情景区间",
+        "anomalyBands": "异常区间"
+      }
+    },
+    "empCount": "{count}人",
+    "empty": {
+      "allWithinTarget": "全部指标均达标。",
+      "noDriftingTitles": "没有下滑的职位",
+      "noImprovements": "未发现改进机会",
+      "noTimeTracked": "本期未记录任何工时，因此利用率为 0%。请在工时表中记录工时以进行度量。",
+      "noTimeTrackedAction": "打开工时表",
+      "noIssues": "未发现问题",
+      "noPeerTitles": "没有可比较的职位（2人以上）",
+      "noSuddenDrops": "未发现骤降"
+    },
+    "entries": {
+      "billableOf": "可计费{pct}",
+      "count": "{count}{suffix}条工时记录",
+      "employee": "员工",
+      "hrs": "{hours}小时",
+      "item": "项目",
+      "loadMore": "加载更多",
+      "loaded": "已显示{loaded}/{total}条",
+      "peers": "对比{title}同级（{count}人）",
+      "pills": {
+        "byCustomer": "按客户",
+        "byEmployee": "按员工",
+        "byItem": "按服务项目",
+        "entries": "明细"
+      },
+      "serviceItem": "服务项目",
+      "thisVsPeer": "本员工{emp} · 同级均值{peer}",
+      "title": "工时记录"
+    },
+    "error": {
+      "loadFailed": "无法加载记录。"
+    },
+    "forecast": {
+      "atRisk": "高风险",
+      "current": "当前",
+      "methodology": " 预测采用对历史区间的线性回归。可计费率越高，同一工时从不可计费转为可计费，不可计费成本自然越低。",
+      "methodologyBold": "方法：",
+      "onTrack": "正常",
+      "projected": "预测",
+      "noCostBasis": "没有可用于预测的成本依据"
+    },
+    "gauge": {
+      "atRisk": "高风险",
+      "belowTarget": "未达目标",
+      "nearTarget": "接近目标",
+      "onTarget": "达标",
+      "targetPct": "目标 {target}%"
+    },
+    "heatmap": "热力图",
+    "hide": "隐藏",
+    "hotspot": {
+      "highestCostItem": "成本最高的项目",
+      "lowestBilledEmp": "计费最低的员工",
+      "mostExpensiveDept": "成本最高的部门",
+      "others": "+ 其余{count}项{count, plural, one {} other {}}"
+    },
+    "itemsWithActivity": "{count}个有活动的项目 · 点击行查看记录",
+    "kpi": {
+      "aboveTarget": "超目标",
+      "avgBillablePct": "平均可计费率",
+      "avgHours": "平均工时",
+      "avgHoursItem": "平均工时/项目",
+      "avgSpread": "平均离散度",
+      "avgTeamSize": "平均团队人数",
+      "belowTarget": "未达目标",
+      "bestTitle": "最佳职位",
+      "billableHours": "可计费工时",
+      "costPerDay": "按日历日均成本",
+      "employees": "员工",
+      "highestCost": "最高成本",
+      "jobTitles": "职位",
+      "jobTitlesAnalyzed": "已分析职位",
+      "needsAttention": "待处理",
+      "nonBillableCost": "不可计费成本",
+      "opportunities": "改进机会",
+      "overtimeNoValue": "无效加班",
+      "projectedBillablePct": "预测可计费率",
+      "projectedNonBillCost": "预测不可计费成本",
+      "serviceItems": "服务项目",
+      "suddenDrops": "骤降",
+      "target": "目标",
+      "targetStatus": "目标达成情况",
+      "titleDrift": "职位偏移",
+      "titlesWithOutliers": "存在异常值的职位",
+      "topPerformer": "最佳员工",
+      "totalHours": "总工时",
+      "totalIssues": "问题总数"
+    },
+    "loading": "加载中…",
+    "lowHoursCount": "{count}名员工不足{minHours}小时",
+    "metric": {
+      "billableHours": "可计费工时",
+      "costPerDay": "按日历日均成本",
+      "nonBillableCost": "不可计费成本",
+      "nonBillableHours": "不可计费工时",
+      "percentBilled": "可计费率",
+      "totalHours": "总工时"
+    },
+    "no": "否",
+    "noBillExpShort": "无计费预期",
+    "noBillExpectation": "无计费预期",
+    "noBillableNote": "零可计费工时的部门不计入全公司可计费率和热点（职能部门无计费预期）。",
+    "noTitle": "无职位",
+    "none": "无",
+    "panels": {
+      "alerts": "利用率预警",
+      "costHotspots": "成本热点",
+      "dataSources": "数据来源与推导",
+      "efficiencySummary": "效率汇总",
+      "forecastTrend": "可计费率趋势与预测",
+      "hiringIntelligence": "招聘智能",
+      "hoursDistribution": "工时分布",
+      "improvementHint": "利用率提升5个百分点的预计节约",
+      "improvementOpportunities": "改进机会",
+      "modelAssumptions": "模型与假设",
+      "noBillableExpectation": "无计费预期",
+      "overtimeHint": "超时长且可计费率低于目标{gap}个百分点",
+      "overtimeUnscheduled": "{count}名员工没有适用排班，其加班情况未知",
+      "peerComparison": "按职位同级比较",
+      "peerHint": "比较从事类似工作的员工",
+      "reallocationIdeas": "重新分配建议",
+      "suddenDrop": "骤降",
+      "suddenDropHint": "可计费率较上期下降{pp}个百分点或更多",
+      "titleDriftHint": "所有员工都呈下滑趋势的角色",
+      "topDepartments": "头部部门",
+      "topDepartmentsHint": "按不可计费成本",
+      "treemap": "利用率树图",
+      "treemapHint": "大小=工时 · 颜色=可计费率 · 点击下钻"
+    },
+    "peers": {
+      "outliersBold": "异常值",
+      "outliersNote": " 是指可计费率偏离本职位均值1.5个标准差以上的员工。离散度大或存在异常值可能意味着培训缺口、工作量不均或角色错配。"
+    },
+    "ppAvg": "平均{avg}个百分点",
+    "prior": "上一区间：{pct}",
+    "searchEmployees": "搜索员工…",
+    "searchItems": "搜索项目…",
+    "show": "显示",
+    "sources": {
+      "billableBold": "可计费",
+      "billableItem": " ——记录的可计费标记（每条可计费记录都带有项目→客户）。",
+      "dominantClass": "主要工种",
+      "intro": "全部根据 ",
+      "introTail": "实时计算：",
+      "jobTitleBold": "职位",
+      "jobTitleItem": " （其记录工时最多的服务项目，例如“MECH:Foreman”）。",
+      "jobTitleMid": " ——员工没有职位字段，因此个人的职位即其 ",
+      "noBillItem": " ——请在部门档案中标记无计费预期的部门，将其排除在全公司比率之外，例如间接部门。",
+      "nonBillCostBold": "不可计费成本",
+      "nonBillCostItem": " ——Σ 工时 × 该条记录自身的成本费率（不可计费部分）。",
+      "timeEntries": "工时记录"
+    },
+    "sub": {
+      "aboveNear": "{above}个超出，{near}个接近",
+      "acrossItems": "跨项目",
+      "belowTargetCount": "{count}个未达标",
+      "billableThreshold": "可计费阈值",
+      "daysInRange": "区间内{days}个日历日",
+      "detectedAnomalies": "已检出的异常",
+      "dropNpp": "下降超{pp}个百分点的员工",
+      "employeesPerTitle": "单职位员工数",
+      "highHoursLowBillable": "工时长、可计费低",
+      "hoursWeighted": "按工时加权",
+      "improvementScenarios": "改进方案",
+      "maxMinusMin": "职位内最大−最小",
+      "perEmployee": "人均",
+      "perServiceItem": "单服务项目",
+      "performanceVariance": "业绩离散度",
+      "qualified": "{count}个达标（≥{minHours}小时）",
+      "recordedTime": "已记录工时",
+      "revenueGenerating": "创收",
+      "rolesTrendingDown": "呈下滑趋势的角色",
+      "targetPct": "目标：{target}%",
+      "totalForRange": "区间合计",
+      "trajectory": "{arrow} {amount}走势",
+      "trendArrow": "{arrow} {trend}个百分点趋势",
+      "uniqueRoles": "不同角色（工种）",
+      "withNPlus": "{count}人以上",
+      "withActivity": "有活动"
+    },
+    "subTabs": {
+      "anomalies": "异常",
+      "forecasting": "预测",
+      "peers": "同级分析",
+      "treemap": "树图",
+      "whatif": "模拟"
+    },
+    "table": {
+      "avgPct": "平均比率",
+      "billable": "可计费",
+      "billablePct": "可计费率",
+      "change": "变动",
+      "cost": "成本",
+      "currentRange": "当期区间",
+      "customer": "客户",
+      "date": "日期",
+      "department": "部门",
+      "employees": "员工",
+      "hours": "工时",
+      "jobTitle": "职位",
+      "max": "最大",
+      "metric": "指标",
+      "min": "最小",
+      "nonBill": "不可计费",
+      "nonBillCost": "不可计费成本",
+      "outliers": "异常值",
+      "pctBilled": "可计费率",
+      "pctPrior": "上一区间比率",
+      "priorRange": "上一区间",
+      "share": "占比",
+      "spread": "离散度",
+      "totalHrs": "总工时"
+    },
+    "tableLabel": "表格",
+    "tabs": {
+      "config": "配置",
+      "departments": "部门",
+      "employees": "员工",
+      "intelligence": "智能",
+      "items": "项目",
+      "overview": "概览",
+      "titles": "职位"
+    },
+    "titles": {
+      "drawerDesc": "{count}名员工 · 可计费{billable} · 不可计费成本{cost}"
+    },
+    "treemap": {
+      "breadcrumb": "面包屑导航返回上层",
+      "clickDrill": "点击下钻",
+      "colourBillable": "颜色=可计费率",
+      "sizeHours": "大小=工作小时"
+    },
+    "unit": {
+      "billable": "可计费",
+      "hrs": "小时"
+    },
+    "whatif": {
+      "avgCostEmployee": "人均成本",
+      "avgHoursEmployee": "人均工时",
+      "bestTitle": "最佳职位",
+      "costPerNonBillHour": "不可计费小时成本",
+      "improve": "将“{title}”提升5%",
+      "improveDetail": "{count}名员工当前均值{pct}%",
+      "needsFocus": "待加强",
+      "nonBillableLabel": "不可计费",
+      "teamAvgBillable": "团队当前平均可计费率",
+      "totalEmployees": "员工总数"
+    },
+    "yes": "是"
+  },
+  "spendVelocity": {
+    "title": "支出速率",
+    "backToHub": "分析",
+    "insights": {
+      "highGrowth": {
+        "title": "高增长费用科目",
+        "message": "{count, plural, one {# 个费用科目月增速超过{alertAt, number}%} other {# 个费用科目月增速超过{alertAt, number}%}}",
+        "action": "请复核这些类别的支出政策"
+      },
+      "typeImbalance": {
+        "title": "交易类型失衡",
+        "fasterBills": "账单",
+        "fasterExpenses": "费用报销",
+        "message": "{faster}增速比另一类型快{pct, number}%",
+        "action": "请复核审批流程和支出管控"
+      },
+      "anomalies": {
+        "title": "检测到支出异常",
+        "message": "{count, plural, one {# 个严重异常需要调查} other {# 个严重异常需要调查}}",
+        "action": "请复核标记交易是否存在错误或未经授权的支出"
+      },
+      "creep": {
+        "title": "检测到成本缓慢攀升",
+        "message": "{count, plural, one {# 个科目持续上涨} other {# 个科目持续上涨}}",
+        "action": "请协商费率或寻找替代方案"
+      },
+      "concentration": {
+        "title": "支出集中度过高",
+        "message": "最大的费用类别占总支出的{pct, number}%",
+        "action": "请寻找成本优化机会"
+      },
+      "zombies": {
+        "title": "可能闲置的订阅",
+        "message": "{count, plural, one {# 个供应商存在相同的周期性收费（{amount}/年）} other {# 个供应商存在相同的周期性收费（{amount}/年）}}",
+        "action": "请核查使用情况——可能是未使用的自动续费"
+      },
+      "fragmentation": {
+        "title": "检测到采购碎片化",
+        "message": "{count, plural, one {# 个类别交易量大但平均金额低} other {# 个类别交易量大但平均金额低}}",
+        "action": "请考虑供应商整合或首选供应商协议"
+      },
+      "opexRatio": {
+        "title": "运营费用占营收比过高",
+        "message": "运营费用占营收的{pct, number}%",
+        "action": "请复核成本结构并寻找效率提升空间"
+      },
+      "cliff": {
+        "title": "采购与销售增速失衡",
+        "message": "采购订单增速（{po, number}%/月）超过销售订单增速（{so, number}%/月）{gap, number}%——采购/销售比率：{ratio}倍",
+        "actionWithMonths": "约{months}期间后存在现金压力风险，请复核采购承诺。",
+        "actionBreached": "比率已突破目标 — 压力就在眼前。请立即复核采购承诺。",
+        "actionMonitor": "请监控采购增速并与销售管道保持一致。",
+        "messageNoVelocity": "采购/销售比率为{ratio}倍，但没有可测量的速率"
+      },
+      "seasonalHigh": "支出通常在{months}偏高",
+      "seasonalLow": "支出通常在{months}偏低",
+      "shadowItReason": "费用报销行没有商户/供应商信息——只有费用科目和自由文本说明——因此无法追踪员工之间病毒式传播的软件采用情况。",
+      "fragmentationUnconfigured": "请在支出增速 → 配置 中设置碎片化金额上限",
+      "annualizedUnknown": "年化数据需要报告期末落在已申报的财政期间内",
+      "cliffUnconfigured": "请在支出增速 → 配置 中设置最小基数",
+      "cliffNoSalesBase": "本期无销售订单，因此采购覆盖率未知"
+    },
+    "banner": {
+      "count": "共{total}条预警",
+      "rest": "（覆盖8个检测器）——点击卡片筛选"
+    },
+    "chart": {
+      "priorYear": "去年同期",
+      "spend": "支出"
+    },
+    "chips": {
+      "all": "全部",
+      "decreases": "↓ 减少",
+      "highVel": "🔥 高速率",
+      "increases": "↑ 增加",
+      "new": "+ 新增"
+    },
+    "clearFilter": "清除筛选 · {key}",
+    "config": {
+      "anomalyThreshold": {
+        "label": "异常阈值",
+        "note": "统计异常的Z分数（{critical}σ即严重）"
+      },
+      "boilingFrog": {
+        "label": "煮青蛙",
+        "note": "小幅（<{stepCap, number}%）单调上涨的最少月数"
+      },
+      "fields": {
+        "anomalySigma": {
+          "help": "偏离该标准差倍数的月份标记为异常",
+          "label": "异常σ"
+        },
+        "boilingFrogMonths": {
+          "help": "持续小幅上涨的最少月数",
+          "label": "煮青蛙月数"
+        },
+        "fragmentationAvgSize": {
+          "help": "以{currency}计的碎片化检测平均交易金额上限 — 为空表示检测器未配置",
+          "label": "碎片化平均金额"
+        },
+        "fragmentationTxns": {
+          "help": "低于金额上限且月交易数超该值即标记碎片化",
+          "label": "碎片化交易数/月"
+        },
+        "highVelocity": {
+          "help": "月度CAGR超该值即为加速/高速",
+          "label": "高速率（%/月）"
+        },
+        "mediumVelocity": {
+          "help": "月度CAGR超该值即为上升",
+          "label": "中速率（%/月）"
+        },
+        "zombieMonths": {
+          "help": "供应商月度合计连续相同至少该月数",
+          "label": "僵尸月数"
+        },
+        "accelMild": {
+          "label": "弱加速（%/月）",
+          "help": "超过该值的加速视为弱"
+        },
+        "accelStrong": {
+          "label": "强加速（%/月）",
+          "help": "超过该值的加速视为强"
+        },
+        "accountFilterChange": {
+          "label": "科目筛选变动（%）",
+          "help": "上涨/下跌筛选的临界值"
+        },
+        "accountFilterHighVel": {
+          "label": "科目筛选增速（%/月）",
+          "help": "高速筛选的临界值"
+        },
+        "alertBannerThreshold": {
+          "label": "预警横幅（计数）",
+          "help": "超过该数量横幅显示为严重"
+        },
+        "anomalyCriticalOffset": {
+          "label": "严重偏移（σ）",
+          "help": "超过阈值加该值的异常即为严重"
+        },
+        "boilingFrogCriticalCreep": {
+          "label": "隐性增长严重（%）",
+          "help": "累计隐性增长超过该值即为严重"
+        },
+        "boilingFrogMinIncrease": {
+          "label": "隐性增长下限（%）",
+          "help": "累计隐性增长达到该值即标记煮青蛙账户"
+        },
+        "boilingFrogMonotonicRatio": {
+          "label": "单调比率（%）",
+          "help": "标记煮青蛙所需的 creep月份占比"
+        },
+        "boilingFrogStepCap": {
+          "label": "隐性增长步长上限（%）",
+          "help": "仅该值以内的月度涨幅计为悄然增长"
+        },
+        "boilingFrogWarningCreep": {
+          "label": "隐性增长预警（%）",
+          "help": "累计隐性增长超过该值即为预警"
+        },
+        "categoryIncreaseThreshold": {
+          "label": "品类增长（%）",
+          "help": "超过该值的增长计入增长总额"
+        },
+        "cliffCriticalGap": {
+          "label": "悬崖严重差（pp）",
+          "help": "采购/销售增速差超过该值即为严重"
+        },
+        "cliffCriticalRatio": {
+          "label": "悬崖严重比",
+          "help": "采购/销售比超过该值即为严重"
+        },
+        "cliffWarningGap": {
+          "label": "悬崖预警差（pp）",
+          "help": "采购/销售增速差超过该值即为预警"
+        },
+        "cliffWarningRatio": {
+          "label": "悬崖预警比",
+          "help": "采购/销售比超过该值即为预警"
+        },
+        "concentrationHighShare": {
+          "label": "高占比（%）",
+          "help": "超过该值的风险占比即为重度"
+        },
+        "concentrationShareThreshold": {
+          "label": "风险占比（%）",
+          "help": "高增速下超过该占比的科目即为集中风险"
+        },
+        "concentrationTop1Warning": {
+          "label": "首位预警（%）",
+          "help": "首位科目超过该值即触发集中提示"
+        },
+        "fragmentationHighTxns": {
+          "label": "碎片化重度（笔/月）",
+          "help": "月交易数超过该值即为重度"
+        },
+        "healthGradeA": {
+          "label": "健康A",
+          "help": "健康分达到该值即为A"
+        },
+        "healthGradeB": {
+          "label": "健康B",
+          "help": "健康分达到该值即为B"
+        },
+        "healthGradeC": {
+          "label": "健康C",
+          "help": "健康分达到该值即为C"
+        },
+        "healthGradeD": {
+          "label": "健康D",
+          "help": "健康分达到该值即为D"
+        },
+        "hhiCritical": {
+          "label": "HHI严重线",
+          "help": "品类集中度超过该值即为高度集中"
+        },
+        "hhiWarning": {
+          "label": "HHI预警线",
+          "help": "品类集中度超过该值即为中度集中"
+        },
+        "highVelocityAlert": {
+          "label": "高速预警（%/月）",
+          "help": "超过该增速的科目即触发增长提示"
+        },
+        "minBaseAmount": {
+          "label": "最小基数",
+          "help": "低于该金额（{currency}）的序列将被忽略 — 为空表示无下限，承诺断崖将报告为未配置"
+        },
+        "opexRatioAlert": {
+          "label": "运营费用率预警（%）",
+          "help": "运营费用占比超过该值即触发提示"
+        },
+        "projectionCapAccount": {
+          "label": "预测上限（科目）（%）",
+          "help": "单科目预测变动以该值为限"
+        },
+        "projectionCapTotal": {
+          "label": "预测上限（合计）（%）",
+          "help": "合计预测变动以该值为限"
+        },
+        "savingsRatioCritical": {
+          "label": "节约率（严重）（%）",
+          "help": "节约/支出比超过该值扣严重分"
+        },
+        "savingsRatioHigh": {
+          "label": "节约率（高）（%）",
+          "help": "节约/支出比超过该值扣高分"
+        },
+        "savingsRatioLow": {
+          "label": "节约率（低）（%）",
+          "help": "节约/支出比超过该值扣低分"
+        },
+        "savingsRatioMedium": {
+          "label": "节约率（中）（%）",
+          "help": "节约/支出比超过该值扣中分"
+        },
+        "savingsRatioWatch": {
+          "label": "节约率（关注）（%）",
+          "help": "节约/支出比超过该值扣关注分"
+        },
+        "seasonalBand": {
+          "label": "季节带（%）",
+          "help": "月度偏离超过该值即为旺季或淡季"
+        },
+        "seasonalCriticalDeviation": {
+          "label": "季节严重（%）",
+          "help": "绝对偏离超过该值即为重度季节预警"
+        },
+        "spenderIncreaseThreshold": {
+          "label": "支出人增长（%）",
+          "help": "超过该值的增长计为头部上涨"
+        },
+        "structuralTop1High": {
+          "label": "首位占比高（%）",
+          "help": "首位科目超过该值加高结构分"
+        },
+        "structuralTop1Low": {
+          "label": "首位占比低（%）",
+          "help": "首位科目超过该值加低结构分"
+        },
+        "structuralTop1Medium": {
+          "label": "首位占比中（%）",
+          "help": "首位科目超过该值加中结构分"
+        },
+        "topVendorsCount": {
+          "label": "头部供应商数",
+          "help": "按支出保留的下钻供应商数"
+        },
+        "typeImbalanceGap": {
+          "label": "类型失衡差（pp）",
+          "help": "账单/费用增速差超过该值即触发提示"
+        },
+        "zombieCriticalMonths": {
+          "label": "僵尸严重（月）",
+          "help": "连续不变达该月数的订阅即为严重"
+        },
+        "zombieMaxDeviation": {
+          "label": "僵尸偏差（%）",
+          "help": "仍视为不变的均值最大波动"
+        }
+      },
+      "fragmentation": {
+        "label": "碎片化",
+        "note": "月交易数 / 平均交易金额",
+        "value": ">{txns}/月 & <{max}"
+      },
+      "velocityEngine": {
+        "label": "速率引擎",
+        "note": "（期末/期初）^(1/期数) − 1，最低基数{minBase}",
+        "noteUnset": "（期末/期初）^(1/期数) − 1，无最低基数 — 所有序列均从首月开始评分",
+        "value": "月度CAGR"
+      },
+      "velocityThresholds": {
+        "label": "速率阈值",
+        "note": "上升/高速的月度CAGR分界"
+      },
+      "zombieWindow": {
+        "label": "僵尸窗口",
+        "note": "相同的周期性供应商合计（偏差<{maxDeviation, number}%）"
+      },
+      "unsetMinimum": "无下限 — 每个序列均从首月开始评分",
+      "groups": {
+        "growth": "增长",
+        "anomalyDetection": "异常检测",
+        "creepAndZombies": "煮青蛙和僵尸",
+        "fragmentation": "碎片化",
+        "seasonal": "季节性",
+        "concentration": "集中度",
+        "cliff": "承诺断崖",
+        "projections": "预测",
+        "insightTriggers": "洞察触发器",
+        "grading": "评级",
+        "structuralBands": "结构区间",
+        "savingsBands": "节约区间"
+      }
+    },
+    "csv": {
+      "changePct": "变动%",
+      "current": "当期",
+      "prior": "上期",
+      "projected": "预测",
+      "twoBack": "前两期",
+      "velocityPctMo": "速率%/月",
+      "export": "CSV"
+    },
+    "details": {
+      "anomaly": "{month}偏离均值{sigma}σ",
+      "cliff": "差距{gap}，比率{ratio}倍",
+      "cliffItem": "采购与销售速率",
+      "concentration": "占支出的{share}，{trend}",
+      "fragmentation": "{txns}笔/月，均值{avg}",
+      "frog": "{months}个月+{rate}/月",
+      "seasonal": "较平均月{sign}{deviation, number}%",
+      "zombie": "{months}个月{amount}/月不变",
+      "cliffNoVelocity": "比率{ratio}倍——速率不可测"
+    },
+    "detectors": {
+      "anomaly": {
+        "desc": "统计异常（>{sigma}σ）",
+        "label": "异常",
+        "sub": "严重"
+      },
+      "cliff": {
+        "desc": "采购与销售速率差",
+        "label": "承诺断崖",
+        "sub": "采购速率",
+        "insufficientHistory": "速率不可测"
+      },
+      "concentration": {
+        "desc": "过度依赖单一类别",
+        "label": "集中",
+        "sub": "前五大占比"
+      },
+      "fragmentation": {
+        "desc": "大量小额采购",
+        "label": "碎片化",
+        "sub": "碎片化支出"
+      },
+      "frog": {
+        "desc": "静默成本攀升",
+        "label": "煮青蛙",
+        "sub": "年度影响"
+      },
+      "seasonal": {
+        "desc": "偏离规律的支出",
+        "label": "季节性",
+        "sub": "偏离月份"
+      },
+      "shadow": {
+        "desc": "软件的病毒式采用",
+        "label": "影子IT",
+        "sub": "暂无"
+      },
+      "zombie": {
+        "desc": "一成不变的周期费用",
+        "label": "僵尸",
+        "sub": "年度成本"
+      }
+    },
+    "deviationNote": "较均值的月度偏离",
+    "empty": {
+      "forDetector": "（当前检测器）",
+      "noAlerts": "未检测到预警",
+      "noAnomalies": "未检测到异常",
+      "noSeasonal": "未检测到显著季节模式"
+    },
+    "health": {
+      "atRisk": "高风险",
+      "caption": "支出健康度",
+      "elevated": "偏高",
+      "healthy": "健康",
+      "watch": "观察"
+    },
+    "kpi": {
+      "alerts": "预警",
+      "avgVelocity": "平均速率",
+      "savingsPotential": "可节约金额",
+      "totalSpend": "支出合计"
+    },
+    "newBadge": "新增",
+    "panels": {
+      "accountVelocity": "费用科目速率",
+      "alertDetails": "预警明细",
+      "dataSources": "数据来源",
+      "deepAnalysis": "科目深度分析",
+      "deepAnalysisHint": "{count}个科目 · 点击行查看交易",
+      "detectorSummary": "检测器汇总",
+      "highestVelocity": "速率最高的科目",
+      "insights": "洞察",
+      "modelThresholds": "模型与阈值",
+      "severityModel": "评分模型",
+      "monthlySpendVelocity": "月度支出速率",
+      "monthlySpendVelocityHint": "当月与去年同月对比",
+      "monthlySummary": "月度汇总",
+      "monthlyTrend": "月度趋势",
+      "seasonalPatterns": "季节模式",
+      "top10BySpend": "支出前十",
+      "velocityVsAccel": "速率与加速度",
+      "velocityVsAccelHint": "速率=月度支出变化 · 加速度=速率变化 · 大小=支出",
+      "vendorDrillDown": "供应商下钻"
+    },
+    "period": {
+      "basedOnTrend": "按趋势",
+      "current": "当期",
+      "prior": "上期",
+      "projectedNext": "下期预测",
+      "twoBack": "前两期"
+    },
+    "row": {
+      "txns": "{txns}笔",
+      "txnsMonths": "{txns}笔 · {months}个月"
+    },
+    "scatter": {
+      "tooltipAccel": "加速度：{pct}",
+      "tooltipSpend": "支出：{amount}",
+      "tooltipVelocity": "速率：{pct}",
+      "xAxis": "速率%",
+      "yAxis": "加速度"
+    },
+    "searchPlaceholder": "搜索科目…",
+    "severity": {
+      "critical": "严重",
+      "high": "高",
+      "low": "低",
+      "medium": "中"
+    },
+    "shadowIt": {
+      "body": " 在openbooks中不可用：{reason}",
+      "title": "影子IT"
+    },
+    "sort": {
+      "accel": "排序：加速度",
+      "changePct": "排序：变动%",
+      "spend": "排序：支出",
+      "velocity": "排序：速率"
+    },
+    "sources": {
+      "intro": "支出 ＝ 来自四种支出单据类型的费用/销售成本日记账分录：",
+      "li1Bold1": "供应商账单、费用报销单、支票",
+      "li1Bold2": "供应商贷记单",
+      "li1Mid": " 计入支出；",
+      "li1Tail": " 与之相抵。",
+      "li2Bold": "承诺断崖",
+      "li2Tail": " 比较采购订单与销售订单的月度速率。",
+      "li3Bold": "营收归一化",
+      "li3Tail": " 采用总账营收计算运营费用率（{ratio, number}%）。",
+      "li4Bold": "影子IT",
+      "li4Tail": " ——不可用：{reason}",
+      "outro": "点击下钻将获取该科目或供应商本期的全部活动（可搜索，含月度趋势与明细）；每行均链接到其所属模块的真实记录。"
+    },
+    "sub": {
+      "acceleratingCount": "{count}个加速中",
+      "accountsCount": "{count}个科目",
+      "anomaliesCount": "{count}个异常",
+      "creepAndZombies": "来自缓慢攀升与僵尸费用",
+      "noIssues": "未发现问题"
+    },
+    "table": {
+      "accel": "加速度",
+      "account": "科目",
+      "billsExp": "账单/费用",
+      "change": "变动",
+      "current": "当期",
+      "details": "明细",
+      "detector": "检测器",
+      "impact": "影响",
+      "item": "项目",
+      "month": "月份",
+      "prior": "上期",
+      "priorYear": "去年同期",
+      "projected": "预测",
+      "severity": "严重程度",
+      "sparkline": "迷你图",
+      "spend": "支出",
+      "totalSpend": "支出合计",
+      "trend": "趋势",
+      "txns": "交易",
+      "velocity": "速率",
+      "vendor": "供应商",
+      "vendors": "供应商",
+      "yoyChange": "同比变动"
+    },
+    "tabs": {
+      "accounts": "科目",
+      "config": "配置",
+      "detectors": "检测器",
+      "overview": "概览",
+      "trends": "趋势",
+      "velocity": "速率"
+    },
+    "trend": {
+      "accelerating": "加速中",
+      "declining": "下降中",
+      "high": "高",
+      "new": "新增",
+      "rising": "上升中",
+      "stable": "平稳"
+    },
+    "unit": {
+      "months": "{count}个月"
+    },
+    "labels": {
+      "unknownParty": "未知",
+      "accountFallback": "科目{id}"
+    },
+    "model": {
+      "velocity": {
+        "label": "增速扣分",
+        "cap": "扣分上限",
+        "unit": "每账户分数",
+        "unitCap": "每账户上限"
+      },
+      "critical": {
+        "label": "严重问题扣分",
+        "cap": "扣分上限",
+        "anomalyUnit": "每个严重异常分数",
+        "anomalyCap": "异常上限",
+        "frogUnit": "每个煮青蛙账户分数（严重）",
+        "frogCap": "煮青蛙上限",
+        "zombieUnit": "每个严重僵尸分数",
+        "zombieCap": "僵尸上限"
+      },
+      "warning": {
+        "label": "警告扣分",
+        "cap": "扣分上限",
+        "anomalyUnit": "每个警告异常分数",
+        "anomalyCap": "异常上限",
+        "frogUnit": "每个煮青蛙账户分数（警告）",
+        "frogCap": "煮青蛙上限",
+        "zombieUnit": "每个警告僵尸分数",
+        "zombieCap": "僵尸上限"
+      },
+      "structural": {
+        "label": "结构风险扣分",
+        "cap": "扣分上限",
+        "top1HighPoints": "头部占比高分",
+        "top1MediumPoints": "头部占比中分",
+        "top1LowPoints": "头部占比低分",
+        "fragmentationUnitWeight": "每个碎片化类别分数",
+        "fragmentationUnitCap": "碎片化上限",
+        "cliffCriticalPoints": "严重断崖分数",
+        "cliffWarningPoints": "警告断崖分数"
+      },
+      "savings": {
+        "label": "节约影响扣分",
+        "watchPoints": "观察分数",
+        "lowPoints": "低分数",
+        "mediumPoints": "中分数",
+        "highPoints": "高分数",
+        "criticalPoints": "严重分数"
+      }
+    }
+  },
+  "sentinel": {
+    "title": "Sentinel",
+    "backToHub": "分析",
+    "basis": {
+      "note": "按交易币种检测 — 100美元账单永不与100加元账单比较。合并金额以{currency}计，均按单据日期汇率折算。"
+    },
+    "table": {
+      "currency": "货币",
+      "members": "单据",
+      "span": "跨度",
+      "action": "操作",
+      "amount": "金额",
+      "change": "变动",
+      "confidence": "置信度",
+      "count": "数量",
+      "date": "日期",
+      "daysApart": "相隔天数",
+      "deviation": "偏离",
+      "digit": "数字",
+      "digits": "数字",
+      "doc1": "单据1",
+      "doc2": "单据2",
+      "document": "单据",
+      "employee": "员工",
+      "flag": "标记",
+      "flagTypes": "标记类型",
+      "flaggedAmount": "标记金额",
+      "flags": "标记",
+      "match": "吻合",
+      "party": "往来方",
+      "partyAvg": "往来方均值",
+      "reason": "原因",
+      "risk": "风险",
+      "riskScore": "风险评分",
+      "secondLargest": "第二大金额",
+      "table": "表格",
+      "vendor": "供应商",
+      "when": "时间",
+      "z": "Z"
+    },
+    "duplicates": {
+      "sharedReference": "共享参考 {reference}",
+      "spanDays": "{days}天",
+      "ruleNote": "同一供应商+类型+币种+金额+参考号，≥{min}",
+      "ruleValue": "≤{days}天",
+      "sameMemo": "相同备注"
+    },
+    "benford": {
+      "conforming": "符合",
+      "excellent": "优秀",
+      "acceptable": "可接受",
+      "marginal": "临界",
+      "nonConforming": "不符合",
+      "firstDigit1D": "首位数字（1D）",
+      "firstTwoDigits2D": "前两位数字（2D）",
+      "thresholdTrap": "阈值陷阱",
+      "insufficient": "数据不足"
+    },
+    "forensics": {
+      "unknownParty": "未知",
+      "benfordInsufficient": "数据不足（{total, plural, one {# 笔} other {# 笔}}），至少需要{minimum}笔。",
+      "benfordClose": "金额高度符合本福德定律——操纵风险低。",
+      "benfordReasonable": "金额基本符合本福德定律。",
+      "benfordSomeDeviation": "检测到偏离——需要复核。",
+      "benfordSignificant": "显著偏离——可能存在操纵。",
+      "trap": "金额以{trap}结尾（可能规避审批限额）",
+      "weekendSunday": "记账日期为周日",
+      "weekendSaturday": "记账日期为周六",
+      "rsf": "为{vendor}历史第二大金额（{currency}）的{multiple}倍",
+      "zscore": "Z分数 {z}，{vendor}平均（{currency}，{n, plural, one {# 笔} other {# 笔}}）",
+      "sequential": "无断号连续{currency}发票{count, plural, one {# 张} other {# 张}}（{first}–{last}，跨越{days, plural, one {# 天} other {# 天}}）{shell}",
+      "sequentialShell": "——可能是空壳公司/唯一客户",
+      "ghostBoth": "供应商“{vendor}”与员工“{employee}”姓名和地址均一致",
+      "ghostAddress": "供应商“{vendor}”与员工“{employee}”共用地址",
+      "ghostName": "供应商“{vendor}”与员工姓名“{employee}”一致",
+      "duplicateGroup": "{count, plural, one {# 张匹配单据} other {# 张匹配单据}}——同一供应商、类型和金额（{currency} {amount}）{sharedRef}（跨度{daysSpan, plural, one {# 天} other {# 天}}）：{others}",
+      "duplicateSharedRef": "，共享参考号{reference}",
+      "auditEvent": "{actor} {verb} {table} {row}{fieldsFrag}",
+      "auditFields": "（{fields}）",
+      "auditVerb": {
+        "created": "创建",
+        "updated": "更新",
+        "deleted": "删除"
+      },
+      "riskGhosts": {
+        "area": "幽灵供应商",
+        "message": "{count, plural, one {# 个供应商} other {# 个供应商}}与员工吻合"
+      },
+      "riskSequential": {
+        "area": "连续发票",
+        "message": "{count, plural, one {# 个供应商} other {# 个供应商}}存在无断号发票序列"
+      },
+      "riskDuplicates": {
+        "area": "重复付款",
+        "message": "{count, plural, one {# 个重复组} other {# 个重复组}}（每组一条）"
+      },
+      "riskTraps": {
+        "area": "规避审批限额",
+        "message": "{count, plural, one {# 笔金额} other {# 笔金额}}以99/999/9999结尾"
+      },
+      "riskBenford": {
+        "area": "本福德偏离",
+        "message": "首位数字分布显著偏离"
+      },
+      "trapUnavailable": "Flows中没有审批金额条件——请在支出主题流中添加总金额条件。Sentinel区间只会缩小真实限额周围的窗口。",
+      "duplicateFloorUnset": "请在Sentinel→配置中设置重复下限。",
+      "rsfFloorUnset": "请在Sentinel→配置中设置相对规模基线下限。",
+      "zscoreFloorUnset": "请在Sentinel→配置中设置Z分数噪声下限。",
+      "spotRateMissing": "缺少即期汇率覆盖({detail})——请通过汇率提供商导入缺失的每日汇率。"
+    },
+    "analysis": {
+      "calendar": "日历",
+      "rsfFull": "相对规模系数",
+      "rsfNote": " = 同一币种下供应商历史第二大交易的金额比（{months}个月基准，一次窗口函数计算）。RSF ≥ {threshold}表示该笔交易远超该供应商量级——典型的错误/舞弊信号。",
+      "zscoreNote": " 衡量交易偏离该供应商同一币种均值的标准差数（分供应商、分币种{months}个月基准，一次聚合计算）。|z| ≥ {threshold}标记全局阈值遗漏的个体异常。",
+      "zscoreWord": "Z分数"
+    },
+    "auditNote": "原生审计日志。本账簿多数记录为批量迁移，因此变更历史自上线日起——随着用户在openbooks中的操作，轨迹持续累积。",
+    "banner": {
+      "ledger": "完整账簿",
+      "pre": "针对您的 ",
+      "stats": "{docs}份单据 · {amount} · {days}天 · {seconds}秒——无上限、无日期范围限制。"
+    },
+    "chart": {
+      "expected": "预期",
+      "expectedBenford": "预期（本福德）",
+      "observed": "实际"
+    },
+    "config": {
+      "benfordConformity": "本福德符合度",
+      "benfordNote": "1D区间 0.006/0.012/0.015 · 2D区间 0.0012/0.0018/0.0022",
+      "duplicatesNote": "窗口期内同一供应商、类型、币种、金额与参考号；贷项除外；每组一条",
+      "fields": {
+        "duplicateDays": {
+          "help": "该天数内同一供应商、类型与金额即标记为一组",
+          "label": "重复窗口（天）"
+        },
+        "duplicateMinAmount": {
+          "label": "重复下限 ({currency})",
+          "help": "折算后低于该金额的不予考虑。为空时，重复检查报\"未配置\"。"
+        },
+        "sequentialMinCount": {
+          "help": "无断号发票序列至少需要该数量单据",
+          "label": "连续序列下限"
+        },
+        "sequentialMinDays": {
+          "help": "跨度更短的序列视为批量录入而非标记",
+          "label": "连续跨度（天）"
+        },
+        "moderateRiskAmount": {
+          "label": "中风险金额 ({currency})",
+          "help": "折算后单据金额达到该值即计风险分"
+        },
+        "highRiskAmount": {
+          "label": "高风险金额 ({currency})",
+          "help": "折算后单据金额达到该值即计高风险分"
+        },
+        "criticalRiskAmount": {
+          "label": "严重风险金额 ({currency})",
+          "help": "折算后单据金额达到该值即计严重风险分"
+        },
+        "aggregateHighAmount": {
+          "label": "高风险合计 ({currency})",
+          "help": "折算后多单据合计达到该值即计高风险分"
+        },
+        "aggregateCriticalAmount": {
+          "label": "严重风险合计 ({currency})",
+          "help": "折算后多单据合计达到该值即计严重风险分"
+        },
+        "rsfBaselineFloor": {
+          "label": "相对规模基准下限 ({currency})",
+          "help": "历史第二大账单折算后低于该值的供应商跳过相对规模检查"
+        },
+        "zscoreSigmaFloor": {
+          "label": "Z分数噪声下限 ({currency})",
+          "help": "离散度折算后低于该值的历史跳过Z分数检查"
+        },
+        "zscoreThreshold": {
+          "label": "Z分数阈值",
+          "help": "偏离供应商均值达该标准差倍数的账单即被标记"
+        },
+        "zscoreMinBaseline": {
+          "label": "Z分数最少历史",
+          "help": "历史账单少于该数的供应商跳过Z分数检查"
+        },
+        "rsfThreshold": {
+          "label": "相对规模阈值",
+          "help": "达到供应商历史第二大账单该倍数即被标记"
+        },
+        "baselineMonths": {
+          "label": "供应商历史窗口（月）",
+          "help": "相对规模与Z分数检查所比较的过往月数"
+        },
+        "sequentialHighRiskDays": {
+          "label": "连号高风险跨度（天）",
+          "help": "无断号的发票号连续达到该天数即为高风险"
+        },
+        "benfordMinSample": {
+          "label": "本福德最少样本",
+          "help": "单据少于该数的币种报数据不足且不参与评分"
+        },
+        "trapBandPercent": {
+          "label": "审批限额区间 (%)",
+          "help": "仅在Flows真实审批限额之下该比例内的临界金额才被标记"
+        },
+        "duplicateAreaMin": {
+          "label": "重复风险域下限",
+          "help": "重复发现少于该数不构成主要风险域"
+        },
+        "ghostNameMinLength": {
+          "label": "幽灵名称最短长度",
+          "help": "短于该长度的员工姓名永不与供应商匹配"
+        },
+        "summaryFlaggedMedium": {
+          "label": "标记量中阈值",
+          "help": "标记单据达到该数即按中档计入总体风险"
+        },
+        "summaryFlaggedHigh": {
+          "label": "标记量高阈值",
+          "help": "标记单据达到该数即按高档计入总体风险"
+        }
+      },
+      "rsfNote": "金额 ÷ 供应商历史第二大金额（{months}个月基准，下限{floor}）",
+      "sequentialNote": "无断号的供应商参考号；跨度{days}天以上列为高风险",
+      "sequentialRuns": "连续序列",
+      "trapNote": "接近Flows真实审批限额的临界尾数，按单据币种判定",
+      "weekendNote": "会计单据日期（迁移数据带有导入时间戳，因此系统创建时间在此无意义）",
+      "zscoreNote": "分供应商均值/σ基准，≥{minTxns}笔交易且σ > {sigma}",
+      "rsfValue": "至少{threshold}倍",
+      "zscoreValue": "|z|至少{threshold}",
+      "trapValue": "低于Flows限额{band}%",
+      "sequentialValue": "{count}个单号 · {days}+天",
+      "duplicatesValue": "≤{days}天 · ≥{floor}",
+      "duplicatesValueUnset": "≤{days}天 · {unset}",
+      "unsetValue": "未设置",
+      "groups": {
+        "detection": "检测阈值",
+        "moneyFloors": "金额下限",
+        "scoringBands": "分数区间",
+        "modelParameters": "模型参数"
+      }
+    },
+    "coverage": {
+      "benfordBold": "本福德",
+      "benfordItem": " ——标记首位数字不符合自然支出规律的金额。",
+      "duplicatesItem": " ——按供应商、类型、币种、金额与参考号分组交易，捕捉重复付款，每组一条。",
+      "intro": "每次检查均覆盖您的 ",
+      "introTail": " 全账簿——无30天窗口、无供应商捷径、无抽样。一笔不漏：",
+      "ledger": "完整账簿",
+      "outro": "本期：{docs}份单据（{amount}），跨越{days}天，{seconds}秒完成分析。明细表展示每项检查最匹配的结果；计数与分布始终覆盖全部。",
+      "rszBold": "相对规模与Z分数",
+      "rszItem": " ——将每笔交易与其供应商历史比较，发现异常。",
+      "sequentialItem": " ——捕捉供应商参考号可疑的无断号连续序列。"
+    },
+    "csv": {
+      "kind": "类型",
+      "label": "CSV"
+    },
+    "detectors": {
+      "auditEvents": "审计事件",
+      "duplicates": "重复",
+      "ghostVendors": "幽灵供应商",
+      "trap": "99陷阱",
+      "rsf": "RSF",
+      "zscore": "Z分数",
+      "amountTiers": "金额层级"
+    },
+    "drill": {
+      "documentsTotal": "{count}份单据 · {total}",
+      "firstTwoDigits": "前两位数字",
+      "leadingDigit": "首位数字",
+      "noDocuments": "没有以{digit}开头的单据。",
+      "top": "前{count}",
+      "documentsCount": "{count}笔单据",
+      "loadFailed": "无法加载明细"
+    },
+    "empty": {
+      "noAuditEvents": "本期没有高风险审计事件",
+      "noElevatedRisk": "没有风险升高领域",
+      "noGhostMatches": "未发现供应商—员工姓名或地址吻合",
+      "noSequential": "未检测到无断号连续序列",
+      "nothingFlagged": "无标记"
+    },
+    "error": {
+      "loadFailed": "无法加载交易。"
+    },
+    "flag": {
+      "duplicate": "重复",
+      "rsf": "RSF",
+      "sequential": "连续",
+      "trap": "99陷阱",
+      "weekend": "周末",
+      "zscore": "Z分数"
+    },
+    "ghost": {
+      "note": "对往来单位全库的两阶段比对：员工姓名对供应商名称（仅限角色验证的员工），以及付款供应商与员工共用的地址（第1行＋邮编＋国家，保持文字体系的规范化）。分值见\"配置→评分模型\"。",
+      "title": "幽灵供应商",
+      "matchName": "名称匹配",
+      "matchAddress": "地址匹配",
+      "matchBoth": "名称＋地址"
+    },
+    "kind": {
+      "check": "支票",
+      "customer_credit": "客户贷记单",
+      "expense_report": "费用",
+      "journal": "日记账",
+      "vendor_bill": "账单",
+      "vendor_credit": "供应商贷记单",
+      "vendor_payment": "付款"
+    },
+    "kpi": {
+      "amountsAnalyzed": "已分析金额",
+      "anomalousPairs": "异常对",
+      "approvalLimitRisk": "审批限额风险",
+      "auditEvents": "审计事件",
+      "benford": "本福德",
+      "conformity": "符合度",
+      "deletions": "删除",
+      "deviatingDigits": "偏离数字",
+      "digit1Share": "数字1占比",
+      "duplicatePairs": "重复组",
+      "endsIn": "以{ending}结尾",
+      "flagged": "已标记",
+      "rule": "规则",
+      "saturday": "星期六",
+      "sensitiveChanges": "敏感变更",
+      "shellSignals": "空壳信号",
+      "signal": "信号",
+      "sunday": "星期日",
+      "totalValue": "总金额",
+      "trapAmounts": "陷阱金额",
+      "valueAtRisk": "风险金额",
+      "weekendDocuments": "周末单据"
+    },
+    "loading": "加载中…",
+    "no": "否",
+    "panels": {
+      "allFlaggedDocs": "已标记单据（{total}份中前{top}份）",
+      "anomalousPairs": "异常数字对",
+      "benfordFirstDigit": "本福德定律——首位数字",
+      "benfordHint": "{amounts}笔金额 · MAD {mad} · {conformity}",
+      "completeCoverage": "全面覆盖",
+      "detectorSummary": "检测器汇总",
+      "detectorThresholds": "检测器阈值",
+      "digitDetail": "数字明细",
+      "digitDetailHint": "点击数字查看背后交易",
+      "duplicatesHint": "每组一条——成员在其所属模块中打开",
+      "ghostMatches": "幽灵匹配（共{total}个，前{top}个）",
+      "ghostVendors": "幽灵供应商",
+      "highRiskAudit": "高风险审计事件",
+      "highestRiskFlags": "最高风险标记",
+      "highestRiskHint": "覆盖全部检测器 · 点击单据打开",
+      "observedVsExpected": "实际与预期分布",
+      "potentialDuplicates": "疑似重复组",
+      "rsfAnomalies": "RSF异常（{count}）",
+      "sequentialRuns": "连续发票序列",
+      "spendCalendar": "支出日历",
+      "spendCalendarHint": "每日支出强度——周末激增与异常聚集一目了然",
+      "thresholdTrapDocs": "阈值陷阱单据",
+      "topRiskAreas": "主要风险领域",
+      "twoDigitDistribution": "前两位分布（10–99）",
+      "vendorRiskHint": "按全部检测器的标记严重程度给往来方排名 · 点击行查看该往来方的交易",
+      "vendorRiskRollup": "供应商风险汇总",
+      "weekendDated": "周末日期单据（按金额前200份）",
+      "zscoreAnomalies": "Z分数异常（{count}）"
+    },
+    "risk": {
+      "caption": "完整性风险",
+      "elevated": "升高",
+      "high": "高风险",
+      "low": "低风险",
+      "moderate": "中等",
+      "excludedNote": "评分不含未配置的输入:{detectors}。请在Sentinel→配置中进行配置以实现全面覆盖。"
+    },
+    "sequential": {
+      "indicatorNote1": " 如果某供应商开给您的发票号在数周或数月内完全连续，您很可能是其 ",
+      "indicatorNote2": " 独家客户。正规供应商因给其他方开票而存在断号。检测方法：按币种扫描每家供应商的参考号，寻找无断号序列。",
+      "indicatorTitle": "空壳公司信号：",
+      "more": "另{count}份",
+      "only": "唯一",
+      "runTotal": " ——合计{total}（{first} → {last}）"
+    },
+    "sub": {
+      "allMatchingPairs": "每组一条",
+      "atRisk": "{amount}面临风险",
+      "bankingContactAddress": "银行/联系/地址",
+      "documents": "单据",
+      "ending99": "以99/999/9999结尾",
+      "everyDocument": "全部单据，无上限",
+      "expected301": "预期30.1%",
+      "ghostsSequential": "{ghosts}个幽灵 · {sequential}个连续",
+      "higherRiskWeighting": "更高风险权重",
+      "inPeriod": "本期内",
+      "limitGaming": "可能博弈限额",
+      "offExpected25": "Z检验异常值",
+      "offExpected50": "Z检验异常值（n≥5）",
+      "recordsRemoved": "已删除记录",
+      "seeThresholdTrap": "见阈值陷阱",
+      "sumPairAmounts": "按折算价值的超额部分",
+      "twoD": "2D：{value}",
+      "twoDigitPairs": "前两位数字对",
+      "madValue": "MAD {value}"
+    },
+    "tabs": {
+      "analysis": "分析",
+      "audit": "审计轨迹",
+      "benford": "本福德",
+      "config": "配置",
+      "detection": "检测",
+      "overview": "概览",
+      "vendors": "供应商"
+    },
+    "trapNote": "略低于真实审批限额（以99、999或9999结尾）的金额，可能表明为规避该限额而刻意安排的采购。限额来自审批流；Flows中没有金额条件时，本项检查报\"不可用\"而非风险。陷阱一律按单据币种的单据金额判定。",
+    "vendors": {
+      "drillSub": "{flags}个标记 · 标记金额{amount}"
+    },
+    "weekend": {
+      "signalNote": "周六/周日的会计日期",
+      "signalValue": "单据日期"
+    },
+    "yes": "是",
+    "detection": {
+      "allFlagged": "全部标记"
+    },
+    "scoring": {
+      "title": "评分模型",
+      "note": "固定严重度模型：各信号如何换算为0–100分。上方检测阈值仍可配置。",
+      "bandsTitle": "评分区段",
+      "bandsNote": "固定方法:分数在仪表、磁贴和本面板上表示相同的严重程度。区段不可配置。",
+      "trap": "阈值陷阱",
+      "duplicate": "重复",
+      "weekend": "周末记账",
+      "rsf": "相对规模",
+      "zscore": "Z分数",
+      "sequential": "连号",
+      "ghost": "幽灵供应商",
+      "vendor": "供应商汇总",
+      "summary": "总体风险",
+      "base": "基础分：{points}",
+      "tierBump": "{tier}及以上：+{points}",
+      "trapPattern": "尾数{pattern}：+{points}",
+      "spanBump": "{days}天以内：+{points}",
+      "sharedReference": "相同参照：+{points}",
+      "confShared": "相同参照：{pct}",
+      "confSpan": "{days}天以内：{pct}",
+      "confOtherwise": "其他：{pct}",
+      "sunday": "周日：+{points}",
+      "ratioBump": "倍数≥{ratio}：+{points}",
+      "ratioOtherwise": "阈值倍数：+{points}",
+      "zBump": "|z|≥{z}：+{points}",
+      "sequentialHighSpan": "高风险跨度：+{points}",
+      "sequentialBaseSpan": "较短跨度：+{points}",
+      "perInvoice": "每单+{points}，上限{cap}",
+      "tierOtherwise": "其他：+{points}",
+      "perFlag": "每标记+{points}，上限{cap}",
+      "perType": "每标记类型+{points}",
+      "worstShare": "最严重单项的{pct}",
+      "summaryVolume": "标记{count}个以上：+{points}",
+      "ghostAny": "存在幽灵供应商：+{points}",
+      "sequentialAny": "存在连号：+{points}",
+      "benfordNonconforming": "存在不服从切片：+{points}",
+      "ghostRow": "{match}：+{points}分"
+    },
+    "severity": {
+      "critical": "严重",
+      "high": "高",
+      "medium": "中"
+    },
+    "auditAction": {
+      "delete": "删除",
+      "update": "更新",
+      "insert": "新增"
+    }
+  },
+  "charts": {
+    "history": "历史",
+    "forecast": "预测",
+    "bridge": {
+      "start": "期初",
+      "inflows": "流入",
+      "outflows": "流出",
+      "projectedEnd": "预计期末"
+    },
+    "weekly": {
+      "endingCash": "期末现金",
+      "lowest": "最低",
+      "in": "入",
+      "out": "出",
+      "net": "净额",
+      "ending": "期末"
+    }
+  },
+  "common": {
+    "monthsShort": {
+      "jan": "1月",
+      "feb": "2月",
+      "mar": "3月",
+      "apr": "4月",
+      "may": "5月",
+      "jun": "6月",
+      "jul": "7月",
+      "aug": "8月",
+      "sep": "9月",
+      "oct": "10月",
+      "nov": "11月",
+      "dec": "12月"
+    },
+    "monthYear": "{yy}年{month}"
+  },
+  "entityDrawer": {
+    "descriptionCustomer": "客户付款历史",
+    "descriptionVendor": "供应商付款历史",
+    "loading": "加载中…",
+    "loadFailed": "无法加载历史记录。",
+    "historyUnavailable": "历史记录不可用（状态 {status}）。",
+    "reliability": "可靠性",
+    "avgToCollect": "平均回款天数",
+    "avgToPay": "平均付款天数",
+    "daysValue": "{days}天",
+    "paymentsCount": "{count}笔付款 · 12个月",
+    "openOverdue": "未结 · 逾期{count}笔",
+    "tabOpen": "未结项 ({count})",
+    "tabPayments": "付款 ({count} · {currency})",
+    "emptyOpen": "暂无未结项。",
+    "emptyPayments": "暂无付款记录。",
+    "overdue": "逾期",
+    "pagerRange": "第{from}–{to}项，共{total}项",
+    "prevPage": "上一页",
+    "nextPage": "下一页",
+    "viewStatement": "查看对账单",
+    "statementPdf": "PDF"
+  },
+  "cashWeek": {
+    "actionBar": {
+      "bills": "账单",
+      "buildCollectionRun": "创建收款批次",
+      "buildPayRun": "创建付款批次",
+      "invoices": "发票",
+      "summary": "{count}个{kind} · {total}"
+    },
+    "breakdown": {
+      "deferredBacklog": "递延（积压）",
+      "endingCash": "期末现金",
+      "inflowAr": "流入（应收）",
+      "inflowOther": "流入（其他）",
+      "netChange": "净变动",
+      "outCategory": "流出：{name}",
+      "outflowAp": "流出（应付）",
+      "safeApCapacity": "安全应付额度",
+      "startingCash": "期初现金"
+    },
+    "category": {
+      "export": "导出",
+      "exportCsvTitle": "导出CSV",
+      "method": "方法",
+      "sourceItems": "来源明细",
+      "thisWeek": "本周",
+      "totalForecast": "预测合计"
+    },
+    "coverageRatio": "覆盖率",
+    "csvHeaders": {
+      "amount": "金额",
+      "date": "日期",
+      "entityDescription": "主体/说明",
+      "type": "类型"
+    },
+    "drawerDescription": "净变动 {net} · 期末 {ending}",
+    "empty": {
+      "inflows": "流入",
+      "noMatches": "没有符合搜索的明细。",
+      "noSourceItems": "该估算没有来源明细。",
+      "noneThisWeek": "本周没有预测{side}。",
+      "outflows": "流出"
+    },
+    "meta": {
+      "accountsIncluded": "账户",
+      "adjustmentPct": "调整%",
+      "amount": "金额",
+      "avgAmount": "平均金额",
+      "avgPayment": "平均付款",
+      "bankAccounts": "银行账户",
+      "currentBalance": "卡余额",
+      "currentWeekApplied": "本周已应用",
+      "dailyBurnRate": "日均消耗",
+      "daysSinceLastPayment": "距上次付款天数",
+      "detectedPaymentDay": "付款日",
+      "finalAverage": "周平均",
+      "finalWeekly": "周估算",
+      "frequency": "频率",
+      "historyWeeks": "历史周数",
+      "interval": "间隔（天）",
+      "medianPayment": "付款中位数",
+      "memoKeywords": "备注筛选",
+      "monthlyMedian": "月中位数",
+      "monthlySpendRate": "月支出",
+      "monthsAnalyzed": "已分析月数",
+      "nextPaymentDate": "下次付款",
+      "paymentTrend": "趋势",
+      "projectedGrowth": "预计增长",
+      "rawAverage": "原始平均",
+      "samples": "样本数",
+      "sourceTotal": "来源合计",
+      "vendor": "供应商",
+      "vendors": "供应商",
+      "weeksUsed": "已用周数"
+    },
+    "methods": {
+      "average": "平均",
+      "dueDate": "到期日",
+      "history": "历史",
+      "pushed": "顺延",
+      "deferredFrom": "自{date}起递延",
+      "pushedAssumption": "逾期顺延：假设逾期余额会在预测日收回",
+      "basisHistory": "客户平均付款天数：{days} 天",
+      "basisAverage": "组织平均付款天数：{days} 天",
+      "basisDueDate": "到期日 {date}",
+      "basisPushed": "逾期 {days} 天 · 预计 {date}"
+    },
+    "netChange": "净变动",
+    "pagination": {
+      "showing": "第{from}–{to}条，共{total}条"
+    },
+    "paymentHistoryTitle": "付款历史与可靠性",
+    "search": {
+      "customers": "客户",
+      "sourceItems": "搜索来源明细…",
+      "transactions": "搜索{party}或单据号…",
+      "vendors": "供应商"
+    },
+    "table": {
+      "amount": "金额",
+      "customer": "客户",
+      "date": "日期",
+      "entityDescription": "主体 / 说明",
+      "id": "ID",
+      "method": "方法",
+      "predicted": "预测值",
+      "status": "状态",
+      "type": "类型",
+      "vendor": "供应商"
+    },
+    "tabs": {
+      "apOutflows": "应付流出",
+      "unavailable": "无预测",
+      "arInflows": "应收流入"
+    },
+    "breakdownTypes": {
+      "scheduled": "已计划",
+      "sourceData": "来源数据",
+      "sourceMonth": "来源月份",
+      "historical": "历史",
+      "projection": "预测",
+      "bankRegister": "银行登记",
+      "thisWeekApplied": "本周（已应用）",
+      "formula": "公式",
+      "info": "信息",
+      "note": "备注"
+    },
+    "overduePush": {
+      "assumption": "假设逾期余额会在预测日收回。",
+      "basis": "{count} 张发票 · 逾期 {minDays}–{maxDays} 天 · 合计 {amount}",
+      "basisSameAge": "{count} 张发票 · 逾期 {days} 天 · 合计 {amount}"
+    }
+  },
+  "categoryManager": {
+    "days": {
+      "distributed": "分摊",
+      "friday": "星期五",
+      "monday": "星期一",
+      "saturday": "星期六",
+      "sunday": "星期日",
+      "thursday": "星期四",
+      "tuesday": "星期二",
+      "wednesday": "星期三"
+    },
+    "editTitle": "编辑",
+    "empty": "暂无分类——预测中仅包含应收/应付预测流量。",
+    "form": {
+      "addCategory": "添加分类",
+      "adjustmentPct": "调整%",
+      "amount": "金额（{code}）",
+      "bankAccounts": "银行账户",
+      "calcMethod": "计算方法",
+      "cancel": "取消",
+      "cardAccounts": "信用卡账户",
+      "checksPayments": "支票与付款",
+      "expectedDay": "预计日期",
+      "expectedWeek": "预计周次",
+      "formula": "公式",
+      "frequency": "频率",
+      "frequencyBiweekly": "每两周",
+      "frequencyMonthly": "每月",
+      "anchorDate": "锚定日期",
+      "anchorDateHelp": "计划重复所依据的已知付款日期，移動预测日期不会改变它。",
+      "subsidiaries": "子公司",
+      "subsidiariesHelp": "受限子公司视图仅显示在此处归属的类别，未归属的手动和公式类别将在其中隐藏。",
+      "searchSubsidiaries": "搜索子公司…",
+      "frequencyPlaceholder": "选择频率…",
+      "frequencyWeekly": "每周",
+      "glAccounts": "总账科目",
+      "historyMonths": "历史月数",
+      "historyWeeks": "历史周数",
+      "journals": "日记账",
+      "memoKeywords": "备注关键词",
+      "memoKeywordsHelp": "用于筛选交易的关键词（逗号分隔，留空=全部）",
+      "memoKeywordsPlaceholder": "payroll, lease, hydro…",
+      "name": "名称",
+      "namePlaceholder": "分类名称",
+      "saveCategory": "保存分类",
+      "saving": "保存中…",
+      "searchAccounts": "搜索科目…",
+      "searchBankAccounts": "搜索银行账户…",
+      "searchCardAccounts": "搜索信用卡账户…",
+      "searchVendors": "搜索供应商…",
+      "threshold": "大额付款阈值（{code}）",
+      "thresholdHelp": "0=自动检测（付款中位数的50%）",
+      "transfers": "转账",
+      "type": "类型",
+      "typeInflow": "流入（营收/回款）",
+      "typeOutflow": "流出（费用/付款）",
+      "useNetAmount": "使用净额（考虑+/−）",
+      "vendors": "供应商"
+    },
+    "formulaHelp": "变量：{vars} · 函数：{funcs}",
+    "methods": {
+      "bank_register_history": {
+        "description": "根据银行账户实际资金变动预测",
+        "label": "银行流水历史"
+      },
+      "credit_card_cycle": {
+        "description": "跟踪信用卡负债及至还款日的预计增长",
+        "label": "信用卡周期"
+      },
+      "formula_expression": {
+        "description": "使用类Excel语法的自定义公式",
+        "label": "公式"
+      },
+      "gl_history_average": {
+        "description": "分析指定期间内的总账过账，计算周平均",
+        "label": "总账历史平均"
+      },
+      "manual_recurring": {
+        "description": "按指定频率（每周、每两周、每月）的固定金额",
+        "label": "手动周期"
+      },
+      "vendor_payment_history": {
+        "description": "汇总历史供应商付款，预测未来支出",
+        "label": "供应商付款历史"
+      },
+      "vendor_recurring_average": {
+        "description": "自动识别付款频率，根据供应商历史计算月均水平",
+        "label": "供应商周期（自动）"
+      }
+    },
+    "newCategory": "新建分类",
+    "panelHint": "非应收/应付现金流——引擎的七种计算方法",
+    "panelTitle": "预测分类",
+    "picker": {
+      "noMatches": "无匹配。",
+      "selectedCount": "{count, plural, one {已选# 项} other {已选# 项}}"
+    },
+    "remove": "删除",
+    "toasts": {
+      "forbidden": "保存需要设置权限。",
+      "saveFailed": "保存失败（{status}）。",
+      "savedRecomputing": "已保存——重新计算中…"
+    },
+    "weeks": {
+      "1stWeek": "第1周",
+      "2ndWeek": "第2周",
+      "3rdWeek": "第3周",
+      "4thWeek": "第4周",
+      "distributed": "分摊"
+    }
+  },
+  "configEditor": {
+    "title": "阈值",
+    "hint": "按组织设置 — 保存后所有标签页都会重新计算",
+    "default": "默认 {value}",
+    "notSet": "未设置",
+    "on": "开启",
+    "off": "关闭",
+    "save": "保存配置",
+    "reset": "恢复默认值",
+    "readOnly": "只读 — 修改这些设置需要具有全公司范围的设置权限。",
+    "saved": "已保存 — 正在重新计算…",
+    "conflict": "此配置在您打开后已被更改 — 现显示最新值；请重新应用您的更改并再次保存。",
+    "forbidden": "保存需要设置权限。",
+    "saveFailed": "保存失败",
+    "loadFailed": "无法加载阈值。"
+  },
+  "receivables": {
+    "title": "应收账款洞察",
+    "backToHub": "返回分析",
+    "asOf": "截至 {date}",
+    "grossBasis": "抵扣未核销贷项之前",
+    "weightedBasis": "按余额加权的逾期天数",
+    "openCustomerBasis": "有未结余额的客户",
+    "documents": "未结单据：{count}",
+    "cohort": "单据：{count} · 加权天数：{days}",
+    "topCustomers": "逾期敞口最高的12位客户",
+    "unassigned": "未分配客户",
+    "customerShare": "占应收总额 {share} · 逾期 {overdue}",
+    "contractualBasis": "合同到期日，并非收款预测",
+    "methodology": "余额按所选期间末重建，并按期末即期汇率折算为 {currency}。贷项单独列示。未设置到期日的 {terms} 从过账日计算账龄。到期分布依据合同，不代表收款预测。",
+    "openReport": "打开账龄报表",
+    "emptyTitle": "没有未结应收账款",
+    "emptyBody": "在您的法人权限范围内，截至该日没有已过账且未结清的应收账款。",
+    "kpi": {
+      "outstanding": "应收净额",
+      "overdue": "逾期总额",
+      "overdueShare": "逾期占比",
+      "averageDays": "平均逾期天数",
+      "gross": "应收总额",
+      "credits": "未核销贷项",
+      "customers": "有未结项目的客户",
+      "severe": "逾期90天以上敞口",
+      "top5": "前五大客户集中度",
+      "attention": "需要关注的逾期款",
+      "deteriorating": "付款变慢的客户",
+      "recovery": "逾期现金回收率",
+      "onTime": "按时收款比例"
+    },
+    "panels": {
+      "aging": "账龄构成",
+      "balanceBridge": "总额至净额构成",
+      "agingBalances": "按账龄列示总余额",
+      "agingCredits": "按账龄列示贷项",
+      "customerExposure": "客户收款敞口",
+      "maturity": "合同到期分布",
+      "cumulative": "累计到期总余额",
+      "behavior": "付款时点分布",
+      "behaviorTrend": "付款行为趋势",
+      "paymentMap": "敞口与付款恶化",
+      "recoveryBridge": "期初逾期款回收",
+      "cohortRecovery": "按期初逾期程度回收",
+      "appliedCash": "已核销客户收款",
+      "delivery": "提醒送达情况",
+      "reminderCoverage": "催收覆盖情况",
+      "creditWatch": "信用监控"
+    },
+    "tabs": {
+      "customers": "客户",
+      "behavior": "付款行为",
+      "recovery": "回收情况",
+      "collections": "催收",
+      "credit": "信用敞口",
+      "configuration": "配置"
+    },
+    "aging": {
+      "0": "未到期",
+      "1": "1–30天",
+      "2": "31–60天",
+      "3": "61–89天",
+      "4": "90天及以上"
+    },
+    "maturity": {
+      "0": "已逾期",
+      "1": "0–7天内到期",
+      "2": "8–14天内到期",
+      "3": "15–30天内到期",
+      "4": "31–60天内到期",
+      "5": "61–90天内到期",
+      "6": "90天后到期"
+    },
+    "futurePeriod": "请选择开始日期不晚于公司业务日期的期间。",
+    "search": "搜索客户…",
+    "filter": "催收信号",
+    "portfolio": "客户组合",
+    "portfolioHint": "{count} 位客户有未结应收款 · 按催收证据排序",
+    "noCustomers": "没有匹配的客户",
+    "noCustomersHint": "调整搜索条件或信号筛选以查看客户。",
+    "showing": "共 {total} 位客户，显示 {from}–{to}",
+    "previous": "上一页",
+    "next": "下一页",
+    "customerCount": "{count} 位客户",
+    "exposure": "逾期敞口 {amount}",
+    "recovered": "已收回现金 {amount}",
+    "behaviorWindow": "按收款金额加权 · 最近 {days} 天",
+    "cashWeighted": "按已核销现金加权",
+    "daysBeyondTerms": "超过发票到期日的天数",
+    "mapHint": "本页具有足够可比历史的客户",
+    "changeLabel": "逾期天数变化",
+    "baselineHint": "最近 {days} 天与前 {days} 天比较 · 每个期间至少 {count} 张发票",
+    "noOpening": "期初无逾期应收款",
+    "noOpeningHint": "期初没有已到期的正额应收款。",
+    "fixedCohort": "期初逾期发票",
+    "openingOverdue": "期初逾期金额",
+    "cashRecovered": "已回收现金",
+    "otherChanges": "其他余额变化",
+    "stillOpen": "仍未结清",
+    "appliedCash": "已核销客户收款",
+    "appliedCashHint": "所选期间内已入账并核销到发票的现金",
+    "deliveryHint": "单据送达结果",
+    "reminderCoverage": "逾期提醒覆盖率",
+    "coverageCount": "{total} 张逾期发票中有 {sent} 张已收到提醒",
+    "failedExposure": "存在送达问题的逾期款",
+    "deliveryRemedy": "检查客户开票联系人和提醒发送失败。",
+    "coverageScope": "覆盖率仅衡量系统提醒，并非所有客户联系。排队中或失败的消息不计为已送达，也不推断其他联系渠道。",
+    "deliveryCustomers": "客户催收情况",
+    "creditCurrentOnly": "信用控制反映当前设置",
+    "creditCurrentHint": "选择当前业务日期，将当前信用额度和冻结状态与当前应收款比较。不推断历史信用政策。",
+    "reviewCurrent": "查看当前信用",
+    "creditHeld": "已冻结客户",
+    "creditExceeded": "超过设定额度",
+    "creditConfigured": "已设置信用额度",
+    "excess": "超额 {amount}",
+    "creditBasis": "未结应收款及未开票订单承诺",
+    "dataDate": "截至 {date} 的敞口 · {currency}",
+    "openCustomer": "打开客户 {name}",
+    "overdue": "逾期",
+    "openExposure": "未结应收款 {amount}",
+    "paymentSparkline": "实际付款时点趋势",
+    "changeDays": "{days} 天",
+    "insufficientHistory": "对比历史不足",
+    "recentPayment": "近期逾期天数",
+    "baselinePayment": "基准逾期天数",
+    "dayValue": "{days} 天",
+    "observationCount": "观察发票数：近期 {recent} · 基准 {baseline}",
+    "noFlags": "无催收关注信号",
+    "customerDocuments": "{count} 份未结单据",
+    "customerCredits": "未核销贷项 {amount}",
+    "creditLimit": "额度 {amount}",
+    "oldestDays": "最长逾期 {days} 天",
+    "recoveredOf": "已回收 {cash}，期初 {opening}",
+    "behavior": {
+      "0": "按时或提前",
+      "1": "逾期1–7天",
+      "2": "逾期8–30天",
+      "3": "逾期超过30天"
+    },
+    "recoveryCohort": {
+      "0": "逾期1–30天",
+      "1": "逾期31–60天",
+      "2": "逾期61–89天",
+      "3": "逾期90天以上"
+    },
+    "notice": {
+      "sent": "已发送",
+      "failed": "失败",
+      "suppressed": "已抑制",
+      "staged": "排队中"
+    },
+    "reasons": {
+      "deteriorating": "付款习惯恶化",
+      "severe": "严重逾期",
+      "delivery": "提醒送达问题",
+      "terms": "缺少到期日",
+      "held": "信用冻结",
+      "credit": "超出信用额度"
+    },
+    "signals": {
+      "all": "所有客户",
+      "deteriorating": "付款恶化",
+      "severe": "严重逾期",
+      "delivery": "送达问题",
+      "terms": "缺少到期日",
+      "held": "信用冻结"
+    },
+    "config": {
+      "baselineDays": {
+        "label": "付款比较窗口",
+        "help": "近期和基准付款窗口各自的天数。"
+      },
+      "minObservations": {
+        "label": "最低发票观察数",
+        "help": "每个比较窗口所需的具有日期的现金核销发票数。"
+      },
+      "deteriorationDays": {
+        "label": "付款恶化阈值",
+        "help": "触发恶化标记的现金加权逾期天数增量。"
+      },
+      "severeDays": {
+        "label": "严重逾期阈值",
+        "help": "需要催收关注的合同逾期天数。"
+      },
+      "reminderDays": {
+        "label": "提醒观察窗口",
+        "help": "提醒送达结果和覆盖率所包含的最近天数。"
+      }
+    },
+    "headroom": "可用信用额度",
+    "lastNotice": "最近提醒：{date}",
+    "historicalDelivery": "历史视图显示已送达提醒的证据；过去可变的失败状态不可用。",
+    "noPaymentHistory": "此观察窗口没有带日期的现金核销记录。",
+    "noReminders": "此窗口没有提醒送达证据。",
+    "noComparableHistory": "可比客户付款历史不足，无法绘图。"
+  },
+  "spotlight": {
+    "billedShare": "已计费 {pct}",
+    "changeVsPrior": "较上期变化",
+    "customersOverdue": "{count} 位客户需要关注",
+    "days": "{days} 天",
+    "empty": "此期间没有可显示的内容。",
+    "findings": "发现",
+    "grade": "等级 {grade}",
+    "grossMarginTrend": "毛利率趋势",
+    "hours": "{hours} 小时",
+    "noFindings": "此期间没有发现。",
+    "oldestDays": "最早项目 {days} 天",
+    "openingOverdue": "期初逾期",
+    "otherChanges": "其他变动",
+    "outstanding": "未结",
+    "points": "{points} 个百分点",
+    "recovered": "已收回",
+    "revenueAndOperatingIncome": "收入与营业利润",
+    "revenueTrend": "收入趋势",
+    "spendByGrade": "按评分等级划分的支出",
+    "spendHealth": "支出健康度",
+    "stillOverdue": "仍逾期",
+    "utilizationTrend": "可计费比例趋势",
+    "weeks": "{weeks} 周",
+    "yoy": "同比 {pct}"
+  }
+}

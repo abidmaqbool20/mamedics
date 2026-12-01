@@ -1,0 +1,303 @@
+{
+  "withholdingLine": {
+    "treatment": "预扣处理",
+    "fromItem": "按品目判定",
+    "labour": "劳务",
+    "materials": "材料",
+    "excluded": "排除",
+    "directCost": "材料直接成本",
+    "directCostHelp": "以账单币种输入分包商的材料直接成本，并以收据或估算为依据。不包含加价。没有符合条件的直接成本时请输入零；品目分类不会提供该成本。",
+    "splitRefusal": "拆分或合并明细前，请修正材料直接成本。"
+  },
+  "list": {
+    "metaTitle": "文档",
+    "title": "文件柜",
+    "description": "浏览、上传和管理整个组织的文档。",
+    "searchPlaceholder": "搜索文件和文件夹…",
+    "allFiles": "所有文件",
+    "rootFolder": "文件柜",
+    "systemAttachments": "附件",
+    "empty": {
+      "title": "此文件夹中没有文件",
+      "description": "上传文件或创建文件夹以开始。",
+      "allTitle": "尚无文件",
+      "allDescription": "上传您的第一个文件以填充文件柜。"
+    },
+    "folderRow": "文件夹",
+    "linkNotFound": "无法打开所请求的文件或文件夹。链接可能已过期，或共享时未授予访问权限。"
+  },
+  "systemFolders": {
+    "apCapture": "应付采集"
+  },
+  "columns": {
+    "name": "名称",
+    "size": "大小",
+    "modified": "修改时间",
+    "createdBy": "创建人",
+    "type": "类型",
+    "location": "位置"
+  },
+  "folderTree": {
+    "expand": "展开",
+    "collapse": "折叠",
+    "label": "文件夹列表"
+  },
+  "actions": {
+    "newFolder": "新建文件夹",
+    "upload": "上传",
+    "download": "下载",
+    "rename": "重命名",
+    "move": "移动",
+    "replace": "替换",
+    "delete": "删除",
+    "attachExisting": "附加现有文件",
+    "detach": "取消附加"
+  },
+  "folder": {
+    "create": {
+      "title": "新建文件夹",
+      "description": "创建文件夹以整理您的文件。",
+      "nameLabel": "文件夹名称",
+      "namePlaceholder": "文件夹名称",
+      "parentLabel": "上级文件夹",
+      "submit": "创建文件夹"
+    },
+    "tabs": {
+      "details": "详情",
+      "sharing": "共享",
+      "activity": "活动"
+    },
+    "edit": {
+      "title": "编辑文件夹",
+      "nameLabel": "文件夹名称",
+      "parentLabel": "上级文件夹",
+      "private": "私有文件夹",
+      "privateHint": "只有您和管理员可以看到此文件夹。",
+      "inactive": "停用",
+      "inactiveHint": "在列表中隐藏此文件夹。",
+      "save": "保存"
+    },
+    "delete": {
+      "title": "删除此文件夹？",
+      "body": "此文件夹中的所有文件将被永久删除。此操作无法撤销。"
+    },
+    "downloadZip": "下载为 ZIP",
+    "systemNoDelete": "系统文件夹无法删除或重命名。",
+    "subfolderCount": "{count, plural, one {# 个文件夹} other {# 个文件夹}}",
+    "fileCount": "{count, plural, one {# 个文件} other {# 个文件}}",
+    "deleteBlocked": "此文件夹包含已附加到记录的文件，无法删除。"
+  },
+  "file": {
+    "drawer": {
+      "title": "文件详情",
+      "tabs": {
+        "preview": "预览",
+        "details": "详情",
+        "sharing": "共享",
+        "activity": "活动"
+      },
+      "name": "名称",
+      "folder": "文件夹",
+      "type": "类型",
+      "size": "大小",
+      "created": "创建时间",
+      "createdBy": "创建人",
+      "modified": "修改时间",
+      "modifiedBy": "修改人",
+      "versions": "版本",
+      "version": "版本 {number}",
+      "current": "当前",
+      "noVersions": "无历史版本。",
+      "moveTo": "移动到文件夹",
+      "replaceTitle": "替换文件",
+      "replaceBody": "上传此文件的新版本。旧版本将保留在版本历史中。",
+      "attachedTo": "已附加到记录",
+      "notAttached": "未附加到任何记录。",
+      "delete": {
+        "title": "删除此文件？",
+        "body": "该文件将从文件柜中永久删除，并从所有记录中取消附加。此操作无法撤销。"
+      }
+    },
+    "preview": {
+      "title": "预览",
+      "loading": "加载文件中…",
+      "loadFailed": "无法加载此文件的内容。",
+      "tooLarge": "此文件过大，无法在此预览。",
+      "unsupported": "此文件类型无法预览。请下载后打开。"
+    }
+  },
+  "upload": {
+    "dropFiles": "将文件拖放到此处或<browse>浏览</browse>",
+    "acceptHint": "PDF、图片、CSV、XLSX、DOCX、TXT · 最大 25 MB",
+    "tooLarge": "{name} 超过 25 MB 限制",
+    "uploading": "{count, plural, one {正在上传 # 个文件…} other {正在上传 # 个文件…}}",
+    "selectFolder": "选择要上传到的文件夹…",
+    "noFolderHint": "上传需要目标位置：请先在文件夹列表中选择一个文件夹。",
+    "selectFolderAction": "选择文件夹"
+  },
+  "attach": {
+    "title": "附加文件",
+    "description": "将文件柜中的文件附加到此记录。",
+    "searchPlaceholder": "搜索文件…",
+    "empty": "未找到文件。",
+    "attachExisting": "附加现有文件",
+    "uploadNew": "上传新文件"
+  },
+  "share": {
+    "title": "共享",
+    "subtitle": "默认情况下，公司所有人都可以查看此{kind}。在此向个人或角色授予额外访问权限（编辑或管理）；若要限制可见范围，请在“详情”中将文件夹设为私有。",
+    "kindFolder": "文件夹",
+    "kindFile": "文件",
+    "noGrants": "公司所有人可见。在下方添加个人或角色以授予编辑者或管理员访问权限。",
+    "addPrincipal": "添加个人或角色",
+    "selectPrincipal": "选择个人或角色…",
+    "usersGroup": "人员",
+    "rolesGroup": "角色",
+    "add": "添加",
+    "remove": "移除",
+    "you": "您",
+    "inheritedHint": "文件夹的访问权限将由其中的文件和子文件夹继承。",
+    "tiers": {
+      "viewer": "查看者",
+      "editor": "编辑者",
+      "manager": "管理员",
+      "viewerHint": "查看和下载",
+      "editorHint": "上传、重命名、移动、替换",
+      "managerHint": "完全控制，包括删除和共享"
+    }
+  },
+  "bulk": {
+    "selected": "{count, plural, one {已选 #} other {已选 #}}",
+    "download": "下载",
+    "delete": "删除",
+    "clear": "清除",
+    "selectAll": "全选",
+    "deleteConfirm": {
+      "title": "将所选项目移入回收站？",
+      "body": "所选文件和文件夹将移入回收站。您可以稍后将其恢复。"
+    },
+    "deleted": "已将 {count} 移入回收站",
+    "partialDeleted": "已将{done}项移入回收站 — 已跳过{skipped}项 ({reasons})",
+    "deleteFailed": "无法删除所选内容",
+    "downloadFailed": "无法下载所选内容",
+    "nothingDownloadable": "请选择要下载的文件",
+    "tooManyFiles": "最多可下载 {count} 个文件。请减少所选文件。",
+    "selectionTooLarge": "所选文件的未压缩大小超过 250 MB。请减少所选文件。",
+    "nothingAvailable": "所选文件均无法下载。请检查访问权限或选择其他文件。",
+    "downloadForbidden": "您无权下载这些文件。请联系管理员申请访问权限。"
+  },
+  "trash": {
+    "title": "回收站",
+    "link": "回收站",
+    "description": "已删除的文件和文件夹。可以将其恢复，或永久删除。",
+    "empty": "回收站为空。",
+    "back": "返回文件柜",
+    "restore": "恢复",
+    "deleteForever": "永久删除",
+    "purgeConfirm": {
+      "title": "永久删除？",
+      "body": "此项目及其内容将被永久删除。此操作无法撤销。"
+    },
+    "folderLabel": "文件夹",
+    "inLocation": "位于 {location}",
+    "restored": "已恢复",
+    "restoreFailed": "无法恢复",
+    "purged": "已永久删除",
+    "purgeFailed": "无法删除",
+    "purgeRetained": "此文件作为已过账记录的证据予以保留，无法永久删除。",
+    "purgeAttached": "此文件夹包含已关联到记录的文件，无法永久删除。",
+    "purgeSystem": "系统文件夹无法永久删除。",
+    "alreadyGone": "此项目已不存在。"
+  },
+  "activity": {
+    "title": "活动",
+    "empty": "暂无活动记录。",
+    "loadFailed": "无法加载活动记录。",
+    "events": {
+      "create": "创建",
+      "upload": "上传",
+      "rename": "重命名",
+      "move": "移动",
+      "replace": "上传了新版本",
+      "delete": "删除",
+      "restore": "恢复",
+      "share": "共享",
+      "unshare": "取消共享"
+    }
+  },
+  "toasts": {
+    "shareUpdated": "共享已更新",
+    "shareFailed": "无法更新共享",
+    "shareRemoved": "已移除访问权限",
+    "folderCreated": "文件夹已创建",
+    "folderCreateFailed": "无法创建文件夹",
+    "folderRenamed": "文件夹已重命名",
+    "folderRenameFailed": "无法重命名文件夹",
+    "folderMoved": "文件夹已移动",
+    "folderMoveFailed": "无法移动文件夹",
+    "folderDeleted": "文件夹已删除",
+    "folderDeleteFailed": "无法删除文件夹",
+    "fileRenamed": "文件已重命名",
+    "fileRenameFailed": "无法重命名文件",
+    "fileMoved": "文件已移动",
+    "fileMoveFailed": "无法移动文件",
+    "fileDeleted": "文件已删除",
+    "fileDeleteFailed": "无法删除文件",
+    "fileReplaced": "新版本已上传",
+    "fileReplaceFailed": "无法上传新版本",
+    "uploaded": "已上传 {name}",
+    "uploadFailed": "无法上传 {name}",
+    "attached": "文件已附加",
+    "attachFailed": "无法附加文件",
+    "detached": "文件已取消附加",
+    "detachFailed": "无法取消附加文件",
+    "linkCopied": "链接已复制",
+    "linkCopyFailed": "无法复制链接"
+  },
+  "fileTypes": {
+    "pdf": "PDF",
+    "image": "图片",
+    "csv": "CSV",
+    "spreadsheet": "电子表格",
+    "document": "文档",
+    "text": "文本",
+    "other": "文件"
+  },
+  "rowMenu": {
+    "open": "打开",
+    "openFolder": "打开文件夹",
+    "properties": "属性",
+    "manageAccess": "管理访问权限",
+    "copyLink": "复制链接"
+  },
+  "rename": {
+    "fileTitle": "重命名文件",
+    "folderTitle": "重命名文件夹"
+  },
+  "explicitFx": {
+    "label": "汇率",
+    "conversion": "{date}：1 {from} = {rate} {to}",
+    "unsaved": "未保存",
+    "sourceLine": "来源：{source}",
+    "clearedUnsaved": "组织汇率（未保存）",
+    "marketRates": "过账时的组织汇率（{from} 兑 {to}）",
+    "staleStored": "此汇率是为其他过账日期或其他法律实体记录的。保存前，请记录 {date} 的汇率，或改用组织汇率。",
+    "stalePending": "此汇率对应的过账日期或法律实体与单据当前的不同。请为 {date} 重新记录。",
+    "record": "记录汇率",
+    "change": "更改汇率",
+    "useMarketRates": "使用组织汇率",
+    "keepRecorded": "保留已记录的汇率",
+    "entityChanged": "请先保存法律实体的更改，再为其记录汇率。",
+    "currencyChanged": "请先保存币种的更改，再为其记录汇率。",
+    "editorTitle": "明确汇率",
+    "editorDescription": "将 {from} 换算为单据法律实体的功能货币 {to}，适用于 {date}。",
+    "rate": "汇率（1 {from} 折合 {to}）",
+    "source": "来源",
+    "sourcePlaceholder": "例如，银行确认书",
+    "reason": "原因",
+    "reasonPlaceholder": "此单据使用该汇率的原因",
+    "appliedOnSave": "保存单据时记录该汇率。",
+    "cancel": "取消",
+    "apply": "应用"
+  }
+}

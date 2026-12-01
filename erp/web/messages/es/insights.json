@@ -1,0 +1,215 @@
+{
+  "title": "Análisis",
+  "tabs": {
+    "cards": "Tarjetas",
+    "dashboards": "Paneles"
+  },
+  "viz": {
+    "table": "Tabla",
+    "bar": "Barras",
+    "line": "Líneas",
+    "area": "Área",
+    "pie": "Circular",
+    "empty": {
+      "noData": "No hay datos para esta consulta.",
+      "pickFields": "Elija una dimensión y al menos una medida para graficar esto.",
+      "unsupportedMoneyPrecision": "Este gráfico no puede conservar la precisión de estos importes. Consulte los resultados en una tabla."
+    },
+    "noRows": "No hay filas.",
+    "values": {
+      "yes": "Sí",
+      "no": "No",
+      "active": "Activo",
+      "inactive": "Inactivo"
+    }
+  },
+  "status": {
+    "published": "Publicado"
+  },
+  "actions": {
+    "publish": "Publicar",
+    "unpublish": "Retirar publicación"
+  },
+  "autosave": {
+    "saved": "Todos los cambios guardados",
+    "unsaved": "Cambios sin guardar…",
+    "failed": "El guardado automático falló",
+    "missingRevision": "No se pudo guardar: la tarjeta aún no tiene revisión. Recarga la tarjeta y sigue editando.",
+    "unusableRevision": "No se pudo confirmar el guardado: recarga la tarjeta y sigue editando."
+  },
+  "errors": {
+    "queryFailed": "La consulta falló",
+    "updateFailed": "La actualización falló"
+  },
+  "empty": {
+    "dashboardNoCards": "Este panel aún no tiene tarjetas."
+  },
+  "cards": {
+    "description": "Construya tarjetas de gráficos y tablas a partir de una consulta sobre el libro mayor y luego organícelas en paneles.",
+    "searchPlaceholder": "Buscar tarjetas…",
+    "emptyTitle": "Aún no hay tarjetas",
+    "emptyDescription": "Construya su primera tarjeta — elija un origen, defina qué medir y por qué agrupar, y seleccione un gráfico.",
+    "sourceColumn": "Origen",
+    "chartColumn": "Gráfico",
+    "newButton": "Nueva tarjeta",
+    "createDraftFailed": "No se pudo crear un borrador de tarjeta",
+    "filterEmptyTitle": "Ninguna tarjeta coincide con estos filtros",
+    "filterEmptyDescription": "Pruebe con otra búsqueda u otro filtro de estado."
+  },
+  "dashboards": {
+    "description": "Organice las tarjetas publicadas en paneles compartidos.",
+    "searchPlaceholder": "Buscar paneles…",
+    "emptyTitle": "Aún no hay paneles",
+    "emptyDescription": "Cree un panel y luego coloque en él sus tarjetas publicadas.",
+    "cardsColumn": "Tarjetas",
+    "newButton": "Nuevo panel",
+    "createDraftFailed": "No se pudo crear un borrador de panel"
+  },
+  "cardStudio": {
+    "untitled": "Tarjeta sin título",
+    "autosaveHint": "Los cambios se guardan automáticamente. La vista previa se actualiza en vivo.",
+    "nameRequiredToPublish": "Asigne un nombre a la tarjeta para publicarla",
+    "saveFailedRetry": "El guardado falló — corrija y reintente",
+    "namePlaceholder": "Gasto mensual por departamento",
+    "sourceLabel": "Origen",
+    "measuresTitle": "Medidas",
+    "measuresEmpty": "Agregue una medida para agregar datos (o déjelo vacío para una tabla de detalle).",
+    "ofRows": "de filas",
+    "selectFieldPlaceholder": "Seleccionar campo…",
+    "removeMeasure": "Quitar medida",
+    "groupByTitle": "Agrupar por",
+    "groupByEmpty": "Agrupe las filas por una dimensión para resumirlas.",
+    "binExact": "Exacto",
+    "bins": {
+      "day": "por día",
+      "week": "por semana",
+      "month": "por mes",
+      "quarter": "por trimestre",
+      "year": "por año"
+    },
+    "removeDimension": "Quitar dimensión",
+    "filtersTitle": "Filtros",
+    "filtersEmpty": "Sin filtros — la tarjeta abarca todas las filas.",
+    "removeFilter": "Quitar filtro",
+    "filterPlaceholderList": "a, b, c",
+    "filterPlaceholderNumber": "30",
+    "filterPlaceholderDate": "AAAA-MM-DD",
+    "filterPlaceholderValue": "Valor",
+    "previewRequestFailed": "La solicitud de vista previa falló",
+    "runningPreview": "Generando vista previa…",
+    "buildToPreview": "Construya una consulta para ver la vista previa.",
+    "rowCount": "{count, plural, one {# fila} other {# filas}}",
+    "capped": "(limitado a 10 000)",
+    "duration": "{ms} ms",
+    "publishedToast": "Tarjeta publicada",
+    "draftToast": "La tarjeta volvió a borrador",
+    "deleteConfirm": "¿Eliminar esta tarjeta? Se quitará de todos los paneles.",
+    "deleteFailed": "No se pudo eliminar la tarjeta",
+    "deletedToast": "Tarjeta eliminada",
+    "retrySave": "Reintentar",
+    "reloadLatest": "Recargar última",
+    "overwriteSave": "Guardar igualmente",
+    "reloadConfirm": "¿Recargar la última versión guardada? Se descartarán los cambios sin guardar."
+  },
+  "vizSettings": {
+    "category": "Categoría",
+    "auto": "Automático",
+    "value": "Valor",
+    "allMeasures": "Todas las medidas",
+    "stacked": "Apilado",
+    "horizontal": "Horizontal",
+    "smooth": "Suavizado",
+    "showValues": "Valores",
+    "hideLegend": "Ocultar leyenda"
+  },
+  "cardTile": {
+    "loadFailed": "No se pudo cargar esta tarjeta"
+  },
+  "builder": {
+    "back": "Paneles",
+    "untitled": "Panel sin título",
+    "pinToHome": "Fijar en inicio",
+    "unpin": "Desfijar",
+    "namePlaceholder": "Resumen ejecutivo",
+    "addCard": "Agregar una tarjeta:",
+    "noPublishedCards": "Aún no hay tarjetas publicadas. <link>Construya y publique una tarjeta</link> para colocarla aquí.",
+    "emptyEditor": "Agregue tarjetas publicadas arriba para construir este panel.",
+    "widths": {
+      "third": "Un tercio",
+      "half": "Mitad",
+      "twoThirds": "Dos tercios",
+      "full": "Completo"
+    },
+    "heights": {
+      "short": "Baja",
+      "medium": "Media",
+      "tall": "Alta"
+    },
+    "cardWidth": "Ancho de la tarjeta",
+    "cardHeight": "Alto de la tarjeta",
+    "removeCard": "Quitar tarjeta",
+    "unavailableCard": "Esta tarjeta no está disponible (eliminada o sin publicar).",
+    "pinnedToast": "Fijado en su inicio",
+    "unpinnedToast": "Desfijado",
+    "pinFailed": "No se pudo actualizar el fijado",
+    "publishedToast": "Panel publicado",
+    "draftToast": "El panel volvió a borrador",
+    "deleteConfirm": "¿Eliminar este panel?",
+    "deletedToast": "Panel eliminado",
+    "deleteFailed": "No se pudo eliminar el panel"
+  },
+  "aggs": {
+    "sum": "Suma",
+    "avg": "Promedio",
+    "count": "Cantidad",
+    "min": "Mínimo",
+    "max": "Máximo"
+  },
+  "operators": {
+    "eq": "es igual a",
+    "neq": "es distinto de",
+    "in": "es cualquiera de",
+    "not_in": "no es ninguno de",
+    "gt": "mayor que",
+    "gte": "en o después de / ≥",
+    "lt": "menor que",
+    "lte": "en o antes de / ≤",
+    "contains": "contiene",
+    "is_null": "está vacío",
+    "is_not_null": "tiene valor",
+    "last_n_days": "en los últimos N días",
+    "this_month": "es este mes",
+    "this_quarter": "es este trimestre",
+    "this_year": "es este año",
+    "ytd": "año a la fecha"
+  },
+  "measureLabels": {
+    "count": "Cantidad",
+    "sum": "Total {field}",
+    "avg": "Promedio {field}",
+    "min": "Mín {field}",
+    "max": "Máx {field}",
+    "binned": "{field} ({bin})",
+    "bins": {
+      "day": "día",
+      "week": "semana",
+      "month": "mes",
+      "quarter": "trimestre",
+      "year": "año"
+    }
+  },
+  "compileErrors": {
+    "unknown_source": "Origen desconocido “{subject}”",
+    "unknown_field": "Campo desconocido “{subject}”",
+    "unknown_aggregation": "Agregación desconocida “{subject}”",
+    "aggregation_needs_field": "La agregación “{subject}” necesita un campo",
+    "not_a_dimension": "“{subject}” no se puede usar para agrupar",
+    "not_a_measure": "“{subject}” no es una medida numérica",
+    "unknown_operator": "Operador de filtro desconocido “{subject}”",
+    "unknown_bin": "Intervalo de fecha desconocido “{subject}”",
+    "contains_needs_text": "El filtro “contiene” necesita un valor de texto",
+    "last_n_days_needs_number": "El filtro “en los últimos N días” necesita un número",
+    "no_columns": "La consulta no selecciona ninguna columna",
+    "timeout": "La consulta tardó demasiado — acote el rango o agregue filtros."
+  }
+}

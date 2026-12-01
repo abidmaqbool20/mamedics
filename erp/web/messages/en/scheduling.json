@@ -1,0 +1,595 @@
+{
+  "title": "Scheduling",
+  "description": "Plan people and resources by day or hour on configurable boards. Project schedules live on project records.",
+  "views": {
+    "grid": "Grid",
+    "targets": "By target",
+    "timeline": "Timeline",
+    "calendar": "Month",
+    "gantt": "Gantt",
+    "progress": "Progress",
+    "dispatch": "Dispatch"
+  },
+  "kinds": {
+    "customer": "Customer",
+    "project": "Project",
+    "location": "Location",
+    "code": "Schedule code"
+  },
+  "groupBy": {
+    "none": "No grouping",
+    "department": "By department",
+    "trade": "By trade",
+    "jobTitle": "By job title"
+  },
+  "toolbar": {
+    "board": "Board",
+    "peopleBoards": "People boards",
+    "taskBoards": "Task boards",
+    "views": "Views",
+    "previous": "Previous",
+    "next": "Next",
+    "today": "Today",
+    "range": "Days shown",
+    "days": "{count, plural, one {# day} other {# days}}",
+    "search": "Find people, resources or jobs",
+    "groupBy": "Group rows",
+    "density": "Toggle compact rows",
+    "undo": "Undo",
+    "undoWhat": "Undo {what}",
+    "redo": "Redo",
+    "settings": "Board settings",
+    "newBoard": "New board",
+    "more": "More",
+    "details": "Details",
+    "date": "Go to date",
+    "resourceBoards": "Resources",
+    "manageBoards": "Manage boards",
+    "display": "Display options",
+    "showHoursColumn": "Show booked hour column",
+    "email": "Email schedule",
+    "openBoard": "Open board",
+    "returnProject": "Return to project",
+    "retry": "Retry schedule load"
+  },
+  "empty": {
+    "title": "Set up your first board",
+    "description": "A board is a schedule for one part of your business: a crew booked by the day, a team on shifts, or your project schedules.",
+    "create": "Create a board",
+    "askAdmin": "Ask an administrator to create a schedule board in Setup."
+  },
+  "grid": {
+    "label": "Schedule grid",
+    "people": "{count, plural, one {# person} other {# people}}",
+    "hours": "Hours",
+    "onSite": "Booked",
+    "holiday": "Holiday",
+    "ungrouped": "Unassigned",
+    "borrowed": "Visiting",
+    "fromElsewhere": "Booked here from {department}",
+    "fillHandle": "Drag to repeat the selection",
+    "noPeople": "No people or resources are in this board’s scope.",
+    "noMatch": "No rows match the search.",
+    "selected": "{count} cells selected — type to book them all, Delete to clear, Ctrl+D or Ctrl+R to fill",
+    "hint": "Click a cell and type a code to book. Drag across cells to book many at once; paste straight from a spreadsheet.",
+    "readOnly": "You can view this board. Booking needs permission to manage schedules.",
+    "saving": "Saving…",
+    "clearSpotlight": "Show all jobs",
+    "resources": "{count, plural, one {# resource} other {# resources}}",
+    "noPeopleEditScope": "Edit who this board includes",
+    "noPeopleAsk": "Who appears on a board is set in its scope by whoever manages schedule boards. Ask your administrator to add you or your team."
+  },
+  "chip": {
+    "unassigned": "No target",
+    "draft": "Not yet published",
+    "elsewhere": "Booked on {board}",
+    "leave": "{type}: {hours} hours of leave",
+    "removal": "Removal waiting for publication",
+    "closed": "Closed"
+  },
+  "picker": {
+    "placeholder": "Type a code, customer, project or location",
+    "results": "Matching targets",
+    "cells": "{count} cells",
+    "detail": "Detail: {detail}",
+    "unavailable": "Not working",
+    "searching": "Searching…",
+    "none": "Nothing matches. Check the code or add the customer, project or schedule code first.",
+    "hint": "Add /detail or a time range like 6-14:30",
+    "keys": "↑↓ choose · Enter book · Esc cancel"
+  },
+  "menu": {
+    "book": "Book…",
+    "details": "Edit details",
+    "split": "Split into two half days",
+    "copy": "Copy",
+    "cut": "Cut",
+    "paste": "Paste",
+    "fillDown": "Fill down",
+    "fillRight": "Fill right",
+    "clear": "Clear bookings"
+  },
+  "history": {
+    "book": "booking {target}",
+    "clear": "{count, plural, one {removing a booking} other {removing # bookings}}",
+    "paste": "{count, plural, one {pasting a cell} other {pasting # cells}}",
+    "fill": "filling",
+    "copy": "copying a booking",
+    "move": "moving to {name}",
+    "split": "splitting the day",
+    "edit": "editing a booking",
+    "reschedule": "rescheduling",
+    "discard": "{count, plural, one {discarding a change} other {discarding # changes}}"
+  },
+  "notices": {
+    "someRefused": "{count} of {total} changes were not saved: {reason}",
+    "skippedLeave": "{count, plural, one {Skipped a day with recorded leave.} other {Skipped # days with recorded leave.}}",
+    "skippedLeaveRemedy": "Change the leave through its request if the person is working.",
+    "copied": "{count, plural, one {Copied a cell.} other {Copied # cells.}}",
+    "unknownCodes": "{count, plural, one {This code was not recognized: {codes}.} other {# codes were not recognized: {codes}.}}",
+    "unknownCodesRemedy": "Add them as schedule codes, customers or projects, then paste again.",
+    "published": "{count, plural, one {Published a change.} other {Published # changes.}}",
+    "dismiss": "Dismiss"
+  },
+  "publish": {
+    "pending": "{count, plural, one {# unpublished change} other {# unpublished changes}} for {people, plural, one {# row} other {# rows}}",
+    "explain": "Planned bookings; published changes are visible to the team.",
+    "action": "Publish",
+    "discard": "Discard changes",
+    "submit": "Submit for publication",
+    "submitted": "{count, plural, one {Submitted a change for publication.} other {Submitted # changes for publication.}}",
+    "flowExplain": "Publishing submits these changes through tenant Flows. With no approval gates, they publish immediately.",
+    "awaiting": "{count, plural, one {# change is} other {# changes are}} waiting for a publication decision.",
+    "awaitingFlow": "An approval Flow decides this publication in Approvals. The submitted changes stay locked until then.",
+    "openApprovals": "Open Approvals"
+  },
+  "drawer": {
+    "title": "Booking",
+    "save": "Save",
+    "remove": "Remove booking",
+    "updatedBy": "Last changed by {name}",
+    "otherBoard": "This booking belongs to {board}. Open that board to change it.",
+    "readOnly": "You can view this booking. Changing it needs permission to manage schedules.",
+    "draft": "This change is not published yet.",
+    "where": "Where",
+    "pickTarget": "Choose the booking destination",
+    "change": "Change",
+    "task": "Task",
+    "noTask": "Whole project",
+    "detail": "Detail",
+    "detailPlaceholder": "Area, unit or instruction",
+    "when": "When",
+    "wholeDay": "Whole day ({hours})",
+    "customHours": "Set hours",
+    "starts": "Starts",
+    "ends": "Ends",
+    "break": "Break (minutes)",
+    "overnight": "Ends the next day.",
+    "booked": "{hours} booked after the break.",
+    "repeat": "Also book on",
+    "notes": "Notes",
+    "notesPlaceholder": "What the crew needs to know",
+    "removalDraft": "This draft removes the published booking once its publication is applied.",
+    "awaitingApproval": "This change is in a publication waiting for its decision and cannot be edited.",
+    "governed": "Published under governed publication. Changes create a new revision that publishes through the next publication.",
+    "closedOn": "Closed on {date}. A closed shift cannot change.",
+    "openRequest": {
+      "awaiting_counterpart": "A {kind} request is waiting for the colleague's answer.",
+      "pending": "A {kind} request is waiting for approval."
+    },
+    "attendance": "Attendance",
+    "noAttendance": "Attendance has not been observed for this shift yet.",
+    "close": "Close shift",
+    "closeTitle": "Close this shift",
+    "closeExplain": "Closing records the shift's attendance as reviewed. A closed shift cannot change afterwards.",
+    "closed": "The shift was closed."
+  },
+  "targets": {
+    "where": "Target",
+    "count": "{count} booked rows",
+    "add": "Add a target",
+    "empty": "Nothing is booked in these dates yet.",
+    "available": "Free to book",
+    "allBooked": "Every row is booked or unavailable this day."
+  },
+  "timeline": {
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out"
+  },
+  "calendar": {
+    "person": "Person or resource",
+    "everyone": "Everyone",
+    "onLeave": "{count} on leave",
+    "more": "{count} more"
+  },
+  "tasks": {
+    "searchProjects": "Find a project",
+    "noCustomer": "No customer",
+    "noProjects": "No active projects are in this board's scope.",
+    "pickProject": "Choose a project.",
+    "openInScheduling": "Open in Scheduling",
+    "addTask": "Add task",
+    "taskName": "Task name",
+    "addMilestone": "Add milestone"
+  },
+  "progress": {
+    "task": "Task",
+    "budget": "Budget hours",
+    "actual": "Actual hours",
+    "complete": "Complete",
+    "completeFor": "Percent complete for {task}",
+    "earned": "Earned hours",
+    "factor": "Productivity",
+    "toComplete": "Hours to complete",
+    "estimate": "At completion",
+    "variance": "Variance",
+    "pending": "+{hours} pending",
+    "used": "{percent}% of budget hours used",
+    "noTasks": "This project has no tasks yet. Add them on the Gantt or the project's work breakdown.",
+    "explain": "Earned hours are percent complete × budget hours. Productivity is earned ÷ actual hours: above 1.00 the work is ahead of budget. Hours to complete assume the pace so far continues. Actual hours count approved time."
+  },
+  "newBoard": {
+    "title": "New board",
+    "description": "Pick the way this part of the business schedules. Everything stays adjustable in the board settings.",
+    "presets": {
+      "dispatch": {
+        "title": "Day dispatch",
+        "description": "Send people to a customer, site or job for the day. A two-week grid you type into; changes go out as you make them."
+      },
+      "shifts": {
+        "title": "Shift roster",
+        "description": "Part-day shifts by the hour, for stores, kitchens and front desks. Build the week, then publish it."
+      },
+      "continuous": {
+        "title": "Round-the-clock operations",
+        "description": "Day and night shifts that cross midnight, planned four weeks at a time for plants and around-the-clock teams."
+      },
+      "projects": {
+        "title": "Project schedule",
+        "description": "Project tasks on a Gantt with dependencies and the critical path, plus production progress."
+      },
+      "resources": {
+        "title": "Equipment and locations",
+        "description": "Reserve shared equipment units or locations by day or hour across projects."
+      },
+      "roster": {
+        "title": "Managed shift roster",
+        "description": "Recurring shift patterns, employee shift requests, optional approval of publishing and time-clock attendance with late, early and absent badges."
+      },
+      "service": {
+        "title": "Service dispatch",
+        "description": "Technician columns on a time axis with the queue of visits to schedule; assignments go live at once."
+      }
+    },
+    "name": "Name",
+    "namePlaceholder": "Field crews",
+    "code": "Code",
+    "subsidiary": "Legal entity",
+    "allSubsidiaries": "All legal entities",
+    "department": "Department",
+    "allDepartments": "Every department",
+    "location": "Location",
+    "allLocations": "Every location",
+    "project": "Project",
+    "allProjects": "Every active project",
+    "afterwards": "Booking hours, publishing and timesheet pre-fill can be changed in the board settings at any time.",
+    "cancel": "Cancel",
+    "create": "Create board",
+    "resourceKind": "Resource kind",
+    "equipment": "Equipment units",
+    "locations": "Locations"
+  },
+  "errors": {
+    "load": "The schedule could not be loaded.",
+    "save": "The change could not be saved.",
+    "publish": "The board could not be published.",
+    "search": "The search could not be completed."
+  },
+  "prefill": {
+    "fill": "Fill from schedule",
+    "timesheetHint": "Add the hours from your published bookings to empty days. Review them, then save.",
+    "crewHint": "Add the people booked to this project on this day. Review the hours, then save the lines.",
+    "ticketHint": "Add the crew booked to this project in the ticket period. Review the hours, then save.",
+    "nothing": "Every scheduled day already has hours.",
+    "filled": "{count, plural, one {Filled # day from the schedule.} other {Filled # days from the schedule.}} {skipped, plural, =0 {} one {# day already had hours.} other {# days already had hours.}} Review and save.",
+    "crewFilled": "{count, plural, one {Added # person from the schedule.} other {Added # people from the schedule.}} Review the hours and save the lines.",
+    "crewNothing": "Everyone booked to this project today is already on the sheet.",
+    "timeType": "Choose regular time type",
+    "reload": "Some scheduled people, tasks or time types changed. Close and reopen this ticket to load the current choices, then fill again."
+  },
+  "notify": {
+    "subject": "Your schedule changed — {board}",
+    "intro": "Hi {name}, {count, plural, one {one day on your schedule changed.} other {# days on your schedule changed.}}",
+    "booked": "{date}: booked at {target} {hours}",
+    "changed": "{date}: now {target} {hours}",
+    "removed": "{date}: removed from {target}",
+    "link": "See your schedule",
+    "footer": "You receive this because {board} notifies people when their schedule changes.",
+    "noTransport": "Email is not set up, so people were notified in OpenBooks only. Set up email in Admin → Email.",
+    "nativeDistribution": "Email schedules through a reviewed Schedule distribution Flow."
+  },
+  "mine": {
+    "tab": "Schedule",
+    "title": "My schedule",
+    "description": "Where you are booked and when, as published by your schedulers.",
+    "summary": "{days, plural, one {# day booked} other {# days booked}} · {hours}",
+    "empty": "Nothing is booked for you from {from} to {through}.",
+    "request": {
+      "open": "Request change",
+      "title": "Request a shift change",
+      "submit": "Send request",
+      "explain": "Your scheduler's approval Flow decides the request when one is configured; otherwise it applies as soon as you send it.",
+      "kind": "Request",
+      "changeExplain": "Ask for different hours on the same day.",
+      "swapExplain": "Offer to trade with a colleague's shift. The colleague accepts first.",
+      "releaseExplain": "Ask to be taken off this shift.",
+      "noCandidates": "No colleague has a published shift on this board within two weeks to swap with.",
+      "swapWith": "Colleague's shift",
+      "pickShift": "Choose a shift",
+      "applied": "Your request was applied to the schedule.",
+      "offered": "Your swap offer was sent to {name}.",
+      "submitted": "Your request is waiting for approval."
+    },
+    "requests": {
+      "title": "Shift requests",
+      "empty": "You have no shift requests.",
+      "offer": "{name} offers a swap",
+      "offers": "{count, plural, one {A colleague asked to swap shifts with you.} other {# colleagues asked to swap shifts with you.}}",
+      "review": "Review",
+      "accept": "Accept",
+      "decline": "Decline",
+      "withdraw": "Withdraw",
+      "acceptTitle": "Accept the swap",
+      "declineTitle": "Decline the swap"
+    }
+  },
+  "source": {
+    "explanation": "Imported scheduling evidence is read-only. It preserves the source date and instructions without creating worked time, changing employee status, or reserving new availability.",
+    "unknownHours": "Hours were not supplied by the source.",
+    "hidden": "This row was hidden in the original board; its evidence is retained.",
+    "multiple": "The source retained {count} records for this person and date. No record has been assumed to supersede another.",
+    "select": "Select source record",
+    "label": "Source label",
+    "result": "Source description",
+    "hours": "Hours",
+    "origin": "Source"
+  },
+  "boards": {
+    "description": "List, configure and archive scheduling boards.",
+    "return": "Back to schedule"
+  },
+  "recipients": {
+    "title": "Board resource recipients"
+  },
+  "distribution": {
+    "title": "Email schedule",
+    "close": "Close",
+    "preview": "Preview report",
+    "send": "Send reviewed schedule",
+    "working": "Preparing…",
+    "refused": "Schedule distribution could not be completed.",
+    "explanation": "Choose personal reports or a whole-board report for every selected recipient. Published bookings and literal source-date observations are shown separately. Sending uses your enabled Schedule distribution Flow and configured email provider.",
+    "everyone": "Everyone in the chosen audience",
+    "reason": "Reason for sending",
+    "queued": "The reviewed schedule is queued for email delivery.",
+    "deliveryStatus": "Queued is not delivered. Follow the native Flow run, Email log and delivery audit for actual provider results.",
+    "version": "Reviewed version",
+    "recipients": "Exact recipients and associated schedules",
+    "missingEmail": "Email missing",
+    "report": "Recipient schedule report preview",
+    "flows": "Configure native Flows",
+    "contacts": "Resource delivery contacts",
+    "sharing": "Report sharing",
+    "personal": "Each recipient’s own schedule/resources",
+    "wholeBoard": "The whole visible board schedule for each recipient",
+    "wholeBoardReview": "Every selected recipient will receive the whole reviewed board report, including other people/resources. Board Settings must explicitly allow this sharing within the board’s legal entity.",
+    "cohort": "Employee audience",
+    "cohorts": {
+      "scope": "Current board-scope and borrowed employees",
+      "scheduled": "Current employees scheduled in these dates",
+      "supervisors": "Supervisors of relevant employees",
+      "self": "My own schedule"
+    },
+    "includePdf": "Attach landscape PDF",
+    "message": "Email message",
+    "additionalContacts": "Additional native contacts",
+    "additionalHelp": "Optional contacts receive the whole reviewed board report, even when they are not scheduled. Choose visible native contacts and review sharing before sending.",
+    "contactSearch": "Search native contacts",
+    "chooseContact": "Choose an additional contact",
+    "refineSearch": "More contacts match. Refine the search to see the intended contact.",
+    "downloadPdf": "Download reviewed PDF",
+    "excludedHistory": "{count} historical people are retained in the report but excluded from current employee delivery.",
+    "additionalRoles": "Native role/group recipients",
+    "roleHelp": "Optional native application roles resolve their currently active members to visible People contacts at each send. Review the full board sharing before including a group.",
+    "chooseRole": "Choose a native role",
+    "recipientMode": "Recipient selection",
+    "modes": {
+      "selected": "Selected native recipients only",
+      "automatic": "Automatic board audience only",
+      "combined": "Automatic audience and selected recipients"
+    },
+    "nativeContacts": "Native contact recipients",
+    "pdfLayout": "PDF layout",
+    "pdfFields": {
+      "paperSize": "Paper size",
+      "orientation": "Orientation",
+      "marginMm": "Margins (mm)",
+      "density": "Spacing",
+      "daysPerSection": "Date columns per section (7 or 14)",
+      "detail": "Cell detail",
+      "style": "Visual style",
+      "accentColor": "Accent color",
+      "showLegend": "Show assignment color legend",
+      "shadeWeekends": "Shade configured weekends",
+      "colorTreatment": "Color treatment",
+      "colorIntensity": "Color tint (%)"
+    },
+    "pdfOptions": {
+      "paperSize": {
+        "letter": "US Letter",
+        "a4": "A4",
+        "legal": "US Legal",
+        "tabloid": "Tabloid"
+      },
+      "orientation": {
+        "portrait": "Portrait",
+        "landscape": "Landscape"
+      },
+      "density": {
+        "standard": "Standard",
+        "compact": "Compact"
+      },
+      "detail": {
+        "assignments": "Assignments",
+        "hours": "Assignments and hours",
+        "full": "Full evidence"
+      },
+      "style": {
+        "modern": "Modern",
+        "classic": "Classic"
+      },
+      "colorTreatment": {
+        "subtle": "Subtle accents",
+        "strong": "Strong fills"
+      }
+    },
+    "editor": {
+      "bold": "Bold",
+      "italic": "Italic",
+      "underline": "Underline",
+      "bullets": "Bullets",
+      "numbered": "Numbered list",
+      "link": "Link",
+      "linkAddress": "Link address",
+      "apply": "Apply link",
+      "invalid": "Use at most 4000 characters and safe links."
+    }
+  },
+  "roster": {
+    "title": "Roster",
+    "reason": "Reason",
+    "tabs": {
+      "recurring": "Recurring shifts",
+      "requests": "Shift requests",
+      "attendance": "Attendance"
+    },
+    "recurring": {
+      "explain": "Assign a shift pattern to a person to book their shifts automatically. Bookings you change by hand are kept; started shifts are never touched.",
+      "assign": "Assign pattern",
+      "noPatterns": "No active shift patterns apply to this board.",
+      "noPatternsRemedy": "Add one in Setup → Shift patterns, for this board's legal entity or for every legal entity.",
+      "person": "Person",
+      "pickPerson": "Choose a person",
+      "pattern": "Pattern",
+      "pickPattern": "Choose a pattern",
+      "from": "From",
+      "to": "Through (optional)",
+      "empty": "Nobody on this board has a recurring shift pattern yet.",
+      "window": "{from} to {to}",
+      "openWindow": "From {from}",
+      "status": {
+        "active": "Active",
+        "ended": "Ended",
+        "cancelled": "Cancelled"
+      },
+      "generatedThrough": "Booked through {date}",
+      "generated": "Generated through {through}: {created} added, {revised} updated, {removed} removed, {kept} kept as changed by hand.",
+      "generate": "Generate",
+      "omit": "Skip a day",
+      "end": "End",
+      "cancel": "Cancel",
+      "endTitle": "End {name}'s pattern",
+      "endExplain": "Choose the first date the pattern no longer books. Its future bookings from that date are removed.",
+      "cancelTitle": "Cancel {name}'s pattern",
+      "cancelExplain": "The assignment stops and its future bookings are removed. Started and past shifts stay as they are.",
+      "omitTitle": "Skip an occurrence",
+      "omitExplain": "Choose the date the pattern should not book.",
+      "slot": "Shift",
+      "slotLabel": "Cycle day {day}: {starts}–{ends}",
+      "chooseTitle": "Use these times",
+      "starts": "Start time",
+      "ends": "End time",
+      "useTimes": "Use these times",
+      "omitted": "Skipped {date}",
+      "selected": "{date}: {starts} to {ends}",
+      "revoke": "Restore",
+      "revokeTitle": "Restore the occurrence"
+    },
+    "requests": {
+      "explain": "Employees ask to release, change or swap their published shifts from My schedule. A configured approval Flow decides them in Approvals; without one they apply when submitted.",
+      "show": "Show",
+      "open": "Open",
+      "all": "Recent",
+      "empty": "No shift requests to show.",
+      "kinds": {
+        "release": "Release",
+        "change": "Change",
+        "swap": "Swap"
+      },
+      "status": {
+        "awaiting_counterpart": "Waiting for colleague",
+        "pending": "Waiting for approval",
+        "approved": "Applied",
+        "declined": "Declined",
+        "withdrawn": "Withdrawn"
+      },
+      "proposed": "Requested: {span}",
+      "swapWith": "Swap with {name}: {span}",
+      "noApproval": "No approval Flow applied; applied when submitted.",
+      "decidedBy": "Decided by {name}",
+      "openApprovals": "Open in Approvals"
+    },
+    "attendance": {
+      "observeTitle": "Observe attendance",
+      "observeExplain": "Compare published shifts from {from} to {through} with the device check-ins received so far.",
+      "observe": "Observe attendance",
+      "report": "Attendance exceptions",
+      "summary": "{present} present, {absent} absent, {waiting} waiting for a device, {refused} not observed.",
+      "importTitle": "Import check-ins",
+      "importExplain": "Upload a device export as CSV with the columns source_event_id, source_worker_id, kind (clock_in, clock_out, break_start, break_end or void), occurred_at with its UTC offset, and optionally source_version. Every column is kept as evidence.",
+      "noDevices": "No active attendance devices are registered for your legal entities.",
+      "noDevicesRemedy": "Register one in Setup → Attendance devices and map its worker identifiers.",
+      "device": "Device",
+      "file": "CSV file",
+      "completeThrough": "Complete through (optional)",
+      "completeThroughHelp": "The instant up to which the device has sent every check-in, with its offset; the device clock is in {zone}. Leave empty when the export may be partial.",
+      "badWatermark": "The completeness time needs a date, a time and a UTC offset.",
+      "parsed": "{count} check-ins read, {problems} lines refused.",
+      "admit": "Import check-ins",
+      "admitted": "Imported {count} check-ins; {replayed} were already recorded.",
+      "csv": {
+        "empty": "The file has no check-in rows.",
+        "missingColumn": "The header has no {column} column.",
+        "duplicate": "Line {line} repeats the event and version on line {first}.",
+        "kind": "Line {line} has a kind other than clock_in, clock_out, break_start, break_end or void.",
+        "time": "Line {line} needs occurred_at as a date and time with its UTC offset.",
+        "version": "Line {line} needs source_version as a whole number of at least 1.",
+        "blank": "Line {line} has no source_event_id or source_worker_id.",
+        "columns": "Line {line} has a different number of columns than the header.",
+        "remedy": "Correct the export and choose the file again; nothing was imported."
+      }
+    }
+  },
+  "attendance": {
+    "status": {
+      "waiting_for_sync": "Waiting for device",
+      "absent": "Absent",
+      "present": "Present",
+      "voided": "Voided"
+    },
+    "flags": {
+      "absent": "Absent",
+      "late": "Arrived late",
+      "leftEarly": "Left early",
+      "overBreak": "Break over plan",
+      "waiting": "Waiting for device check-ins"
+    },
+    "short": {
+      "absent": "Absent",
+      "late": "Late",
+      "leftEarly": "Early",
+      "overBreak": "Break",
+      "waiting": "Sync"
+    }
+  }
+}

@@ -1,0 +1,1121 @@
+{
+  "title": "期末结账",
+  "description": "按会计期间结账各模块，配以数据库强制的过账管控。",
+  "workspaceDescription": "从就绪评估到发布，运行受控且有据可查的结账流程。每次审签都与其所批准的总账状态保持关联。",
+  "importedPeriodLockReason": "导入的源系统期间状态",
+  "searchPlaceholder": "搜索会计期间…",
+  "stageNavigation": "结账阶段",
+  "continuousValidation": "持续与总账校验 · 上次检查 {at}",
+  "runTitle": "{period} 结账",
+  "runDescription": "{book} · {blueprint} v{version}",
+  "filters": {
+    "book": "会计账簿",
+    "fiscalYear": "会计年度",
+    "fyOption": "FY {year}",
+    "status": "状态"
+  },
+  "table": {
+    "period": "会计期间",
+    "range": "范围",
+    "entries": "分录",
+    "debits": "借方",
+    "rangeValue": "{start} → {end}",
+    "status": "状态",
+    "readiness": "就绪度",
+    "closedBy": "关账人",
+    "closedByDetail": "{name}，{date}",
+    "action": "操作",
+    "lockedDetail": "{modules}已锁定 · {book}"
+  },
+  "modules": {
+    "ar": "应收",
+    "ap": "应付",
+    "banking": "银行",
+    "assets": "资产",
+    "tax": "税务",
+    "gl": "总账"
+  },
+  "status": {
+    "closed": "已结账",
+    "open": "未结账"
+  },
+  "runStatus": {
+    "not_started": "未开始",
+    "draft": "草稿",
+    "in_progress": "进行中",
+    "review": "审核中",
+    "approved": "已审批",
+    "closed": "已结账",
+    "published": "已发布",
+    "cancelled": "已取消"
+  },
+  "stages": {
+    "scope": "范围",
+    "readiness": "就绪评估",
+    "execute": "执行",
+    "review": "审核",
+    "lock": "锁定",
+    "publish": "发布"
+  },
+  "actions": {
+    "start": "开始结账",
+    "starting": "正在开始…",
+    "manageBooks": "管理账簿",
+    "resume": "继续",
+    "backToPeriods": "返回会计期间",
+    "revalidate": "重新校验",
+    "runRevaluation": "运行外币重估",
+    "runConsolidation": "运行合并",
+    "startTask": "开始",
+    "complete": "完成",
+    "submitReview": "提交审核",
+    "approve": "审批",
+    "requestChanges": "要求修改",
+    "addEvidence": "添加证据",
+    "resolveException": "打开工作区",
+    "takeAction": "采取行动",
+    "requestApproval": "请求审批",
+    "attest": "鉴证并审批结账",
+    "reviewApprovals": "查看审批",
+    "configureApprovalFlow": "配置审批流程",
+    "documentation": "文档",
+    "lockPeriod": "锁定期间",
+    "publish": "发布结账包",
+    "downloadBinder": "下载不可变审计档案",
+    "viewReopenRequests": "重开申请"
+  },
+  "errors": {
+    "actionFailed": "无法完成该结账操作"
+  },
+  "messages": {
+    "refresh": "结账状态已刷新",
+    "request_approval": "结账已提交审批",
+    "attest": "负责人鉴证已记录",
+    "close": "期间已锁定",
+    "publish": "结账包已发布",
+    "taskUpdated": "任务已更新",
+    "revaluationPosted": "外币余额已重估",
+    "consolidationPosted": "所有权调整、汇率和抵销已过账",
+    "consolidationReversed": "已冲销先前的抵销；本期没有生效的抵销",
+    "evidenceAdded": "证据已附加",
+    "automationComplete": "结账自动化已完成"
+  },
+  "metrics": {
+    "readiness": "就绪度",
+    "liveLedger": "实时总账管控",
+    "progress": "进度",
+    "tasksComplete": "{total} 项任务中已完成 {completed} 项",
+    "criticalPath": "关键路径",
+    "clear": "无阻碍",
+    "historicalDays": "历史上于第 {days} 天完成",
+    "noPredictedBlocker": "无历史阻碍项"
+  },
+  "scope": {
+    "title": "结账范围",
+    "description": "本次结账运行的不可变上下文。",
+    "period": "会计期间",
+    "book": "会计账簿",
+    "blueprint": "蓝图",
+    "target": "目标结账日期",
+    "entities": "实体",
+    "selectedEntities": "{count, plural, one {# 个已选实体} other {# 个已选实体}}",
+    "allEntities": "所有实体",
+    "package": "报告包",
+    "noPackage": "未选择报告包"
+  },
+  "rehearsal": {
+    "title": "结账预演",
+    "description": "创建一个截至指定时点的沙箱，以预演调整、合并和报表，而不影响正式账簿。",
+    "action": "在沙箱中预演"
+  },
+  "readiness": {
+    "title": "总账就绪度",
+    "description": "实时诊断可检测阻碍项，并在账簿变动时使过期的审签失效。",
+    "score": "就绪",
+    "clear": "无阻碍性总账异常。",
+    "affectedDocuments": "受影响的单据：{list}",
+    "periodRemedyNeedsCloseRun": "添加会计期间需要“执行结账任务和校验”权限——请联系您的财务主管或管理员。"
+  },
+  "diagnostics": {
+    "drafts-open": {
+      "title": "仍存在未过账活动",
+      "message": "{count, plural, one {本期间内仍有 # 笔草稿或待处理交易。} other {本期间内仍有 # 笔草稿或待处理交易。}}"
+    },
+    "posting-period-missing": {
+      "title": "交易需要会计期间",
+      "message": "{count, plural, one {有 # 笔交易没有准确的会计期间归属。请在结账前先行指定。} other {有 # 笔交易没有准确的会计期间归属。请在结账前先行指定。}}"
+    },
+    "bank-unreconciled": {
+      "title": "现金科目需要对账",
+      "message": "{count, plural, one {有 # 个可对账科目未截至期末完成审签。} other {有 # 个可对账科目未截至期末完成审签。}}"
+    },
+    "depreciation-unposted": {
+      "title": "折旧仍未过账",
+      "message": "{count, plural, one {仍有 # 条计划折旧行未过账。} other {仍有 # 条计划折旧行未过账。}}"
+    },
+    "recognition-unposted": {
+      "title": "收入确认仍未过账",
+      "message": "{count, plural, one {仍有 # 条计划确认行未过账。} other {仍有 # 条计划确认行未过账。}}"
+    },
+    "unbilled-revenue-unaccrued": {
+      "title": "未开票收入计提不是最新的",
+      "message": "{count, plural, other {# 项项目计提需要过账或修正配置。}}"
+    },
+    "fx-missing": {
+      "title": "缺少外币汇率",
+      "message": "{count, plural, one {有 # 种交易货币没有可用的期末即期汇率。} other {有 # 种交易货币没有可用的期末即期汇率。}}"
+    },
+    "fx-unrevalued": {
+      "title": "外币余额未重估",
+      "message": "{count, plural, one {有 # 项外币货币性余额未按期末汇率重估。} other {有 # 项外币货币性余额未按期末汇率重估。}}"
+    },
+    "fx-reversal-period-missing": {
+      "title": "缺少供重估冲销的后续期间",
+      "message": "外币余额需要重估，但不存在可供强制冲销落入的后续会计期间。请先生成下一个会计年度期间，再运行重估。"
+    },
+    "intercompany-residual": {
+      "title": "关联方往来未能抵销",
+      "message": "{count, plural, one {有 # 个抵销科目存在非零的集团残值。} other {有 # 个抵销科目存在非零的集团残值。}}"
+    },
+    "consolidated-rates-missing": {
+      "title": "缺少合并汇率",
+      "message": "{count, plural, one {有 # 个抵销科目载有境外实体活动，但缺少本期合并汇率。请在抵销前先推导合并汇率。} other {有 # 个抵销科目载有境外实体活动，但缺少本期合并汇率。请在抵销前先推导合并汇率。}}"
+    },
+    "material-variances": {
+      "title": "重大波动需要说明",
+      "message": "{count, plural, one {有 # 个科目超过已配置的重要性阈值。} other {有 # 个科目超过已配置的重要性阈值。}}"
+    },
+    "project-loss-unassessed": {
+      "title": "亏损合同需要进行亏损评估",
+      "message": "{count, plural, other {#个项目的预计成本超过合同金额，且本期未应用亏损评估。请在 预计负债及或有事项 中评估预计亏损。}}"
+    },
+    "posting-effects-incomplete": {
+      "title": "过账后处理未完成",
+      "message": "已过账单据的库存或收入后续处理未完成。请解决错误，在单据上填写复核理由并重试最终失败的处理，等待处理完成后再关闭总账期间。"
+    },
+    "commerce-orders-incomplete": {
+      "title": "账簿缺少网店销售",
+      "message": "{count, plural, one {有 # 个渠道订单缺失或未过账，需在结账前处理。} other {有 # 个渠道订单缺失或未过账，需在结账前处理。}}"
+    },
+    "commerce-storefront-unreachable": {
+      "title": "有网店无法连通",
+      "message": "{count, plural, one {有 # 个渠道日期未能与网店核对。} other {有 # 个渠道日期未能与网店核对。}}"
+    },
+    "commerce-payouts-unposted": {
+      "title": "有结算尚未过账",
+      "message": "{count, plural, one {有 # 个结算批次待过账或补充销售证据。} other {有 # 个结算批次待过账或补充销售证据。}}"
+    },
+    "commerce-clearing-residual": {
+      "title": "清算科目留有余额",
+      "message": "{count, plural, one {有 # 个清算科目与在途未达账项不一致。} other {有 # 个清算科目与在途未达账项不一致。}}"
+    },
+    "commerce-stored-value-gap": {
+      "title": "礼品卡负债对不上",
+      "message": "{count, plural, one {有 # 个负债科目与未兑卡券对不上。} other {有 # 个负债科目与未兑卡券对不上。}}"
+    },
+    "commerce-deferred-gap": {
+      "title": "递延收入对不上",
+      "message": "{count, plural, one {有 # 个递延科目与未确认计划对不上。} other {有 # 个递延科目与未确认计划对不上。}}"
+    },
+    "commerce-contract-cost-gap": {
+      "title": "资本化合同成本对不上",
+      "message": "{count, plural, one {有 # 项成本资产与账面分录对不上。} other {有 # 项成本资产与账面分录对不上。}}"
+    },
+    "commerce-exceptions-open": {
+      "title": "有渠道异常待处理",
+      "message": "{count, plural, one {有 # 个挂起的订单或事件待处理。} other {有 # 个挂起的订单或事件待处理。}}"
+    },
+    "intercompany-unreconciled": {
+      "title": "公司间余额不一致",
+      "message": "{count, plural, one {# 对法人的公司间余额不一致。关账前请检查公司间对账。} other {# 对法人的公司间余额不一致。关账前请检查公司间对账。}}"
+    },
+    "period-end-journals-pending": {
+      "title": "期末结账分录不是最新的",
+      "message": "{count, plural, other {# 个法人实体或政策条件需要生成或更正期末结账分录。}}"
+    },
+    "book-replication-incomplete": {
+      "title": "完整账簿缺少交易",
+      "message": "{count, plural, other {# 笔交易尚未复制到完整账簿。请在账簿复制中记录补齐。}}"
+    },
+    "prepaid-amortization-unposted": {
+      "title": "预付费用摊销尚未过账",
+      "message": "{count, plural, one {有 # 个到期摊销期间尚未过账。} other {有 # 个到期摊销期间尚未过账。}}"
+    },
+    "equity-compensation-unposted": {
+      "title": "股权激励尚未过账",
+      "message": "{count} 个法律实体截至期末的股权激励尚未过账。"
+    },
+    "equity-interest-unaccrued": {
+      "title": "票据利息尚未计提",
+      "message": "{count} 个法律实体截至期末的可转换票据利息尚未计提。"
+    },
+    "balancing-segment-residual": {
+      "title": "平衡分段残额",
+      "message": "{count} 个分段值存在总账残额。关闭期间前请检查分段分配和有效清算政策。"
+    },
+    "project-loss-owner-unresolved": {"title": "合同项目缺少所属主体", "message": "{count, plural, other {#个合同项目未设置子公司，因此无法计量或评估其亏损。请在项目中分配子公司。}}"}
+  },
+  "severity": {
+    "info": "信息",
+    "warning": "警告",
+    "error": "错误",
+    "critical": "严重"
+  },
+  "workstreams": {
+    "readiness": "就绪评估",
+    "banking": "银行",
+    "sales": "销售",
+    "ar": "应收款",
+    "ap": "应付款",
+    "assets": "固定资产",
+    "tax": "税务",
+    "payroll": "薪酬",
+    "intercompany": "关联方往来",
+    "gl": "总账",
+    "review": "审核",
+    "publish": "发布"
+  },
+  "gates": {
+    "none": "无关卡",
+    "soft": "软关卡",
+    "hard": "硬关卡"
+  },
+  "taskStatus": {
+    "blocked": "受阻",
+    "ready": "就绪",
+    "in_progress": "进行中",
+    "submitted": "待审核",
+    "changes_requested": "已要求修改",
+    "complete": "完成",
+    "waived": "已豁免",
+    "invalidated": "需要重新校验"
+  },
+  "tasks": {
+    "dependencies": "依赖于：{dependencies}",
+    "notePlaceholder": "添加备注或证据摘要…",
+    "revalidateReason": "需要重新审核：{what, select, ledger {账簿} reconciliations {银行对账} rates {汇率或政策} other {账目}}已更改。"
+  },
+  "lock": {
+    "title": "受控期间锁定",
+    "description": "操作性子账在总账之前锁定。锁定应用后，数据库将拒绝任何过账。",
+    "blockedTitle": "审批受阻",
+    "blockedDescription": "{count, plural, one {仍有 # 项硬关卡任务} other {仍有 # 项硬关卡任务}}。",
+    "approvalTitle": "审批与锁定",
+    "approvalDescription": "所需审批由组织的 Flows 定义。审批后总账发生任何变更都会重新开启复核。",
+    "ownerTitle": "负责人鉴证与锁定",
+    "ownerDescription": "对于负责人管理的结账，请复核报表并记录本期已就绪的原因。该鉴证与当前总账状态精确绑定。",
+    "attestationLabel": "这些账簿为何已具备结账条件？",
+    "attestationPlaceholder": "例如：试算平衡表、资产负债表和利润表已复核；银行活动已对账，本期所有已知交易均已过账。",
+    "confirmLock": "锁定本期的应收、应付、银行、资产、税务和总账？在受控重新开启获批之前，新的过账将被拒绝。",
+    "complete": "期间已由 {name} 锁定"
+  },
+  "lockStates": {
+    "open": "未锁定",
+    "soft_closed": "软结账",
+    "closed": "已结账"
+  },
+  "publish": {
+    "package": "结账报告包",
+    "description": "审核已配置的输出，然后冻结证据档案并发布报告包。",
+    "confirm": "发布并冻结本次结账包及其不可变审计档案？",
+    "complete": "报告包已由 {name} 发布",
+    "lockFirst": "发布前请应用已批准的期间锁定。",
+    "awaitingApproval": "发布前请完成结账审核和审批流程。",
+    "noteLabel": "发布说明",
+    "notePlaceholder": "添加关于本次发布的说明…",
+    "noteRequired": "重新发布修正后的报告包属于追溯重述：请说明变更内容。"
+  },
+  "timeline": {
+    "title": "不可变结账时间线",
+    "description": "任务、证据、失效、审批、锁定和发布，统一记录于一条审计轨迹中。",
+    "system": "系统"
+  },
+  "events": {
+    "run": {
+      "started": "结账运行已开始",
+      "data_changed": "总账变动使先前工作失效",
+      "approval_requested": "已请求结账审批",
+      "approval_withdrawn": "结账审批已撤回",
+      "owner_attested": "负责人已鉴证账簿就绪",
+      "approval_rejected": "结账审批已拒绝",
+      "approved": "结账已获得最终审批",
+      "closed": "期间锁定已应用",
+      "published": "结账包已发布"
+    },
+    "task": {
+      "start": "任务已开始",
+      "submit": "任务已提交",
+      "complete": "任务已完成",
+      "approve": "任务已审批",
+      "request_changes": "已要求修改",
+      "waive": "任务已豁免",
+      "evidence_added": "证据已附加"
+    },
+    "automation": {
+      "completed": "自动化已完成",
+      "failed": "自动化失败"
+    }
+  },
+  "reports": {
+    "balance-sheet": "资产负债表",
+    "pnl": "利润表",
+    "cash-flow": "现金流量表",
+    "trial-balance": "试算平衡表",
+    "general-ledger": "总账"
+  },
+  "defaultData": {
+    "calendar": {
+      "name": "标准会计日历"
+    },
+    "blueprint": {
+      "name": "标准结账",
+      "description": "总账原生的月度、季度和年末结账"
+    },
+    "policies": {
+      "materialVariance": {
+        "name": "重大差异审核",
+        "description": "标记同时超过绝对阈值和百分比阈值的科目变动。"
+      },
+      "independentApproval": {
+        "name": "独立最终审批",
+        "description": "结账运行的发起人不能提供控制人最终审批。"
+      },
+      "controlledReopen": {
+        "name": "受控重新开启",
+        "description": "重新开放需要填写原因、通过组织的 Flows 处理并设置到期时间。"
+      },
+      "sourceReconciliationEvidence": {
+        "name": "源系统对账证据",
+        "description": "镜像可将银行科目审签至源系统的已对账日期。如需强制使用导入对账单，请关闭此项。"
+      }
+    },
+    "package": {
+      "name": "管理结账包",
+      "description": "核心财务报表和结账证据档案"
+    }
+  },
+  "defaultSteps": {
+    "drafts-cleared": {
+      "title": "清理未过账和待处理交易",
+      "description": "处理属于本期间的草稿日记账和交易。"
+    },
+    "bank-reconciled": {
+      "title": "对账每个现金科目",
+      "description": "所有可对账科目都必须截至期末完成审签。"
+    },
+    "ar-cutoff": {
+      "title": "完成应收款截止",
+      "description": "确认开票完整性、未核销收款、贷记和账龄异常。"
+    },
+    "ap-cutoff": {
+      "title": "完成应付款截止",
+      "description": "确认发票完整性、未入账负债、贷记和付款截止。"
+    },
+    "depreciation-posted": {
+      "title": "过账固定资产折旧",
+      "description": "运行计划折旧并处理异常。"
+    },
+    "recognition-posted": {
+      "title": "过账收入确认",
+      "description": "运行计划收入确认并处理异常。"
+    },
+    "unbilled-revenue-accrued": {
+      "title": "计提未开票收入",
+      "description": "计提截至期末已完成但尚未开票的工时与材料工作；该计提于下一期间首日自动冲回。"
+    },
+    "fx-ready": {
+      "title": "校验外币汇率覆盖情况",
+      "description": "每种交易货币都必须有可用的期末汇率。"
+    },
+    "fx-revalued": {
+      "title": "重估外币余额",
+      "description": "将未清的外币银行、应收和应付余额按期末汇率重新计价。"
+    },
+    "intercompany-balanced": {
+      "title": "对账关联方往来",
+      "description": "关联方科目必须在抵销前保持平衡。"
+    },
+    "consolidation": {
+      "title": "推导汇率并过账抵销",
+      "description": "完成多实体账簿的合并调整。"
+    },
+    "variance-review": {
+      "title": "说明重大波动",
+      "description": "对照上期审核科目变动并保留说明。"
+    },
+    "controller-approval": {
+      "title": "控制人审签",
+      "description": "复核结账准备情况、异常、凭证和报告。"
+    },
+    "financial-review": {
+      "title": "复核财务报表",
+      "description": "完成复核前，请检查试算平衡表、资产负债表和利润表是否完整，以及是否存在异常余额。"
+    },
+    "lock-subledgers": {
+      "title": "锁定操作性子账",
+      "description": "在总账之前锁定应收、应付、银行、资产和税务。"
+    },
+    "lock-gl": {
+      "title": "锁定总账",
+      "description": "在每项前置条件通过后，应用数据库强制的总账锁定。"
+    },
+    "publish-package": {
+      "title": "发布结账包",
+      "description": "冻结结账档案并发布已配置的报告包。"
+    },
+    "commerce-complete": {
+      "title": "证明商务完整性",
+      "description": "每一笔网店销售都已入账：订单与网店一致，结算已过账，清算为零，负债结转相符。"
+    },
+    "period-end-journals": {
+      "title": "过账期末结账分录",
+      "description": "通过明确的结账分录将会计年度的收入和费用科目结转至留存收益，并在政策要求时开立下一年度。"
+    },
+    "book-replication-complete": {
+      "title": "确认完整账簿已齐全",
+      "description": "截至期末的每笔交易都已复制到每个完整复制的账簿。"
+    },
+    "prepaid-amortized": {
+      "title": "摊销预付费用",
+      "description": "过账生效摊销计划中在期间末日前结束的每个摊销期间。"
+    },
+    "equity-compensation-posted": {
+      "title": "过账股权激励",
+      "description": "为每个有股权授予的法律实体过账截至期末的股权激励运行：股份支付费用和限制性股票解禁。"
+    },
+    "equity-interest-accrued": {
+      "title": "计提可转换票据利息",
+      "description": "为每个有可转换票据的法律实体过账截至期末的票据利息运行。"
+    },
+    "asset-capitalization-reviewed": {
+      "title": "审核资产资本化",
+      "description": "处理待定的资产建议，并将在建工程与其总账科目核对。"
+    }
+  },
+  "setup": {
+    "title": "会计期间与结账",
+    "description": "设计会计日历、生成期间、管理锁定与重新开启、对结账蓝图进行版本管理，并配置管控、自动化和报告包。",
+    "simpleMode": "日历、会计期间、锁定和不可更改的发布记录仍可使用。请在 Flows 中配置审批。",
+    "enableAdvanced": "查看高级结账",
+    "tabs": {
+      "calendars": "日历",
+      "periods": "会计期间",
+      "blueprints": "蓝图",
+      "policies": "政策",
+      "automation": "自动化",
+      "packages": "报告包"
+    },
+    "calendars": {
+      "title": "会计日历",
+      "description": "定义会计年度如何转化为过账期间。",
+      "startsMonth": "自第 {month} 个月开始",
+      "editTitle": "编辑会计日历",
+      "newTitle": "新建会计日历",
+      "formDescription": "一旦存在总账活动，日历基础设置即受保护。",
+      "anchorHint": "所配置锚定会计年度的开始日期。",
+      "configurationHint": "配置 anchorFiscalYear 和 leapWeekYears，或自定义年度和期间日期范围。"
+    },
+    "periods": {
+      "title": "会计期间与锁定",
+      "description": "按账簿和模块生成、搜索、锁定、软结账并申请受控重新开启。",
+      "searchPlaceholder": "搜索会计期间…",
+      "generateTitle": "生成会计期间",
+      "generateDescription": "为某个会计日历和年度创建过账期间。",
+      "moduleSummary": "{total} 个模块中已结账 {closed} 个",
+      "lockedOn": "锁定于 {date}",
+      "lockTitle": "确认期间锁定",
+      "closeAllTitle": "关闭所有模块",
+      "closeAllDescription": "{period}。一个理由按顺序关闭AR、AP、银行、资产、税务和总账，总账最后。失败时停止并指明模块。 只要上游子模块仍未关闭，总账就会拒绝 — 请先关闭指明的子模块，或在下方逐个关闭模块。",
+      "closeAllOverrideHint": "可选的各模块理由 — 留空则使用共用理由。",
+      "reasonRequired": "必须填写理由 — 尚未发送任何内容。请填写理由后重新确认。",
+      "closeUnavailable": "期间或账簿已不再选中 — 尚未发送任何内容。请重新打开期间后重试。",
+      "requestTimedOut": "请求在应答前超时。请检查锁定状态：关闭可能已经生效。仅在没有任何变化时重试。",
+      "unlockTitle": "解除软结账",
+      "reopenTitle": "申请受控重新开启",
+      "reopenIncludeGl": "同时重开总账（总账已关闭时必需）",
+      "reopenConflictNotice": "利益冲突：您与本次重开将解锁的 {count} 条记录有关（{examples}）。请其他审批人决定。",
+      "reopenConflictAcknowledgementNotice": "您记录在此次重开将解锁的 {count} 条记录中（{examples}），且没有其他无冲突的合格审批人。您可以在记录利益冲突确认后批准；该确认会保留在审计记录中。",
+      "reopenSelfApprovalNotice": "没有其他合格审批人可以决定此次重开，因此您可以附上证明批准自己的申请。自我批准将记录在审计轨迹中。",
+      "reopenSelfAttestationLabel": "自我批准证明",
+      "reopenSelfAttestationConfirm": "我证明没有其他合格审批人可以决定，且此次重开确有必要。",
+      "reopenSelfAttestationNeeded": "请说明需要重新开放的原因（至少 10 个字符）并勾选证明后再批准。",
+      "reopenOwnRequestNote": "此次重开由您申请 — 须由另一位审批人决定。",
+      "reopenWithdraw": "撤回申请",
+      "reopenWithdrawTitle": "撤回重新开放申请",
+      "reopenRejectTitle": "拒绝重新开放申请",
+      "reopenReasonHint": "请输入 10 至 500 个字符的理由，将保存在审计记录中。",
+      "reopenOwnRequestNamedNote": "此次重开由您申请 — {approvers} 可在“我的审批”中决定。",
+      "closeConfirmTitle": "关闭{period}的{module}?",
+      "closeConfirmBody": "在受控重开获得批准之前，{module}的新过账将被拒绝。原因将保留在不可变的结账历史记录中。",
+      "bankingCloseConfirmDetail": "进行中的对账: {inProgress}。未匹配的对账单行: {unmatched}。",
+      "earlierOpenWarning": "有 {count} 个包含业务的较早期间的 {module} 仍处于开启状态：{periods}。不按顺序结账会使这些期间仍可过账。",
+      "lockDescription": "{module} · {period}。理由将保留在不可变的结账历史中。",
+      "reopenRequests": "重新开启申请",
+      "requestedBy": "申请人 {name}",
+      "reopenActiveUntil": "有效期至 {date}",
+      "activeReopenWindows": "有效的重开",
+      "requestReopenLink": "申请受控重开",
+      "reopenEntity": "实体：{name}",
+      "approvedBy": "批准人：{name}",
+      "selfApprovedNote": "经唯一审批人证明自批",
+      "rejectedBy": "拒绝人：{name}",
+      "endedBy": "结束人：{name}",
+      "reopenEndReason": "结束原因：{reason}",
+      "endReopenTitle": "结束此次重开",
+      "endReopenHint": "结束后，此窗口打开的所有模块将重新关闭，该期间可接受新的重开申请。",
+      "endReopenReasonRequired": "结束重开需要至少 10 个字符的理由。",
+      "reopenRequestedUntil": "申请的到期时间：{date}",
+      "extendReopenTitle": "申请延长或扩大范围",
+      "extendReopenHint": "提交新申请，由有权限的审批人决定。批准后将替代当前重新开放窗口。要保留当前到期时间，请将额外小时数留空或输入0。",
+      "extendByApproverOnly": "如需扩大或延长您自己的窗口，请提交一个包含此窗口全部模块及您所需模块的重新开放申请。由符合条件的审批人决定，批准后将替代此窗口。",
+      "extendHoursLabel": "额外小时数",
+      "extendModulesLabel": "添加模块",
+      "extendReopenReasonRequired": "延长重开需要至少 10 个字符的理由。",
+      "bankingReconTitle": "本期间的银行对账",
+      "bankingReconEmpty": "本期间没有需要对账的银行账户。",
+      "bankingReconUnavailable": "无法加载对账状态；关闭前仍会进行检查。",
+      "bankingReconSignedOff": "已签核",
+      "bankingReconInProgress": "进行中",
+      "bankingReconNone": "无",
+      "bankingReconThrough": "截至 {date}",
+      "bankingReconDifference": "差异 {difference}",
+      "bankingReconStale": "自 {date} 起过期，延迟影响 {effect}",
+      "bankingReconAckLabel": "对账确认",
+      "bankingReconAckHint": "请列出上述未签核或已过期的对账，并说明关闭仍继续的原因。"
+    },
+    "blueprints": {
+      "title": "结账蓝图",
+      "description": "构建可复用的依赖关系图，含负责人、证据、自动化以及硬关卡或软关卡。",
+      "stepCount": "{count, plural, one {# 个步骤} other {# 个步骤}}",
+      "newTitle": "新建结账蓝图",
+      "newVersionTitle": "创建新的蓝图版本",
+      "versionHint": "已发布的运行保留其原始版本；编辑将创建新的不可变版本。",
+      "steps": "依赖关系图步骤"
+    },
+    "policies": {
+      "title": "结账政策",
+      "description": "配置重要性、锁定、审核、职责分离和异常管控。",
+      "formTitle": "政策配置",
+      "rulesHint": "设置自定义重要性阈值并控制每项政策的适用范围——无需开发人员参与。",
+      "materialityFormTitle": "重要性政策"
+    },
+    "automation": {
+      "title": "结账自动化",
+      "description": "以通知、指派、检查、任务、报表或流程响应结账事件。",
+      "formTitle": "自动化规则"
+    },
+    "packages": {
+      "title": "报告包",
+      "description": "定义随结账一并发布的报表、收件人和投递配置。",
+      "formTitle": "报告包",
+      "reportCount": "{count, plural, one {# 张报表} other {# 张报表}}",
+      "recipientsHint": "每行一个收件人。",
+      "addReport": "添加报表…",
+      "noReports": "尚未附加报表。",
+      "sendNowTitle": "立即发送",
+      "sendNowHint": "为所选期间立即投递已保存的报告包，无需等待结账发布。",
+      "sendNow": "立即发送",
+      "sending": "正在发送…",
+      "sendQueued": "投递已加入队列 — 报告包将通过邮件发送给收件人。",
+      "sendPeriod": "期间",
+      "selectPeriod": "选择期间…",
+      "sendNoPeriods": "发送前请先生成会计期间。"
+    },
+    "actions": {
+      "newCalendar": "新建日历",
+      "newBlueprint": "新建蓝图",
+      "newPolicy": "新建政策",
+      "newAutomation": "新建自动化",
+      "newPackage": "新建报告包",
+      "save": "保存",
+      "saving": "正在保存…",
+      "saveVersion": "保存为新版本",
+      "generate": "生成期间",
+      "addStep": "添加步骤",
+      "remove": "移除",
+      "close": "结账",
+      "softClose": "软结账",
+      "unlock": "解锁",
+      "reopen": "重新开启",
+      "requestReopen": "申请重新开启",
+      "confirmClose": "确认结账",
+      "reviewClose": "检查结账",
+      "closeAll": "关闭期间",
+      "approve": "审批",
+      "reject": "拒绝",
+      "back": "返回",
+      "cancel": "取消",
+      "manageBooks": "管理账簿",
+      "managePeriod": "管理 {period}",
+      "addRow": "添加",
+      "removeValue": "移除{value}",
+      "endReopen": "结束重开",
+      "extendReopen": "申请延长"
+    },
+    "fields": {
+      "name": "名称",
+      "description": "描述",
+      "cadence": "频率",
+      "yearStartMonth": "年度起始月份",
+      "weekStartsOn": "每周起始日",
+      "anchorDate": "锚定日期",
+      "timeZone": "时区",
+      "adjustmentPeriod": "生成调整期间",
+      "defaultCalendar": "默认会计日历",
+      "calendar": "会计日历",
+      "book": "会计账簿",
+      "fiscalYear": "会计年度",
+      "reason": "理由",
+      "periodType": "期间类型",
+      "stepKey": "稳定步骤键",
+      "stepTitle": "步骤标题",
+      "taskType": "任务类型",
+      "dueOffset": "到期偏移（工作日）",
+      "ownerRole": "默认负责人角色键",
+      "reviewerRole": "默认审核人角色键",
+      "applicability": "适用性规则",
+      "workstream": "工作流",
+      "gate": "关卡",
+      "completion": "完成方式",
+      "dependencies": "依赖键",
+      "evidenceRequired": "需要证据",
+      "defaultBlueprint": "默认结账蓝图",
+      "code": "稳定代码",
+      "policyType": "政策类型",
+      "rules": "规则",
+      "trigger": "触发条件",
+      "action": "操作",
+      "conditions": "条件",
+      "configuration": "配置",
+      "reports": "报表",
+      "recipients": "收件人",
+      "delivery": "投递配置",
+      "defaultPackage": "默认报告包",
+      "active": "启用"
+    },
+    "labels": {
+      "default": "默认",
+      "active": "启用",
+      "inactive": "停用"
+    },
+    "cadences": {
+      "monthly": "日历月",
+      "four_four_five": "4-4-5 周",
+      "four_five_four": "4-5-4 周",
+      "five_four_four": "5-4-4 周",
+      "thirteen_period": "13 个四周期间",
+      "custom": "自定义期间"
+    },
+    "weekdays": {
+      "0": "星期日",
+      "1": "星期一",
+      "2": "星期二",
+      "3": "星期三",
+      "4": "星期四",
+      "5": "星期五",
+      "6": "星期六"
+    },
+    "states": {
+      "open": "未锁定",
+      "soft_closed": "软结账",
+      "partial": "部分结账",
+      "closed": "已结账"
+    },
+    "modules": {
+      "ar": "应收",
+      "ap": "应付",
+      "banking": "银行",
+      "assets": "资产",
+      "tax": "税务",
+      "gl": "总账"
+    },
+    "reopenStates": {
+      "superseded": "已被替代",
+      "requested": "已申请",
+      "approved": "已批准",
+      "rejected": "已拒绝",
+      "withdrawn": "已撤回",
+      "expired": "已过期",
+      "reclosed": "已重新结账"
+    },
+    "periodTypes": {
+      "any": "任意结账",
+      "month": "月末",
+      "quarter": "季末",
+      "year": "年末",
+      "adjustment": "调整"
+    },
+    "workstreams": {
+      "readiness": "就绪评估",
+      "banking": "银行",
+      "sales": "销售",
+      "ar": "应收款",
+      "ap": "应付款",
+      "assets": "固定资产",
+      "tax": "税务",
+      "payroll": "薪酬",
+      "intercompany": "关联方往来",
+      "gl": "总账",
+      "review": "审核",
+      "publish": "发布"
+    },
+    "gates": {
+      "none": "无关卡",
+      "soft": "软关卡",
+      "hard": "硬关卡"
+    },
+    "completionModes": {
+      "manual": "手动",
+      "computed": "总账计算",
+      "automatic": "自动"
+    },
+    "taskTypes": {
+      "check": "检查",
+      "action": "操作",
+      "reconciliation": "对账",
+      "journal": "日记账",
+      "approval": "审批",
+      "report": "报表",
+      "publish": "发布"
+    },
+    "policyTypes": {
+      "materiality": "重要性",
+      "lock": "锁定",
+      "review": "审核",
+      "segregation": "职责分离",
+      "exception": "异常",
+      "evidence": "凭证"
+    },
+    "automationTriggers": {
+      "run_started": "运行已开始",
+      "task_ready": "任务变为就绪",
+      "exception_opened": "异常已开启",
+      "deadline_approaching": "临近截止日期",
+      "run_closed": "运行已结束"
+    },
+    "automationActions": {
+      "notify": "通知",
+      "assign": "指派",
+      "run_check": "运行检查",
+      "complete_task": "完成任务",
+      "create_task": "创建任务",
+      "generate_report": "生成报表",
+      "start_flow": "启动流程",
+      "run_allocation": "执行分摊"
+    },
+    "reports": {
+      "balance-sheet": "资产负债表",
+      "pnl": "利润表",
+      "cash-flow": "现金流量表",
+      "trial-balance": "试算平衡表",
+      "general-ledger": "总账"
+    },
+    "table": {
+      "period": "会计期间",
+      "range": "范围",
+      "entries": "分录",
+      "status": "状态"
+    },
+    "empty": {
+      "calendars": "没有与此搜索匹配的会计日历。",
+      "periods": "没有与这些筛选条件匹配的会计期间。",
+      "blueprints": "没有与此搜索匹配的结账蓝图。",
+      "policies": "没有与此搜索匹配的结账政策。",
+      "automation": "没有与此搜索匹配的自动化规则。",
+      "packages": "没有与此搜索匹配的报告包。"
+    },
+    "messages": {
+      "calendarSaved": "会计日历已保存",
+      "periodsGenerated": "会计期间已生成",
+      "lockSaved": "期间锁定已保存",
+      "closeAllSaved": "所有模块的期间已关闭",
+      "closeAllPartial": "部分模块未能关闭 — 请查看下方的逐项结果。",
+      "unlockSaved": "已解除软结账",
+      "reopenRequested": "重新开启申请已提交",
+      "reopenApproved": "重新开启窗口已按已配置政策批准",
+      "reopenRejected": "重新开启申请已拒绝",
+      "reopenWithdrawn": "已撤回重新开放申请",
+      "blueprintSaved": "结账蓝图版本已保存",
+      "policySaved": "结账政策已保存",
+      "automationSaved": "自动化规则已保存",
+      "packageSaved": "报告包已保存",
+      "reopenEnded": "重开窗口已结束。",
+      "reopenExtended": "已提交重新开放变更申请。"
+    },
+    "errors": {
+      "actionFailed": "无法保存该设置更改",
+      "invalidConfiguration": "配置必须有效且完整"
+    },
+    "policyRules": {
+      "materialityIntro": "仅当科目变动同时超过绝对阈值和百分比阈值时，才会被标记为待审核。",
+      "amount": "金额阈值",
+      "amountHint": "以本位币计价的绝对变动（例如 10,000）。",
+      "percent": "百分比阈值",
+      "percentHint": "相对上期的变动比例。",
+      "defaultHours": "默认重新开启窗口（小时）",
+      "maxHours": "最长重新开启窗口（小时）",
+      "advancedIntro": "该政策类型没有内置设置。如工作流需要，可添加自定义键值设置。",
+      "noSettings": "该政策类型无需额外设置。"
+    },
+    "conditions": {
+      "intro": "仅当以下所有条件都满足时规则才会运行。将某个条件留空可忽略该条件。",
+      "runStatus": "结账运行状态为",
+      "workstream": "工作流为",
+      "taskStatus": "任务状态为",
+      "severity": "异常严重程度为",
+      "taskKey": "任务键为以下之一",
+      "taskKeyHint": "以逗号分隔的稳定任务键。",
+      "minReadiness": "就绪度评分至少为",
+      "maxReadiness": "就绪度评分至多为",
+      "withinDays": "距目标结账剩余天数至多为",
+      "readinessHint": "0–100。",
+      "any": "全部"
+    },
+    "automationConfig": {
+      "notifyUsers": "通知以下人员",
+      "notifyRoles": "…以及这些角色中的所有人",
+      "notifyHint": "如无人被选中，将通知运行的发起人。",
+      "title": "通知标题",
+      "titlePlaceholder": "默认为规则名称",
+      "body": "消息正文",
+      "bodyPlaceholder": "默认为期间和账簿",
+      "owner": "指派负责人（个人）",
+      "ownerRole": "…或该角色中最先可用的负责人",
+      "reviewer": "指派审核人（个人）",
+      "reviewerRole": "…或该角色中最先可用的审核人",
+      "assignHint": "指派类自动化在任务事件上运行。",
+      "taskKey": "任务键",
+      "taskKeyPlaceholder": "短横线小写形式，例如 late-accrual-review",
+      "taskTitle": "任务标题",
+      "taskDescription": "任务描述",
+      "gate": "关卡",
+      "evidenceRequired": "完成前须提供证据",
+      "report": "要快照的报表",
+      "label": "证据标签",
+      "subjectKind": "流程对象类型",
+      "subjectId": "流程执行对象",
+      "buttonId": "流程按钮 ID",
+      "none": "此操作无需额外配置。",
+      "allocHint": "针对本次运行的期间和账簿，预览每条选定的期间模式规则。过账时将一并记入计算出的分录。",
+      "allocAllRules": "所有生效的期间规则",
+      "allocRuleIds": "规则 ID",
+      "allocRuleIdsHint": "以逗号分隔的分摊规则 UUID。仅在关闭“所有生效的期间规则”时使用。",
+      "allocPost": "过账计算出的运行（否则仅预览）",
+      "sectionConditions": "条件（何时）",
+      "sectionConfig": "配置（执行内容）"
+    },
+    "subjectRefs": {
+      "$run": "本次结账运行",
+      "$task": "触发任务"
+    },
+    "reportGroups": {
+      "built_in": "标准报表",
+      "custom": "自定义报表"
+    },
+    "reportsEmpty": "尚未定义报表。",
+    "delivery": {
+      "title": "投递",
+      "intro": "结账发布时，本报告包的打包与发送方式。",
+      "format": "文件格式",
+      "formats": {
+        "pdf": "PDF",
+        "xlsx": "Excel",
+        "both": "PDF + Excel"
+      },
+      "combine": "将所有报表合并为一个 PDF",
+      "coverPage": "包含封面页",
+      "cadence": "投递时机",
+      "cadences": {
+        "on_publish": "结账发布时",
+        "manual": "仅手动"
+      },
+      "advanced": "高级投递设置"
+    },
+    "kv": {
+      "key": "设置项",
+      "value": "值",
+      "add": "添加设置",
+      "empty": "无自定义设置。"
+    },
+    "reportParams": {
+      "dateRange": "日期范围",
+      "closePeriod": "结账期间",
+      "custom": "自定义范围",
+      "from": "自",
+      "to": "至",
+      "breakout": "按明细展开",
+      "breakouts": {
+        "none": "无明细",
+        "department": "部门",
+        "location": "地点",
+        "class": "类别",
+        "project": "项目",
+        "month": "月",
+        "quarter": "季度"
+      },
+      "filters": "筛选",
+      "department": "部门",
+      "location": "地点",
+      "class": "类别",
+      "project": "项目",
+      "subsidiary": "子公司",
+      "anyValue": "全部",
+      "definedDate": "日期范围",
+      "definedBreakouts": "明细",
+      "definedFilters": "筛选",
+      "definedMeasures": "度量",
+      "noDefined": "本报表在投递时确定日期范围和筛选条件。"
+    }
+  },
+  "postingPeriods": {
+    "title": "指定记账期间",
+    "description": "根据各单据生效日推导出的缺少记账期间的已审批单据。请复核预览后指定。",
+    "backToClose": "返回期间结账",
+    "previewTitle": "{count, plural, one {# 张单据} other {# 张单据}}",
+    "previewDescription": "仅提交可指定的单据。受阻单据将保留其原因，绝不会被强制指定。",
+    "loading": "正在加载预览…",
+    "empty": "没有缺少记账期间的已审批单据。",
+    "document": "单据",
+    "kind": "类型",
+    "effectiveDate": "生效日",
+    "period": "期间",
+    "status": "状态",
+    "assignable": "可指定",
+    "assign": "{count, plural, one {指定 # 个期间} other {指定 # 个期间}}",
+    "assignAdjustment": "将 {count} 项分配至{name}",
+    "blockedNote": "{count, plural, one {有 # 张单据受阻，将被跳过。} other {有 # 张单据受阻，将被跳过。}}",
+    "refusedNote": "{count, plural, one {有 # 张单据在提交时被拒绝。} other {有 # 张单据在提交时被拒绝。}}",
+    "skippedNote": "{count}张单据已被其他用户分配，因此已从此预览中移除。",
+    "previewFailed": "无法加载预览。",
+    "commitFailed": "无法指定记账期间。",
+    "committed": "{count, plural, one {已指定 # 个记账期间。} other {已指定 # 个记账期间。}}",
+    "needsBook": "请从某次结账运行中打开本页，以选择账簿并指定记账期间。"
+  },
+  "problems": {
+    "subsidiaryMissing": "子公司 {subsidiaryId} 不存在。",
+    "entityFailed": "{name}：{detail}"
+  },
+  "unbilledAccrual": {
+    "loading": "正在计算未开票工作…",
+    "loadFailed": "无法计算未开票收入计提。",
+    "retry": "重试",
+    "dates": "{period}：于 {accrualDate} 计提，于 {reversalDate} 冲回",
+    "datesNoReversal": "{period}：于 {accrualDate} 计提",
+    "empty": "期末没有未开票的工时与材料工作。",
+    "unbilled": "期末未开票",
+    "toPost": "待过账",
+    "projectsLabel": "项目",
+    "projects": "{count, plural, other {# 个项目}}",
+    "blocked": "过账前请先解决",
+    "review": "查看明细",
+    "columns": {
+      "project": "项目",
+      "unbilled": "未开票",
+      "accrued": "已计提",
+      "toPost": "待过账"
+    },
+    "post": "过账计提",
+    "upToDate": "已是最新",
+    "posted": "未开票收入计提已过账。",
+    "postFailed": "无法过账计提。",
+    "postPermission": "过账计提需要过账日记账分录的权限。"
+  },
+  "periodEndJournals": {
+    "loading": "正在计算期末结账分录…",
+    "loadFailed": "无法计算期末结账分录。",
+    "retry": "重试",
+    "scope": "{year} 会计年度（{from} 至 {to}）· {book}",
+    "closingPeriod": "结账分录过账至 {period}",
+    "openingPeriod": "开账分录过账至 {period}",
+    "policyRetainedEarnings": "收入和费用结转至 {retained}",
+    "policyIncomeSummary": "收入和费用经由 {summary} 结转至 {retained}",
+    "policyBalanceSheet": "含资产负债表结账分录和开账分录",
+    "policyEffective": "政策生效日期 {date}",
+    "blocked": "生成前请先解决",
+    "openPolicy": "打开期末结账分录政策",
+    "empty": "本会计年度没有需要结账的法人实体。",
+    "status": {
+      "not_generated": "未生成",
+      "current": "最新",
+      "stale": "需要重新生成",
+      "nothing_to_close": "无需结账",
+      "blocked": "未就绪"
+    },
+    "fiscalYearEarnings": "本年度利润",
+    "priorUnclosedEarnings": "以前年度尚未结账的利润",
+    "review": "审阅分录",
+    "journals": "{count, plural, other {# 笔分录}}",
+    "kinds": {
+      "income_statement": "利润表结账",
+      "income_summary": "本年利润汇总结账",
+      "balance_sheet": "资产负债表结账",
+      "opening": "期初余额"
+    },
+    "columns": {
+      "account": "科目",
+      "dimensions": "维度",
+      "debit": "借方",
+      "credit": "贷方",
+      "entity": "法人实体",
+      "generation": "生成批次",
+      "status": "状态",
+      "generated": "生成",
+      "reversed": "冲销",
+      "journals": "分录"
+    },
+    "dimensions": {
+      "department": "部门",
+      "class": "类别",
+      "location": "地点",
+      "project": "项目",
+      "segment": "分段"
+    },
+    "generate": "生成期末结账分录",
+    "reverse": "冲销期末结账分录",
+    "generateReasonTitle": "生成期末结账分录",
+    "reverseReasonTitle": "冲销期末结账分录",
+    "reasonHint": "请说明原因。原因将与分录一起保存在审计记录中（10–500 个字符）。",
+    "reasonLabel": "原因",
+    "generated": "{count, plural, other {已为 # 个法人实体过账期末结账分录。}}",
+    "unchanged": "期末结账分录已是最新，未过账任何内容。",
+    "partiallyRefused": "{count, plural, other {# 个法人实体尚未就绪。}}",
+    "reversed": "{count, plural, other {已为 # 个法人实体冲销期末结账分录。}}",
+    "generateFailed": "无法生成期末结账分录。",
+    "reverseFailed": "无法冲销期末结账分录。",
+    "runPermission": "生成期末结账分录需要执行结账的权限。",
+    "history": "历史记录",
+    "generations": "{count, plural, other {# 个生成批次}}",
+    "historyEmpty": "本会计年度尚未生成期末结账分录。",
+    "setStatus": {
+      "posted": "已过账",
+      "reversed": "已冲销"
+    },
+    "by": "{name}（{at}）",
+    "system": "系统"
+  },
+  "revaluationEvidence": {
+      "title": "已记录的结账汇率",
+      "reload": "重新加载",
+      "loading": "加载中…",
+      "loadFailed": "无法加载外币头寸。",
+      "empty": "此选择没有未结清的外币头寸。",
+      "position": "{foreign} · 账面价值 {carrying} · 汇率日期 {date}",
+      "recordedRate": "已记录:{rate}(版本 {version})",
+      "organizationRate": "组织汇率:{rate}",
+      "rateMissing": "无汇率",
+      "recordRate": "记录汇率",
+      "recordSuccessor": "记录后续汇率",
+      "drawerTitle": "记录结账汇率",
+      "cancel": "取消",
+      "legalEntity": "法律实体",
+      "account": "科目",
+      "conversion": "换算",
+      "rateDate": "汇率日期",
+      "currentQuote": "当前汇率:{rate}(版本 {version})— 来源:{source}。后续汇率将替代它而不修改它。",
+      "rate": "汇率",
+      "source": "来源",
+      "reason": "原因",
+      "recorded": "结账汇率已记录。",
+      "recordFailed": "无法记录结账汇率。"
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "title": "Bandeja de entrada",
+  "description": "Todo lo que espera su intervención en flujos y políticas, además del estado de sus propios envíos.",
+  "tabs": {
+    "mine": "Mis aprobaciones",
+    "submitted": "Enviadas por mí",
+    "all": "Todas las aprobaciones"
+  },
+  "empty": {
+    "title": "No hay nada pendiente de usted",
+    "description": "Las aprobaciones asignadas, dirigidas o delegadas a usted aparecerán aquí.",
+    "noApprovalFlows": "No hay ningún flujo de aprobación configurado, así que nada se envía a nadie para aprobar y los documentos siguen sus pasos directos de aprobación y contabilización. Un administrador puede añadir un flujo de aprobación en Configuración → Flujos."
+  },
+  "emptySubmitted": {
+    "title": "No hay envíos pendientes",
+    "description": "Todo lo que envíe para aprobación aparece aquí mientras espera."
+  },
+  "submitted": {
+    "withdrawn": "{document} retirado: no se aplicó nada"
+  },
+  "emptyAll": {
+    "title": "Nada pendiente",
+    "description": "No hay aprobaciones pendientes en esta organización."
+  },
+  "table": {
+    "document": "Documento",
+    "kind": "Tipo",
+    "step": "Paso",
+    "decision": "Decisión",
+    "approval": "Aprobación",
+    "requested": "Solicitada",
+    "assignee": "Responsable",
+    "pendingWith": "Pendiente de",
+    "waitingSince": "En espera desde"
+  },
+  "kinds": {
+    "vendor_bill": "Factura de proveedor",
+    "customer_invoice": "Factura de cliente",
+    "expense_report": "Informe de gastos",
+    "journal": "Asiento contable",
+    "purchase_order": "Orden de compra",
+    "sales_order": "Orden de venta",
+    "quote": "Cotización",
+    "field_ticket": "Parte de trabajo",
+    "close_run": "Cierre de período",
+    "budget_scenario": "Presupuesto",
+    "hrm_employment_change_request": "Cambio de empleo",
+    "prebill": "Prefactura",
+    "equity_action": "Acción de capital"
+  },
+  "decide": {
+    "rejectionReason": "Motivo del rechazo:",
+    "decisionFailed": "La decisión falló"
+  },
+  "aging": {
+    "days": "{days}d"
+  },
+  "bulk": {
+    "selectRow": "Seleccionar {document}",
+    "selectedOnPage": "{count} seleccionado(s) en esta página",
+    "selectAllOnPage": "Seleccionar todo en esta página",
+    "tooMany": "Demasiados elementos seleccionados para una solicitud (máx. {count})",
+    "approveSelected": "Aprobar selección",
+    "rejectSelected": "Rechazar selección",
+    "rejectTitle": "¿Rechazar {count} aprobaciones?",
+    "reasonLabel": "Motivo del rechazo (se aplica a cada elemento seleccionado)",
+    "approvedCount": "{count} aprobada(s)",
+    "rejectedCount": "{count} rechazada(s)",
+    "failedCount": "{count} con error ({error})",
+    "signatureBlocked": "Algunas aprobaciones seleccionadas requieren firma; apruébelas una por una."
+  },
+  "ooo": {
+    "button": "Fuera de la oficina",
+    "title": "Fuera de la oficina",
+    "description": "Dirija sus aprobaciones entrantes a un delegado mientras está ausente.",
+    "delegateTo": "Delegar en",
+    "delegatePlaceholder": "Elegir un delegado…",
+    "from": "Desde",
+    "until": "Hasta",
+    "invalid": "Elija un delegado y un rango de fechas válido",
+    "saved": "Delegación programada",
+    "unavailable": "El servicio de delegación aún no está disponible",
+    "banner": "Sus aprobaciones están delegadas a {name} hasta el {date}",
+    "endNow": "Finalizar ahora",
+    "ended": "Delegación finalizada"
+  },
+  "gates": {
+    "rejectTitle": "¿Rechazar esta aprobación?",
+    "waitingOthers": "Registrado — a la espera de los demás aprobadores",
+    "delegate": "Delegar",
+    "delegatePlaceholder": "Delegar a…",
+    "delegated": "Aprobación delegada",
+    "badges": {
+      "quorumAll": "Todos los aprobadores",
+      "reminder": "Recordatorio {date}",
+      "escalates": "Escala {date}",
+      "signature": "Firma requerida"
+    },
+    "signTitle": "Firmar para aprobar",
+    "signLabel": "Escriba su nombre completo para firmar esta aprobación"
+  },
+  "awaitingOthersSummary": "{count} en espera de otro aprobador",
+  "statuses": {
+    "draft": "Borrador",
+    "pending_approval": "Pendiente de aprobación",
+    "approved": "Aprobado",
+    "posted": "Contabilizado",
+    "voided": "Anulado",
+    "in_progress": "En curso",
+    "review": "En revisión",
+    "closed": "Cerrado",
+    "published": "Publicado",
+    "cancelled": "Cancelado"
+  },
+  "quantity": {
+    "shares": "{count, plural, one {{quantity} acción} other {{quantity} acciones}}"
+  },
+  "weekOf": "Semana del {date}"
+}

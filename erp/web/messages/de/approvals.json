@@ -1,0 +1,119 @@
+{
+  "title": "Posteingang",
+  "description": "Alles, was in Flows und Richtlinien auf Sie wartet, sowie der Status Ihrer eigenen Einreichungen.",
+  "tabs": {
+    "mine": "Meine Genehmigungen",
+    "submitted": "Von mir eingereicht",
+    "all": "Alle Genehmigungen"
+  },
+  "empty": {
+    "title": "Nichts wartet auf Sie",
+    "description": "Genehmigungen, die Ihnen zugewiesen, weitergeleitet oder delegiert wurden, werden hier angezeigt.",
+    "noApprovalFlows": "Es ist kein Genehmigungs-Flow eingerichtet, daher wird nichts zur Genehmigung weitergeleitet und Belege folgen ihren direkten Genehmigungs- und Buchungsschritten. Ein Administrator kann unter Einstellungen → Flows einen Genehmigungs-Flow anlegen."
+  },
+  "emptySubmitted": {
+    "title": "Keine ausstehenden Einreichungen",
+    "description": "Alles, was Sie zur Genehmigung einreichen, erscheint hier, solange es wartet."
+  },
+  "submitted": {
+    "withdrawn": "{document} zurückgezogen – nichts wurde angewendet"
+  },
+  "emptyAll": {
+    "title": "Nichts ausstehend",
+    "description": "In dieser Organisation gibt es keine ausstehenden Genehmigungen."
+  },
+  "table": {
+    "document": "Dokument",
+    "kind": "Art",
+    "step": "Schritt",
+    "decision": "Entscheidung",
+    "approval": "Genehmigung",
+    "requested": "Angefordert",
+    "assignee": "Zugewiesen an",
+    "pendingWith": "Ausstehend bei",
+    "waitingSince": "Wartet seit"
+  },
+  "kinds": {
+    "vendor_bill": "Eingangsrechnung",
+    "customer_invoice": "Ausgangsrechnung",
+    "expense_report": "Spesenabrechnung",
+    "journal": "Buchung",
+    "purchase_order": "Bestellung",
+    "sales_order": "Kundenauftrag",
+    "quote": "Angebot",
+    "field_ticket": "Leistungsnachweis",
+    "close_run": "Periodenabschluss",
+    "budget_scenario": "Budget",
+    "hrm_employment_change_request": "Beschäftigungsänderung",
+    "prebill": "Vorabrechnung",
+    "equity_action": "Eigenkapitalmaßnahme"
+  },
+  "decide": {
+    "rejectionReason": "Ablehnungsgrund:",
+    "decisionFailed": "Entscheidung fehlgeschlagen"
+  },
+  "aging": {
+    "days": "{days} T"
+  },
+  "bulk": {
+    "selectRow": "{document} auswählen",
+    "selectedOnPage": "{count} auf dieser Seite ausgewählt",
+    "selectAllOnPage": "Alle auf dieser Seite auswählen",
+    "tooMany": "Zu viele für eine Anfrage ausgewählt (max. {count})",
+    "approveSelected": "Ausgewählte genehmigen",
+    "rejectSelected": "Ausgewählte ablehnen",
+    "rejectTitle": "{count} Genehmigungen ablehnen?",
+    "reasonLabel": "Ablehnungsgrund (wird auf jedes ausgewählte Element angewendet)",
+    "approvedCount": "{count} genehmigt",
+    "rejectedCount": "{count} abgelehnt",
+    "failedCount": "{count} fehlgeschlagen ({error})",
+    "signatureBlocked": "Für einzelne gewählte Freigaben ist eine Unterschrift nötig — geben Sie diese einzeln frei."
+  },
+  "ooo": {
+    "button": "Abwesend",
+    "title": "Abwesend",
+    "description": "Leiten Sie eingehende Genehmigungen an einen Vertreter weiter, während Sie abwesend sind.",
+    "delegateTo": "Delegieren an",
+    "delegatePlaceholder": "Vertreter auswählen…",
+    "from": "Von",
+    "until": "Bis",
+    "invalid": "Wählen Sie einen Vertreter und einen gültigen Zeitraum aus",
+    "saved": "Delegation geplant",
+    "unavailable": "Der Delegationsdienst ist noch nicht verfügbar",
+    "banner": "Ihre Genehmigungen sind bis {date} an {name} delegiert",
+    "endNow": "Jetzt beenden",
+    "ended": "Delegation beendet"
+  },
+  "gates": {
+    "rejectTitle": "Diese Genehmigung ablehnen?",
+    "waitingOthers": "Erfasst — warten auf die übrigen Genehmiger",
+    "delegate": "Delegieren",
+    "delegatePlaceholder": "Delegieren an…",
+    "delegated": "Genehmigung delegiert",
+    "badges": {
+      "quorumAll": "Alle Genehmiger",
+      "reminder": "Erinnerung {date}",
+      "escalates": "Eskaliert {date}",
+      "signature": "Unterschrift erforderlich"
+    },
+    "signTitle": "Zur Freigabe unterschreiben",
+    "signLabel": "Geben Sie Ihren vollständigen Namen ein, um diese Freigabe zu unterschreiben"
+  },
+  "awaitingOthersSummary": "{count} wartet auf einen anderen Genehmiger",
+  "statuses": {
+    "draft": "Entwurf",
+    "pending_approval": "Genehmigung ausstehend",
+    "approved": "Genehmigt",
+    "posted": "Gebucht",
+    "voided": "Ungültig",
+    "in_progress": "In Bearbeitung",
+    "review": "In Prüfung",
+    "closed": "Abgeschlossen",
+    "published": "Veröffentlicht",
+    "cancelled": "Abgebrochen"
+  },
+  "quantity": {
+    "shares": "{count, plural, one {{quantity} Aktie} other {{quantity} Aktien}}"
+  },
+  "weekOf": "Woche vom {date}"
+}

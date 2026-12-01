@@ -1,0 +1,993 @@
+{
+  "$comment": [
+    "Engine module manifest. Each top-level directory under engine/src is one bounded module.",
+    "dependsOn is the complete list of other modules a module's non-test files may import; scripts/check-engine-boundaries.mjs refuses anything else and refuses declared edges nothing uses.",
+    "cycles is retired: the module graph must be acyclic (the last cycle was broken and the pin retired). scripts/check-engine-boundaries.mjs refuses any cycle and refuses a non-empty pin, so this list must stay empty.",
+    "Tests and engine/src/testing are composition and may import any module."
+  ],
+  "modules": {
+    "agents": {
+      "description": "Continuous-close agent packs and their detector policy configuration.",
+      "dependsOn": [
+        "banking",
+        "money",
+        "navigation",
+        "payroll",
+        "periods",
+        "platform",
+        "records",
+        "tax-returns"
+      ]
+    },
+    "allocations": {
+      "description": "The allocation kernel: rules, drivers, apportionment, period runs and the posting seam.",
+      "dependsOn": [
+        "journal",
+        "money",
+        "organization",
+        "periods",
+        "platform",
+        "records",
+        "reports"
+      ]
+    },
+    "amortization": {
+      "description": "Expense amortization: effective-dated templates, prepaid and deferred expense schedules from bill, journal and expense report lines and manual opening balances, governed schedule changes, the amortization run and scan, and the prepaid reconciliation.",
+      "dependsOn": [
+        "journal",
+        "money",
+        "organization",
+        "periods",
+        "platform",
+        "records"
+      ]
+    },
+    "apps": {
+      "description": "Installed app packages: the sandboxed runtime and invocation records.",
+      "dependsOn": [
+        "platform"
+      ]
+    },
+    "assets": {
+      "description": "Fixed-asset lifecycle and book depreciation; compound assets, proposals from purchases, construction in progress, maintenance and insurance.",
+      "dependsOn": [
+        "journal",
+        "money",
+        "organization",
+        "periods",
+        "platform",
+        "records"
+      ]
+    },
+    "automations": {
+      "description": "HRM automation recipes: triggers, rules, conditions, actions, simulator, run log, action reasons and change event verbs.",
+      "dependsOn": [
+        "delivery",
+        "flows",
+        "hrm",
+        "organization",
+        "platform",
+        "scheduling",
+        "webhooks"
+      ]
+    },
+    "backup": {
+      "description": "Organization backup and restore, local and stored, with CLIs.",
+      "dependsOn": [
+        "platform",
+        "sandbox"
+      ]
+    },
+    "banking": {
+      "description": "Bank accounts, statement parsing (BAI2, CAMT, MT940), reconciliation, source evidence policy, bank feed providers.",
+      "dependsOn": [
+        "money",
+        "organization",
+        "periods",
+        "platform",
+        "records"
+      ]
+    },
+    "billing": {
+      "description": "Generated billing: recurring templates, subscription billing, advanced subscriptions and SaaS plan entitlements, and the quote lifecycle from signature and activation to project award.",
+      "dependsOn": [
+        "banking",
+        "delivery",
+        "flows",
+        "fx",
+        "inventory",
+        "journal",
+        "ledger",
+        "money",
+        "organization",
+        "periods",
+        "platform",
+        "projects",
+        "records",
+        "revenue",
+        "scripting",
+        "tax",
+        "webhooks"
+      ]
+    },
+    "commerce": {
+      "description": "Storefront channels, the external-identity map, the inbound webhook inbox, the channel adapter contract, channel order posting, and the Shopify normalizer.",
+      "dependsOn": [
+        "connectors",
+        "flows",
+        "fx",
+        "inventory",
+        "ledger",
+        "money",
+        "organization",
+        "payments",
+        "periods",
+        "platform",
+        "records",
+        "sales",
+        "stored-value"
+      ]
+    },
+    "close": {
+      "description": "Period close: calendars, module fences, close packages and automations, FX revaluation, posting-period assignment, commerce completeness proofs.",
+      "dependsOn": [
+        "allocations",
+        "amortization",
+        "banking",
+        "commerce",
+        "equity",
+        "flows",
+        "fx",
+        "intercompany",
+        "journal",
+        "money",
+        "organization",
+        "payments",
+        "periods",
+        "platform",
+        "projects",
+        "records"
+      ]
+    },
+    "chart": {
+      "description": "Chart of accounts governance: account merges with their reference catalog and reclass, accounting contexts and localized account labels, and the chart's posting policies.",
+      "dependsOn": [
+        "flows",
+        "journal",
+        "money",
+        "organization",
+        "periods",
+        "platform",
+        "records"
+      ]
+    },
+    "composition": {
+      "description": "Composition root: installs the runtime seams (script journal writer first) that lower modules cannot import without cycling.",
+      "dependsOn": [
+        "allocations",
+        "assets",
+        "banking",
+        "billing",
+        "chart",
+        "close",
+        "compliance",
+        "contractor-withholding",
+        "crm",
+        "equity",
+        "flows",
+        "hrm",
+        "intercompany",
+        "inventory",
+        "journal",
+        "ledger",
+        "manufacturing",
+        "money",
+        "nonprofit",
+        "organization",
+        "payments",
+        "payments-core",
+        "payroll",
+        "platform",
+        "projects",
+        "records",
+        "resourcing",
+        "revenue",
+        "sales",
+        "sandbox",
+        "schedule-boards",
+        "scripting",
+        "service",
+        "stored-value",
+        "tax",
+        "tax-returns",
+        "webhooks"
+      ]
+    },
+    "compliance": {
+      "description": "Subcontractor compliance (COIs, lien waivers) and year-end information returns.",
+      "dependsOn": [
+        "journal",
+        "money",
+        "organization",
+        "platform"
+      ]
+    },
+    "conformance": {
+      "description": "Standards conformance corpus and controls matrix.",
+      "dependsOn": [
+        "allocations",
+        "assets",
+        "billing",
+        "close",
+        "composition",
+        "consolidation",
+        "country-tax-packs",
+        "flows",
+        "hrm",
+        "inventory",
+        "journal",
+        "ledger",
+        "money",
+        "nonprofit",
+        "payments",
+        "payroll",
+        "platform",
+        "projects",
+        "provisions",
+        "resourcing",
+        "revenue",
+        "sales",
+        "tax",
+        "tax-returns",
+        "testing"
+      ]
+    },
+    "connectors": {
+      "description": "Source-system clients for the migration connectors: authentication, paging and record fetch for each supported accounting system.",
+      "dependsOn": []
+    },
+    "consolidation": {
+      "description": "Multi-entity consolidation: ownership, eliminations, proportionate consolidation, rate derivation.",
+      "dependsOn": [
+        "close",
+        "fx",
+        "journal",
+        "money",
+        "organization",
+        "periods",
+        "platform",
+        "records"
+      ]
+    },
+    "continuous-close": {
+      "description": "The continuous-close runner: scheduling agent packs, work items and proposals.",
+      "dependsOn": [
+        "agents",
+        "organization",
+        "platform"
+      ]
+    },
+    "country-tax-packs": {
+      "description": "Per-country indirect-tax packs and return schedules.",
+      "dependsOn": []
+    },
+    "crm": {
+      "description": "Leads, prospects and pipeline math.",
+      "dependsOn": [
+        "journal",
+        "money",
+        "organization",
+        "platform"
+      ]
+    },
+    "delivery": {
+      "description": "Outbound delivery: per-org email transport configuration and report delivery.",
+      "dependsOn": [
+        "platform",
+        "records"
+      ]
+    },
+    "contractor-withholding": {
+      "description": "Contractor withholding: effective enrollments and standings, payment deductions and governed returns.",
+      "dependsOn": [
+        "country-tax-packs",
+        "fx",
+        "journal",
+        "money",
+        "organization",
+        "platform",
+        "records"
+      ]
+    },
+    "equity": {
+      "description": "Equity and cap table per legal entity: share classes, plans and pools, securities and their events, splits, the point-in-time cap table, vesting, convertible conversion, round and waterfall models, share-based payment valuation and the stock compensation run, posted through the journal kernel.",
+      "dependsOn": [
+        "flows",
+        "fx",
+        "journal",
+        "money",
+        "organization",
+        "periods",
+        "platform",
+        "records"
+      ]
+    },
+    "einvoice": {
+      "description": "EN 16931 e-invoicing: profiles, validation, CII/UBL rendering, hybrid PDF containers and immutable issued documents.",
+      "dependsOn": [
+        "money",
+        "organization",
+        "payments-core",
+        "platform"
+      ]
+    },
+    "extensions": {
+      "description": "Extension contributions: schemas, projections and navigation surfaces.",
+      "dependsOn": [
+        "navigation",
+        "organization",
+        "platform"
+      ]
+    },
+    "flows": {
+      "description": "Approvals and workflow engine: gates, registry, subject adapters, record flows, the approvals worklist.",
+      "dependsOn": [
+        "delivery",
+        "inventory",
+        "organization",
+        "payments-core",
+        "periods",
+        "platform",
+        "records",
+        "scripting"
+      ]
+    },
+    "fx": {
+      "description": "Currencies (ISO 4217 registry), exchange-rate providers and presentation-currency translation.",
+      "dependsOn": [
+        "money",
+        "organization",
+        "platform"
+      ]
+    },
+    "golden": {
+      "description": "Golden scenario checkpoint: double-entry integrity, subledger-to-GL tie-out, RLS probes; shared by the harness and the simulator's invariant oracle.",
+      "dependsOn": [
+        "money",
+        "platform"
+      ]
+    },
+    "harness": {
+      "description": "Verification harnesses: golden scenario, differential corpus, replay, mutation.",
+      "dependsOn": [
+        "composition",
+        "golden",
+        "ledger",
+        "money",
+        "payments",
+        "platform",
+        "provisioning",
+        "sim"
+      ]
+    },
+    "inbox": {
+      "description": "HR-15 inbox read model: one My Tasks list over approvals, checklist steps, requests, reviews, windows, signatures, weeks, and expenses.",
+      "dependsOn": [
+        "automations",
+        "flows",
+        "hrm",
+        "organization",
+        "payroll",
+        "platform"
+      ]
+    },
+    "hrm": {
+      "description": "Human resources: employments, change requests, temporal records.",
+      "dependsOn": [
+        "flows",
+        "money",
+        "navigation",
+        "organization",
+        "payroll",
+        "platform",
+        "projects",
+        "records"
+      ]
+    },
+    "intercompany": {
+      "description": "Intercompany framework: paired intercompany transactions and their pairing workspace, transfer pricing, netting and settlement runs, bank transfers between entities, cross-subsidiary fulfillment charges and intercompany reconciliation.",
+      "dependsOn": [
+        "flows",
+        "fx",
+        "inventory",
+        "journal",
+        "money",
+        "organization",
+        "periods",
+        "platform",
+        "records",
+        "sales"
+      ]
+    },
+    "internal-billing": {
+      "description": "Internal billing between departments, projects and subsidiaries: effective-dated rules and the internal billing document writer, posted through the native lifecycle.",
+      "dependsOn": [
+        "flows",
+        "journal",
+        "ledger",
+        "money",
+        "organization",
+        "platform",
+        "records"
+      ]
+    },
+    "inventory": {
+      "description": "Inventory movements, costing, NRV write-downs, transfers and builds.",
+      "dependsOn": [
+        "banking",
+        "journal",
+        "money",
+        "organization",
+        "periods",
+        "platform",
+        "records",
+        "webhooks"
+      ]
+    },
+    "manufacturing": {
+      "description": "Manufacturing masters, planning, execution and ledger postings.",
+      "dependsOn": [
+        "allocations",
+        "inventory",
+        "journal",
+        "money",
+        "organization",
+        "platform",
+        "projects",
+        "records"
+      ]
+    },
+    "ledger": {
+      "description": "The posting kernel and its orchestration: postDocument, posting effects, script journal writes, document void, delete and correction, billing provenance release.",
+      "dependsOn": [
+        "amortization",
+        "contractor-withholding",
+        "flows",
+        "fx",
+        "journal",
+        "money",
+        "organization",
+        "payables",
+        "periods",
+        "platform",
+        "projects",
+        "receivables",
+        "records",
+        "revenue",
+        "sales",
+        "tax"
+      ]
+    },
+    "journal": {
+      "description": "Double-entry journal kernel: postEntry/markEntryReversed, posting contracts and kernel balance invariants. No document orchestration.",
+      "dependsOn": [
+        "fx",
+        "money",
+        "organization",
+        "periods",
+        "platform",
+        "records"
+      ]
+    },
+    "money": {
+      "description": "Exact bigint money and decimal arithmetic; present value on rationals. No floats, no database.",
+      "dependsOn": []
+    },
+    "navigation": {
+      "description": "The navigation module registry.",
+      "dependsOn": []
+    },
+    "nonprofit": {
+      "description": "Fund accounting records, classifications, and interfund posting legs.",
+      "dependsOn": [
+        "allocations",
+        "flows",
+        "journal",
+        "money",
+        "organization",
+        "periods",
+        "platform",
+        "records",
+        "tax-returns"
+      ]
+    },
+    "organization": {
+      "description": "Organizations, subsidiaries, permissions and actor authority, the feature registry and org feature locks, sandbox and extension-permission guards.",
+      "dependsOn": [
+        "money",
+        "platform"
+      ]
+    },
+    "payables": {
+      "description": "Vendor bill capture: the AP capture pipeline, its configuration and receipt materialization.",
+      "dependsOn": [
+        "connectors",
+        "einvoice",
+        "flows",
+        "fx",
+        "inventory",
+        "money",
+        "organization",
+        "platform",
+        "records"
+      ]
+    },
+    "payments": {
+      "description": "Customer and vendor payments, payment runs and formats, payment acceptance, PSP settlement, direct debit.",
+      "dependsOn": [
+        "compliance",
+        "contractor-withholding",
+        "country-tax-packs",
+        "delivery",
+        "flows",
+        "fx",
+        "journal",
+        "ledger",
+        "money",
+        "organization",
+        "payments-core",
+        "periods",
+        "platform",
+        "projects",
+        "records",
+        "scripting",
+        "stored-value"
+      ]
+    },
+    "payments-core": {
+      "description": "Payment rails and file formats (BACS, SEPA, NACHA, Zengin, CNAB, CPA005, CEMTEX), rail settings, PaymentError and safe payment filenames. No ledger posting.",
+      "dependsOn": [
+        "journal",
+        "money",
+        "organization",
+        "platform"
+      ]
+    },
+    "payroll": {
+      "description": "Payroll: runs, readiness, remittances, filings, entitlements, year-end, bank files, statutory country packs.",
+      "dependsOn": [
+        "flows",
+        "journal",
+        "money",
+        "organization",
+        "payments-core",
+        "periods",
+        "platform",
+        "projects",
+        "records"
+      ]
+    },
+    "periods": {
+      "description": "Accounting periods: covering-period resolution, per-module period fences (open/closed), period-scope advisory locks. No close orchestration.",
+      "dependsOn": [
+        "platform"
+      ]
+    },
+    "platform": {
+      "description": "Infrastructure every module stands on: the database handle and RLS request scoping, sealed secrets, telemetry, clock and business date, file storage, canonical JSON, the SQL query surface.",
+      "dependsOn": []
+    },
+    "portal": {
+      "description": "Customer portal: passwordless magic-link sessions, customer-scoped reads, proration previews, pause and cancel flows, save offers and portal return-rule validation.",
+      "dependsOn": [
+        "billing",
+        "money",
+        "organization",
+        "platform",
+        "sales"
+      ]
+    },
+    "pos": {
+      "description": "Point of sale: register configuration, drawer sessions with blind counts and over/short, register sales and refunds as native paid-at-sale documents, and held carts.",
+      "dependsOn": [
+        "flows",
+        "journal",
+        "ledger",
+        "money",
+        "organization",
+        "periods",
+        "platform",
+        "records",
+        "sales",
+        "stored-value"
+      ]
+    },
+    "projects": {
+      "description": "Project accounting: financials and profiles, recognition, project revenue, labor costing, overhead, construction billing, subcontracts, field-ticket labor evidence, billing source integrity.",
+      "dependsOn": [
+        "allocations",
+        "compliance",
+        "fx",
+        "journal",
+        "money",
+        "organization",
+        "periods",
+        "platform",
+        "records",
+        "revenue"
+      ]
+    },
+    "property": {
+      "description": "Property management: leases, CAM billing, deposits, rebilling.",
+      "dependsOn": [
+        "billing",
+        "inventory",
+        "journal",
+        "money",
+        "organization",
+        "periods",
+        "platform",
+        "records"
+      ]
+    },
+    "provisioning": {
+      "description": "Organization creation, provisioning and seeders: defaults, roles, users, dashboards, project types, the end-to-end demo.",
+      "dependsOn": [
+        "close",
+        "composition",
+        "crm",
+        "fx",
+        "journal",
+        "ledger",
+        "organization",
+        "payments",
+        "payroll",
+        "platform",
+        "projects",
+        "reports"
+      ]
+    },
+    "qbd": {
+      "description": "Desktop accounting web-connector session handling.",
+      "dependsOn": [
+        "platform"
+      ]
+    },
+    "receivables": {
+      "description": "Collections: dunning and the live balance-due subquery.",
+      "dependsOn": [
+        "delivery",
+        "money",
+        "platform",
+        "records",
+        "webhooks"
+      ]
+    },
+    "records": {
+      "description": "Document primitives shared by every subledger: numbering, revisions, mutation-ref fences, entry numbers, transaction audit evidence, reversal lines, control accounts, account groups, open-item kinds, expense settlement validation and Cabinet source-file authority.",
+      "dependsOn": [
+        "money",
+        "organization",
+        "platform"
+      ]
+    },
+    "reports": {
+      "description": "Report definition provisioning shared by seeders, workers and runtime callers.",
+      "dependsOn": [
+        "organization",
+        "platform"
+      ]
+    },
+    "resourcing": {
+      "description": "Professional services capacity, availability and resource planning.",
+      "dependsOn": [
+        "money",
+        "organization",
+        "payroll",
+        "platform",
+        "projects",
+        "records",
+        "revenue"
+      ]
+    },
+    "revenue": {
+      "description": "Revenue recognition, calculated fair value, residual software allocation, rebate agreements and settlements; lease accounting.",
+      "dependsOn": [
+        "journal",
+        "money",
+        "organization",
+        "periods",
+        "platform",
+        "records"
+      ]
+    },
+    "sales": {
+      "description": "Sales orders, paid-at-sale documents, credit exposure and item rate pricing ladders.",
+      "dependsOn": [
+        "connectors",
+        "flows",
+        "inventory",
+        "journal",
+        "money",
+        "organization",
+        "periods",
+        "platform",
+        "receivables",
+        "records",
+        "revenue",
+        "stored-value"
+      ]
+    },
+    "sample-companies": {
+      "description": "Sample company generators.",
+      "dependsOn": [
+        "amortization",
+        "banking",
+        "billing",
+        "close",
+        "compliance",
+        "composition",
+        "equity",
+        "flows",
+        "golden",
+        "hrm",
+        "inventory",
+        "ledger",
+        "money",
+        "multibook",
+        "nonprofit",
+        "organization",
+        "payments",
+        "payroll",
+        "periods",
+        "platform",
+        "pos",
+        "projects",
+        "property",
+        "records",
+        "revenue",
+        "sales",
+        "sandbox",
+        "schedule-boards",
+        "service",
+        "sim",
+        "tax"
+      ]
+    },
+    "sandbox": {
+      "description": "Environments: sandbox cloning, refresh, promotion, catalog and wipe guards.",
+      "dependsOn": [
+        "money",
+        "organization",
+        "payroll",
+        "periods",
+        "platform",
+        "scripting"
+      ]
+    },
+    "schedule-boards": {
+      "description": "Unified scheduling boards: the board-type registry, board definitions, booking targets, the booking ledger, shift roster patterns, shift requests and device attendance, and task production progress.",
+      "dependsOn": [
+        "delivery",
+        "money",
+        "organization",
+        "payroll",
+        "platform"
+      ]
+    },
+    "service": {
+      "description": "Service dispatch: service requests, quotes on native estimates, service jobs and recurring agreements, visits dispatched on dispatch boards, field status, completion with parts, labor and signatures, customer notices, and per-visit or per-job invoicing.",
+      "dependsOn": [
+        "delivery",
+        "flows",
+        "hrm",
+        "inventory",
+        "ledger",
+        "money",
+        "organization",
+        "payments",
+        "payroll",
+        "platform",
+        "records",
+        "schedule-boards"
+      ]
+    },
+    "scheduling": {
+      "description": "The web scheduler tick, its outbox and lock identities.",
+      "dependsOn": [
+        "allocations",
+        "amortization",
+        "banking",
+        "billing",
+        "close",
+        "commerce",
+        "continuous-close",
+        "delivery",
+        "flows",
+        "fx",
+        "inventory",
+        "ledger",
+        "organization",
+        "payments",
+        "platform",
+        "property",
+        "receivables",
+        "scripting",
+        "sftp",
+        "stored-value",
+        "sync",
+        "tax",
+        "webhooks"
+      ]
+    },
+    "scripting": {
+      "description": "User scripts: the QuickJS trigger runtime and its configuration boundary.",
+      "dependsOn": [
+        "journal",
+        "money",
+        "organization",
+        "platform"
+      ]
+    },
+    "sftp": {
+      "description": "SFTP intake and delivery for bank and payment files.",
+      "dependsOn": [
+        "banking",
+        "organization",
+        "payments",
+        "payments-core",
+        "platform"
+      ]
+    },
+    "sim": {
+      "description": "The business simulator: seeded world, persona activities, invariant oracle.",
+      "dependsOn": [
+        "assets",
+        "billing",
+        "close",
+        "composition",
+        "consolidation",
+        "flows",
+        "golden",
+        "journal",
+        "ledger",
+        "money",
+        "payments",
+        "periods",
+        "platform",
+        "projects",
+        "provisioning",
+        "receivables",
+        "records",
+        "reports",
+        "resourcing",
+        "revenue",
+        "tax-returns",
+        "testing"
+      ]
+    },
+    "stored-value": {
+      "description": "Gift card and store credit accounts, issuance, redemption, breakage, and expiry.",
+      "dependsOn": [
+        "fx",
+        "journal",
+        "money",
+        "organization",
+        "periods",
+        "platform",
+        "records"
+      ]
+    },
+    "sync": {
+      "description": "Migration and mirroring runs from external systems; party merges; verification.",
+      "dependsOn": [
+        "banking",
+        "billing",
+        "close",
+        "commerce",
+        "composition",
+        "connectors",
+        "crm",
+        "fx",
+        "journal",
+        "ledger",
+        "money",
+        "organization",
+        "payments",
+        "periods",
+        "platform",
+        "projects",
+        "qbd",
+        "records",
+        "sales",
+        "tax"
+      ]
+    },
+    "tax": {
+      "description": "Indirect tax: rates and providers, persistence, nexus and registrations, US economic nexus, tax pack provisioning and form seeding.",
+      "dependsOn": [
+        "connectors",
+        "country-tax-packs",
+        "fx",
+        "journal",
+        "money",
+        "organization",
+        "platform"
+      ]
+    },
+    "tax-returns": {
+      "description": "Returns and provisions: income tax provision, return packs and filing, the US nexus ledger, tax depreciation pools and pool runs.",
+      "dependsOn": [
+        "assets",
+        "country-tax-packs",
+        "fx",
+        "journal",
+        "money",
+        "organization",
+        "periods",
+        "platform",
+        "records",
+        "tax"
+      ]
+    },
+    "testing": {
+      "description": "Test support: scratch organizations and fixture pools, the database bypass loader, test child processes.",
+      "dependsOn": []
+    },
+    "worker": {
+      "description": "The background worker process: queues, schedulers, migration and delivery workers.",
+      "dependsOn": [
+        "backup",
+        "delivery",
+        "flows",
+        "ledger",
+        "organization",
+        "payables",
+        "periods",
+        "platform",
+        "qbd",
+        "receivables",
+        "reports",
+        "sample-companies",
+        "sandbox",
+        "scheduling",
+        "scripting",
+        "sync"
+      ]
+    },
+    "provisions": {
+      "description": "Governed recognition and periodic measurement of provisions and loss contingencies.",
+      "dependsOn": [
+        "journal",
+        "money",
+        "organization",
+        "periods",
+        "platform"
+      ]
+    },
+    "webhooks": {
+      "description": "Subscriber endpoints, domain event catalog, signed delivery, retries and the delivery log.",
+      "dependsOn": [
+        "connectors",
+        "fx",
+        "journal",
+        "money",
+        "organization",
+        "platform"
+      ]
+    },
+    "multibook": {
+      "description": "Multi-book accounting: a secondary book's currency per subsidiary and account mappings, governed activation, catch-up and deactivation of full replication with opening balances, and replication status.",
+      "dependsOn": [
+        "amortization",
+        "journal",
+        "money",
+        "organization",
+        "periods",
+        "platform",
+        "records"
+      ]
+    }
+  },
+  "cycles": []
+}

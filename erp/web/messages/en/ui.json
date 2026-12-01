@@ -1,0 +1,134 @@
+{
+  "pagination": {
+    "outOfRange": "Page {page} is past the end of these results.",
+    "showing": "Showing <strong>{from}</strong>–<strong>{to}</strong> of <strong>{total}</strong>",
+    "goToLastPageAria": "Go to last page, page {page}",
+    "goToPage": "Go to page {page}",
+    "previousPageAria": "Previous page",
+    "nextPageAria": "Next page",
+    "prev": "Prev",
+    "pageOf": "Page {page} of {pages}",
+    "selectAllMatching": "Select all matching rows",
+    "perPage": "Rows per page",
+    "pageOnly": "Page {page}",
+    "showingLoaded": "Showing {from}–{to}"
+  },
+  "search": {
+    "placeholder": "Search…",
+    "clearAria": "Clear search"
+  },
+  "confirm": {
+    "defaultTitle": "Confirm"
+  },
+  "fieldHelp": {
+    "open": "Explain this field",
+    "generic": "Sets the {field} value for this record or operation."
+  },
+  "tagInput": {
+    "placeholder": "Add…",
+    "remove": "Remove {tag}",
+    "add": "Add “{value}”",
+    "noMatches": "No matches"
+  },
+  "select": {
+    "placeholder": "Select…",
+    "searchPlaceholder": "Search…",
+    "noMatches": "No matches",
+    "searching": "Searching…",
+    "scan": "Scan barcode",
+    "scanCamera": "Use camera to scan",
+    "scanResolving": "Resolving scan…",
+    "cameraUnavailable": "Camera scanning is unavailable in this browser.",
+    "scanUnavailable": "The scanned record is not an available choice for this line.",
+    "scanNetworkError": "The scan could not be resolved. Check the connection and try again.",
+    "scanNotFound": "No exact record matches this scan. Check the value or choose a record from the list.",
+    "scanAmbiguous": "This scan matches multiple records. Choose the intended record from the candidates.",
+    "recent": "Recent",
+    "allOptions": "All",
+    "create": "Create “{query}”",
+    "createFailed": "This could not be created."
+  },
+  "sparkline": {
+    "noTrend": "No trend data",
+    "trend": "Trend: {count} points from {first} to {last}"
+  },
+  "attachments": {
+    "tooLarge": "{name} exceeds the 25 MB limit",
+    "attached": "Attached {name}",
+    "attachFailed": "Could not attach {name}",
+    "removed": "Removed {name}",
+    "removeFailed": "Could not remove attachment",
+    "retainedNote": "Attachments of posted records are retained and cannot be removed.",
+    "loadFailed": "Could not load attachments",
+    "empty": "No files attached yet.",
+    "noMatches": "No attachments match these filters.",
+    "fileCount": "{count, plural, one {# file} other {# files}}",
+    "addFiles": "Add files",
+    "searchPlaceholder": "Search attachments…",
+    "typeFilter": "Type",
+    "types": {
+      "pdf": "PDF",
+      "image": "Image",
+      "other": "Other"
+    },
+    "downloadAria": "Download {name}",
+    "openAria": "Open {name} in a new tab",
+    "removeAria": "Remove {name}",
+    "expandPreviewAria": "Expand preview to fill the flyout",
+    "restorePreviewAria": "Restore attachment list",
+    "previewTitle": "Preview of {name}",
+    "previewEmptyTitle": "Select an attachment",
+    "previewEmptyDescription": "PDFs and images open here without leaving the transaction.",
+    "previewUnavailable": "This file type can be downloaded but cannot be previewed here.",
+    "uploading": "{count, plural, one {Uploading # file…} other {Uploading # files…}}",
+    "dropShort": "Drop files here or browse",
+    "dropFiles": "Drop files here or <browse>browse</browse>",
+    "acceptHint": "PDF, images, CSV, XLSX, DOCX, TXT · up to 25 MB"
+  },
+  "recordFields": {
+    "inactiveSelected": "(currently selected — inactive)",
+    "ratingAria": "Rating out of {max}",
+    "ratingValueAria": "{value} of {max}",
+    "loadAccountsFailed": "Could not load accounts — reload to retry.",
+    "loadPartiesFailed": "Could not load parties — reload to retry.",
+    "selectAccount": "Select account…",
+    "selectParty": "Select party…",
+    "noFields": "No fields to show — the record type has no visible fields.",
+    "lineItems": "Line items",
+    "rowCount": "{count, plural, one {# row} other {# rows}}",
+    "noRows": "No rows yet.",
+    "rowActions": "Row actions",
+    "removeRow": "Remove row",
+    "addRow": "Add row",
+    "maxRowsReached": "Maximum of {count} rows reached."
+  },
+  "lineGrid": {
+    "lineNumberHeader": "Line",
+    "selectAll": "Select all rows",
+    "selectRow": "Select row {row}",
+    "addLine": "Add line",
+    "keyboardHint": "Enter next line · Tab past the end adds a line · F8 copies from above · Alt+Enter inserts · ⌘D duplicates · ⌘⌫ removes · paste rows from a spreadsheet",
+    "lineActionsAria": "Line {number} actions",
+    "insertAbove": "Insert above",
+    "insertBelow": "Insert below",
+    "removeLine": "Remove line",
+    "clearLine": "Clear line",
+    "tax": {
+      "overriddenAria": "Tax overridden",
+      "overriddenTitle": "Tax manually overridden — differs from the computed rate",
+      "overriddenShortTitle": "Tax manually overridden",
+      "computedOverriddenTitle": "Computed {amount} · overridden",
+      "resetAria": "Reset tax to computed",
+      "resetTitle": "Reset to computed {amount}"
+    },
+    "keyboardHintEnterAdvances": "Enter next field · Shift+Enter previous line · F8 copies from above · Alt+Enter inserts · ⌘D duplicates · ⌘⌫ removes · paste rows from a spreadsheet",
+    "paste": {
+      "tooManyRows": "Paste at most {count} rows at once. No values were pasted.",
+      "done": "{count, plural, one {# row pasted} other {# rows pasted}}.",
+      "unmatched": "{count, plural, one {# pasted value needs} other {# pasted values need}} attention — the flagged cells show what was pasted.",
+      "unmatchedCell": "Pasted “{value}” did not match a choice or amount here"
+    },
+    "moreColumns": "Show all columns",
+    "fewerColumns": "Show fewer columns"
+  }
+}

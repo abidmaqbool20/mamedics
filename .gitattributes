@@ -1,0 +1,16 @@
+# Normalise line endings
+* text=auto eol=lf
+
+# Binary assets
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.ico  binary
+*.webp binary
+*.mp4  binary
+*.pdf  binary
+*.woff binary
+*.woff2 binary
+
+# Generated files: collapse in diffs
+erp/package-lock.json linguist-generated=true -diff

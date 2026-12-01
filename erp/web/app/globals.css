@@ -1,0 +1,829 @@
+@import "tailwindcss";
+@config '../tailwind.config.ts';
+
+/* Class-based dark mode: `dark:` variants respond to a `.dark` class on <html>
+   (toggled by the theme switcher) instead of the OS `prefers-color-scheme`. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Semantic colour tokens for the `@braedonsaunders/appkit-*` packages (npm: `@braedonsaunders/appkit-*`).
+   This is the single definition of `--color-bg` / `--color-fg` / `--color-primary`
+   and friends — the raw triples that used to sit in the base layer below were
+   only read by packages/ui/src/styles.css, which this app never imports. */
+@import "./appkit-bridge.css";
+@import "@braedonsaunders/appkit-scheduling/styles.css";
+@import "@braedonsaunders/appkit-errors/styles.css";
+@import "@braedonsaunders/appkit-feedback/styles.css";
+
+@layer base {
+  :root {
+    --page-control-height: 2.25rem;
+  }
+
+  /* Tailwind v4 compat: restore v3 default border color (gray-200) so bare
+     `border` utilities don't fall back to currentColor across the app. */
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentColor);
+  }
+
+  html,
+  body {
+    height: 100%;
+  }
+
+  /* Native-app feel on touch devices: no gray tap-highlight flash, no
+     double-tap-zoom delay on controls, no scroll-chaining/pull-to-refresh
+     bounce behind the app shell, no landscape font inflation. */
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: none;
+  }
+  a,
+  button,
+  input,
+  select,
+  textarea,
+  [role="button"] {
+    touch-action: manipulation;
+  }
+
+  /* Suppress the page-wide focus ring that appears on a soft navigation — e.g.
+     when a list search clears its ?q= param via router.replace and focus leaves
+     the field. Chrome (notably on Windows) makes the scrollable content pane
+     (overflow:auto) keyboard-focusable and paints a 1–2px ring around the whole
+     pane; the App Router also focuses its <section tabindex="-1"> route
+     boundary. Neither is an interactive control, so drop the outline. Real
+     keyboard-focusable controls (links, buttons, inputs) keep their rings. */
+  .app-scroll:focus,
+  .app-scroll:focus-visible,
+  [tabindex="-1"]:focus,
+  [tabindex="-1"]:focus-visible {
+    outline: none;
+  }
+
+  /* Custom scrollbar (Mac-style, narrow) for app-shell scroll containers */
+  .app-scroll {
+    scrollbar-gutter: stable;
+  }
+  .app-scroll::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  .app-scroll::-webkit-scrollbar-thumb {
+    background: rgb(203 213 225);
+    border-radius: 6px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+  .app-scroll::-webkit-scrollbar-thumb:hover {
+    background: rgb(148 163 184);
+    background-clip: padding-box;
+  }
+  .app-scroll::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .dark .app-scroll::-webkit-scrollbar-thumb {
+    background: rgb(51 65 85);
+    background-clip: padding-box;
+  }
+  .dark .app-scroll::-webkit-scrollbar-thumb:hover {
+    background: rgb(71 85 105);
+    background-clip: padding-box;
+  }
+
+  /* Raw <select> controls (where the shared <Select> isn't used, e.g. the dense
+     Insights card studio) drop the native macOS chrome that clips the value text
+     at small heights. Mirrors ui/select.tsx: appearance:none + a custom chevron +
+     line-height:normal. Add `pr-7` on the element to leave room for the chevron. */
+  .app-select {
+    appearance: none;
+    -webkit-appearance: none;
+    line-height: normal;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none' stroke='%2364748b' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.5rem center;
+    background-size: 0.7rem;
+  }
+}
+
+/* Brand logo animation (components/brand-logo.tsx). Strokes carry a normalized
+   pathLength of 1 so one dasharray rule draws any shape. Resting styles are
+   the fully drawn logo; intros start hidden via fill-mode:backwards. Every
+   animated logo redraws itself on a 12s cycle: each element fades out, the
+   rays retract into the lamp, then everything redraws in build order. `--bd`
+   staggers both the intro and the cycle phase (so the redraw sweeps the logo
+   the same way the intro drew it); `--bp` staggers the beacon-ray pulse. */
+@keyframes brand-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes brand-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes brand-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+/* Lamp ignition: bloom past the resting glow, then settle. */
+@keyframes brand-ignite {
+  from {
+    opacity: 0;
+  }
+  55% {
+    opacity: 0.95;
+  }
+  to {
+    opacity: 0.45;
+  }
+}
+/* 12s redraw cycle for ink strokes: hold → quick fade-out → redraw → hold. */
+@keyframes brand-cycle {
+  0% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  2% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+  2.05% {
+    stroke-dashoffset: 1;
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  6.65% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+/* Rays own opacity via brand-pulse, so their cycle is dash-only: retract
+   into the lamp, hold dark while the tower rebuilds, beam back out. */
+@keyframes brand-ray-cycle {
+  0% {
+    stroke-dashoffset: 0;
+  }
+  2% {
+    stroke-dashoffset: 1;
+  }
+  3% {
+    stroke-dashoffset: 1;
+    animation-timing-function: ease-out;
+  }
+  5.9% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes brand-lamp-cycle {
+  0% {
+    opacity: 1;
+  }
+  2% {
+    opacity: 0;
+  }
+  4.5% {
+    opacity: 0;
+  }
+  6% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes brand-glow-cycle {
+  0% {
+    opacity: 0.45;
+  }
+  2% {
+    opacity: 0;
+  }
+  4.5% {
+    opacity: 0;
+  }
+  5.5% {
+    opacity: 0.95;
+  }
+  8% {
+    opacity: 0.45;
+  }
+  100% {
+    opacity: 0.45;
+  }
+}
+.brand-stroke-draw {
+  stroke-dasharray: 1;
+  animation:
+    brand-draw 0.5s cubic-bezier(0.4, 0, 0.2, 1) var(--bd, 0s) backwards,
+    brand-cycle 12s linear calc(var(--bd, 0s) + 12s) infinite;
+}
+.brand-stroke-loop {
+  stroke-dasharray: 1;
+  animation: brand-cycle 12s linear calc(var(--bd, 0s) + 12s) infinite;
+}
+.brand-ray-draw {
+  stroke-dasharray: 1;
+  animation:
+    brand-draw 0.35s ease-out var(--bd, 0s) backwards,
+    brand-ray-cycle 12s linear calc(var(--bd, 0s) + 12s) infinite,
+    brand-pulse 2s ease-in-out var(--bp, 0s) infinite;
+}
+.brand-ray-loop {
+  stroke-dasharray: 1;
+  animation:
+    brand-ray-cycle 12s linear calc(var(--bd, 0s) + 12s) infinite,
+    brand-pulse 2s ease-in-out var(--bp, 0s) infinite;
+}
+.brand-lamp-draw {
+  animation:
+    brand-in 0.5s ease-out var(--bd, 0s) backwards,
+    brand-lamp-cycle 12s linear calc(var(--bd, 0s) + 12s) infinite;
+}
+.brand-lamp-loop {
+  animation: brand-lamp-cycle 12s linear calc(var(--bd, 0s) + 12s) infinite;
+}
+.brand-glow-draw {
+  animation:
+    brand-ignite 0.9s ease-out var(--bd, 0s) backwards,
+    brand-glow-cycle 12s linear calc(var(--bd, 0s) + 12s) infinite;
+}
+.brand-glow-loop {
+  animation: brand-glow-cycle 12s linear calc(var(--bd, 0s) + 12s) infinite;
+}
+/* Intro mode: draw the logo in exactly once, then hold it static — no cycle,
+   no pulse. Used on the login stage. */
+.brand-stroke-intro {
+  stroke-dasharray: 1;
+  animation: brand-draw 0.5s cubic-bezier(0.4, 0, 0.2, 1) var(--bd, 0s) backwards;
+}
+.brand-ray-intro {
+  stroke-dasharray: 1;
+  animation: brand-draw 0.35s ease-out var(--bd, 0s) backwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand-stroke-draw,
+  .brand-stroke-loop,
+  .brand-stroke-intro,
+  .brand-ray-draw,
+  .brand-ray-loop,
+  .brand-ray-intro,
+  .brand-lamp-draw,
+  .brand-lamp-loop,
+  .brand-glow-draw,
+  .brand-glow-loop {
+    animation: none;
+  }
+}
+
+/* Pending feedback belongs to the content pane; the application shell and
+   mounted form state stay in place beneath a soft, non-interactive veil. */
+.page-pending-surface {
+  isolation: isolate;
+  background: radial-gradient(
+    ellipse at center,
+    rgb(240 253 250 / 0.29),
+    rgb(248 250 252 / 0.21) 42%,
+    rgb(226 232 240 / 0.11)
+  );
+  backdrop-filter: blur(0.5px);
+  animation: page-pending-in 240ms cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+.dark .page-pending-surface {
+  background: radial-gradient(
+    ellipse at center,
+    rgb(19 78 74 / 0.14),
+    rgb(15 23 42 / 0.23) 42%,
+    rgb(2 6 23 / 0.16)
+  );
+}
+/* The dismissing veil never delays settled content or retains a loading announcement. */
+.page-pending-overlay {
+  animation: none;
+  opacity: 1;
+  transition:
+    opacity 240ms cubic-bezier(0.4, 0, 0.2, 1),
+    display 240ms allow-discrete;
+}
+.page-pending-overlay[hidden] {
+  opacity: 0;
+}
+.page-pending-overlay[data-fallback-pending] {
+  transition: none;
+}
+@starting-style {
+  .page-pending-overlay:not([hidden]) {
+    opacity: 0;
+  }
+}
+.page-pending-logo {
+  position: relative;
+  width: 5rem;
+  height: 5rem;
+  filter: drop-shadow(0 3px 8px rgb(15 118 110 / 0.12));
+}
+.page-pending-logo::before {
+  content: "";
+  position: absolute;
+  inset: -1rem;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgb(45 212 191 / 0.06),
+    rgb(45 212 191 / 0.02) 48%,
+    transparent 72%
+  );
+  animation: page-pending-halo 3.2s ease-in-out infinite;
+}
+.dark .page-pending-logo::before {
+  background: radial-gradient(
+    circle,
+    rgb(45 212 191 / 0.073),
+    rgb(45 212 191 / 0.027) 48%,
+    transparent 72%
+  );
+}
+.page-pending-logo .brand-stroke-draw {
+  animation:
+    brand-draw 0.5s cubic-bezier(0.4, 0, 0.2, 1) var(--bd, 0s) backwards,
+    brand-cycle 4.8s linear calc(var(--bd, 0s) + 2.4s) infinite;
+}
+.page-pending-logo .brand-ray-draw {
+  animation:
+    brand-draw 0.35s ease-out var(--bd, 0s) backwards,
+    brand-ray-cycle 4.8s linear calc(var(--bd, 0s) + 2.4s) infinite,
+    brand-pulse 2s ease-in-out var(--bp, 0s) infinite;
+}
+@keyframes page-pending-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes page-pending-halo {
+  0%,
+  100% {
+    opacity: 0.65;
+    transform: scale(0.94);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-pending-surface,
+  .page-pending-logo::before,
+  .page-pending-logo .brand-stroke-draw,
+  .page-pending-logo .brand-ray-draw {
+    animation: none;
+  }
+  .page-pending-overlay {
+    transition: none;
+  }
+}
+
+/* Published rich-text rendering (RichContent): hide editing artifacts — comment
+   highlights and tracked deletions — and show insertions as plain accepted text,
+   matching the PDF output. */
+.rich-content .comment-mark {
+  background: transparent;
+  border-bottom: none;
+}
+.rich-content .suggestion-insert {
+  color: inherit;
+  text-decoration: none;
+}
+.rich-content .suggestion-delete {
+  display: none;
+}
+.rich-content [data-page-break] {
+  break-before: page;
+  page-break-before: always;
+}
+
+/* --- Form-fill ergonomics (jobsite / touch) ----------------------------- */
+/* Glove-friendly controls on phones (coarse pointer OR a narrow viewport) —
+   desktop mouse users keep the denser default. Scoped to `.ff-surface`, which
+   wraps the form-fill renderer and the native hazard-assessment page. */
+@media (pointer: coarse), (max-width: 640px) {
+  .ff-surface input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  .ff-surface select,
+  .ff-surface textarea {
+    min-height: 48px;
+  }
+  .ff-surface textarea {
+    min-height: 96px;
+  }
+  .ff-surface input[type="checkbox"],
+  .ff-surface input[type="radio"] {
+    width: 1.4rem;
+    height: 1.4rem;
+  }
+  .ff-surface .ff-chip {
+    min-height: 52px;
+  }
+}
+
+/* Sticky footer: clear the iOS home-gesture bar. */
+.ff-footer {
+  padding-bottom: max(env(safe-area-inset-bottom), 0.75rem);
+}
+
+/* High-contrast, large-type "field mode" for direct sunlight. Applies at any
+   size once toggled — it's a deliberate readability boost, not responsive. */
+.ff-surface.field-mode input,
+.ff-surface.field-mode select,
+.ff-surface.field-mode textarea {
+  border-width: 2px;
+  border-color: rgb(71 85 105);
+  font-size: 17px;
+}
+.ff-surface.field-mode .ff-chip {
+  border-width: 2px;
+  font-weight: 600;
+}
+.ff-surface.field-mode label {
+  color: rgb(15 23 42);
+  font-weight: 600;
+}
+.dark .ff-surface.field-mode input,
+.dark .ff-surface.field-mode select,
+.dark .ff-surface.field-mode textarea {
+  border-color: rgb(148 163 184);
+}
+.dark .ff-surface.field-mode label {
+  color: rgb(241 245 249);
+}
+
+/* Wordmark fade+rise, timed to land as the mark finishes drawing. */
+@keyframes brand-word-in {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.brand-word-in {
+  animation: brand-word-in 0.5s ease-out 0.55s backwards;
+}
+
+/* ======================================================================== */
+/* Login stage — the hero book physically opens (web/app/login/page.tsx).     */
+/* The spine draws first, both covers swing open around it, then the ledger   */
+/* lines write themselves onto the pages. It plays once and rests — static.   */
+/* ======================================================================== */
+
+/* Suppress the brand splash before hydration for in-app new-tab opens. The
+   nav-internal flag is set pre-paint (layout.tsx NAV_INIT) and cleared by
+   SplashScreen on mount; this keeps the splash from flashing in between. */
+.nav-internal [data-splash-root] {
+  display: none !important;
+}
+
+/* One-time entrance: the card settles up into place under the book.
+   Deliberately animates transform ONLY. Fading opacity from 0 made the sign-in
+   form's visibility depend on the animation actually advancing; when the
+   document timeline had not started (with `fill-mode: both` pinning the 0%
+   keyframe) the form stayed invisible until a manual refresh. Movement is the
+   flourish, so a dropped or stalled animation now costs the slide, not the
+   ability to sign in. */
+@keyframes login-rise-in {
+  from {
+    transform: translateY(16px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+.login-rise-in {
+  animation: login-rise-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* A cover swings open around the spine: from collapsed onto the spine
+   (scaleX ~0) to fully open, with a soft settle at the end. transform-box
+   fill-box pins the origin to the group's own spine-side edge. */
+@keyframes login-book-open {
+  from {
+    transform: scaleX(0.04);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.login-book .book-spine {
+  stroke-dasharray: 1;
+  animation: brand-draw 0.35s ease-out backwards;
+}
+.login-book .book-cover-l {
+  transform-box: fill-box;
+  transform-origin: right center;
+  animation: login-book-open 0.85s cubic-bezier(0.34, 1.42, 0.5, 1) 0.2s backwards;
+}
+.login-book .book-cover-r {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: login-book-open 0.85s cubic-bezier(0.34, 1.42, 0.5, 1) 0.2s backwards;
+}
+/* Ledger lines fade in only after the covers have finished opening (delay set
+   inline per line); base opacity stays 1, backwards fill hides them until then. */
+.login-book .book-entry {
+  animation: brand-in 0.5s ease-out backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .login-rise-in,
+  .login-book .book-spine,
+  .login-book .book-cover-l,
+  .login-book .book-cover-r,
+  .login-book .book-entry {
+    animation: none;
+  }
+}
+
+/* The page-header action rail, and the one extra flex wrapper a ViewSpec's
+   `actionsClassName` puts inside it, must be allowed to shrink. A flex item
+   defaults to `min-width: auto`, which refuses to go below its content — so
+   a wide subtab strip overran the header and was drawn straight over the
+   page title instead of folding its tail into a More menu. The strip is the
+   only child that can absorb it: buttons set `whitespace-nowrap` and keep
+   their own `min-width: auto`, because this rule stops at the wrapper.
+
+   Written here as plain CSS rather than as a `[&>*]:min-w-0` utility on the
+   component: the extractor does not emit that variant from the packages/ui
+   sources, so the class landed in the markup with no rule behind it —
+   invisible, and indistinguishable from a rule that simply lost. */
+[data-page-actions],
+[data-page-actions] > * {
+  min-width: 0;
+}
+
+/* Page actions match the visible subtab controls throughout the application. */
+[data-page-actions] [data-slot="button"] {
+  height: var(--page-control-height);
+}
+
+/* A subtab strip inside the page-header action rail is always its LAST
+   item, so primary buttons stay to its left however a page lists them.
+   Scoped to the rail: the same strip used as a view switch anywhere else
+   keeps its document position. An unscoped `order-last` sent it to the
+   bottom of every flex-column page body it sat in. */
+[data-page-actions] [data-subtabs-track] {
+  order: 9999;
+}
+
+/* A page whose body is the shared feature-unavailable canvas offers nothing
+   to create or act on: its header keeps the title and the sibling-page
+   navigation, and withdraws every other action. The server refuses those
+   actions regardless; this keeps the page from advertising them. */
+[data-page-layout]:has([data-route-placement="section"][data-route-state="feature-disabled"])
+  [data-page-actions]
+  > :not([data-subtabs-track]):not(:has([data-subtabs-track])) {
+  display: none;
+}
+
+/* ── Route transitions ──────────────────────────────────────────────────────
+   Keyframes for `components/route-transitions.tsx`. The browser animates
+   snapshots of the old and new page on the compositor, so none of this costs
+   layout or script time. Exits are quick so the old page never competes with
+   the new one; entrances are gentler and arrive once the exit is underway. */
+
+:root {
+  --route-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --route-ease-in: cubic-bezier(0.4, 0, 1, 1);
+}
+
+/* Clicks pass through to the live page while an animation finishes. */
+::view-transition {
+  pointer-events: none;
+}
+
+/* A menu or drawer that is closing as a navigation starts is gone from both
+   captures, so it never lingers beneath the arriving page. Overlays mark
+   their exit with `OverlayExit` from @openbooks/ui. */
+:root:active-view-transition [data-overlay-exiting] {
+  visibility: hidden;
+}
+
+::view-transition-group(root) {
+  animation-duration: 200ms;
+}
+
+/* Every page-to-page navigation: the old page lifts away and dims, the new
+   one (or its placeholder) rises into focus behind it. */
+::view-transition-group(.route-change),
+::view-transition-group(.route-recede),
+::view-transition-group(.route-reveal) {
+  animation-duration: 420ms;
+  animation-timing-function: var(--route-ease-out);
+}
+::view-transition-old(.route-change) {
+  transform-origin: 50% 0;
+  animation: 200ms var(--route-ease-in) both route-lift-out;
+}
+::view-transition-new(.route-change) {
+  animation: 420ms var(--route-ease-out) 80ms both route-settle-in;
+}
+
+/* The page arriving in place of its placeholder rises into focus while the
+   placeholder steps aside. */
+::view-transition-old(.route-reveal) {
+  animation: 120ms var(--route-ease-in) both route-fade-out;
+}
+::view-transition-new(.route-reveal) {
+  animation: 380ms var(--route-ease-out) 40ms both route-settle-in;
+}
+
+/* A tab switch inside a drawer: the body's outgoing view steps aside and the
+   incoming one rises into place, a shorter version of a page change sized
+   for the sheet. */
+::view-transition-group(.drawer-view) {
+  animation-duration: 300ms;
+  animation-timing-function: var(--route-ease-out);
+}
+::view-transition-old(.drawer-view) {
+  animation: 120ms var(--route-ease-in) both route-fade-out;
+}
+::view-transition-new(.drawer-view) {
+  animation: 300ms var(--route-ease-out) 50ms both drawer-view-in;
+}
+
+/* Opening a report from the hub: the library recedes behind the sheet that
+   is growing into the report, and the report's own chrome arrives once the
+   paper has landed. */
+::view-transition-old(.route-recede) {
+  transform-origin: 50% 0;
+  animation: 320ms var(--route-ease-out) both route-recede-out;
+}
+::view-transition-new(.route-recede) {
+  animation: 300ms var(--route-ease-out) 240ms both route-settle-in;
+}
+
+/* The page placeholder steps aside as soon as the real page streams in. */
+::view-transition-old(.skeleton-out) {
+  animation: 160ms var(--route-ease-in) both route-skeleton-out;
+}
+
+/* A hub sheet and its report paper are one object: the group carries it
+   between the two positions, lifting it mid-flight like a page being picked
+   up and laid down. */
+::view-transition-group(.report-sheet) {
+  z-index: 20;
+  animation-duration: 480ms;
+  animation-timing-function: var(--route-ease-out);
+}
+::view-transition-image-pair(.report-sheet) {
+  overflow: clip;
+  border-radius: 6px;
+  animation: 480ms var(--route-ease-out) both report-sheet-flight;
+}
+/* Returning: the paper, cropped to its letterhead, shrinks back into its
+   sheet, which resolves underneath it as it lands. */
+::view-transition-old(.report-sheet) {
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  animation: 200ms ease-in 220ms both route-fade-out;
+}
+::view-transition-new(.report-sheet) {
+  animation: 200ms ease-out 180ms both route-fade-in;
+}
+/* Opening: the sheet hands over to the paper's letterhead almost at once,
+   and the paper unrolls downward as the group grows. */
+:root:active-view-transition-type(report-open) {
+  &::view-transition-group(.report-sheet),
+  &::view-transition-image-pair(.report-sheet) {
+    animation-duration: 560ms;
+  }
+  &::view-transition-old(.report-sheet) {
+    height: auto;
+    object-fit: fill;
+    animation: 160ms ease-out both route-fade-out;
+  }
+  &::view-transition-new(.report-sheet) {
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    animation: 220ms ease-out 40ms both route-fade-in;
+  }
+}
+
+@keyframes route-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes route-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes route-lift-out {
+  to {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.985);
+    filter: blur(2px);
+  }
+}
+@keyframes route-settle-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+    filter: blur(5px);
+  }
+}
+@keyframes drawer-view-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+    filter: blur(2px);
+  }
+}
+@keyframes route-skeleton-out {
+  to {
+    opacity: 0;
+    transform: scale(0.995);
+  }
+}
+@keyframes route-recede-out {
+  to {
+    opacity: 0;
+    transform: scale(0.975);
+    filter: blur(3px);
+  }
+}
+@keyframes report-sheet-flight {
+  0%,
+  100% {
+    box-shadow: 0 1px 2px rgb(15 23 42 / 0.06);
+  }
+  40% {
+    transform: rotate(-0.6deg);
+    box-shadow:
+      0 28px 60px -16px rgb(15 23 42 / 0.3),
+      0 10px 20px -10px rgb(15 23 42 / 0.18);
+  }
+}
+/* The rule that sweeps a hub sheet's top edge while its report renders. */
+@keyframes report-sheet-progress {
+  0% {
+    opacity: 1;
+    transform: translateX(-100%);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(300%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-image-pair(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}
+
+/* Switching workspaces in the sidebar: the panel's pages arrive from the side
+   of the rail the reader moved toward and settle quickly. */
+.nav-panel-switch {
+  animation: 240ms var(--route-ease-out) both nav-panel-in;
+}
+.nav-panel-switch[data-direction="up"] {
+  --nav-panel-from: -8px;
+}
+@keyframes nav-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--nav-panel-from, 8px));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-panel-switch {
+    animation: none;
+  }
+}

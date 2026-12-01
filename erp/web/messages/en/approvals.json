@@ -1,0 +1,119 @@
+{
+  "title": "Inbox",
+  "description": "Everything waiting on you across flows and policies, plus where your own submissions stand.",
+  "tabs": {
+    "mine": "My approvals",
+    "submitted": "Submitted by me",
+    "all": "All approvals"
+  },
+  "empty": {
+    "title": "Nothing waiting on you",
+    "description": "Approvals assigned, routed, or delegated to you will appear here.",
+    "noApprovalFlows": "No approval Flow is set up, so nothing is routed to anyone for approval and documents follow their direct approve and post steps. An administrator can add an approval Flow in Settings → Flows."
+  },
+  "emptySubmitted": {
+    "title": "No pending submissions",
+    "description": "Anything you submit for approval appears here while it waits."
+  },
+  "submitted": {
+    "withdrawn": "{document} withdrawn — nothing was applied"
+  },
+  "emptyAll": {
+    "title": "Nothing pending",
+    "description": "There are no pending approvals in this organization."
+  },
+  "table": {
+    "document": "Document",
+    "kind": "Kind",
+    "step": "Step",
+    "decision": "Decision",
+    "approval": "Approval",
+    "requested": "Requested",
+    "assignee": "Assignee",
+    "pendingWith": "Pending with",
+    "waitingSince": "Waiting since"
+  },
+  "kinds": {
+    "vendor_bill": "Vendor bill",
+    "customer_invoice": "Customer invoice",
+    "expense_report": "Expense report",
+    "journal": "Journal",
+    "purchase_order": "Purchase order",
+    "sales_order": "Sales order",
+    "quote": "Quote",
+    "field_ticket": "Field ticket",
+    "close_run": "Period close",
+    "budget_scenario": "Budget",
+    "hrm_employment_change_request": "Employment change",
+    "prebill": "Pre-billing worksheet",
+    "equity_action": "Equity action"
+  },
+  "decide": {
+    "rejectionReason": "Rejection reason:",
+    "decisionFailed": "Decision failed"
+  },
+  "aging": {
+    "days": "{days}d"
+  },
+  "bulk": {
+    "selectRow": "Select {document}",
+    "selectedOnPage": "{count} selected on this page",
+    "selectAllOnPage": "Select all on this page",
+    "tooMany": "Too many selected for one request (max {count})",
+    "approveSelected": "Approve selected",
+    "rejectSelected": "Reject selected",
+    "rejectTitle": "Reject {count} approvals?",
+    "reasonLabel": "Rejection reason (applied to every selected item)",
+    "approvedCount": "{count} approved",
+    "rejectedCount": "{count} rejected",
+    "failedCount": "{count} failed ({error})",
+    "signatureBlocked": "Some selected approvals require a signature — approve those one at a time."
+  },
+  "ooo": {
+    "button": "Out of office",
+    "title": "Out of office",
+    "description": "Route your incoming approvals to a delegate while you're away.",
+    "delegateTo": "Delegate to",
+    "delegatePlaceholder": "Choose a delegate…",
+    "from": "From",
+    "until": "Until",
+    "invalid": "Pick a delegate and a valid date range",
+    "saved": "Delegation scheduled",
+    "unavailable": "Delegation service is not available yet",
+    "banner": "Your approvals are delegated to {name} until {date}",
+    "endNow": "End now",
+    "ended": "Delegation ended"
+  },
+  "gates": {
+    "rejectTitle": "Reject this approval?",
+    "signTitle": "Sign to approve",
+    "signLabel": "Type your full name to sign this approval",
+    "waitingOthers": "Recorded — waiting on the other approvers",
+    "delegate": "Delegate",
+    "delegatePlaceholder": "Delegate to…",
+    "delegated": "Approval delegated",
+    "badges": {
+      "quorumAll": "All approvers",
+      "signature": "Signature required",
+      "reminder": "Reminder {date}",
+      "escalates": "Escalates {date}"
+    }
+  },
+  "awaitingOthersSummary": "{count} awaiting another approver",
+  "statuses": {
+    "draft": "Draft",
+    "pending_approval": "Pending approval",
+    "approved": "Approved",
+    "posted": "Posted",
+    "voided": "Voided",
+    "in_progress": "In progress",
+    "review": "In review",
+    "closed": "Closed",
+    "published": "Published",
+    "cancelled": "Cancelled"
+  },
+  "quantity": {
+    "shares": "{count, plural, one {{quantity} share} other {{quantity} shares}}"
+  },
+  "weekOf": "Week of {date}"
+}

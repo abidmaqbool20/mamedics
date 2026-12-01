@@ -1,0 +1,851 @@
+{
+  "title": "Migraciones y espejo",
+  "description": "Conecte un sistema contable externo, migre con un clic y luego refléjelo a diario para operar ambos en paralelo (A/B).",
+  "connections": {
+    "heading": "Conexiones",
+    "add": "Agregar conexión",
+    "loading": "Cargando…",
+    "empty": {
+      "title": "Aún no hay conexiones.",
+      "hint": "Agregue un sistema contable de origen para iniciar una migración."
+    },
+    "status": {
+      "active": "activa",
+      "paused": "en pausa",
+      "error": "error",
+      "unconfigured": "sin configurar"
+    },
+    "mirrorBadge": "espejo: {schedule}",
+    "lastRun": "Última ejecución: {lastRun} · Sincronizado hasta: {cursor}",
+    "schedule": "Calendario del espejo",
+    "incrementalHint": "Cada sincronización incluye el contenido seleccionado. Se importan los adjuntos de las transacciones que faltan o han cambiado; se omiten los archivos sin cambios.",
+    "mirrorHealth": "Espejo",
+    "attachmentHealth": "Adjuntos",
+    "sourceDeletions": "Eliminaciones de origen pendientes de conciliación",
+    "sourceDeletionHint": "La réplica revierte y anula automáticamente las transacciones eliminadas en el origen y conserva su historial de auditoría. Las aplicaciones de pagos se deshacen automáticamente. Si la conciliación está bloqueada, corrija la causa indicada y vuelva a ejecutar la réplica.",
+    "sourceDeletionCount": "{count} transacciones pendientes de conciliación automática",
+    "schedules": {
+      "hourly": "Cada hora",
+      "every_6_hours": "Cada 6 horas",
+      "daily": "Cada día",
+      "weekly": "Cada semana"
+    }
+  },
+  "actions": {
+    "connect": "Conectar",
+    "reconnect": "Reconectar",
+    "test": "Probar",
+    "mirrorNow": "Reflejar ahora",
+    "syncNow": "Sincronizar ahora",
+    "more": "Más acciones para {name}",
+    "retryMirror": "Reintentar réplica",
+    "syncAttachments": "Sincronizar archivos adjuntos",
+    "syncProjectFinancials": "Sincronizar finanzas de proyectos",
+    "preflight": "Verificar antes de sincronizar",
+    "runMigration": "Ejecutar migración",
+    "pauseMirror": "Pausar espejo",
+    "enableMirror": "Activar espejo",
+    "edit": "Editar",
+    "remove": "Eliminar la conexión «{name}»",
+    "removing": "Eliminando la conexión «{name}»…",
+    "downloadQwc": "Descargar Web Connector",
+    "retainDeletion": "Conservar con evidencia",
+    "voidDeletion": "Revertir y anular"
+  },
+  "runs": {
+    "heading": "Ejecuciones recientes",
+    "history": "Historial",
+    "empty": "Todavía no hay ejecuciones. Inicie una sincronización desde Conexiones.",
+    "features": {
+      "crm": "CRM",
+      "fixedAssets": "Activos fijos"
+    },
+    "columns": {
+      "started": "Iniciada",
+      "kind": "Tipo",
+      "status": "Estado",
+      "trigger": "Disparador",
+      "result": "Resultado"
+    },
+    "kind": {
+      "full_migration": "migración completa",
+      "incremental": "incremental",
+      "attachments": "archivos adjuntos",
+      "full_preflight": "Verificación completa",
+      "project_financials": "Finanzas de proyectos",
+      "targeted_repair": "Reparación dirigida",
+      "mirror": "espejo"
+    },
+    "status": {
+      "ok": "ok",
+      "ok_with_errors": "OK con errores",
+      "failed": "fallida",
+      "running": "en ejecución"
+    },
+    "progress": {
+      "attachments": "Inventariando e importando archivos adjuntos de origen"
+    },
+    "stats": {
+      "nonpostingSettlements": "{count} transacciones de origen sin contabilizar excluidas de la liquidación",
+      "contentExcluded": "{content}: excluido por la configuración de la conexión",
+      "crm": "CRM: {accounts} cuentas · {opportunities} oportunidades",
+      "fixedAssets": "{count} activos fijos",
+      "featureDisabled": "{feature}: función deshabilitada",
+      "incrementalAttachments": "adjuntos: {created} nuevos · {changed} actualizados · {skipped} sin cambios",
+      "attachments": "{files} archivos de origen · {links} enlaces de transacción · {created} archivos nuevos",
+      "projectFinancials": "{projects} proyectos de origen ({projectChanges} cambiados) · {source} registros de tiempo de origen · {exact} exactos · {changed} estados de facturación conciliados",
+      "docs": "+{new} docs · {amended} modificados · {unchanged} sin cambios",
+      "applied": "{count} aplicados",
+      "partyMerges": "{count} entidades fusionadas",
+      "partyHolds": "{count} entidades retenidas para revisión",
+      "tb": "BC {matches}/{accounts}",
+      "tbOff": "({count} con diferencia)",
+      "openItems": "partidas abiertas {matches}/{checked}",
+      "periods": "períodos {matches}/{checked}",
+      "projectPeriods": "períodos de proyecto/cuenta {matches}/{checked}",
+      "preflightDocs": "{source} documentos origen · {new} nuevos · {amended} cambiados · {unchanged} exactos",
+      "sourceBook": "{kind} {ref}",
+      "preflightBlockers": "{count} bloqueos"
+    }
+  },
+  "toast": {
+    "loadFailed": "No se pudieron cargar las conexiones (HTTP {status})",
+    "authorized": "Conexión autorizada",
+    "authDenied": "La autorización fue rechazada",
+    "authFailed": "La autorización falló ({status})",
+    "queuingMigration": "Poniendo en cola la migración completa…",
+    "queuingPreflight": "Poniendo en cola la verificación completa de solo lectura…",
+    "queuingMirror": "Poniendo en cola el espejo…",
+    "queuingAttachments": "Poniendo en cola la sincronización de archivos adjuntos…",
+    "queuingProjectFinancials": "Poniendo en cola la sincronización financiera de proyectos…",
+    "migrationQueued": "Migración en cola — se ejecuta en el worker",
+    "preflightQueued": "Verificación en cola — no se modificarán la contabilidad ni los documentos",
+    "mirrorQueued": "Espejo en cola — se ejecuta en el worker",
+    "attachmentsQueued": "Sincronización de archivos adjuntos en cola — se ejecuta en segundo plano",
+    "projectFinancialsQueued": "Sincronización financiera de proyectos en cola — no se cambiarán documentos, libro mayor, archivos ni PDF",
+    "runFailed": "No se pudo poner la ejecución en cola (HTTP {status})",
+    "runErrors": {
+      "CONNECTION_NOT_FOUND": "La conexión ya no existe.",
+      "CONNECTION_UNCONFIGURED": "Añada credenciales antes de ejecutar esta conexión.",
+      "INVALID_MODE": "Elija una acción de migración válida.",
+      "ATTACHMENTS_UNSUPPORTED": "Esta conexión no admite la migración de archivos adjuntos.",
+      "PROJECT_FINANCIALS_UNSUPPORTED": "Esta conexión no ofrece sincronización de entradas financieras de proyectos.",
+      "RUN_ALREADY_ACTIVE": "Ya hay un ciclo de este tipo activo para esta conexión."
+    },
+    "testing": "Probando la conexión…",
+    "connected": "Conectado",
+    "connectedDetail": "Conectado — {detail}",
+    "testFailed": "La conexión falló: {error}",
+    "unknownError": "error desconocido",
+    "removed": "Conexión eliminada",
+    "created": "Conexión creada",
+    "updated": "Conexión actualizada",
+    "copied": "URI de redirección copiada",
+    "copyFailed": "No se pudo copiar — seleccione y copie el texto manualmente",
+    "deletionRetained": "Eliminación en origen conservada con evidencia del contralor",
+    "deletionVoided": "Transacción eliminada en origen revertida y anulada",
+    "saveFailed": "No se pudo guardar la conexión"
+  },
+  "confirmDelete": "¿Eliminar la conexión \"{name}\"? Los datos migrados se conservan; solo se elimina el vínculo.",
+  "drawer": {
+    "addTitle": "Agregar conexión",
+    "editTitle": "Editar conexión",
+    "description": "Conecte un sistema contable externo. Las credenciales se cifran en reposo y no se vuelven a mostrar.",
+    "cancel": "Cancelar",
+    "saving": "Guardando…",
+    "saveChanges": "Guardar cambios",
+    "create": "Crear conexión",
+    "system": "Sistema",
+    "selectSystem": "Seleccione un sistema…",
+    "name": "Nombre de la conexión",
+    "select": "Seleccionar…",
+    "credentials": "Credenciales (cifradas en reposo, nunca se vuelven a mostrar)",
+    "keepCurrent": "Dejar en blanco para conservar la actual",
+    "tabsLabel": "Configuración de la conexión",
+    "tabs": {
+      "general": "Conexión",
+      "content": "Contenido sincronizado",
+      "mappings": "Asignaciones"
+    },
+    "syncContent": {
+      "core": "Contabilidad y referencias necesarias",
+      "required": "Siempre incluido",
+      "coreHelp": "Las transacciones nativas, vínculos de pago, controles contables y datos maestros necesarios se sincronizan juntos.",
+      "unavailable": "No disponible",
+      "unavailableHelp": "Este conector no proporciona actualmente estos datos.",
+      "preservesData": "Desactivar contenido conserva los datos importados. Al reactivarlo, la próxima sincronización recupera los datos compatibles pendientes. Los permisos de las funciones siguen vigentes.",
+      "invalid": "El contenido sincronizado guardado no es válido.",
+      "restoreSupported": "Restaurar opciones compatibles",
+      "help": "Seleccione el contenido adicional de las sincronizaciones manuales y programadas.",
+      "labels": {
+        "attachments": "Sincronizar documentos y archivos de transacciones",
+        "projectFinancials": "Datos financieros de proyectos",
+        "crm": "Relaciones con clientes",
+        "fixedAssets": "Activos fijos"
+      },
+      "hints": {
+        "attachments": "Importa archivos adjuntos a transacciones, incluidos PDF de facturas de proveedores y recibos de gastos. Al activar esta opción se incluyen transacciones ya sincronizadas; después se añaden archivos y versiones nuevos sin duplicados.",
+        "projectFinancials": "Concilie los datos comerciales de proyectos y los estados de facturación de registros de tiempo.",
+        "crm": "Importe oportunidades, actividades y relaciones con clientes compatibles cuando CRM esté habilitado.",
+        "fixedAssets": "Importe el registro de activos y su historial cuando Activos fijos esté habilitado."
+      },
+      "unavailableReasons": {
+        "desktopProtocol": "El protocolo del conector de QuickBooks Desktop no permite leer archivos de transacciones.",
+        "notImplemented": "Este conector no ofrece un lector de archivos de transacciones."
+      }
+    },
+    "mappings": {
+      "areas": "Recursos de asignación",
+      "automatic": "Este conector asigna automáticamente los registros compatibles y no ofrece adaptaciones de campos.",
+      "unreadable": "No se pueden leer las asignaciones guardadas. Restablézcalas solo si desea sustituir las adaptaciones existentes.",
+      "unsupported": "Estas asignaciones no son compatibles. Elimínelas o use una versión compatible del conector antes de guardar.",
+      "remove": "Eliminar",
+      "sourceIdentifier": "ID del campo o registro de origen",
+      "childHelp": "Campo del registro de origen configurado en {parent}.",
+      "useDefault": "Usar valor predeterminado",
+      "valueRequired": "Elija un valor de origen único y su destino antes de añadirlo.",
+      "taxUse": "Uso fiscal",
+      "sourceValue": "Valor de origen",
+      "sourceTaxCode": "Código fiscal de origen",
+      "targetValue": "Valor nativo",
+      "select": "Seleccionar…",
+      "noOverrides": "Se usan los valores estándar de origen.",
+      "addValue": "Añadir asignación de valor",
+      "removeValue": "Eliminar asignación de {source}",
+      "invalidValue": "Valor guardado no válido",
+      "discardDraft": "Descartar borrador",
+      "finishDraft": "Complete o descarte cada asignación de valores pendiente antes de guardar.",
+      "reset": "Restablecer asignaciones",
+      "resetConfirm": "¿Restablecer todas las asignaciones de esta conexión? Se conservan los registros importados.",
+      "help": "Las asignaciones estándar son automáticas. Añada solo las adaptaciones necesarias: seleccione un recurso y después sus campos o valores.",
+      "groups": {
+        "projects": "Proyectos",
+        "transactionLines": "Líneas de transacción",
+        "items": "Artículos",
+        "parties": "Personas y empresas",
+        "timeTypes": "Tipos de tiempo",
+        "timeEntries": "Registros de tiempo",
+        "crm": "Relaciones con clientes",
+        "taxes": "Impuestos"
+      },
+      "fields": {
+        "projectForemanField": "Capataz del proyecto",
+        "projectPurchaseOrderField": "Orden de compra del cliente",
+        "projectStatuses": "Valores del estado del proyecto",
+        "projectBillingTypes": "Valores del tipo de facturación",
+        "lineMarkupField": "Recargo de refacturación",
+        "lineBillableField": "Indicador de línea facturable",
+        "itemCategoryField": "Categoría del artículo",
+        "customerShortCodeField": "Código corto del cliente",
+        "employeeBenefitsField": "Beneficios del personal",
+        "timeTypeRecord": "Registro de origen de tipos de tiempo",
+        "timeTypeMultiplierField": "Multiplicador del tipo de tiempo",
+        "timeEntryTypeField": "Tipo de registro de tiempo",
+        "timeEntryFieldTicketNumberField": "Número del parte de campo de origen",
+        "crmProbabilityField": "Probabilidad de la oportunidad",
+        "taxCodeFallbacks": "Códigos fiscales de respaldo"
+      },
+      "targets": {
+        "active": "Activo",
+        "awarded": "Adjudicado",
+        "substantially_complete": "Sustancialmente completado",
+        "closed": "Cerrado",
+        "cancelled": "Cancelado",
+        "time_and_materials": "Tiempo y materiales",
+        "fixed_price": "Precio fijo",
+        "cost_plus": "Coste más margen",
+        "not_to_exceed": "Importe máximo",
+        "sales": "Ventas",
+        "purchase": "Compras"
+      },
+      "nativeRecords": "Las cuentas, artículos, entidades y referencias se relacionan automáticamente por su identidad de origen. Estas asignaciones opcionales seleccionan campos personalizados y traducen valores de origen.",
+      "saveFirst": "Guarde primero la conexión y vuelva a abrir Asignaciones para elegir campos de origen.",
+      "choicesFailed": "No se pudieron cargar las opciones de origen. Revise la conexión y los permisos de lectura e inténtelo de nuevo.",
+      "savedChoice": "Opción guardada: {value}",
+      "searchChoices": "Buscar opciones de origen…",
+      "retryChoices": "Reintentar",
+      "parentChangeConfirm": "Al cambiar el registro de origen se elimina la asignación de su campo secundario. ¿Continuar?"
+    },
+    "postedChanges": {
+      "label": "Cambios en transacciones contabilizadas en origen",
+      "review": "Detener y requerir revisión",
+      "automatic": "Anexar reversión y reemplazo automáticamente",
+      "help": "Las correcciones automáticas nunca reescriben el historial contabilizado. OpenBooks conserva el original, contabiliza una reversión y un reemplazo vinculados, transfiere las aplicaciones elegibles y aun así se detiene ante conciliaciones, períodos cerrados, inventario, reconocimiento de ingresos o documentos derivados."
+    },
+    "outOfPeriodDates": {
+      "label": "Fechas de origen fuera de su período contable",
+      "refuse": "Rechazar hasta que se corrija la fecha de origen",
+      "periodBoundary": "Contabilizar en la fecha más cercana del período de origen",
+      "help": "Algunos orígenes aceptan una transacción con fecha fuera del período contable que indican. Al rechazarla, queda fuera del espejo hasta que se corrija la fecha en el origen. Al contabilizar en el límite del período, se conserva el período del origen, se contabiliza en la fecha del período más cercana a la fecha de origen, la fecha de origen se mantiene como fecha del documento y se registran ambas."
+    },
+    "structuredRequired": "Esta opción necesita un editor estructurado. Actualice la configuración del conector antes de editarla.",
+    "entityMappings": {
+      "workspace": "Espacio de asignaciones",
+      "entityRules": "Asignaciones por entidad",
+      "sourceOptions": "Opciones del origen",
+      "help": "Elija una entidad y añada asignaciones de campos, traducciones de valores o valores predeterminados explícitos. Los demás campos conservan el comportamiento estándar del conector.",
+      "entity": "Entidad",
+      "childEntity": "Entidades relacionadas",
+      "chooseEntity": "Elegir una entidad",
+      "metadataFailed": "Los metadatos no están disponibles. Revise el acceso de lectura al origen y reintente.",
+      "invalid": "Complete la asignación con campos y valores compatibles.",
+      "saveFirst": "Guarde primero la conexión para cargar los campos de origen y nativos.",
+      "retry": "Reintentar",
+      "addField": "Añadir asignación de campo",
+      "standard": "Sin sustituciones. Esta entidad usa las asignaciones estándar del conector.",
+      "defaultOnly": "Solo valor predeterminado",
+      "valueCount": "{count} asignaciones de valores",
+      "defaultDisplay": "Predeterminado: {value}",
+      "edit": "Editar",
+      "remove": "Eliminar",
+      "newRule": "Nueva asignación para {entity}",
+      "editRule": "Editar asignación para {entity}",
+      "sourceField": "Campo de origen",
+      "sourceHelp": "Elija un campo que exponga este conector. Los campos personalizados requieren permiso de lectura en el origen.",
+      "nativeField": "Campo nativo",
+      "targetHelp": "Elija un campo nativo o personalizado activo. La sincronización conserva las validaciones y permisos nativos.",
+      "chooseField": "Elegir un campo",
+      "missing": "Valor ausente o sin asignación",
+      "missingHelp": "Elija qué ocurre si un campo está vacío o una traducción no coincide. Rechazar detiene el registro; conservar mantiene la asignación estándar.",
+      "refuse": "Rechazar el registro",
+      "keep": "Conservar la asignación estándar",
+      "useDefault": "Usar el valor predeterminado explícito",
+      "defaultValue": "Valor predeterminado",
+      "defaultHelp": "Se usa solo según la política elegida, o si no se selecciona un campo de origen.",
+      "values": "Traducciones de valores",
+      "valuesHelp": "Traduzca valores de origen individuales y únicos. Los valores nativos deben respetar el tipo del campo elegido.",
+      "sourceValue": "Valor de origen",
+      "nativeValue": "Valor nativo",
+      "addValue": "Añadir asignación de valor",
+      "apply": "Aplicar asignación",
+      "discard": "Descartar borrador",
+      "chooseRecord": "Elegir un registro nativo",
+      "none": "Sin valor predeterminado",
+      "yes": "Sí",
+      "no": "No",
+      "entities": {
+        "accounts": "Cuentas",
+        "subsidiaries": "Entidades legales",
+        "departments": "Departamentos",
+        "payment_terms": "Condiciones de pago",
+        "time_types": "Tipos de tiempo",
+        "tax_codes": "Códigos fiscales",
+        "items": "Artículos",
+        "parties": "Personas y empresas",
+        "customers": "Clientes",
+        "vendors": "Proveedores",
+        "employees": "Empleados",
+        "projects": "Proyectos",
+        "addresses": "Direcciones",
+        "contacts": "Contactos",
+        "time_entries": "Registros de tiempo",
+        "transactions": "Transacciones",
+        "transactionLines": "Líneas de transacción",
+        "accounting_periods": "Períodos contables",
+        "crmAccountStatuses": "Estados de cuentas CRM",
+        "crmAccounts": "Cuentas CRM",
+        "crmActivities": "Actividades CRM",
+        "crmOpportunities": "Oportunidades CRM",
+        "fixedAssets": "Activos fijos",
+        "assetCategories": "Categorías de activos",
+        "assetHistory": "Historial de activos",
+        "files": "Archivos"
+      },
+      "fields": {
+        "name": "Nombre",
+        "displayName": "Nombre visible",
+        "email": "Correo electrónico",
+        "phone": "Teléfono",
+        "website": "Sitio web",
+        "legalName": "Nombre legal",
+        "isActive": "Activo",
+        "number": "Número de cuenta",
+        "code": "Código",
+        "category": "Categoría",
+        "unit": "Unidad",
+        "defaultCost": "Costo predeterminado",
+        "defaultRate": "Tarifa predeterminada",
+        "netDays": "Días netos",
+        "dueDayOfMonth": "Día de vencimiento del mes",
+        "discountDays": "Días de descuento",
+        "discountPercent": "Porcentaje de descuento",
+        "costMultiplier": "Multiplicador de costo",
+        "appliesTo": "Se aplica a",
+        "customerPoNumber": "Pedido de compra del cliente",
+        "startsOn": "Fecha inicial",
+        "endsOn": "Fecha final",
+        "status": "Estado",
+        "billingMethod": "Método de facturación",
+        "label": "Etiqueta",
+        "line1": "Dirección línea 1",
+        "line2": "Dirección línea 2",
+        "city": "Ciudad",
+        "region": "Región",
+        "postalCode": "Código postal",
+        "country": "País",
+        "firstName": "Nombre",
+        "lastName": "Apellido",
+        "title": "Título",
+        "role": "Rol",
+        "mobilePhone": "Teléfono móvil",
+        "fax": "Fax",
+        "workedOn": "Fecha de trabajo",
+        "hours": "Horas",
+        "costRate": "Tarifa de costo",
+        "billRate": "Tarifa facturada",
+        "isBillable": "Facturable",
+        "memo": "Nota",
+        "referenceNumber": "Número de referencia",
+        "dueDate": "Vencimiento",
+        "description": "Descripción",
+        "markupPercent": "Porcentaje de recargo",
+        "type": "Tipo de cuenta",
+        "kind": "Tipo",
+        "contractValue": "Valor del contrato",
+        "ratePercent": "Tasa fiscal",
+        "lifecycleStage": "Etapa del ciclo de vida",
+        "qualificationScore": "Puntuación de cualificación",
+        "subject": "Asunto",
+        "body": "Contenido",
+        "serialNumber": "Número de serie",
+        "customerRole": {
+          "arAccountRef": "Cuenta de clientes",
+          "termsRef": "Condiciones de pago"
+        },
+        "vendorRole": {
+          "apAccountRef": "Cuenta de proveedores",
+          "termsRef": "Condiciones de pago",
+          "defaultExpenseAccountRef": "Cuenta de gastos predeterminada"
+        },
+        "employeeRole": {
+          "employeeNumber": "Número de empleado",
+          "hiredOn": "Fecha de contratación",
+          "terminatedOn": "Fecha de baja",
+          "hasBenefits": "Prestaciones"
+        }
+      },
+      "protectedFields": "Las identidades de origen, los importes contabilizados y los campos de ciclo de vida mantienen sus controles nativos. Defina campos personalizados en Configuración para añadir destinos nativos.",
+      "customFields": "Gestionar campos personalizados",
+      "unavailableRules": "Reglas guardadas no disponibles",
+      "unavailableRulesHelp": "Estas reglas son de solo lectura porque el conector no puede aplicarlas. Se conservan los valores originales. Elimine cada regla explícitamente antes de guardar; las reglas válidas permanecen en los controles estructurados.",
+      "emptySavedValue": "Valor guardado vacío"
+    }
+  },
+  "oauth": {
+    "title": "Configuración única de la aplicación en el <link>{portal}</link>",
+    "redirectLabel": "URI de redirección para registrar:",
+    "copy": "Copiar"
+  },
+  "netsuite": {
+    "setupTitle": "Puente de extracción de NetSuite",
+    "setupHint": "Instale el paquete RESTlet y Map/Reduce de solo lectura y pruebe la conexión. No se adjunta ningún script a las transacciones.",
+    "documentation": "Documentación"
+  },
+  "qbd": {
+    "setupTitle": "Configuración de QuickBooks Desktop",
+    "setupHint": "Después de guardar, descargue el archivo de Web Connector desde la tarjeta de conexión. Impórtelo en el equipo Windows que ejecuta QuickBooks, apruebe el acceso de solo lectura como administrador de QuickBooks e ingrese esta contraseña en Web Connector.",
+    "lastContact": "Último contacto de Web Connector: {time}",
+    "notConnected": "Web Connector aún no se ha conectado",
+    "capture": "Captura {status}: {completed}/{total} solicitudes",
+    "captureStatus": {
+      "queued": "en cola",
+      "running": "en curso",
+      "complete": "completa",
+      "failed": "fallida",
+      "cancelled": "cancelada"
+    },
+    "documentation": "Documentación",
+    "qwcDescription": "Conector de solo lectura para migración y conciliación contable"
+  },
+  "sources": {
+    "netsuite": {
+      "blurb": "Instale el puente de solo lectura y conecte un rol dedicado mediante token. Transacciones, aplicaciones, controles contables y eliminaciones se importan con verificación.",
+      "fields": {
+        "account": {
+          "label": "ID de cuenta",
+          "help": "El dominio de la cuenta de NetSuite."
+        },
+        "host": {
+          "label": "Host de SuiteTalk"
+        },
+        "baseCurrency": {
+          "label": "Moneda base"
+        },
+        "bridgeScriptId": {
+          "label": "ID del script del puente",
+          "help": "Déjelo vacío para usar customscript_openbooks_bridge_rl."
+        },
+        "bridgeDeploymentId": {
+          "label": "ID del despliegue",
+          "help": "Déjelo vacío para usar customdeploy_openbooks_bridge_rl."
+        },
+        "mappingJson": {
+          "label": "Asignaciones de campos personalizados y valores",
+          "help": "Elija campos personalizados y asignaciones de valores en la pestaña Asignaciones."
+        },
+        "consumerKey": {
+          "label": "Clave de consumidor"
+        },
+        "consumerSecret": {
+          "label": "Secreto de consumidor"
+        },
+        "tokenKey": {
+          "label": "ID del token"
+        },
+        "tokenSecret": {
+          "label": "Secreto del token"
+        }
+      }
+    },
+    "odoo": {
+      "blurb": "Conéctese con su URL de Odoo, la base de datos, el usuario y una clave API (Ajustes → Mi perfil → Seguridad de la cuenta → Claves API). Las facturas de venta y de compra, los pagos y los asientos migran y se reflejan de forma nativa a través del motor de contabilización real."
+    },
+    "erpnext": {
+      "blurb": "Conéctese con su URL de ERPNext y una clave + secreto API (Usuario → Ajustes → Acceso API). Las facturas de venta y de compra, los registros de pago y los asientos migran y se reflejan de forma nativa a través del motor de contabilización real."
+    },
+    "qbd": {
+      "blurb": "Conecte QuickBooks Desktop mediante Web Connector de Intuit. QuickBooks debe estar abierto para la autorización inicial y durante las capturas; no se requiere una regla de firewall entrante en Windows.",
+      "options": {
+        "US": "Estados Unidos",
+        "CA": "Canadá",
+        "UK": "Reino Unido",
+        "AU": "Australia",
+        "NZ": "Nueva Zelanda"
+      },
+      "fields": {
+        "historyStartDate": {
+          "label": "Fecha inicial del historial",
+          "help": "La primera fecha contable que se migrará. Cada espejo vuelve a comprobar todo el intervalo para detectar cambios y eliminaciones históricas."
+        },
+        "region": {
+          "label": "Región de QuickBooks"
+        },
+        "baseCurrency": {
+          "label": "Moneda base"
+        },
+        "companyFile": {
+          "label": "Ruta del archivo de empresa (opcional)",
+          "help": "Déjelo en blanco para usar la empresa que esté abierta cuando se ejecute Web Connector."
+        },
+        "webConnectorPassword": {
+          "label": "Contraseña de Web Connector",
+          "help": "Ingrese esta contraseña una vez en QuickBooks Web Connector después de importar el archivo .QWC."
+        }
+      }
+    },
+    "qbo": {
+      "blurb": "Ingrese el Client ID y el Secret de su aplicación de Intuit (developer.intuit.com → Keys & credentials), guarde y luego haga clic en Conectar para autorizar una empresa. Las facturas de venta y de compra, pagos, notas de crédito, asientos y depósitos migran y se reflejan de forma nativa.",
+      "steps": [
+        "Cree una aplicación (QuickBooks Online and Payments) con el alcance com.intuit.quickbooks.accounting.",
+        "En Keys & credentials, agregue la URI de redirección que se muestra abajo (claves Development para una empresa sandbox, claves Production para una real).",
+        "Copie el Client ID y el Client Secret en este formulario, guarde y luego haga clic en Conectar."
+      ]
+    },
+    "xero": {
+      "blurb": "Ingrese el Client ID y el Secret de su aplicación de Xero (developer.xero.com → My Apps), guarde y luego haga clic en Conectar para autorizar una organización. Las facturas de venta y de compra, notas de crédito, pagos, asientos y transacciones bancarias migran y se reflejan de forma nativa.",
+      "steps": [
+        "Cree una nueva aplicación (tipo de integración: Web app); la URL de la empresa puede ser la dirección de este sitio.",
+        "Agregue la URI de redirección que se muestra abajo a las URI de redirección OAuth 2.0 de la aplicación.",
+        "Copie el Client ID, genere un Client Secret, pegue ambos en este formulario, guarde y luego haga clic en Conectar."
+      ]
+    }
+  },
+  "confirmRetainSourceDeletion": "¿Conservar en OpenBooks la transacción {ref} eliminada en origen y registrarlo como decisión del contralor?",
+  "confirmVoidSourceDeletion": "¿Revertir y anular la transacción {ref} eliminada en origen? Esto contabiliza una reversión contable y no se puede deshacer desde esta pantalla.",
+  "migrationAssistant": {
+    "title": "Asistente de migración",
+    "placeholder": "Indíqueme dónde lleva hoy su contabilidad o suelte aquí un archivo de exportación…",
+    "entry": {
+      "plan": "Planificar la migración",
+      "cutover": "Iniciar el traspaso guiado",
+      "sync": "Consultar al asistente de migración"
+    },
+    "cutover": {
+      "title": "Trasladar tus libros",
+      "description": "Traslada tus saldos, facturas pendientes, activos y saldos bancarios iniciales paso a paso, en cualquier orden. Nada de esto necesita el asistente de IA.",
+      "anyOrder": "Trabaja los pasos en cualquier orden y omite lo que no aplique; solo la puesta en marcha verifica sus requisitos.",
+      "progress": "{done} de {total} pasos completados",
+      "save": "Guardar",
+      "saving": "Guardando…",
+      "saved": "Guardado.",
+      "requestFailed": "La solicitud falló. Inténtalo de nuevo.",
+      "state": {
+        "complete": "Listo",
+        "current": "Ahora",
+        "upcoming": "En espera"
+      },
+      "helper": {
+        "title": "¿Quieres ayuda con el traslado?",
+        "description": "El asistente de migración responde preguntas sobre tus libros y prepara los mismos asientos e importaciones que describe esta página. Nada cambia hasta que lo apruebas.",
+        "action": "Abrir el asistente de migración"
+      },
+      "setup": {
+        "title": "Tu traslado",
+        "description": "Cómo llegan tus libros y la fecha que separa los libros anteriores de estos.",
+        "path": "Cómo llegan los libros",
+        "paths": {
+          "spreadsheet": "Desde hojas de cálculo",
+          "cutover": "Desde un sistema conectado, luego traspaso",
+          "mirror": "Sincronizado desde un sistema conectado",
+          "fresh": "Empezar de cero, sin historial"
+        },
+        "pathHint": "Las hojas de cálculo sirven para libros manuales. Un sistema conectado migra mediante Migración y sincronización.",
+        "source": "Sistema anterior",
+        "sourcePlaceholder": "p. ej., hojas de cálculo, contabilidad local",
+        "cutoverDate": "Fecha de traspaso",
+        "cutoverDateHint": "Primer día llevado en estos libros en lugar del sistema anterior.",
+        "clearing": "Cuenta puente de apertura",
+        "clearingHint": "Las facturas abiertas y el balance de apertura se compensan aquí hasta que ambas partes cuadren. Opcional.",
+        "none": "Ninguna",
+        "connector": "Esta vía se carga en Migración y sincronización: conecta allí la fuente, ensaya y carga el historial, y vuelve aquí para las comprobaciones finales.",
+        "openSync": "Abrir Migración y sincronización",
+        "freshNote": "No hay historial que traer: fija la fecha de traspaso y ejecuta abajo las comprobaciones finales."
+      },
+      "steps": {
+        "title": "Lista del traspaso",
+        "plan": {
+          "title": "Elige cómo llegan los libros",
+          "description": "Elige arriba la vía de hojas de cálculo o conecta el sistema anterior.",
+          "action": "Revisar el plan"
+        },
+        "cutoverDate": {
+          "title": "Fija la fecha de traspaso",
+          "description": "El primer día en estos libros. Los saldos de apertura se fechan el día anterior.",
+          "action": "Fijar la fecha"
+        },
+        "opening": {
+          "title": "Contabiliza el balance de apertura",
+          "description": "Desde el balance preparado abajo: un asiento nativo cuadrado fechado el día anterior al traspaso. Un archivo descuadrado se rechaza, nunca se ajusta.",
+          "action": "Preparar el asiento de apertura"
+        },
+        "receivables": {
+          "title": "Importa las facturas de clientes abiertas",
+          "description": "Facturas impagadas al traspaso, con fechas y vencimientos originales, codificadas a la cuenta puente. Elige la plantilla de facturas de clientes en Importar.",
+          "action": "Abrir Importar"
+        },
+        "payables": {
+          "title": "Importa las facturas de proveedores abiertas",
+          "description": "Facturas impagadas al traspaso, con fechas y vencimientos originales, codificadas a la cuenta puente. Elige la plantilla de facturas de proveedores en Importar.",
+          "action": "Abrir Importar"
+        },
+        "assets": {
+          "title": "Importa los activos fijos",
+          "description": "Cada activo con su costo, fecha de entrada en servicio y depreciación acumulada al traspaso. Elige la plantilla de activos fijos en Importar.",
+          "action": "Abrir Importar"
+        },
+        "bank": {
+          "title": "Fija los puntos de partida bancarios",
+          "description": "Los saldos bancarios llegan con el balance de apertura. Luego importa el primer extracto e inicia la primera conciliación, que acredita la apertura.",
+          "action": "Abrir Banca"
+        },
+        "checks": {
+          "title": "Ejecuta las comprobaciones finales y sal en vivo",
+          "description": "Cada comprobación requerida debe pasar antes de que estos libros salgan en vivo desde la fecha de traspaso.",
+          "action": "Revisar las comprobaciones"
+        }
+      },
+      "stepDetail": {
+        "journalDraft": "Asiento {number} · borrador: revísalo y contabilízalo desde el diario.",
+        "journalPosted": "Asiento {number} · contabilizado.",
+        "noJournal": "Aún no hay asiento de apertura.",
+        "imported": "{count, plural, one {# lista importada} other {# listas importadas}}: ejecuta las comprobaciones finales para acreditarlas.",
+        "notImported": "Nada importado aún.",
+        "bankReady": "{count, plural, one {# cuenta bancaria} other {# cuentas bancarias}} listas.",
+        "noBank": "Aún no hay cuentas bancarias; créalas en Banca o en el plan de cuentas.",
+        "blockers": "{count, plural, one {# comprobación requerida abierta.} other {# comprobaciones requeridas abiertas.}}",
+        "live": "En vivo desde el {date}.",
+        "ready": "Cada comprobación requerida pasa; listo para salir en vivo."
+      },
+      "opening": {
+        "title": "Balance de apertura",
+        "description": "Prepara la exportación del balance en Importar, elígela aquí, asigna sus columnas y previsualiza exactamente lo que se contabilizaría. El borrador crea un asiento nativo que revisas y contabilizas tú.",
+        "upload": "Subir el archivo en Importar",
+        "staged": "{name} · {rows, plural, one {# fila} other {# filas}}",
+        "noFile": "Elige el archivo preparado o súbelo primero en Importar.",
+        "columnAccount": "Columna de cuenta",
+        "columnDebit": "Columna de debe",
+        "columnCredit": "Columna de haber",
+        "columnAmount": "Columna de importe con signo",
+        "columnAmountHint": "Usa columnas de debe y haber o una columna de importe con signo (deudor positivo), no ambas.",
+        "columnDescription": "Columna de descripción (opcional)",
+        "documentDate": "Saldos al",
+        "documentDateHint": "El día anterior a la fecha de traspaso.",
+        "memo": "Concepto del asiento (opcional)",
+        "receivablesLine": "Línea de control de clientes, tal como aparece en el archivo",
+        "payablesLine": "Línea de control de proveedores, tal como aparece en el archivo",
+        "remapHint": "Las líneas de control apuntan a la cuenta puente de arriba, porque las facturas importadas reconstruyen esos saldos.",
+        "equity": "Cuenta de patrimonio para una diferencia",
+        "equityHint": "Déjalo vacío para rechazar un archivo descuadrado. Nombra una cuenta de patrimonio solo cuando apruebes contabilizar allí la diferencia.",
+        "preview": "Vista previa",
+        "previewing": "Generando vista previa…",
+        "draft": "Preparar el asiento",
+        "drafting": "Preparando…",
+        "needsPermission": "Preparar el asiento de apertura necesita los permisos de contabilización e importación. Pide a un admin que los otorgue.",
+        "needsCutover": "Fija arriba primero la fecha de traspaso; el asiento se fecha el día anterior.",
+        "totals": "Debe {debits} · haber {credits}",
+        "lines": "{count, plural, one {# línea} other {# líneas}} · {skipped, plural, one {# fila cero omitida} other {# filas cero omitidas}}",
+        "drafted": "Borrador {number} creado.",
+        "openDraft": "Revisar y contabilizar el borrador en el diario",
+        "issues": "Requiere atención"
+      },
+      "goLive": {
+        "record": "Registrar la salida en vivo",
+        "recording": "Registrando…",
+        "confirm": "¿Registrar que estos libros están en vivo desde el {date}? Se registra una vez, con las comprobaciones medidas como evidencia.",
+        "reason": "Confirmación para el registro de auditoría",
+        "reasonPlaceholder": "p. ej., saldos y partidas abiertas verificados contra el sistema anterior",
+        "recorded": "Estos libros están en vivo desde el {date}. Las correcciones posteriores usan el diario nativo."
+      }
+    },
+    "attach": {
+      "label": "Adjuntar un archivo de exportación",
+      "unsupported": "Adjunte un archivo CSV, Excel (.xlsx) o JSON.",
+      "noImport": "Su rol no permite importar registros, por lo que no se pueden preparar archivos aquí.",
+      "uploading": "Subiendo {name}…",
+      "reading": "Leyendo {name}…",
+      "message": "He adjuntado «{name}» (archivo de importación {id}, {rows, plural, one {# fila} other {# filas}}).",
+      "messageStillReading": "He adjuntado «{name}» (archivo de importación {id}); todavía se está leyendo.",
+      "failed": "No se pudo leer {name}: {reason}"
+    },
+    "welcome": {
+      "kicker": "Asistente de migración",
+      "title": "Traslademos su contabilidad",
+      "description": "Cuénteme qué utiliza hoy. Configuraré la conexión o las importaciones de hojas de cálculo, ensayaré el traslado, verificaré cada saldo con su sistema anterior y le guiaré hasta el corte. Usted aprueba cada cambio.",
+      "fromWizard": "Indicó en el asistente de configuración que trae una contabilidad existente. Elija cómo debe llegar.",
+      "start": "Comenzar",
+      "dropHint": "Suelte una exportación CSV o Excel en la conversación en cualquier momento.",
+      "unsure": {
+        "label": "¿No está seguro? Ayúdeme a elegir",
+        "prompt": "No sé qué enfoque de migración nos conviene. Pregúnteme lo que necesite saber y recomiéndeme uno."
+      },
+      "paths": {
+        "cutover": {
+          "title": "Cambiar en una fecha de corte",
+          "description": "Migre el historial mediante un conector, verifíquelo hasta el último céntimo y luego realice la puesta en marcha.",
+          "prompt": "Queremos pasarnos por completo a OpenBooks en una fecha de corte. Guíeme durante la migración."
+        },
+        "mirror": {
+          "title": "Crear un espejo de mi sistema actual",
+          "description": "Mantenga esta contabilidad sincronizada con el sistema que usa ahora mientras evalúa o trabaja en paralelo.",
+          "prompt": "Me gustaría crear un espejo de nuestro sistema contable actual en OpenBooks mientras lo evaluamos. Ayúdeme a configurarlo."
+        },
+        "spreadsheet": {
+          "title": "Traer mis datos desde hojas de cálculo",
+          "description": "Para cualquier sistema: exporte sus listas y saldos, y yo los asignaré, validaré e importaré.",
+          "prompt": "Nuestro sistema actual no tiene conector. Ayúdeme a migrar desde exportaciones de hojas de cálculo."
+        },
+        "fresh": {
+          "title": "Empezar desde cero",
+          "description": "Sin historial que traer. Configure la base y los saldos de apertura, y luego realice la puesta en marcha.",
+          "prompt": "Empezamos desde cero, sin historial que migrar. ¿Qué necesitamos para la puesta en marcha?"
+        }
+      }
+    },
+    "plan": {
+      "title": "Su migración",
+      "toggle": "Plan de migración",
+      "refresh": "Actualizar el plan",
+      "loadFailed": "No se pudo cargar el plan de migración.",
+      "source": "Origen",
+      "cutover": "Corte",
+      "notSet": "Sin definir",
+      "spreadsheetSource": "Exportaciones de hojas de cálculo",
+      "live": "En marcha desde el {date}",
+      "measuredAt": "Medido a las {time}",
+      "path": {
+        "none": "Elija cómo llegará su contabilidad",
+        "mirror": "Espejo del sistema actual",
+        "cutover": "Migración por conector y corte",
+        "spreadsheet": "Migración desde hojas de cálculo",
+        "fresh": "Inicio desde cero"
+      }
+    },
+    "stages": {
+      "plan": "Planificar el traslado",
+      "foundation": "Base de la empresa",
+      "sourceConnector": "Conectar el sistema anterior",
+      "sourceFiles": "Importar datos maestros",
+      "rehearse": "Ensayar la migración",
+      "loadConnector": "Cargar el historial",
+      "loadFiles": "Saldos de apertura",
+      "verify": "Verificar con el origen",
+      "mirror": "Mantener el espejo",
+      "cutover": "Comprobaciones finales y corte",
+      "live": "En marcha"
+    },
+    "stageState": {
+      "current": "Ahora"
+    },
+    "stageOpen": "Abrir",
+    "runStatus": {
+      "none": "Aún no ejecutado",
+      "running": "En ejecución…",
+      "ok": "Completado y verificado",
+      "ok_with_errors": "Completado con errores",
+      "failed": "Fallido"
+    },
+    "connectionStatus": {
+      "unconfigured": "esperando credenciales",
+      "active": "conectado",
+      "paused": "en pausa",
+      "error": "requiere atención"
+    },
+    "journalStatus": {
+      "draft": "borrador",
+      "posted": "contabilizado"
+    },
+    "schedules": {
+      "hourly": "cada hora",
+      "every_6_hours": "cada 6 horas",
+      "daily": "a diario",
+      "weekly": "semanalmente"
+    },
+    "details": {
+      "planEmpty": "Indique al asistente qué utiliza hoy.",
+      "foundationReady": "{accounts, plural, one {# cuenta lista} other {# cuentas listas}}",
+      "foundationWaiting": "Complete la configuración de la empresa y las cuentas de control.",
+      "connection": "Conexión {name} · {status}",
+      "noConnection": "Aún no hay conexión.",
+      "imports": "{count, plural, one {# lista importada} other {# listas importadas}}",
+      "noImports": "Aún no se han importado listas.",
+      "postedEntries": "{count, plural, one {# asiento contabilizado} other {# asientos contabilizados}}",
+      "openingJournal": "Asiento {number} · {status}",
+      "noOpeningJournal": "Aún no hay asiento de saldos de apertura.",
+      "verification": "{matches} de {accounts} cuentas coinciden · {openMatches} de {openChecked} partidas abiertas coinciden",
+      "verifyFiles": "Las cuentas por cobrar, las cuentas por pagar y la cuenta puente deben cuadrar.",
+      "mirrorOn": "Sincronizando en espejo {schedule}",
+      "mirrorOff": "Espejo desactivado",
+      "noCutover": "Defina la fecha de corte."
+    },
+    "checks": {
+      "title": "Comprobaciones finales",
+      "run": "Ejecutar comprobaciones",
+      "rerun": "Volver a ejecutar",
+      "running": "Midiendo…",
+      "hint": "Mide el libro mayor frente a todo lo que exige la puesta en marcha.",
+      "required": "Obligatoria",
+      "advisory": "Recomendada",
+      "ready": "Todas las comprobaciones obligatorias se superan. Pida al asistente que registre la puesta en marcha.",
+      "blocked": "{count, plural, one {# comprobación obligatoria está pendiente.} other {# comprobaciones obligatorias están pendientes.}}",
+      "live": "La puesta en marcha quedó registrada con estas comprobaciones.",
+      "state": {
+        "pass": "Superada",
+        "fail": "Requiere atención",
+        "pending": "Aún no medible",
+        "not_applicable": "No aplica"
+      },
+      "items": {
+        "foundation": "La base de la empresa está completa",
+        "cutoverDate": "La fecha de corte está definida",
+        "sourceVerified": "La última ejecución desde el origen se verificó con exactitud",
+        "syncedThroughCutover": "Origen capturado hasta la fecha de corte",
+        "mirrorStopped": "Espejo detenido",
+        "openingJournalPosted": "Asiento de saldos de apertura contabilizado",
+        "openingClearingZero": "La cuenta puente de apertura está en cero",
+        "receivablesTie": "Las cuentas por cobrar cuadran con las facturas abiertas",
+        "payablesTie": "Las cuentas por pagar cuadran con las facturas de proveedor abiertas",
+        "periodsLocked": "Los periodos anteriores al corte están bloqueados"
+      }
+    }
+  }
+}

@@ -1,0 +1,851 @@
+{
+  "title": "Migrationen & Spiegelung",
+  "description": "Verbinden Sie ein externes Buchhaltungssystem, migrieren Sie mit einem Klick und spiegeln Sie es dann täglich, um beide parallel im A/B-Betrieb laufen zu lassen.",
+  "connections": {
+    "heading": "Verbindungen",
+    "add": "Verbindung hinzufügen",
+    "loading": "Wird geladen…",
+    "empty": {
+      "title": "Noch keine Verbindungen.",
+      "hint": "Fügen Sie ein Buchhaltungs-Quellsystem hinzu, um eine Migration zu starten."
+    },
+    "status": {
+      "active": "Aktiv",
+      "paused": "Pausiert",
+      "error": "Fehler",
+      "unconfigured": "Nicht konfiguriert"
+    },
+    "mirrorBadge": "Spiegelung: {schedule}",
+    "lastRun": "Letzter Lauf: {lastRun} · Synchronisiert bis: {cursor}",
+    "schedule": "Spiegel-Zeitplan",
+    "incrementalHint": "Jede Synchronisierung umfasst die ausgewählten Inhalte. Fehlende oder geänderte Transaktionsanhänge werden importiert; unveränderte Dateien werden übersprungen.",
+    "mirrorHealth": "Spiegel",
+    "attachmentHealth": "Anhänge",
+    "sourceDeletions": "Quelllöschungen warten auf Abgleich",
+    "sourceDeletionHint": "Die Spiegelung storniert an der Quelle gelöschte Transaktionen automatisch und bewahrt ihren Prüfverlauf. Zahlungszuordnungen werden automatisch aufgehoben. Bei einem blockierten Abgleich beheben Sie die angegebene Ursache und starten die Spiegelung erneut.",
+    "sourceDeletionCount": "{count} Transaktionen warten auf automatischen Abgleich",
+    "schedules": {
+      "hourly": "Stündlich",
+      "every_6_hours": "Alle 6 Stunden",
+      "daily": "Täglich",
+      "weekly": "Wöchentlich"
+    }
+  },
+  "actions": {
+    "connect": "Verbinden",
+    "reconnect": "Erneut verbinden",
+    "test": "Testen",
+    "mirrorNow": "Jetzt spiegeln",
+    "syncNow": "Jetzt synchronisieren",
+    "more": "Weitere Aktionen für {name}",
+    "retryMirror": "Spiegelung erneut starten",
+    "syncAttachments": "Anhänge synchronisieren",
+    "syncProjectFinancials": "Projektfinanzen synchronisieren",
+    "preflight": "Vor Synchronisierung prüfen",
+    "runMigration": "Migration ausführen",
+    "pauseMirror": "Spiegelung pausieren",
+    "enableMirror": "Spiegelung aktivieren",
+    "edit": "Bearbeiten",
+    "remove": "Verbindung „{name}“ entfernen",
+    "removing": "Verbindung „{name}“ wird entfernt…",
+    "downloadQwc": "Web Connector herunterladen",
+    "retainDeletion": "Mit Nachweis behalten",
+    "voidDeletion": "Stornieren und ungültig machen"
+  },
+  "runs": {
+    "heading": "Letzte Läufe",
+    "history": "Verlauf",
+    "empty": "Noch keine Läufe. Starten Sie eine Synchronisierung unter Verbindungen.",
+    "features": {
+      "crm": "CRM",
+      "fixedAssets": "Anlagevermögen"
+    },
+    "columns": {
+      "started": "Gestartet",
+      "kind": "Art",
+      "status": "Status",
+      "trigger": "Auslöser",
+      "result": "Ergebnis"
+    },
+    "kind": {
+      "full_migration": "Vollständige Migration",
+      "incremental": "Inkrementell",
+      "attachments": "Anhänge",
+      "full_preflight": "Vollständige Vorprüfung",
+      "project_financials": "Projektfinanzen",
+      "targeted_repair": "Gezielte Reparatur",
+      "mirror": "Spiegelung"
+    },
+    "status": {
+      "ok": "Erfolgreich",
+      "ok_with_errors": "OK mit Fehlern",
+      "failed": "Fehlgeschlagen",
+      "running": "Läuft"
+    },
+    "progress": {
+      "attachments": "Quellanhänge werden inventarisiert und importiert"
+    },
+    "stats": {
+      "nonpostingSettlements": "{count} nicht gebuchte Quelltransaktionen vom Ausgleich ausgeschlossen",
+      "contentExcluded": "{content}: durch Verbindungseinstellungen ausgeschlossen",
+      "crm": "CRM: {accounts} Konten · {opportunities} Verkaufschancen",
+      "fixedAssets": "{count} Anlagegüter",
+      "featureDisabled": "{feature}: Funktion deaktiviert",
+      "incrementalAttachments": "Anhänge: {created} neu · {changed} aktualisiert · {skipped} unverändert",
+      "attachments": "{files} Quelldateien · {links} Transaktionsverknüpfungen · {created} neue Dateien",
+      "projectFinancials": "{projects} Quellprojekte ({projectChanges} geändert) · {source} Quellzeiteinträge · {exact} exakt · {changed} Abrechnungsstatus abgeglichen",
+      "docs": "+{new} Dok. · {amended} geändert · {unchanged} unverändert",
+      "applied": "{count} angewendet",
+      "partyMerges": "{count} Parteien zusammengeführt",
+      "partyHolds": "{count} Parteien zur Prüfung zurückgehalten",
+      "tb": "SB {matches}/{accounts}",
+      "tbOff": "({count} abweichend)",
+      "openItems": "offene Posten {matches}/{checked}",
+      "periods": "Perioden {matches}/{checked}",
+      "projectPeriods": "Projekt-/Kontoperioden {matches}/{checked}",
+      "preflightDocs": "{source} Quelldokumente · {new} neu · {amended} geändert · {unchanged} exakt",
+      "sourceBook": "{kind} {ref}",
+      "preflightBlockers": "{count} Blockierungen"
+    }
+  },
+  "toast": {
+    "loadFailed": "Verbindungen konnten nicht geladen werden (HTTP {status})",
+    "authorized": "Verbindung autorisiert",
+    "authDenied": "Autorisierung wurde abgelehnt",
+    "authFailed": "Autorisierung fehlgeschlagen ({status})",
+    "queuingMigration": "Vollständige Migration wird eingereiht…",
+    "queuingPreflight": "Schreibgeschützte Gesamtprüfung wird eingereiht…",
+    "queuingMirror": "Spiegelung wird eingereiht…",
+    "queuingAttachments": "Anhangssynchronisierung wird eingereiht…",
+    "queuingProjectFinancials": "Projektfinanz-Synchronisierung wird eingereiht…",
+    "migrationQueued": "Migration eingereiht — wir führen sie im Hintergrund aus",
+    "preflightQueued": "Prüfung eingereiht — Buchhaltung und Dokumente werden nicht geändert",
+    "mirrorQueued": "Spiegelung eingereiht — läuft im Hintergrund",
+    "attachmentsQueued": "Anhangssynchronisierung eingereiht — läuft im Hintergrund",
+    "projectFinancialsQueued": "Projektfinanz-Synchronisierung eingereiht — Belege, Hauptbuch, Dateien und PDFs bleiben unverändert",
+    "runFailed": "Der Lauf konnte nicht eingereiht werden (HTTP {status})",
+    "runErrors": {
+      "CONNECTION_NOT_FOUND": "Die Verbindung ist nicht mehr vorhanden.",
+      "CONNECTION_UNCONFIGURED": "Fügen Sie Anmeldedaten hinzu, bevor Sie diese Verbindung ausführen.",
+      "INVALID_MODE": "Wählen Sie eine gültige Migrationsaktion.",
+      "ATTACHMENTS_UNSUPPORTED": "Diese Verbindung unterstützt keine Anhangsmigration.",
+      "PROJECT_FINANCIALS_UNSUPPORTED": "Diese Verbindung unterstützt keine Synchronisierung der Projektfinanz-Eingaben.",
+      "RUN_ALREADY_ACTIVE": "Für diese Verbindung läuft bereits ein Durchlauf dieses Typs."
+    },
+    "testing": "Verbindung wird getestet…",
+    "connected": "Verbunden",
+    "connectedDetail": "Verbunden — {detail}",
+    "testFailed": "Verbindung fehlgeschlagen: {error}",
+    "unknownError": "unbekannter Fehler",
+    "removed": "Verbindung entfernt",
+    "created": "Verbindung erstellt",
+    "updated": "Verbindung aktualisiert",
+    "copied": "Redirect-URI kopiert",
+    "copyFailed": "Kopieren nicht möglich — markieren und kopieren Sie den Text manuell",
+    "deletionRetained": "Quellseitige Löschung mit Nachweis des Controllers behalten",
+    "deletionVoided": "Quellseitig gelöschte Buchung storniert und ungültig gemacht",
+    "saveFailed": "Die Verbindung konnte nicht gespeichert werden"
+  },
+  "confirmDelete": "Verbindung \"{name}\" löschen? Migrierte Daten bleiben erhalten; nur die Verknüpfung wird entfernt.",
+  "drawer": {
+    "addTitle": "Verbindung hinzufügen",
+    "editTitle": "Verbindung bearbeiten",
+    "description": "Verbinden Sie ein externes Buchhaltungssystem. Zugangsdaten werden ruhend verschlüsselt und nie wieder angezeigt.",
+    "cancel": "Abbrechen",
+    "saving": "Wird gespeichert…",
+    "saveChanges": "Änderungen speichern",
+    "create": "Verbindung erstellen",
+    "system": "System",
+    "selectSystem": "System auswählen…",
+    "name": "Verbindungsname",
+    "select": "Auswählen…",
+    "credentials": "Zugangsdaten (ruhend verschlüsselt, nie wieder angezeigt)",
+    "keepCurrent": "Leer lassen, um aktuelle beizubehalten",
+    "tabsLabel": "Verbindungseinstellungen",
+    "tabs": {
+      "general": "Verbindung",
+      "content": "Synchronisierte Inhalte",
+      "mappings": "Zuordnungen"
+    },
+    "syncContent": {
+      "core": "Buchhaltung und erforderliche Referenzdaten",
+      "required": "Immer enthalten",
+      "coreHelp": "Native Transaktionen, Zahlungszuordnungen, Buchhaltungskontrollen und erforderliche Stammdaten werden gemeinsam synchronisiert.",
+      "unavailable": "Nicht verfügbar",
+      "unavailableHelp": "Dieser Connector stellt diese Daten derzeit nicht bereit.",
+      "preservesData": "Das Deaktivieren erhält importierte Daten. Nach erneuter Aktivierung holt die nächste Synchronisierung unterstützte Daten nach. Die Funktionsberechtigungen gelten weiterhin.",
+      "invalid": "Gespeicherte Synchronisierungsauswahl ist ungültig.",
+      "restoreSupported": "Unterstützte Standardwerte wiederherstellen",
+      "help": "Wählen Sie zusätzliche Inhalte für manuelle und geplante Synchronisierungen.",
+      "labels": {
+        "attachments": "Transaktionsdokumente und Dateien synchronisieren",
+        "projectFinancials": "Projektfinanzdaten",
+        "crm": "Kundenbeziehungen",
+        "fixedAssets": "Anlagevermögen"
+      },
+      "hints": {
+        "attachments": "Importiert Transaktionsanhänge, darunter Lieferantenrechnungen als PDF und Ausgabenbelege. Beim Aktivieren werden bereits synchronisierte Transaktionen nachgeholt; spätere Läufe ergänzen neue Dateien und Versionen ohne Duplikate.",
+        "projectFinancials": "Kommerzielle Projektdaten und Abrechnungsstatus von Zeiteinträgen abgleichen.",
+        "crm": "Unterstützte Verkaufschancen, Aktivitäten und Kundenbeziehungen bei aktiviertem CRM importieren.",
+        "fixedAssets": "Das unterstützte Anlagenregister und seine Historie bei aktiviertem Anlagevermögen importieren."
+      },
+      "unavailableReasons": {
+        "desktopProtocol": "Das QuickBooks-Desktop-Konnektorprotokoll stellt keine Transaktionsdateien bereit.",
+        "notImplemented": "Dieser Konnektor kann keine Transaktionsdateien lesen."
+      }
+    },
+    "mappings": {
+      "areas": "Zuordnungsressourcen",
+      "automatic": "Dieser Connector ordnet unterstützte Datensätze automatisch zu und bietet keine benutzerdefinierten Feldanpassungen.",
+      "unreadable": "Gespeicherte Zuordnungen sind nicht lesbar. Setzen Sie sie nur zurück, wenn vorhandene Anpassungen ersetzt werden sollen.",
+      "unsupported": "Diese Zuordnungen werden nicht unterstützt. Entfernen Sie sie oder verwenden Sie vor dem Speichern eine kompatible Connector-Version.",
+      "remove": "Entfernen",
+      "sourceIdentifier": "Quellfeld- oder Datensatz-ID",
+      "childHelp": "Feld des in {parent} konfigurierten Quelldatensatzes.",
+      "useDefault": "Standardwert verwenden",
+      "valueRequired": "Wählen Sie vor dem Hinzufügen einen eindeutigen Quellwert und sein Ziel.",
+      "taxUse": "Steuerverwendung",
+      "sourceValue": "Quellwert",
+      "sourceTaxCode": "Quellsteuercode",
+      "targetValue": "Nativer Wert",
+      "select": "Auswählen…",
+      "noOverrides": "Standardquellwerte werden verwendet.",
+      "addValue": "Wertzuordnung hinzufügen",
+      "removeValue": "Zuordnung für {source} entfernen",
+      "invalidValue": "Ungültiger gespeicherter Wert",
+      "discardDraft": "Entwurf verwerfen",
+      "finishDraft": "Vervollständigen oder verwerfen Sie jede unvollständige Wertzuordnung vor dem Speichern.",
+      "reset": "Zuordnungen zurücksetzen",
+      "resetConfirm": "Alle Zuordnungen dieser Verbindung zurücksetzen? Importierte Datensätze bleiben erhalten.",
+      "help": "Standardzuordnungen erfolgen automatisch. Ergänzen Sie erforderliche Anpassungen: Wählen Sie eine Ressource und anschließend Felder oder Werte.",
+      "groups": {
+        "projects": "Projekte",
+        "transactionLines": "Transaktionszeilen",
+        "items": "Artikel",
+        "parties": "Personen und Unternehmen",
+        "timeTypes": "Zeitarten",
+        "timeEntries": "Zeiteinträge",
+        "crm": "Kundenbeziehungen",
+        "taxes": "Steuern"
+      },
+      "fields": {
+        "projectForemanField": "Projektvorarbeiter",
+        "projectPurchaseOrderField": "Kundenbestellung",
+        "projectStatuses": "Projektstatuswerte",
+        "projectBillingTypes": "Projektabrechnungsarten",
+        "lineMarkupField": "Weiterberechnungsaufschlag",
+        "lineBillableField": "Kennzeichen für abrechenbare Zeile",
+        "itemCategoryField": "Artikelkategorie",
+        "customerShortCodeField": "Kundenkurzcode",
+        "employeeBenefitsField": "Mitarbeiterleistungen",
+        "timeTypeRecord": "Quelldatensatz für Zeitarten",
+        "timeTypeMultiplierField": "Zeitartenmultiplikator",
+        "timeEntryTypeField": "Art des Zeiteintrags",
+        "timeEntryFieldTicketNumberField": "Nummer des ursprünglichen Außendienstbelegs",
+        "crmProbabilityField": "Verkaufschancenwahrscheinlichkeit",
+        "taxCodeFallbacks": "Ersatzsteuercodes"
+      },
+      "targets": {
+        "active": "Aktiv",
+        "awarded": "Beauftragt",
+        "substantially_complete": "Im Wesentlichen abgeschlossen",
+        "closed": "Geschlossen",
+        "cancelled": "Storniert",
+        "time_and_materials": "Zeit und Material",
+        "fixed_price": "Festpreis",
+        "cost_plus": "Kosten zuzüglich Aufschlag",
+        "not_to_exceed": "Höchstbetrag",
+        "sales": "Verkäufe",
+        "purchase": "Einkäufe"
+      },
+      "nativeRecords": "Konten, Artikel, Organisationseinheiten und Verweise werden anhand ihrer Quellidentität automatisch zugeordnet. Diese optionalen Zuordnungen wählen benutzerdefinierte Quellfelder und übersetzen Quellwerte.",
+      "saveFirst": "Speichern Sie zuerst die Verbindung und öffnen Sie Zuordnungen erneut, um Quellfelder auszuwählen.",
+      "choicesFailed": "Quellauswahl konnte nicht geladen werden. Prüfen Sie die Verbindung und Leseberechtigungen und versuchen Sie es erneut.",
+      "savedChoice": "Gespeicherte Auswahl: {value}",
+      "searchChoices": "Quellauswahl suchen…",
+      "retryChoices": "Erneut versuchen",
+      "parentChangeConfirm": "Beim Ändern des Quelldatensatzes wird die Zuordnung seines untergeordneten Feldes entfernt. Fortfahren?"
+    },
+    "postedChanges": {
+      "label": "Änderungen an gebuchten Quellbuchungen",
+      "review": "Anhalten und Prüfung verlangen",
+      "automatic": "Storno und Ersatz automatisch anhängen",
+      "help": "Automatische Korrekturen schreiben gebuchte Historie nie um. OpenBooks behält das Original, bucht ein verknüpftes Storno mit Ersatz, überträgt anrechenbare Verrechnungen und hält dennoch an bei Abstimmungen, geschlossenen Perioden, Bestand, Umsatzrealisierung oder nachgelagerten Belegen."
+    },
+    "outOfPeriodDates": {
+      "label": "Quelldaten außerhalb ihrer Buchungsperiode",
+      "refuse": "Ablehnen, bis das Quelldatum korrigiert ist",
+      "periodBoundary": "Am nächstgelegenen Datum der Quellperiode buchen",
+      "help": "Manche Quellen akzeptieren eine Transaktion, deren Datum außerhalb der angegebenen Buchungsperiode liegt. Beim Ablehnen bleibt sie aus der Spiegelung ausgeschlossen, bis das Datum in der Quelle korrigiert ist. Beim Buchen an der Periodengrenze bleibt die Periode der Quelle erhalten: Gebucht wird am Periodendatum, das dem Quelldatum am nächsten liegt, das Quelldatum bleibt Belegdatum und beide Daten werden festgehalten."
+    },
+    "structuredRequired": "Diese Einstellung benötigt einen strukturierten Editor. Aktualisieren Sie vor der Bearbeitung die Konnektorkonfiguration.",
+    "entityMappings": {
+      "workspace": "Zuordnungsbereich",
+      "entityRules": "Entitätszuordnungen",
+      "sourceOptions": "Quelloptionen",
+      "help": "Wählen Sie eine Entität und ergänzen Sie Feldzuordnungen, Wertübersetzungen oder ausdrückliche Standardwerte. Nicht zugeordnete Felder behalten das Standardverhalten des Konnektors.",
+      "entity": "Entität",
+      "childEntity": "Zugehörige Entitäten",
+      "chooseEntity": "Entität auswählen",
+      "metadataFailed": "Zuordnungsmetadaten sind nicht verfügbar. Prüfen Sie die Leserechte der Quelle und versuchen Sie es erneut.",
+      "invalid": "Vervollständigen Sie die Zuordnung mit unterstützten Feldern und Werten.",
+      "saveFirst": "Speichern Sie zuerst die Verbindung, um Quellfelder und native Felder zu laden.",
+      "retry": "Erneut versuchen",
+      "addField": "Feldzuordnung hinzufügen",
+      "standard": "Keine Anpassungen. Diese Entität verwendet die Standardzuordnungen des Konnektors.",
+      "defaultOnly": "Nur Standardwert",
+      "valueCount": "{count} Wertzuordnungen",
+      "defaultDisplay": "Standard: {value}",
+      "edit": "Bearbeiten",
+      "remove": "Entfernen",
+      "newRule": "Neue Zuordnung für {entity}",
+      "editRule": "Zuordnung für {entity} bearbeiten",
+      "sourceField": "Quellfeld",
+      "sourceHelp": "Wählen Sie ein vom Konnektor bereitgestelltes Feld. Benutzerdefinierte Quellfelder erfordern Leserechte.",
+      "nativeField": "Natives Feld",
+      "targetHelp": "Wählen Sie ein natives oder aktives benutzerdefiniertes Feld. Native Prüfungen und Berechtigungen gelten weiterhin.",
+      "chooseField": "Feld auswählen",
+      "missing": "Fehlender oder nicht zugeordneter Wert",
+      "missingHelp": "Bestimmen Sie das Verhalten bei leeren Quellfeldern oder fehlenden Wertzuordnungen. Ablehnen stoppt den Datensatz; Beibehalten erhält die Standardzuordnung.",
+      "refuse": "Datensatz ablehnen",
+      "keep": "Standardzuordnung beibehalten",
+      "useDefault": "Ausdrücklichen Standardwert verwenden",
+      "defaultValue": "Standardwert",
+      "defaultHelp": "Der Standardwert wird nur gemäß der gewählten Regel oder ohne Quellfeld verwendet.",
+      "values": "Wertübersetzungen",
+      "valuesHelp": "Übersetzen Sie einzelne eindeutige Quellwerte. Native Werte müssen dem Typ des gewählten Feldes entsprechen.",
+      "sourceValue": "Quellwert",
+      "nativeValue": "Nativer Wert",
+      "addValue": "Wertzuordnung hinzufügen",
+      "apply": "Zuordnung anwenden",
+      "discard": "Entwurf verwerfen",
+      "chooseRecord": "Nativen Datensatz auswählen",
+      "none": "Kein Standardwert",
+      "yes": "Ja",
+      "no": "Nein",
+      "entities": {
+        "accounts": "Konten",
+        "subsidiaries": "Rechtsträger",
+        "departments": "Abteilungen",
+        "payment_terms": "Zahlungsbedingungen",
+        "time_types": "Zeitarten",
+        "tax_codes": "Steuercodes",
+        "items": "Artikel",
+        "parties": "Personen und Unternehmen",
+        "customers": "Kunden",
+        "vendors": "Lieferanten",
+        "employees": "Mitarbeiter",
+        "projects": "Projekte",
+        "addresses": "Adressen",
+        "contacts": "Kontakte",
+        "time_entries": "Zeiteinträge",
+        "transactions": "Transaktionen",
+        "transactionLines": "Transaktionszeilen",
+        "accounting_periods": "Buchungsperioden",
+        "crmAccountStatuses": "CRM-Kontenstatus",
+        "crmAccounts": "CRM-Konten",
+        "crmActivities": "CRM-Aktivitäten",
+        "crmOpportunities": "CRM-Verkaufschancen",
+        "fixedAssets": "Anlagegüter",
+        "assetCategories": "Anlagenkategorien",
+        "assetHistory": "Anlagenhistorie",
+        "files": "Dateien"
+      },
+      "fields": {
+        "name": "Name",
+        "displayName": "Anzeigename",
+        "email": "E-Mail",
+        "phone": "Telefon",
+        "website": "Website",
+        "legalName": "Rechtlicher Name",
+        "isActive": "Aktiv",
+        "number": "Kontonummer",
+        "code": "Code",
+        "category": "Kategorie",
+        "unit": "Einheit",
+        "defaultCost": "Standardkosten",
+        "defaultRate": "Standardpreis",
+        "netDays": "Nettozahlungsziel",
+        "dueDayOfMonth": "Fälligkeitstag im Monat",
+        "discountDays": "Skontotage",
+        "discountPercent": "Skontoprozentsatz",
+        "costMultiplier": "Kostenmultiplikator",
+        "appliesTo": "Gilt für",
+        "customerPoNumber": "Kundenbestellung",
+        "startsOn": "Startdatum",
+        "endsOn": "Enddatum",
+        "status": "Status",
+        "billingMethod": "Abrechnungsmethode",
+        "label": "Bezeichnung",
+        "line1": "Adresszeile 1",
+        "line2": "Adresszeile 2",
+        "city": "Ort",
+        "region": "Region",
+        "postalCode": "Postleitzahl",
+        "country": "Land",
+        "firstName": "Vorname",
+        "lastName": "Nachname",
+        "title": "Titel",
+        "role": "Rolle",
+        "mobilePhone": "Mobiltelefon",
+        "fax": "Fax",
+        "workedOn": "Arbeitstag",
+        "hours": "Stunden",
+        "costRate": "Kostensatz",
+        "billRate": "Abrechnungssatz",
+        "isBillable": "Abrechenbar",
+        "memo": "Notiz",
+        "referenceNumber": "Referenznummer",
+        "dueDate": "Fälligkeit",
+        "description": "Beschreibung",
+        "markupPercent": "Aufschlagsprozentsatz",
+        "type": "Kontotyp",
+        "kind": "Art",
+        "contractValue": "Vertragswert",
+        "ratePercent": "Steuersatz",
+        "lifecycleStage": "Lebenszyklusphase",
+        "qualificationScore": "Qualifizierungswert",
+        "subject": "Betreff",
+        "body": "Inhalt",
+        "serialNumber": "Seriennummer",
+        "customerRole": {
+          "arAccountRef": "Forderungskonto",
+          "termsRef": "Zahlungsbedingungen"
+        },
+        "vendorRole": {
+          "apAccountRef": "Verbindlichkeitskonto",
+          "termsRef": "Zahlungsbedingungen",
+          "defaultExpenseAccountRef": "Standardaufwandskonto"
+        },
+        "employeeRole": {
+          "employeeNumber": "Personalnummer",
+          "hiredOn": "Eintrittsdatum",
+          "terminatedOn": "Austrittsdatum",
+          "hasBenefits": "Zusatzleistungen"
+        }
+      },
+      "protectedFields": "Quellidentitäten, gebuchte Beträge und geregelte Lebenszyklusfelder behalten ihre nativen Kontrollen. Definieren Sie benutzerdefinierte Felder in der Einrichtung, um weitere native Ziele anzubieten.",
+      "customFields": "Benutzerdefinierte Felder verwalten",
+      "unavailableRules": "Nicht verfügbare gespeicherte Regeln",
+      "unavailableRulesHelp": "Diese Regeln sind schreibgeschützt, da dieser Konnektor sie nicht anwenden kann. Die ursprünglichen Werte bleiben erhalten. Entfernen Sie jede Regel ausdrücklich vor dem Speichern; gültige Regeln bleiben in den strukturierten Feldern.",
+      "emptySavedValue": "Leerer gespeicherter Wert"
+    }
+  },
+  "oauth": {
+    "title": "Einmalige App-Einrichtung im <link>{portal}</link>",
+    "redirectLabel": "Zu registrierende Redirect-URI:",
+    "copy": "Kopieren"
+  },
+  "netsuite": {
+    "setupTitle": "NetSuite-Extraktionsbrücke",
+    "setupHint": "Installieren Sie das schreibgeschützte RESTlet-/Map-Reduce-Paket und testen Sie die Verbindung. Transaktionen erhalten kein Skript.",
+    "documentation": "Dokumentation"
+  },
+  "qbd": {
+    "setupTitle": "QuickBooks Desktop einrichten",
+    "setupHint": "Laden Sie nach dem Speichern die Web-Connector-Datei von der Verbindungskarte herunter. Importieren Sie sie auf dem Windows-Computer mit QuickBooks, genehmigen Sie als QuickBooks-Administrator den schreibgeschützten Zugriff und geben Sie dieses Kennwort im Web Connector ein.",
+    "lastContact": "Letzter Web-Connector-Kontakt: {time}",
+    "notConnected": "Web Connector hat noch keine Verbindung hergestellt",
+    "capture": "Erfassung {status}: {completed}/{total} Anfragen",
+    "captureStatus": {
+      "queued": "wartend",
+      "running": "läuft",
+      "complete": "abgeschlossen",
+      "failed": "fehlgeschlagen",
+      "cancelled": "abgebrochen"
+    },
+    "documentation": "Dokumentation",
+    "qwcDescription": "Schreibgeschützter Connector für Buchhaltungsmigration und Abstimmung"
+  },
+  "sources": {
+    "netsuite": {
+      "blurb": "Installieren Sie die schreibgeschützte Extraktionsbrücke und verbinden Sie eine dedizierte Token-Rolle. Transaktionen, Zuordnungen, Kontrollen und Löschungen werden prüfungsgesteuert importiert.",
+      "fields": {
+        "account": {
+          "label": "Konto-ID",
+          "help": "Der NetSuite-Kontobereich."
+        },
+        "host": {
+          "label": "SuiteTalk-Host"
+        },
+        "baseCurrency": {
+          "label": "Basiswährung"
+        },
+        "bridgeScriptId": {
+          "label": "Brücken-Skript-ID",
+          "help": "Leer lassen für customscript_openbooks_bridge_rl."
+        },
+        "bridgeDeploymentId": {
+          "label": "Bereitstellungs-ID",
+          "help": "Leer lassen für customdeploy_openbooks_bridge_rl."
+        },
+        "mappingJson": {
+          "label": "Benutzerdefinierte Feld- und Wertzuordnungen",
+          "help": "Wählen Sie benutzerdefinierte Felder und Wertzuordnungen im Tab Zuordnungen."
+        },
+        "consumerKey": {
+          "label": "Consumer-Schlüssel"
+        },
+        "consumerSecret": {
+          "label": "Consumer-Geheimnis"
+        },
+        "tokenKey": {
+          "label": "Token-ID"
+        },
+        "tokenSecret": {
+          "label": "Token-Geheimnis"
+        }
+      }
+    },
+    "odoo": {
+      "blurb": "Verbinden Sie sich mit Ihrer Odoo-URL, Datenbank, Benutzer und einem API-Schlüssel (Einstellungen → Mein Profil → Kontosicherheit → API-Schlüssel). Rechnungen, Eingangsrechnungen, Zahlungen und Journale werden nativ über die echte Buchungs-Engine migriert und gespiegelt."
+    },
+    "erpnext": {
+      "blurb": "Verbinden Sie sich mit Ihrer ERPNext-URL und einem API-Schlüssel + Secret (Benutzer → Einstellungen → API-Zugriff). Rechnungen, Eingangsrechnungen, Zahlungseinträge und Journale werden nativ über die echte Buchungs-Engine migriert und gespiegelt."
+    },
+    "qbd": {
+      "blurb": "Verbinden Sie QuickBooks Desktop über den Intuit Web Connector. QuickBooks muss für die einmalige Autorisierung und während der Erfassungen geöffnet sein; eine eingehende Windows-Firewallregel ist nicht erforderlich.",
+      "options": {
+        "US": "Vereinigte Staaten",
+        "CA": "Kanada",
+        "UK": "Vereinigtes Königreich",
+        "AU": "Australien",
+        "NZ": "Neuseeland"
+      },
+      "fields": {
+        "historyStartDate": {
+          "label": "Beginn des Verlaufs",
+          "help": "Das früheste zu migrierende Buchungsdatum. Jede Spiegelung prüft den gesamten Zeitraum erneut, um historische Änderungen und Löschungen zu erkennen."
+        },
+        "region": {
+          "label": "QuickBooks-Region"
+        },
+        "baseCurrency": {
+          "label": "Basiswährung"
+        },
+        "companyFile": {
+          "label": "Pfad zur Firmendatei (optional)",
+          "help": "Leer lassen, um die beim Lauf des Web Connectors geöffnete Firma zu verwenden."
+        },
+        "webConnectorPassword": {
+          "label": "Web-Connector-Kennwort",
+          "help": "Geben Sie dieses Kennwort nach dem Import der .QWC-Datei einmal in QuickBooks Web Connector ein."
+        }
+      }
+    },
+    "qbo": {
+      "blurb": "Geben Sie die Client-ID + das Secret Ihrer Intuit-App ein (developer.intuit.com → Keys & credentials), speichern Sie und klicken Sie dann auf Verbinden, um ein Unternehmen zu autorisieren. Rechnungen, Eingangsrechnungen, Zahlungen, Gutschriften, Journale und Einzahlungen werden nativ migriert und gespiegelt.",
+      "steps": [
+        "Erstellen Sie eine App (QuickBooks Online and Payments) mit dem Scope com.intuit.quickbooks.accounting.",
+        "Fügen Sie unter Keys & credentials die unten angezeigte Redirect-URI hinzu (verwenden Sie Development-Keys für ein Sandbox-Unternehmen, Production-Keys für ein produktives).",
+        "Kopieren Sie die Client-ID und das Client-Secret in dieses Formular, speichern Sie und klicken Sie dann auf Verbinden."
+      ]
+    },
+    "xero": {
+      "blurb": "Geben Sie die Client-ID + das Secret Ihrer Xero-App ein (developer.xero.com → My Apps), speichern Sie und klicken Sie dann auf Verbinden, um eine Organisation zu autorisieren. Rechnungen, Eingangsrechnungen, Gutschriften, Zahlungen, Journale und Banktransaktionen werden nativ migriert und gespiegelt.",
+      "steps": [
+        "Erstellen Sie eine neue App (Integrationstyp: Web app); die Unternehmens-URL kann die Adresse dieser Website sein.",
+        "Fügen Sie die unten angezeigte Redirect-URI zu den OAuth-2.0-Redirect-URIs der App hinzu.",
+        "Kopieren Sie die Client-ID, generieren Sie ein Client-Secret, fügen Sie beide in dieses Formular ein, speichern Sie und klicken Sie dann auf Verbinden."
+      ]
+    }
+  },
+  "confirmRetainSourceDeletion": "Quellseitig gelöschte Buchung {ref} in OpenBooks behalten und als Controller-Entscheidung protokollieren?",
+  "confirmVoidSourceDeletion": "Quellseitig gelöschte Buchung {ref} stornieren und ungültig machen? Dies bucht eine Gegenbuchung und kann von diesem Bildschirm aus nicht rückgängig gemacht werden.",
+  "migrationAssistant": {
+    "title": "Migrationsassistent",
+    "placeholder": "Sagen Sie mir, wo Ihre Buchhaltung heute geführt wird, oder legen Sie eine Exportdatei ab…",
+    "entry": {
+      "plan": "Migration planen",
+      "cutover": "Geführte Umstellung starten",
+      "sync": "Migrationsassistenten fragen"
+    },
+    "cutover": {
+      "title": "Bücher übernehmen",
+      "description": "Übernehmen Sie Salden, offene Rechnungen, Anlagen und Bankanfangsbestände Schritt für Schritt, in beliebiger Reihenfolge. Der KI-Assistent wird hier nicht benötigt.",
+      "anyOrder": "Arbeiten Sie die Schritte in beliebiger Reihenfolge ab und überspringen Sie, was nicht zutrifft – nur die Inbetriebnahme prüft ihre Voraussetzungen.",
+      "progress": "{done} von {total} Schritten erledigt",
+      "save": "Speichern",
+      "saving": "Wird gespeichert…",
+      "saved": "Gespeichert.",
+      "requestFailed": "Die Anfrage ist fehlgeschlagen. Versuchen Sie es erneut.",
+      "state": {
+        "complete": "Erledigt",
+        "current": "Jetzt",
+        "upcoming": "Wartend"
+      },
+      "helper": {
+        "title": "Hilfe beim Umzug gewünscht?",
+        "description": "Der Migrationsassistent beantwortet Fragen zu Ihren Büchern und erstellt dieselben Buchungen und Importe, die diese Seite beschreibt. Nichts ändert sich ohne Ihre Freigabe.",
+        "action": "Migrationsassistenten öffnen"
+      },
+      "setup": {
+        "title": "Ihr Umzug",
+        "description": "Wie Ihre Bücher ankommen und der Stichtag, der die alten Bücher von diesen trennt.",
+        "path": "Wie die Bücher ankommen",
+        "paths": {
+          "spreadsheet": "Aus Tabellenkalkulationen",
+          "cutover": "Aus einem angebundenen System, dann Umstellung",
+          "mirror": "Gespiegelt aus einem angebundenen System",
+          "fresh": "Neuanfang, keine Historie"
+        },
+        "pathHint": "Tabellen eignen sich für manuell geführte Bücher. Ein angebundenes System migriert über Migration & Sync.",
+        "source": "Voriges System",
+        "sourcePlaceholder": "z. B. Tabellen, Desktop-Buchhaltung",
+        "cutoverDate": "Umstellungsdatum",
+        "cutoverDateHint": "Erster Tag, der in diesen Büchern statt im Vorgängersystem geführt wird.",
+        "clearing": "Eröffnungs-Verrechnungskonto",
+        "clearingHint": "Offene Rechnungen und die Eröffnungsbilanz werden hier zwischengespeichert, bis beide Seiten abgestimmt sind. Optional.",
+        "none": "Keines",
+        "connector": "Dieser Weg lädt über Migration & Sync – verbinden Sie dort die Quelle, proben Sie und laden Sie die Historie, und kehren Sie hierher für die Abschlussprüfungen zurück.",
+        "openSync": "Migration & Sync öffnen",
+        "freshNote": "Keine Historie zu übernehmen: Legen Sie das Umstellungsdatum fest und führen Sie unten die Abschlussprüfungen aus."
+      },
+      "steps": {
+        "title": "Umstellungs-Checkliste",
+        "plan": {
+          "title": "Wählen Sie, wie die Bücher ankommen",
+          "description": "Wählen Sie oben den Tabellenweg oder binden Sie das Vorgängersystem an.",
+          "action": "Plan prüfen"
+        },
+        "cutoverDate": {
+          "title": "Umstellungsdatum festlegen",
+          "description": "Der erste Tag in diesen Büchern. Eröffnungssalden werden auf den Vortag datiert.",
+          "action": "Datum festlegen"
+        },
+        "opening": {
+          "title": "Eröffnungsbilanz buchen",
+          "description": "Aus der unten bereitgestellten Eröffnungsbilanz: eine ausgeglichene native Buchung auf den Vortag der Umstellung. Eine unausgeglichene Datei wird abgelehnt, nie gestopft.",
+          "action": "Eröffnungsbuchung entwerfen"
+        },
+        "receivables": {
+          "title": "Offene Kundenrechnungen importieren",
+          "description": "Unbezahlte Rechnungen zum Stichtag, mit Originaldaten und Fälligkeiten, auf das Verrechnungskonto kodiert. Wählen Sie auf Import die Vorlage für Kundenrechnungen.",
+          "action": "Import öffnen"
+        },
+        "payables": {
+          "title": "Offene Lieferantenrechnungen importieren",
+          "description": "Unbezahlte Rechnungen zum Stichtag, mit Originaldaten und Fälligkeiten, auf das Verrechnungskonto kodiert. Wählen Sie auf Import die Vorlage für Lieferantenrechnungen.",
+          "action": "Import öffnen"
+        },
+        "assets": {
+          "title": "Anlagevermögen importieren",
+          "description": "Jede Anlage mit Anschaffungskosten, Inbetriebnahmedatum und kumulierten Abschreibungen zum Stichtag. Wählen Sie auf Import die Vorlage für Anlagen.",
+          "action": "Import öffnen"
+        },
+        "bank": {
+          "title": "Bank-Anfangsbestände festlegen",
+          "description": "Bankbestände kommen mit der Eröffnungsbilanz. Importieren Sie dann den ersten Auszug und starten Sie die erste Abstimmung, die den Anfangsbestand belegt.",
+          "action": "Bankbereich öffnen"
+        },
+        "checks": {
+          "title": "Abschlussprüfungen ausführen und live gehen",
+          "description": "Jede erforderliche Prüfung muss bestanden sein, bevor diese Bücher ab dem Umstellungsdatum live gehen.",
+          "action": "Prüfungen ansehen"
+        }
+      },
+      "stepDetail": {
+        "journalDraft": "Buchung {number} · Entwurf – prüfen und buchen Sie sie im Buchungsjournal.",
+        "journalPosted": "Buchung {number} · gebucht.",
+        "noJournal": "Noch keine Eröffnungsbuchung.",
+        "imported": "{count, plural, one {# Liste importiert} other {# Listen importiert}} – führen Sie die Abschlussprüfungen als Beleg aus.",
+        "notImported": "Noch nichts importiert.",
+        "bankReady": "{count, plural, one {# Bankkonto} other {# Bankkonten}} bereit.",
+        "noBank": "Noch keine Bankkonten – legen Sie sie im Bankbereich oder im Kontenplan an.",
+        "blockers": "{count, plural, one {# erforderliche Prüfung ist offen.} other {# erforderliche Prüfungen sind offen.}}",
+        "live": "Live seit {date}.",
+        "ready": "Jede erforderliche Prüfung ist bestanden – bereit für die Inbetriebnahme."
+      },
+      "opening": {
+        "title": "Eröffnungsbilanz",
+        "description": "Bereiten Sie den Eröffnungsbilanz-Export auf Import vor, wählen Sie ihn hier, ordnen Sie die Spalten zu und prüfen Sie genau, was gebucht würde. Der Entwurf erzeugt eine native Entwurfsbuchung, die Sie selbst prüfen und buchen.",
+        "upload": "Datei auf Import hochladen",
+        "staged": "{name} · {rows, plural, one {# Zeile} other {# Zeilen}}",
+        "noFile": "Wählen Sie die bereitgestellte Datei oder laden Sie sie zuerst auf Import hoch.",
+        "columnAccount": "Kontospalte",
+        "columnDebit": "Sollspalte",
+        "columnCredit": "Habenspalte",
+        "columnAmount": "Betragsspalte mit Vorzeichen",
+        "columnAmountHint": "Verwenden Sie entweder Soll- und Habenspalten oder eine Betragsspalte mit Vorzeichen (Soll-positiv) – nicht beides.",
+        "columnDescription": "Beschreibungsspalte (optional)",
+        "documentDate": "Bestände zum",
+        "documentDateHint": "Der Tag vor dem Umstellungsdatum.",
+        "memo": "Buchungstext (optional)",
+        "receivablesLine": "Forderungszeile, wie in der Datei geschrieben",
+        "payablesLine": "Verbindlichkeitszeile, wie in der Datei geschrieben",
+        "remapHint": "Kontrollzeilen zeigen auf das obige Verrechnungskonto, weil die importierten Rechnungen diese Salden neu aufbauen.",
+        "equity": "Eigenkapitalkonto für eine Differenz",
+        "equityHint": "Leer lassen, um eine unausgeglichene Datei abzulehnen. Benennen Sie ein Eigenkapitalkonto nur, wenn Sie die Buchung der Differenz dorthin freigeben.",
+        "preview": "Vorschau",
+        "previewing": "Vorschau läuft…",
+        "draft": "Buchung entwerfen",
+        "drafting": "Entwurf läuft…",
+        "needsPermission": "Für den Entwurf der Eröffnungsbuchung sind Buchungs- und Importberechtigungen nötig. Bitten Sie einen Admin, sie zu erteilen.",
+        "needsCutover": "Legen Sie oben zuerst das Umstellungsdatum fest – die Buchung wird auf den Vortag datiert.",
+        "totals": "Soll {debits} · Haben {credits}",
+        "lines": "{count, plural, one {# Zeile} other {# Zeilen}} · {skipped, plural, one {# Nullzeile übersprungen} other {# Nullzeilen übersprungen}}",
+        "drafted": "Entwurfsbuchung {number} erstellt.",
+        "openDraft": "Entwurf im Buchungsjournal prüfen und buchen",
+        "issues": "Prüfung erforderlich"
+      },
+      "goLive": {
+        "record": "Inbetriebnahme festhalten",
+        "recording": "Wird festgehalten…",
+        "confirm": "Festhalten, dass diese Bücher ab {date} live sind? Dies wird einmalig festgehalten, mit den gemessenen Prüfungen als Beleg.",
+        "reason": "Bestätigung für das Prüfprotokoll",
+        "reasonPlaceholder": "z. B. Salden und offene Posten gegen das Vorgängersystem geprüft",
+        "recorded": "Diese Bücher sind seit {date} live. Spätere Korrekturen laufen über das native Buchungsjournal."
+      }
+    },
+    "attach": {
+      "label": "Exportdatei anhängen",
+      "unsupported": "Hängen Sie eine CSV-, Excel- (.xlsx) oder JSON-Datei an.",
+      "noImport": "Ihre Rolle darf keine Datensätze importieren, daher können hier keine Dateien bereitgestellt werden.",
+      "uploading": "{name} wird hochgeladen…",
+      "reading": "{name} wird gelesen…",
+      "message": "Ich habe „{name}“ angehängt (Importdatei {id}, {rows, plural, one {# Zeile} other {# Zeilen}}).",
+      "messageStillReading": "Ich habe „{name}“ angehängt (Importdatei {id}); sie wird noch gelesen.",
+      "failed": "{name} konnte nicht gelesen werden: {reason}"
+    },
+    "welcome": {
+      "kicker": "Migrationsassistent",
+      "title": "Holen wir Ihre Buchhaltung herüber",
+      "description": "Sagen Sie mir, was Sie heute verwenden. Ich richte die Verbindung oder die Tabellenimporte ein, probe den Umzug, prüfe jeden Saldo gegen Ihr bisheriges System und begleite Sie durch die Umstellung. Sie genehmigen jede Änderung.",
+      "fromWizard": "Sie haben im Einrichtungsassistenten angegeben, dass Sie eine bestehende Buchhaltung übernehmen. Wählen Sie, wie sie übernommen werden soll.",
+      "start": "Starten",
+      "dropHint": "Legen Sie jederzeit einen CSV- oder Excel-Export in der Unterhaltung ab.",
+      "unsure": {
+        "label": "Unsicher? Helfen Sie mir bei der Wahl",
+        "prompt": "Ich bin nicht sicher, welcher Migrationsansatz zu uns passt. Fragen Sie mich, was Sie wissen müssen, und empfehlen Sie einen."
+      },
+      "paths": {
+        "cutover": {
+          "title": "Zu einem Umstellungsdatum wechseln",
+          "description": "Migrieren Sie die Historie über einen Konnektor, prüfen Sie sie auf den Cent genau und gehen Sie dann produktiv.",
+          "prompt": "Wir möchten zu einem Umstellungsdatum vollständig auf OpenBooks wechseln. Führen Sie mich durch die Migration."
+        },
+        "mirror": {
+          "title": "Mein aktuelles System spiegeln",
+          "description": "Halten Sie diese Bücher mit Ihrem derzeitigen System synchron, während Sie evaluieren oder parallel arbeiten.",
+          "prompt": "Ich möchte unser aktuelles Buchhaltungssystem in OpenBooks spiegeln, während wir evaluieren. Helfen Sie mir bei der Einrichtung."
+        },
+        "spreadsheet": {
+          "title": "Meine Daten aus Tabellen übernehmen",
+          "description": "Für jedes System: Exportieren Sie Ihre Listen und Salden, und ich ordne sie zu, validiere und importiere sie.",
+          "prompt": "Für unser aktuelles System gibt es keinen Konnektor. Helfen Sie mir bei der Migration aus Tabellenexporten."
+        },
+        "fresh": {
+          "title": "Neu beginnen",
+          "description": "Keine Historie zu übernehmen. Richten Sie die Grundlagen und Eröffnungssalden ein und gehen Sie dann produktiv.",
+          "prompt": "Wir beginnen neu und haben keine Historie zu migrieren. Was benötigen wir für den Produktivstart?"
+        }
+      }
+    },
+    "plan": {
+      "title": "Ihre Migration",
+      "toggle": "Migrationsplan",
+      "refresh": "Plan aktualisieren",
+      "loadFailed": "Der Migrationsplan konnte nicht geladen werden.",
+      "source": "Quelle",
+      "cutover": "Umstellung",
+      "notSet": "Nicht festgelegt",
+      "spreadsheetSource": "Tabellenexporte",
+      "live": "Produktiv seit {date}",
+      "measuredAt": "Gemessen um {time}",
+      "path": {
+        "none": "Wählen Sie, wie Ihre Buchhaltung übernommen wird",
+        "mirror": "Aktuelles System spiegeln",
+        "cutover": "Konnektor-Migration und Umstellung",
+        "spreadsheet": "Migration aus Tabellen",
+        "fresh": "Neubeginn"
+      }
+    },
+    "stages": {
+      "plan": "Umzug planen",
+      "foundation": "Unternehmensgrundlagen",
+      "sourceConnector": "Bisheriges System verbinden",
+      "sourceFiles": "Stammdaten importieren",
+      "rehearse": "Migration proben",
+      "loadConnector": "Historie laden",
+      "loadFiles": "Eröffnungssalden",
+      "verify": "Gegen die Quelle prüfen",
+      "mirror": "Spiegelung fortführen",
+      "cutover": "Abschlussprüfungen und Umstellung",
+      "live": "Produktiv"
+    },
+    "stageState": {
+      "current": "Jetzt"
+    },
+    "stageOpen": "Öffnen",
+    "runStatus": {
+      "none": "Noch nicht ausgeführt",
+      "running": "Wird ausgeführt…",
+      "ok": "Abgeschlossen und geprüft",
+      "ok_with_errors": "Mit Fehlern abgeschlossen",
+      "failed": "Fehlgeschlagen"
+    },
+    "connectionStatus": {
+      "unconfigured": "wartet auf Zugangsdaten",
+      "active": "verbunden",
+      "paused": "pausiert",
+      "error": "erfordert Aufmerksamkeit"
+    },
+    "journalStatus": {
+      "draft": "Entwurf",
+      "posted": "gebucht"
+    },
+    "schedules": {
+      "hourly": "stündlich",
+      "every_6_hours": "alle 6 Stunden",
+      "daily": "täglich",
+      "weekly": "wöchentlich"
+    },
+    "details": {
+      "planEmpty": "Sagen Sie dem Assistenten, was Sie heute verwenden.",
+      "foundationReady": "{accounts, plural, one {# Konto bereit} other {# Konten bereit}}",
+      "foundationWaiting": "Schließen Sie die Unternehmenseinrichtung und die Sammelkonten ab.",
+      "connection": "Verbindung {name} · {status}",
+      "noConnection": "Noch keine Verbindung.",
+      "imports": "{count, plural, one {# Liste importiert} other {# Listen importiert}}",
+      "noImports": "Noch keine Listen importiert.",
+      "postedEntries": "{count, plural, one {# gebuchter Beleg} other {# gebuchte Belege}}",
+      "openingJournal": "Journalbuchung {number} · {status}",
+      "noOpeningJournal": "Noch keine Eröffnungsbuchung.",
+      "verification": "{matches} von {accounts} Konten stimmen überein · {openMatches} von {openChecked} offenen Posten stimmen überein",
+      "verifyFiles": "Forderungen, Verbindlichkeiten und das Verrechnungskonto müssen abgestimmt sein.",
+      "mirrorOn": "Spiegelung {schedule}",
+      "mirrorOff": "Spiegelung aus",
+      "noCutover": "Legen Sie das Umstellungsdatum fest."
+    },
+    "checks": {
+      "title": "Abschlussprüfungen",
+      "run": "Prüfungen ausführen",
+      "rerun": "Erneut ausführen",
+      "running": "Wird gemessen…",
+      "hint": "Misst das Hauptbuch an allem, was der Produktivstart erfordert.",
+      "required": "Erforderlich",
+      "advisory": "Empfohlen",
+      "ready": "Alle erforderlichen Prüfungen sind bestanden. Bitten Sie den Assistenten, den Produktivstart zu erfassen.",
+      "blocked": "{count, plural, one {# erforderliche Prüfung ist offen.} other {# erforderliche Prüfungen sind offen.}}",
+      "live": "Der Produktivstart ist mit diesen Prüfungen erfasst.",
+      "state": {
+        "pass": "Bestanden",
+        "fail": "Erfordert Aufmerksamkeit",
+        "pending": "Noch nicht messbar",
+        "not_applicable": "Nicht zutreffend"
+      },
+      "items": {
+        "foundation": "Unternehmensgrundlagen sind vollständig",
+        "cutoverDate": "Umstellungsdatum ist festgelegt",
+        "sourceVerified": "Letzter Quelllauf exakt geprüft",
+        "syncedThroughCutover": "Quelle bis zum Umstellungsdatum erfasst",
+        "mirrorStopped": "Spiegelung beendet",
+        "openingJournalPosted": "Eröffnungsbuchung gebucht",
+        "openingClearingZero": "Eröffnungs-Verrechnungskonto steht auf null",
+        "receivablesTie": "Forderungen stimmen mit offenen Ausgangsrechnungen überein",
+        "payablesTie": "Verbindlichkeiten stimmen mit offenen Eingangsrechnungen überein",
+        "periodsLocked": "Perioden vor der Umstellung sind gesperrt"
+      }
+    }
+  }
+}

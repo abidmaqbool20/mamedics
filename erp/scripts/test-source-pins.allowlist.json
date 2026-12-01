@@ -1,0 +1,4 @@
+{
+  "$comment": "Burn-down of tests that assert on repository source text (change detectors). Entries may only be lowered or removed. See scripts/check-test-source-pins.mjs.",
+  "files": {}
+}
