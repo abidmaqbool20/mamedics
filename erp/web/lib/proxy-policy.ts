@@ -10,7 +10,8 @@ const EXACT_PUBLIC_PATHS = new Set([
   // model as /api/v1. The session gate would 302 agents to /login.
   "/mcp",
   "/favicon.ico",
-  "/icon.svg",
+  "/icon.png",
+  "/brand/ma-medics-mark.png",
   // Public branding, installation metadata and a tenant-free offline screen.
   // Application pages and APIs retain their session and permission gates.
   "/manifest.webmanifest",
