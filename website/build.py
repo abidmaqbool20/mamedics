@@ -200,8 +200,8 @@ def layout(meta, body, rel):
 <a class="skip" href="#main">Skip to content</a>
 <div class="progress" aria-hidden="true"></div>
 <svg class="svg-defs" aria-hidden="true" focusable="false"><defs>
-  <linearGradient id="g-brand" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="22" y2="22"><stop offset="0" stop-color="#18e2e6"/><stop offset=".5" stop-color="#19b6f2"/><stop offset="1" stop-color="#1a7dff"/></linearGradient>
-  <linearGradient id="g-deep" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="22" y2="22"><stop offset="0" stop-color="#0897ad"/><stop offset="1" stop-color="#1a66f0"/></linearGradient>
+  <linearGradient id="g-brand" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="22" y2="22"><stop offset="0" stop-color="#14dccf"/><stop offset=".5" stop-color="#57ace2"/><stop offset="1" stop-color="#9b6cf0"/></linearGradient>
+  <linearGradient id="g-deep" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="22" y2="22"><stop offset="0" stop-color="#0a8f88"/><stop offset="1" stop-color="#6a3fd0"/></linearGradient>
 </defs></svg>
 <div class="topbar">
   <div class="container topbar-inner">
