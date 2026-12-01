@@ -11,6 +11,7 @@ import { contentTypeFor, parseManifest } from "@/lib/apps/manifest";
 import { bridgeClientSource, inlineDocument } from "@/lib/apps/bridge";
 import { APP_DOCUMENT_CSP } from "@/lib/apps/document-policy";
 import { isUuid } from "@/lib/list-params";
+import { BRAND } from "../../../../../lib/brand";
 
 export const runtime = "nodejs";
 /** A separately served document avoids srcdoc inheriting the host's nonce CSP.
@@ -28,7 +29,7 @@ export const GET = defineRoute({
     const handshakeProof = query.get("bridge");
     if (!handshakeProof || !isUuid(handshakeProof))
       return NextResponse.json(
-        { error: "Open this App from its page in OpenBooks." },
+        { error: `Open this App from its page in ${BRAND.product}.` },
         { status: 400 },
       );
     try {

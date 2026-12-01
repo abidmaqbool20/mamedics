@@ -679,7 +679,7 @@
   "webhooks": {
     "advanced": {
       "autoDisable": "连续失败 {failures, plural, one {# 次} other {# 次}}后，端点将在达到 {threshold} 次时自动禁用。",
-      "envelope": "每个 POST 发送标识、事件名称、发生时间戳和数据负载，并带有 OpenBooks-Event、OpenBooks-Delivery 和 OpenBooks-Signature 标头。金额为带货币的最小单位整数。",
+      "envelope": "每个 POST 发送标识、事件名称、发生时间戳和数据负载，并带有 MA Medics ERP-Event、MA Medics ERP-Delivery 和 MA Medics ERP-Signature 标头。金额为带货币的最小单位整数。",
       "retry": "失败的尝试将在 3 天内以指数退避加抖动重试，之后该投递结束。410（Gone）会立即禁用端点。",
       "summary": "3 天退避重试 · 失败 {threshold} 次后禁用",
       "title": "投递策略"
@@ -741,7 +741,7 @@
       "saveChanges": "保存更改",
       "saveFailed": "端点未能保存。",
       "secretCreated": "签名密钥 — 请立即复制",
-      "secretCreatedHint": "这是密钥唯一一次显示。接收方用它验证 OpenBooks-Signature 标头。",
+      "secretCreatedHint": "这是密钥唯一一次显示。接收方用它验证 MA Medics ERP-Signature 标头。",
       "copied": "密钥已复制。",
       "copy": "复制",
       "updated": "端点已更新。",
@@ -772,7 +772,7 @@
       "rotate": "轮换密钥",
       "rotateConfirm": "轮换签名密钥？在下一次轮换之前，投递将同时携带两个签名，以便接收方在切换期间继续验证。",
       "rotated": "密钥已轮换 — 请立即复制新的。",
-      "signingBody": "每个 POST 都带有用此密钥计算的 OpenBooks-Signature 标头。如怀疑泄露请轮换；在下一次轮换之前，投递将同时携带两个签名。",
+      "signingBody": "每个 POST 都带有用此密钥计算的 MA Medics ERP-Signature 标头。如怀疑泄露请轮换；在下一次轮换之前，投递将同时携带两个签名。",
       "signingTitle": "签名密钥"
     },
     "tabs": {
@@ -793,7 +793,7 @@
       "subsidiariesLink": "打开子公司",
       "displayName": "显示名称",
       "displayNamePlaceholder": "您的公司名称",
-      "displayNameHint": "在 OpenBooks 各处显示的公司名称，不必与注册法定名称相同。",
+      "displayNameHint": "在 MA Medics ERP 各处显示的公司名称，不必与注册法定名称相同。",
       "legalName": "法定名称",
       "legalNamePlaceholder": "注册法定名称",
       "legalNameHint": "用于正式记录、报表和文件的公司注册名称。",
@@ -4613,7 +4613,7 @@
       "externalId": "外部ID",
       "externalAccount": "外部账户",
       "lastSyncedAt": "上次同步",
-      "nativeId": "OpenBooks记录",
+      "nativeId": "MA Medics ERP记录",
       "bufferQuantity": "预留库存",
       "stopSellingAtZero": "为零时停止销售",
       "scheme": "方案",
@@ -6461,7 +6461,7 @@
       },
       "billingImport": {
         "title": "导入账单数据",
-        "description": "将Stripe的计量器、价格、客户、订阅和使用量引入OpenBooks按量计费。",
+        "description": "将Stripe的计量器、价格、客户、订阅和使用量引入MA Medics ERP按量计费。",
         "loadFailed": "无法加载导入状态。",
         "lastRun": "上次导入{date}:使用记录{records}条、客户{customers}个、草稿价格{prices}个。",
         "statusOk": "完成",
@@ -6500,7 +6500,7 @@
         "createCustomer": "新建客户",
         "createAndLink": "创建并关联",
         "createCustomerTitle": "创建客户",
-        "createCustomerMessage": "为{email}创建OpenBooks客户并立即关联。",
+        "createCustomerMessage": "为{email}创建MA Medics ERP客户并立即关联。",
         "createCustomerName": "客户名称",
         "createFailed": "无法创建客户。",
         "skip": "跳过",
@@ -6526,7 +6526,7 @@
       "error": "出了点问题，请重试。",
       "welcome": {
         "title": "来设置您的账套吧",
-        "description": "告诉我们贵公司的运作方式，OpenBooks 将据此打造一个贴合需求的起始工作区。任何更改前您都会复核每个选项。",
+        "description": "告诉我们贵公司的运作方式，MA Medics ERP 将据此打造一个贴合需求的起始工作区。任何更改前您都会复核每个选项。",
         "f1": "会计科目表",
         "f2": "贴合的工作区",
         "f3": "分步上线"
@@ -6558,10 +6558,10 @@
       },
       "profile": {
         "title": "从企业现状出发",
-        "description": "OpenBooks 今天可以保持简洁，随团队与核算需求增长再展现更深入的管控。",
-        "teamQuestion": "多少人会使用 OpenBooks？",
+        "description": "MA Medics ERP 今天可以保持简洁，随团队与核算需求增长再展现更深入的管控。",
+        "teamQuestion": "多少人会使用 MA Medics ERP？",
         "complexityQuestion": "财务工作如何复核？",
-        "adapting": "OpenBooks 依据这些具体工作习惯——而非模糊的公司规模标签——推荐管控。应用前您将复核每个启用的功能。",
+        "adapting": "MA Medics ERP 依据这些具体工作习惯——而非模糊的公司规模标签——推荐管控。应用前您将复核每个启用的功能。",
         "team": {
           "solo": {
             "title": "只有我",
@@ -6600,7 +6600,7 @@
         "description": "确认实际从事的工作与财务结构。行业答案已在下方体现。",
         "workTitle": "公司从事的工作",
         "structureTitle": "财务结构",
-        "structureDescription": "请直接作答。OpenBooks 绝不按人数或行业臆断额外的法人或外币核算。",
+        "structureDescription": "请直接作答。MA Medics ERP 绝不按人数或行业臆断额外的法人或外币核算。",
         "note": "这是可复核的起点。每项开关在“公司设置 → 功能”下依然权威可调，附带数据保护安全检查。",
         "agentsNote": "账套跑起来后，看护它的后台代理包位于“公司设置 → 代理”：在那里安装包、调整检查、分派发现事项。",
         "projects": {
@@ -6642,7 +6642,7 @@
       },
       "rhythm": {
         "title": "设定核算节奏",
-        "description": "业务量决定自动化有多大帮助。结账频率决定 OpenBooks 应把哪些例行工作摆到您面前。",
+        "description": "业务量决定自动化有多大帮助。结账频率决定 MA Medics ERP 应把哪些例行工作摆到您面前。",
         "activityQuestion": "每月大概处理多少业务？",
         "activityHint": "计数客户与供应商单据、费用、付款、银行或卡交易——不计日记账分录。",
         "activity": {
@@ -6674,7 +6674,7 @@
             "description": "最低正式结账频率；日常对账依然重要。"
           }
         },
-        "note": "这些是起始偏好，不是限制。OpenBooks 绝不因业务量小而放松过账完整性或结账管控。",
+        "note": "这些是起始偏好，不是限制。MA Medics ERP 绝不因业务量小而放松过账完整性或结账管控。",
         "optional": "现在配置交易量和结账频率（可选）"
       },
       "launch": {
@@ -6730,7 +6730,7 @@
         "currency": "币种",
         "fiscalYear": "会计年度起始",
         "timeZone": "营业时区",
-        "teamSize": "OpenBooks 团队",
+        "teamSize": "MA Medics ERP 团队",
         "complexity": "起始工作区",
         "bookStart": "账簿起点",
         "taxPosition": "税务状况",
@@ -6912,7 +6912,7 @@
       "hero": {
         "kicker": "上线指南",
         "title": "让第一次过账平淡无奇——以最好的方式。",
-        "description": "OpenBooks 已围绕贵公司塑好工作区。本指南核验那些让发票、账单、银行与期间结账从第一天就可靠的事项。",
+        "description": "MA Medics ERP 已围绕贵公司塑好工作区。本指南核验那些让发票、账单、银行与期间结账从第一天就可靠的事项。",
         "badgeReady": "核算基础就绪",
         "badgeNeeds": "基础尚需处理",
         "progressLabel": "设置进度",
@@ -6936,7 +6936,7 @@
       "profile": {
         "title": "公司与工作区画像",
         "descReady": "行业、团队职责、{activity}、{close}结账频率与功能推荐已复核。",
-        "descWaiting": "告诉 OpenBooks 贵公司如何运营，让工作区从合适的层级起步。",
+        "descWaiting": "告诉 MA Medics ERP 贵公司如何运营，让工作区从合适的层级起步。",
         "actionReady": "复核画像",
         "actionWaiting": "运行向导"
       },
@@ -6982,7 +6982,7 @@
         "titleAnnual": "首次年终结账",
         "descDone": "{count, plural, one {# 次期间结账} other {# 次期间结账}}已完成，含保留的清单、签核、锁定与结账包。",
         "descReview": "存在实际业务。请对账本期、复核财务报表、完成{close}清单、鉴证或批准、锁定并发布。",
-        "descWaiting": "实际业务开始后，OpenBooks 将引导首次{close}结账，从对账到锁账与保留结账包。",
+        "descWaiting": "实际业务开始后，MA Medics ERP 将引导首次{close}结账，从对账到锁账与保留结账包。",
         "actionDone": "复核结账",
         "actionReview": "打开结账工作区"
       }
@@ -8033,7 +8033,7 @@
         "emailAddress": "供应商在您的电子邮件服务商处发送账单的目标地址。显示在采集页面上，并附有复制按钮。",
         "provider": "Postmark、Mailgun 和 SendGrid 使用各自的格式发送；通用 JSON 接受文档中说明的 JSON 格式。",
         "allowedSenders": "精确地址（ap@vendor.com）或整个域名（@vendor.com）。留空则接受任何发件人。",
-        "signingSecret": "Mailgun：Webhook 签名密钥。Postmark 和 SendGrid：Webhook 地址凭据中的密码。通用 JSON：用于 X-OpenBooks-Signature 的 HMAC 密钥。留空则保留已存储的密钥。",
+        "signingSecret": "Mailgun：Webhook 签名密钥。Postmark 和 SendGrid：Webhook 地址凭据中的密码。通用 JSON：用于 X-MA Medics ERP-Signature 的 HMAC 密钥。留空则保留已存储的密钥。",
         "clearSigningSecret": "之后仅通过 Webhook 令牌验证投递。",
         "rotateToken": "当前 Webhook 地址将立即失效。请在您的电子邮件服务商处更新为新地址。",
         "enabled": "默认关闭。关闭时，每条采集都需等待审阅。",
@@ -8506,7 +8506,7 @@
     },
     "mcpAccess": {
       "title": "MCP 访问",
-      "description": "经限定范围的 API 密钥认证，向 MCP 客户端开放受管 OpenBooks 工具。"
+      "description": "经限定范围的 API 密钥认证，向 MCP 客户端开放受管 MA Medics ERP 工具。"
     },
     "queryConsole": {
       "title": "查询控制台",

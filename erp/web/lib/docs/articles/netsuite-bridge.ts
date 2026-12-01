@@ -27,18 +27,18 @@ export const netSuiteBridge: DocArticle = {
 
 The connector uses an account-installed, read-only extraction bridge. It does
 not attach Client Scripts, User Events, or workflows to transaction records.
-OpenBooks initiates every request through an authenticated RESTlet, and a
+MA Medics ERP initiates every request through an authenticated RESTlet, and a
 Map/Reduce script handles partitioned bulk exports without adding work to
 transaction entry or posting.
 
 ## Install the bridge
 
-Deploy the versioned **OpenBooks Extraction Bridge** account customization
+Deploy the versioned **MA Medics ERP Extraction Bridge** account customization
 project with SuiteCloud Development Framework. The project creates:
 
-- **OpenBooks Extraction Bridge**, a RESTlet control and query endpoint;
-- **OpenBooks Bulk Export**, an on-demand Map/Reduce deployment; and
-- a private **SuiteScripts/OpenBooks/Jobs** File Cabinet workspace.
+- **MA Medics ERP Extraction Bridge**, a RESTlet control and query endpoint;
+- **MA Medics ERP Bulk Export**, an on-demand Map/Reduce deployment; and
+- a private **SuiteScripts/MA Medics ERP/Jobs** File Cabinet workspace.
 
 Use the default script IDs shown in the connection workspace unless your
 account administrator deliberately renamed the deployments.

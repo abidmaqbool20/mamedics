@@ -305,7 +305,7 @@
     "removed": "{date}：已从{target}移除",
     "link": "查看您的排程",
     "footer": "您收到此邮件，是因为{board}会在人员排程变更时通知相关人员。",
-    "noTransport": "尚未设置邮件，因此仅在 OpenBooks 中通知了相关人员。请在“管理 → 邮件”中设置邮件。",
+    "noTransport": "尚未设置邮件，因此仅在 MA Medics ERP 中通知了相关人员。请在“管理 → 邮件”中设置邮件。",
     "nativeDistribution": "通过已审核的排程分发流程发送排程邮件。"
   },
   "mine": {

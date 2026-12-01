@@ -4,6 +4,7 @@ import { generateText, type LanguageModel } from "ai";
 import { db } from "@openbooks/engine/platform/db";
 import type { Authz } from "../authz";
 import { countConversationAssistantTurns, isMissingMetadataColumn } from "./conversation-memory";
+import { temperatureFor } from "./sampling";
 
 /**
  * Auto titles for assistant threads: the 60-char prompt slice stored at
@@ -233,7 +234,7 @@ export async function generateConversationTitle(args: {
         "Reply with at most six words naming the topic — plain words only, " +
         "no quotation marks, no trailing period.",
       prompt: `Title this conversation:\n${transcript}`,
-      temperature: 0.2,
+      temperature: temperatureFor(args.model, 0.2),
       maxOutputTokens: TITLE_MAX_OUTPUT_TOKENS,
     });
     const timeout = new Promise<never>((_, reject) => {

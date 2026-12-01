@@ -305,7 +305,7 @@
     "removed": "{date}: entfernt von {target}",
     "link": "Ihren Plan ansehen",
     "footer": "Sie erhalten diese Nachricht, weil {board} Personen benachrichtigt, wenn sich ihr Plan ändert.",
-    "noTransport": "E-Mail ist nicht eingerichtet, daher wurden die Personen nur in OpenBooks benachrichtigt. Richten Sie E-Mail unter Administration → E-Mail ein.",
+    "noTransport": "E-Mail ist nicht eingerichtet, daher wurden die Personen nur in MA Medics ERP benachrichtigt. Richten Sie E-Mail unter Administration → E-Mail ein.",
     "nativeDistribution": "Einsatzpläne über einen geprüften Planversand-Flow per E-Mail senden."
   },
   "mine": {

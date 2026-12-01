@@ -16,7 +16,7 @@
   "home": {
     "title": "Documentação",
     "subtitle": "Conheça o modelo contábil, configure sua organização, execute os fluxos diários e migre com segurança de outro sistema.",
-    "eyebrow": "Central de ajuda do OpenBooks",
+    "eyebrow": "Central de ajuda do MA Medics ERP",
     "startHere": "Comece aqui",
     "step": "Etapa {number}",
     "switchingTitle": "Está migrando de outro sistema?",
@@ -28,10 +28,10 @@
   "categories": {
     "getting-started": {
       "title": "Primeiros passos",
-      "description": "Orientação e conceitos essenciais do OpenBooks."
+      "description": "Orientação e conceitos essenciais do MA Medics ERP."
     },
     "switching": {
-      "title": "Migrar para o OpenBooks",
+      "title": "Migrar para o MA Medics ERP",
       "description": "Guias de familiarização para equipes vindas de outro sistema contábil."
     },
     "accounting": {
@@ -76,7 +76,7 @@
       "title": "Primeiros passos"
     },
     "getting-started-using-openbooks": {
-      "title": "Usar o OpenBooks"
+      "title": "Usar o MA Medics ERP"
     },
     "switching-small-business": {
       "title": "Pequenas empresas"

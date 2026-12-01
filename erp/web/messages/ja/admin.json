@@ -679,7 +679,7 @@
   "webhooks": {
     "advanced": {
       "autoDisable": "{failures, plural, one {# 回} other {# 回}}連続で失敗したら {threshold} 回でエンドポイントが自動的に無効になります。",
-      "envelope": "各POSTは識別子、イベント名、発生タイムスタンプ、データペイロードを OpenBooks-Event、OpenBooks-Delivery、OpenBooks-Signature ヘッダー付きで送信します。金額は通貨付きの補助単位の整数です。",
+      "envelope": "各POSTは識別子、イベント名、発生タイムスタンプ、データペイロードを MA Medics ERP-Event、MA Medics ERP-Delivery、MA Medics ERP-Signature ヘッダー付きで送信します。金額は通貨付きの補助単位の整数です。",
       "retry": "失敗した試行は指数バックオフとジッターで3日間再試行し、その後配信は終了します。410（Gone）ですぐにエンドポイントが無効になります。",
       "summary": "3日間バックオフで再試行 · {threshold} 回の失敗で無効化",
       "title": "配信ポリシー"
@@ -741,7 +741,7 @@
       "saveChanges": "変更を保存",
       "saveFailed": "エンドポイントを保存できませんでした。",
       "secretCreated": "署名シークレット — 今すぐコピー",
-      "secretCreatedHint": "シークレットが表示されるのは今回だけです。受信側はこれを使って OpenBooks-Signature ヘッダーを検証します。",
+      "secretCreatedHint": "シークレットが表示されるのは今回だけです。受信側はこれを使って MA Medics ERP-Signature ヘッダーを検証します。",
       "copied": "シークレットをコピーしました。",
       "copy": "コピー",
       "updated": "エンドポイントを更新しました。",
@@ -772,7 +772,7 @@
       "rotate": "シークレットをローテーション",
       "rotateConfirm": "署名シークレットをローテーションしますか？次のローテーションまで配信は両方の署名を持つため、受信側は切り替え中も検証を続けます。",
       "rotated": "シークレットをローテーションしました — 新しいものを今すぐコピーしてください。",
-      "signingBody": "各POSTはこのシークレットで計算された OpenBooks-Signature ヘッダーを持ちます。漏洩の疑いがあればローテーションしてください。次のローテーションまで配信は新旧両方の署名を持ちます。",
+      "signingBody": "各POSTはこのシークレットで計算された MA Medics ERP-Signature ヘッダーを持ちます。漏洩の疑いがあればローテーションしてください。次のローテーションまで配信は新旧両方の署名を持ちます。",
       "signingTitle": "署名シークレット"
     },
     "tabs": {
@@ -791,7 +791,7 @@
       "description": "この会社がアプリ全体でどのように識別されるか。",
       "displayName": "表示名",
       "displayNamePlaceholder": "会社名",
-      "displayNameHint": "OpenBooks 全体に表示される会社名です。登記上の正式名称と一致している必要はありません。",
+      "displayNameHint": "MA Medics ERP 全体に表示される会社名です。登記上の正式名称と一致している必要はありません。",
       "legalName": "正式名称",
       "legalNamePlaceholder": "登記上の正式名称",
       "legalNameHint": "正式な記録、レポート、文書に使用する会社の登記名称です。",
@@ -4700,7 +4700,7 @@
       "externalId": "外部ID",
       "externalAccount": "外部アカウント",
       "lastSyncedAt": "最終同期",
-      "nativeId": "OpenBooksレコード",
+      "nativeId": "MA Medics ERPレコード",
       "bufferQuantity": "引き当て在庫",
       "stopSellingAtZero": "ゼロで販売停止",
       "scheme": "スキーム",
@@ -6045,7 +6045,7 @@
       "navTitle": "決済プロバイダー",
       "billingImport": {
         "title": "請求データをインポート",
-        "description": "Stripeのメーター、価格、顧客、サブスクリプション、利用量をOpenBooksの従量課金に取り込みます。",
+        "description": "Stripeのメーター、価格、顧客、サブスクリプション、利用量をMA Medics ERPの従量課金に取り込みます。",
         "loadFailed": "インポートの状態を読み込めませんでした。",
         "lastRun": "前回のインポート{date}: 利用レコード{records}件、顧客{customers}件、下書き価格{prices}件。",
         "statusOk": "完了",
@@ -6084,7 +6084,7 @@
         "createCustomer": "顧客を新規作成",
         "createAndLink": "作成して関連付け",
         "createCustomerTitle": "顧客を作成",
-        "createCustomerMessage": "{email}のOpenBooks顧客を作成してすぐに関連付けます。",
+        "createCustomerMessage": "{email}のMA Medics ERP顧客を作成してすぐに関連付けます。",
         "createCustomerName": "顧客名",
         "createFailed": "顧客を作成できませんでした。",
         "skip": "スキップ",
@@ -6527,7 +6527,7 @@
         "actionReview": "決算ワークスペースを開く",
         "descDone": "{count, plural, one {期間決算 # 件} other {期間決算 # 件}}が完了しました。チェックリストの保存、承認、ロック、決算パッケージを含みます。",
         "descReview": "実処理が存在します。期間を照合し、財務諸表を確認し、{close}チェックリストを完了し、証明または承認のうえ、ロックして公開してください。",
-        "descWaiting": "実処理が始まると、OpenBooksが最初の{close}決算を照合から帳簿ロック・決算パッケージ保存までご案内します。",
+        "descWaiting": "実処理が始まると、MA Medics ERPが最初の{close}決算を照合から帳簿ロック・決算パッケージ保存までご案内します。",
         "titleAnnual": "最初の年次決算",
         "titleMonthly": "最初の月次決算",
         "titleQuarterly": "最初の四半期決算"
@@ -6546,7 +6546,7 @@
       "hero": {
         "badgeNeeds": "基礎に要対応あり",
         "badgeReady": "会計基礎の準備完了",
-        "description": "OpenBooksは貴社に合わせてワークスペースを整えました。このガイドでは、請求書・仕入請求書・銀行・期間決算を初日から確実にするための判断を確認します。",
+        "description": "MA Medics ERPは貴社に合わせてワークスペースを整えました。このガイドでは、請求書・仕入請求書・銀行・期間決算を初日から確実にするための判断を確認します。",
         "kicker": "本番ガイド",
         "progressLabel": "設定の進捗",
         "progressOf": "{total} 分野中 {done} 分野を準備済み",
@@ -6572,7 +6572,7 @@
         "actionReady": "プロフィールを確認",
         "actionWaiting": "ウォークスルーを実行",
         "descReady": "業種・担当分担・{activity}・{close}決算サイクル・機能の推奨を確認済みです。",
-        "descWaiting": "貴社の運営方法をOpenBooksに伝えてください。適切な水準でワークスペースを開始できます。",
+        "descWaiting": "貴社の運営方法をMA Medics ERPに伝えてください。適切な水準でワークスペースを開始できます。",
         "title": "会社・ワークスペースのプロフィール"
       },
       "state": {
@@ -6635,7 +6635,7 @@
           "description": "予算・原価・請求・収益性とともに案件を追跡します。",
           "title": "プロジェクト・原価管理"
         },
-        "structureDescription": "直接お答えください。OpenBooksは人数や業種から追加の法人や外貨会計を想定しません。",
+        "structureDescription": "直接お答えください。MA Medics ERPは人数や業種から追加の法人や外貨会計を想定しません。",
         "structureTitle": "財務体制",
         "subscriptionBilling": {
           "description": "定期請求書を自動生成するプランとサブスクリプションです。",
@@ -6665,7 +6665,7 @@
         }
       },
       "profile": {
-        "adapting": "OpenBooksは曖昧な会社規模ではなく、こうした具体的な働き方から統制を推奨します。適用前に有効化される機能をすべてご確認いただけます。",
+        "adapting": "MA Medics ERPは曖昧な会社規模ではなく、こうした具体的な働き方から統制を推奨します。適用前に有効化される機能をすべてご確認いただけます。",
         "complexity": {
           "advanced": {
             "description": "職務が分離され、承認・証跡・決算承認の統制が必要です。",
@@ -6681,7 +6681,7 @@
           }
         },
         "complexityQuestion": "経理業務はどのように確認されますか？",
-        "description": "OpenBooksは今日はシンプルなまま、チームと会計ニーズの成長に合わせて高度な統制を開示できます。",
+        "description": "MA Medics ERPは今日はシンプルなまま、チームと会計ニーズの成長に合わせて高度な統制を開示できます。",
         "team": {
           "large": {
             "description": "専門チームと強い統制",
@@ -6700,13 +6700,13 @@
             "title": "自分のみ"
           }
         },
-        "teamQuestion": "OpenBooksで働く人数は何名ですか？",
+        "teamQuestion": "MA Medics ERPで働く人数は何名ですか？",
         "title": "貴社の現在地に合わせます"
       },
       "skip": "今はスキップ",
       "skipped": "セットアップをスキップしました。会社設定からいつでも再開できます。",
       "welcome": {
-        "description": "貴社の運営方法を教えてください。OpenBooksが焦点を絞った開始ワークスペースを整えます。変更前にすべての選択をご確認いただけます。",
+        "description": "貴社の運営方法を教えてください。MA Medics ERPが焦点を絞った開始ワークスペースを整えます。変更前にすべての選択をご確認いただけます。",
         "f1": "勘定科目表",
         "f2": "合ったワークスペース",
         "f3": "ガイド付き本番移行",
@@ -6766,7 +6766,7 @@
         "timeZone": "営業タイムゾーン",
         "legalName": "法人名",
         "notProvided": "未入力",
-        "teamSize": "OpenBooksチーム",
+        "teamSize": "MA Medics ERPチーム",
         "title": "設定を確認",
         "accounts": "口座",
         "chartOfAccounts": "勘定科目表",
@@ -6820,7 +6820,7 @@
           }
         },
         "closeQuestion": "帳簿を正式に締めて報告する頻度は？",
-        "description": "件数により自動化の効き方が変わります。決算サイクルによりOpenBooksが前に出すべき定型が変わります。",
+        "description": "件数により自動化の効き方が変わります。決算サイクルによりMA Medics ERPが前に出すべき定型が変わります。",
         "note": "開始時の好みであり制限ではありません。件数が少なくても記帳の整合性や決算統制を弱めることはありません。",
         "title": "経理のリズムを設定",
         "optional": "取引量と締めの頻度を今すぐ設定する（任意）"
@@ -8033,7 +8033,7 @@
         "emailAddress": "仕入先が請求書を送信する、メールプロバイダー上のアドレスです。取込ページにコピーボタン付きで表示されます。",
         "provider": "Postmark、Mailgun、SendGrid はそれぞれ独自の形式で送信します。汎用 JSON はドキュメントに記載された JSON 形式を受け付けます。",
         "allowedSenders": "完全一致のアドレス（ap@vendor.com）またはドメイン全体（@vendor.com）。空欄の場合はすべての差出人を受け付けます。",
-        "signingSecret": "Mailgun: Webhook 署名キー。Postmark と SendGrid: Webhook URL の認証情報に含まれるパスワード。汎用 JSON: X-OpenBooks-Signature 用の HMAC キー。空欄の場合は保存済みのシークレットを維持します。",
+        "signingSecret": "Mailgun: Webhook 署名キー。Postmark と SendGrid: Webhook URL の認証情報に含まれるパスワード。汎用 JSON: X-MA Medics ERP-Signature 用の HMAC キー。空欄の場合は保存済みのシークレットを維持します。",
         "clearSigningSecret": "以降、配信は Webhook トークンのみで認証されます。",
         "rotateToken": "現在の Webhook URL はただちに使用できなくなります。メールプロバイダーの設定を新しい URL に更新してください。",
         "enabled": "既定ではオフです。オフの場合、すべての取込は確認待ちになります。",
@@ -8466,7 +8466,7 @@
     },
     "mcpAccess": {
       "title": "MCPアクセス",
-      "description": "範囲付きAPIキー認証で統制されたOpenBooksツールをMCPクライアントに公開します。"
+      "description": "範囲付きAPIキー認証で統制されたMA Medics ERPツールをMCPクライアントに公開します。"
     },
     "multiCurrency": {
       "title": "複数通貨",

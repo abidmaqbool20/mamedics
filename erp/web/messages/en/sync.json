@@ -147,7 +147,7 @@
     "saveFailed": "Could not save the connection"
   },
   "confirmDelete": "Delete connection \"{name}\"? Migrated data stays; only the link is removed.",
-  "confirmRetainSourceDeletion": "Retain source-deleted transaction {ref} in OpenBooks and record this as the controller's decision?",
+  "confirmRetainSourceDeletion": "Retain source-deleted transaction {ref} in MA Medics ERP and record this as the controller's decision?",
   "confirmVoidSourceDeletion": "Reverse and void source-deleted transaction {ref}? This posts an accounting reversal and cannot be undone from this screen.",
   "drawer": {
     "addTitle": "Add connection",
@@ -272,7 +272,7 @@
       "label": "Changes to posted source transactions",
       "review": "Stop and require review",
       "automatic": "Append reversal and replacement automatically",
-      "help": "Automatic corrections never rewrite posted history. OpenBooks retains the original, posts a linked reversal and replacement, transfers eligible applications, and still stops for reconciliations, closed periods, inventory, revenue recognition, or downstream documents."
+      "help": "Automatic corrections never rewrite posted history. MA Medics ERP retains the original, posts a linked reversal and replacement, transfers eligible applications, and still stops for reconciliations, closed periods, inventory, revenue recognition, or downstream documents."
     },
     "outOfPeriodDates": {
       "label": "Source dates outside their posting period",
@@ -722,12 +722,12 @@
         "cutover": {
           "title": "Switch over on a cutover date",
           "description": "Migrate history through a connector, verify it to the cent, then go live.",
-          "prompt": "We want to switch to OpenBooks completely on a cutover date. Walk me through the migration."
+          "prompt": "We want to switch to MA Medics ERP completely on a cutover date. Walk me through the migration."
         },
         "mirror": {
           "title": "Mirror my current system",
           "description": "Keep these books synchronized with the system you use now while you evaluate or run in parallel.",
-          "prompt": "I’d like to mirror our current accounting system into OpenBooks while we evaluate. Help me set it up."
+          "prompt": "I’d like to mirror our current accounting system into MA Medics ERP while we evaluate. Help me set it up."
         },
         "spreadsheet": {
           "title": "Bring my data from spreadsheets",

@@ -23,6 +23,7 @@ import {
 } from "@openbooks/emails";
 import { can, type Authz } from "./authz";
 import { resolveItemPrice } from "./item-pricing";
+import { BRAND } from "./brand";
 
 /** Price sources that are specific to the customer and outrank a register's price level. */
 const CUSTOMER_PRICE_SOURCES = new Set([
@@ -134,7 +135,7 @@ export async function emailPosReceipt(input: {
     throw new PosError(parts.summary, "invalid_input", 422, parts.remedy);
   }
   const body = posReceiptEmail({
-    orgName: party?.org_name || "OpenBooks",
+    orgName: party?.org_name || BRAND.company,
     recipientName: party?.display_name ?? null,
     receiptNumber: receipt.documentNumber,
     kind: receipt.kind === "cash_refund" ? "refund" : "sale",

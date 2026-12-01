@@ -18,6 +18,7 @@ import { buildToolRegistry } from "../assistant/registry";
 import { assistantSystemPrompt } from "../assistant/system-prompt";
 import { orgFiscalContext } from "../fiscal";
 import { loadAgentInbox } from "./inbox";
+import { BRAND } from "../brand";
 
 /**
  * Morning briefing: a role-shaped narrative over the same inbox resolver the
@@ -190,7 +191,7 @@ export async function sendBriefingEmail(
     const [{ enqueueEmail, newEmailIntentKey }] = await Promise.all([import("@openbooks/jobs")]);
     const { flowNotificationEmail } = await import("@openbooks/emails");
     const mail = flowNotificationEmail({
-      orgName: org[0]?.name ?? "OpenBooks",
+      orgName: org[0]?.name ?? BRAND.company,
       subject: "Morning briefing",
       body: text.slice(0, 8000),
     });

@@ -724,7 +724,7 @@
       "enabled": "Endpoint re-enabled.",
       "disabled": "Endpoint disabled.",
       "secretCreated": "Signing secret — copy it now",
-      "secretCreatedHint": "This is the only time the secret is shown. The receiver uses it to verify the OpenBooks-Signature header.",
+      "secretCreatedHint": "This is the only time the secret is shown. The receiver uses it to verify the MA Medics ERP-Signature header.",
       "copy": "Copy",
       "copied": "Secret copied."
     },
@@ -762,7 +762,7 @@
     },
     "security": {
       "signingTitle": "Signing secret",
-      "signingBody": "Every POST carries an OpenBooks-Signature header computed with this secret. Rotate it if it may have leaked; deliveries carry both the old and the new signature until the next rotation.",
+      "signingBody": "Every POST carries an MA Medics ERP-Signature header computed with this secret. Rotate it if it may have leaked; deliveries carry both the old and the new signature until the next rotation.",
       "rotate": "Rotate secret",
       "rotateConfirm": "Rotate the signing secret? Deliveries carry both signatures until the next rotation, so the receiver keeps verifying while it rolls.",
       "rotated": "Secret rotated — copy the new one now.",
@@ -779,7 +779,7 @@
       "summary": "Retries with backoff for 3 days · disables after {threshold} failures",
       "retry": "Failed attempts retry with exponential backoff and jitter for 3 days, then the delivery goes dead. A 410 (Gone) disables the endpoint at once.",
       "autoDisable": "{failures, plural, one {# failure in a row} other {# failures in a row}} — the endpoint disables automatically at {threshold}.",
-      "envelope": "Each POST sends an id, event name, occurred-at timestamp and data payload with OpenBooks-Event, OpenBooks-Delivery and OpenBooks-Signature headers. Amounts are whole minor units with a currency."
+      "envelope": "Each POST sends an id, event name, occurred-at timestamp and data payload with MA Medics ERP-Event, MA Medics ERP-Delivery and MA Medics ERP-Signature headers. Amounts are whole minor units with a currency."
     }
   },
   "settings": {
@@ -793,7 +793,7 @@
       "subsidiariesLink": "Open Subsidiaries",
       "displayName": "Display name",
       "displayNamePlaceholder": "Your company name",
-      "displayNameHint": "The company name people see throughout OpenBooks. It does not need to match the registered legal name.",
+      "displayNameHint": "The company name people see throughout MA Medics ERP. It does not need to match the registered legal name.",
       "legalName": "Legal name",
       "legalNamePlaceholder": "Registered legal name",
       "legalNameHint": "The company’s registered name for formal records, reports and documents.",
@@ -4613,7 +4613,7 @@
       "externalId": "External ID",
       "externalAccount": "External account",
       "lastSyncedAt": "Last synced",
-      "nativeId": "OpenBooks record",
+      "nativeId": "MA Medics ERP record",
       "bufferQuantity": "Keep-back buffer",
       "stopSellingAtZero": "Stop selling at zero",
       "scheme": "Scheme",
@@ -6461,7 +6461,7 @@
       },
       "billingImport": {
         "title": "Import billing data",
-        "description": "Bring Stripe meters, prices, customers, subscriptions and usage into OpenBooks usage billing.",
+        "description": "Bring Stripe meters, prices, customers, subscriptions and usage into MA Medics ERP usage billing.",
         "loadFailed": "Billing import state could not be loaded.",
         "lastRun": "Last import {date}: {records} usage records, {customers} customers, {prices} draft prices.",
         "statusOk": "Done",
@@ -6499,7 +6499,7 @@
         "createCustomer": "New customer",
         "createAndLink": "Create and link",
         "createCustomerTitle": "Create customer",
-        "createCustomerMessage": "Create an OpenBooks customer for {email} and link it now.",
+        "createCustomerMessage": "Create an MA Medics ERP customer for {email} and link it now.",
         "createCustomerName": "Customer name",
         "skip": "Skip",
         "skipTitle": "Skip linking",
@@ -6526,7 +6526,7 @@
       "error": "Something went wrong. Please try again.",
       "welcome": {
         "title": "Let's set up your books",
-        "description": "Tell us how your company works and OpenBooks will shape a focused starting workspace around it. You'll review every choice before anything changes.",
+        "description": "Tell us how your company works and MA Medics ERP will shape a focused starting workspace around it. You'll review every choice before anything changes.",
         "f1": "Chart of accounts",
         "f2": "A workspace that fits",
         "f3": "A guided go-live"
@@ -6558,10 +6558,10 @@
       },
       "profile": {
         "title": "Meet your company where it is",
-        "description": "OpenBooks can stay beautifully simple today and reveal deeper controls as your team and accounting needs grow.",
-        "teamQuestion": "How many people will work in OpenBooks?",
+        "description": "MA Medics ERP can stay beautifully simple today and reveal deeper controls as your team and accounting needs grow.",
+        "teamQuestion": "How many people will work in MA Medics ERP?",
         "complexityQuestion": "How is financial work reviewed?",
-        "adapting": "OpenBooks uses these concrete working habits—not a vague company-size label—to recommend controls. You will review every enabled capability before anything is applied.",
+        "adapting": "MA Medics ERP uses these concrete working habits—not a vague company-size label—to recommend controls. You will review every enabled capability before anything is applied.",
         "team": {
           "solo": {
             "title": "Just me",
@@ -6600,7 +6600,7 @@
         "description": "Confirm the work you actually do and the financial structure you operate. Your industry answers are already reflected below.",
         "workTitle": "Work your company does",
         "structureTitle": "Financial structure",
-        "structureDescription": "Answer these directly. OpenBooks never assumes extra legal entities or foreign-currency accounting from headcount or industry.",
+        "structureDescription": "Answer these directly. MA Medics ERP never assumes extra legal entities or foreign-currency accounting from headcount or industry.",
         "note": "This is a reviewable starting point. Every switch remains authoritative and adjustable under Company Settings → Features, with data-preserving safety checks.",
         "agentsNote": "Once the books are running, background agent packs that watch them live under Company Setup → Agents: install packs, tune their checks, and route findings from there.",
         "projects": {
@@ -6642,7 +6642,7 @@
       },
       "rhythm": {
         "title": "Set your accounting rhythm",
-        "description": "Volume changes how much automation helps. Close cadence changes which routines OpenBooks should put in front of you.",
+        "description": "Volume changes how much automation helps. Close cadence changes which routines MA Medics ERP should put in front of you.",
         "activityQuestion": "Roughly how much activity do you handle each month?",
         "activityHint": "Count customer and vendor documents, expenses, payments, and bank or card transactions—not journal lines.",
         "activity": {
@@ -6674,7 +6674,7 @@
             "description": "Minimal formal close cadence; routine reconciliation remains important."
           }
         },
-        "note": "These are starting preferences, not limits. OpenBooks will never weaken posting integrity or close controls because activity is low.",
+        "note": "These are starting preferences, not limits. MA Medics ERP will never weaken posting integrity or close controls because activity is low.",
         "optional": "Configure transaction volume and closing cadence now (optional)"
       },
       "launch": {
@@ -6730,7 +6730,7 @@
         "currency": "Currency",
         "fiscalYear": "Fiscal year starts",
         "timeZone": "Business time zone",
-        "teamSize": "OpenBooks team",
+        "teamSize": "MA Medics ERP team",
         "complexity": "Starting workspace",
         "bookStart": "Ledger starting point",
         "taxPosition": "Tax position",
@@ -6912,7 +6912,7 @@
       "hero": {
         "kicker": "Go-live guide",
         "title": "Make the first posting boring—in the best way.",
-        "description": "OpenBooks has shaped the workspace around your company. This guide verifies the decisions that make invoices, bills, banking, and period close reliable from day one.",
+        "description": "MA Medics ERP has shaped the workspace around your company. This guide verifies the decisions that make invoices, bills, banking, and period close reliable from day one.",
         "badgeReady": "Accounting foundation ready",
         "badgeNeeds": "Foundation needs attention",
         "progressLabel": "Setup progress",
@@ -6936,7 +6936,7 @@
       "profile": {
         "title": "Company and workspace profile",
         "descReady": "Industry, team responsibilities, {activity}, {close} close cadence, and feature recommendations have been reviewed.",
-        "descWaiting": "Tell OpenBooks how your company operates so the workspace starts at the right level.",
+        "descWaiting": "Tell MA Medics ERP how your company operates so the workspace starts at the right level.",
         "actionReady": "Review profile",
         "actionWaiting": "Run walkthrough"
       },
@@ -6982,7 +6982,7 @@
         "titleAnnual": "First year-end close",
         "descDone": "{count, plural, one {# period close} other {# period closes}} completed with a preserved checklist, sign-off, locks, and close package.",
         "descReview": "Live activity exists. Reconcile the period, review financial statements, complete the {close} checklist, attest or approve, lock, and publish.",
-        "descWaiting": "After live activity begins, OpenBooks will guide the first {close} close from reconciliation through locked books and a preserved close package.",
+        "descWaiting": "After live activity begins, MA Medics ERP will guide the first {close} close from reconciliation through locked books and a preserved close package.",
         "actionDone": "Review closes",
         "actionReview": "Open close workspace"
       }
@@ -8033,7 +8033,7 @@
         "emailAddress": "The address vendors send bills to at your email provider. Shown on the capture page with a copy button.",
         "provider": "Postmark, Mailgun and SendGrid post their own formats; Generic accepts the documented JSON format.",
         "allowedSenders": "Exact addresses (ap@vendor.com) or whole domains (@vendor.com). Leave empty to accept any sender.",
-        "signingSecret": "Mailgun: the webhook signing key. Postmark and SendGrid: the password in the webhook URL's credentials. Generic: the HMAC key for X-OpenBooks-Signature. Leave empty to keep the stored secret.",
+        "signingSecret": "Mailgun: the webhook signing key. Postmark and SendGrid: the password in the webhook URL's credentials. Generic: the HMAC key for X-MA Medics ERP-Signature. Leave empty to keep the stored secret.",
         "clearSigningSecret": "Deliveries are then authenticated by the webhook token alone.",
         "rotateToken": "The current webhook URL stops working immediately. Update your email provider with the new one.",
         "enabled": "Off by default. When off, every capture waits for review.",
@@ -8506,7 +8506,7 @@
     },
     "mcpAccess": {
       "title": "MCP access",
-      "description": "Expose governed OpenBooks tools to MCP clients through scoped API-key authentication."
+      "description": "Expose governed MA Medics ERP tools to MCP clients through scoped API-key authentication."
     },
     "queryConsole": {
       "title": "Query console",

@@ -23,7 +23,7 @@ export const taxJurisdictionsAndNexus: DocArticle = {
   body: `# Tax Jurisdictions and Nexus
 
 Before configuring codes and returns, distinguish jurisdictions where tax
-applies from jurisdictions where the organization is registered. OpenBooks
+applies from jurisdictions where the organization is registered. MA Medics ERP
 models these concepts separately.
 
 ## Tax Jurisdictions
@@ -94,7 +94,7 @@ export const taxReturnsAndBoxes: DocArticle = {
   related: ["tax-configuration", "tax-jurisdictions-and-nexus", "setup-taxes-group"],
   body: `# Tax Returns and Boxes
 
-A **return** turns ledger activity into a government filing. OpenBooks computes
+A **return** turns ledger activity into a government filing. MA Medics ERP computes
 each box from posted tax, renders a form-faithful copy, and routes filing to the
 jurisdiction's designated channel. Jurisdiction-specific forms and boxes are
 configured as data without application code changes.
@@ -153,7 +153,7 @@ portal filing and do not publish a fillable government PDF.
 
 If a jurisdiction publishes a fillable official PDF, upload it on the return and
 map each box to its AcroForm field; **Filled official form** then fills and
-flattens that PDF. OpenBooks never bundles government PDFs — you supply the copy
+flattens that PDF. MA Medics ERP never bundles government PDFs — you supply the copy
 you are entitled to.
 
 ## Validate before filing

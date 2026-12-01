@@ -1076,7 +1076,7 @@
       },
       "billing_import_reconciliation": {
         "label": "Billing import reconciliation",
-        "description": "Per-run billing-platform import reconciliation: MRR by month source vs OpenBooks, open AR by customer, and the differences that block cut-over."
+        "description": "Per-run billing-platform import reconciliation: MRR by month source vs MA Medics ERP, open AR by customer, and the differences that block cut-over."
       },
       "shipment_labels": {
         "label": "Shipping labels",
@@ -2717,7 +2717,7 @@
         "section": "Section",
         "ref": "Month / customer / record",
         "source_major": "Source amount",
-        "openbooks_major": "OpenBooks amount",
+        "openbooks_major": "MA Medics ERP amount",
         "diff_major": "Difference",
         "explanation": "Explanation"
       },
@@ -3777,7 +3777,7 @@
     },
     "billing-import-reconciliation": {
       "name": "Billing import reconciliation",
-      "description": "Import runs: MRR by month against OpenBooks, open AR by customer, and cut-over blockers."
+      "description": "Import runs: MRR by month against MA Medics ERP, open AR by customer, and cut-over blockers."
     },
     "collection-recovery": {
       "name": "Collection recovery",

@@ -16,7 +16,7 @@
   "home": {
     "title": "Dokumentation",
     "subtitle": "Lernen Sie das Buchhaltungsmodell kennen, konfigurieren Sie Ihre Organisation, führen Sie tägliche Abläufe aus und wechseln Sie sicher von einem anderen System.",
-    "eyebrow": "OpenBooks-Hilfecenter",
+    "eyebrow": "MA Medics ERP-Hilfecenter",
     "startHere": "Hier starten",
     "step": "Schritt {number}",
     "switchingTitle": "Wechseln Sie von einem anderen System?",
@@ -28,10 +28,10 @@
   "categories": {
     "getting-started": {
       "title": "Erste Schritte",
-      "description": "Orientierung und die Kernkonzepte von OpenBooks."
+      "description": "Orientierung und die Kernkonzepte von MA Medics ERP."
     },
     "switching": {
-      "title": "Zu OpenBooks wechseln",
+      "title": "Zu MA Medics ERP wechseln",
       "description": "Einführungsleitfäden für Teams, die von einem anderen Buchhaltungssystem kommen."
     },
     "accounting": {
@@ -76,7 +76,7 @@
       "title": "Erste Schritte"
     },
     "getting-started-using-openbooks": {
-      "title": "OpenBooks verwenden"
+      "title": "MA Medics ERP verwenden"
     },
     "switching-small-business": {
       "title": "Systeme für kleine Unternehmen"

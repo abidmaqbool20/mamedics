@@ -70,7 +70,7 @@
     "applied": "Befehl angewendet.",
     "failed": "Der Befehl konnte nicht angewendet werden.",
     "commandFailed": "Befehl fehlgeschlagen",
-    "confirmDestructive": "Den destruktiven Befehl „{title}“ anwenden? Die Aktion unterliegt weiterhin den OpenBooks-Kontrollen."
+    "confirmDestructive": "Den destruktiven Befehl „{title}“ anwenden? Die Aktion unterliegt weiterhin den MA Medics ERP-Kontrollen."
   },
   "entities": {
     "dueOn": "Fällig {date}",

@@ -242,7 +242,7 @@
     "retryConfirmDescription": "Renvoyer {document} à {provider}. L'envoi est rejoué sous le même code de document, le prestataire ne peut donc pas le comptabiliser deux fois.",
     "retryStarted": "Nouvel essai en file : le prochain passage l'enverra.",
     "retryFailed": "Le nouvel essai n'a pas démarré. Réessayez.",
-    "mismatchNotice": "{provider} a enregistré {providerTax}, mais OpenBooks a comptabilisé {merchantTax} de taxe. Le chiffre du prestataire est conservé pour contrôle et n'est jamais ajusté automatiquement."
+    "mismatchNotice": "{provider} a enregistré {providerTax}, mais MA Medics ERP a comptabilisé {merchantTax} de taxe. Le chiffre du prestataire est conservé pour contrôle et n'est jamais ajusté automatiquement."
   },
   "registration": "Inscription pour les déclarations",
   "oss": {

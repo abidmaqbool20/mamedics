@@ -24,7 +24,7 @@ export const allocations: DocArticle = {
 
 Cost allocations move pooled amounts — rent sitting in an Overhead
 department, monthly IT spend, shared services — onto the departments,
-projects, locations, classes, or accounts that consumed them. OpenBooks
+projects, locations, classes, or accounts that consumed them. MA Medics ERP
 expresses every allocation as ONE rule model bound at three moments:
 
 | Moment | When the rule fires | What it produces |

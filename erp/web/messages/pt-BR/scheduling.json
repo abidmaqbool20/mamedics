@@ -305,7 +305,7 @@
     "removed": "{date}: removido de {target}",
     "link": "Ver sua programação",
     "footer": "Você recebe esta mensagem porque {board} avisa as pessoas quando a programação delas muda.",
-    "noTransport": "O e-mail não está configurado, então as pessoas foram avisadas somente no OpenBooks. Configure o e-mail em Administração → E-mail.",
+    "noTransport": "O e-mail não está configurado, então as pessoas foram avisadas somente no MA Medics ERP. Configure o e-mail em Administração → E-mail.",
     "nativeDistribution": "Envie escalas por e-mail por meio de um Fluxo revisado de distribuição de escala."
   },
   "mine": {

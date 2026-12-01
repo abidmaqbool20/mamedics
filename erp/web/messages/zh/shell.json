@@ -440,7 +440,7 @@
     "notFoundDescription": "所找页面不存在，或您无权访问。",
     "backToDashboard": "前往仪表板",
     "backToSignIn": "前往登录",
-    "updatedTitle": "OpenBooks 已更新",
+    "updatedTitle": "MA Medics ERP 已更新",
     "updatedDescription": "此页面由旧版本加载。请重新加载以继续使用当前版本。",
     "reload": "重新加载"
   },
@@ -512,7 +512,7 @@
   "localNavigation": "局部导航",
   "shortcuts": {
     "title": "键盘快捷键",
-    "description": "OpenBooks 的所有键盘快捷键。按 ? 打开此参考。",
+    "description": "MA Medics ERP 的所有键盘快捷键。按 ? 打开此参考。",
     "scopes": {
       "form": "在此表单中",
       "page": "在此页面上",

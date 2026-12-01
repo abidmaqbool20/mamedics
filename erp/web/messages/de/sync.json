@@ -270,7 +270,7 @@
       "label": "Änderungen an gebuchten Quellbuchungen",
       "review": "Anhalten und Prüfung verlangen",
       "automatic": "Storno und Ersatz automatisch anhängen",
-      "help": "Automatische Korrekturen schreiben gebuchte Historie nie um. OpenBooks behält das Original, bucht ein verknüpftes Storno mit Ersatz, überträgt anrechenbare Verrechnungen und hält dennoch an bei Abstimmungen, geschlossenen Perioden, Bestand, Umsatzrealisierung oder nachgelagerten Belegen."
+      "help": "Automatische Korrekturen schreiben gebuchte Historie nie um. MA Medics ERP behält das Original, bucht ein verknüpftes Storno mit Ersatz, überträgt anrechenbare Verrechnungen und hält dennoch an bei Abstimmungen, geschlossenen Perioden, Bestand, Umsatzrealisierung oder nachgelagerten Belegen."
     },
     "outOfPeriodDates": {
       "label": "Quelldaten außerhalb ihrer Buchungsperiode",
@@ -550,7 +550,7 @@
       ]
     }
   },
-  "confirmRetainSourceDeletion": "Quellseitig gelöschte Buchung {ref} in OpenBooks behalten und als Controller-Entscheidung protokollieren?",
+  "confirmRetainSourceDeletion": "Quellseitig gelöschte Buchung {ref} in MA Medics ERP behalten und als Controller-Entscheidung protokollieren?",
   "confirmVoidSourceDeletion": "Quellseitig gelöschte Buchung {ref} stornieren und ungültig machen? Dies bucht eine Gegenbuchung und kann von diesem Bildschirm aus nicht rückgängig gemacht werden.",
   "migrationAssistant": {
     "title": "Migrationsassistent",
@@ -722,12 +722,12 @@
         "cutover": {
           "title": "Zu einem Umstellungsdatum wechseln",
           "description": "Migrieren Sie die Historie über einen Konnektor, prüfen Sie sie auf den Cent genau und gehen Sie dann produktiv.",
-          "prompt": "Wir möchten zu einem Umstellungsdatum vollständig auf OpenBooks wechseln. Führen Sie mich durch die Migration."
+          "prompt": "Wir möchten zu einem Umstellungsdatum vollständig auf MA Medics ERP wechseln. Führen Sie mich durch die Migration."
         },
         "mirror": {
           "title": "Mein aktuelles System spiegeln",
           "description": "Halten Sie diese Bücher mit Ihrem derzeitigen System synchron, während Sie evaluieren oder parallel arbeiten.",
-          "prompt": "Ich möchte unser aktuelles Buchhaltungssystem in OpenBooks spiegeln, während wir evaluieren. Helfen Sie mir bei der Einrichtung."
+          "prompt": "Ich möchte unser aktuelles Buchhaltungssystem in MA Medics ERP spiegeln, während wir evaluieren. Helfen Sie mir bei der Einrichtung."
         },
         "spreadsheet": {
           "title": "Meine Daten aus Tabellen übernehmen",

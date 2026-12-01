@@ -1,141 +1,75 @@
-// openbooks brand logo — hand-drawn SVG open-ledger lockup. Ink strokes use
-// `currentColor` (slate ink in light mode, near-white in dark); the ledger
-// entry lines stay brand teal in both themes and carry the ray shimmer. Every
-// shape is a stroke with a normalized pathLength so the splash can draw the
-// logo in (keyframes live in globals.css under "Brand logo").
+// MA Medics brand logo: the M mark (raster artwork from the company logo)
+// beside a set-type "MA Medics" wordmark, teal and violet as in the logo.
+// Rendered as SVG so callers keep sizing it with height classes.
 //
 // Exports:
-//   <Logo />        full horizontal lockup (mark + "openbooks" wordmark)
-//   <LogoMark />    open book only (square-ish, for tight spots)
-//   <BrandSplash /> full-screen draw-in for document/route loading
-//   <LogoLoader />  centered animated mark for heavy in-shell loads
+//   <Logo />        full horizontal lockup (mark + wordmark)
+//   <LogoMark />    the M mark alone (for tight spots)
+//   <BrandSplash /> full-screen brand moment for document/route loading
+//   <LogoLoader />  centered pulsing mark for heavy in-shell loads
 
-import type { CSSProperties, SVGProps } from "react";
+import type { SVGProps } from "react";
 import { cn } from "@openbooks/ui";
+import { BRAND } from "../lib/brand";
 
 const INK_CLASS = "text-slate-900 dark:text-slate-100";
+const MARK_SRC = "/brand/ma-medics-mark.png";
 
-// static — fully drawn, no motion.
-// loop   — perpetual 12s redraw cycle.
-// draw   — draw in, then join the 12s cycle.
-// intro  — draw in once, then hold static (used on the login stage).
+// static: fully drawn, no motion.
+// loop:   scales in, then pulses (loaders).
+// draw:   scales in once (splash).
+// intro:  scales in once, then holds (login stage).
 type Mode = "static" | "loop" | "draw" | "intro";
 
-const delay = (s: number) => ({ "--bd": `${s}s` }) as CSSProperties;
-const rayDelay = (s: number, pulse: number) =>
-  ({ "--bd": `${s}s`, "--bp": `${pulse}s` }) as CSSProperties;
+function markClass(mode: Mode): string | undefined {
+  if (mode === "loop") return "brand-mark-loop";
+  if (mode === "draw" || mode === "intro") return "brand-mark-in";
+  return undefined;
+}
 
-/* ------------------------------- The mark -------------------------------- */
-// Drawn in a 48 × 48 box. Build order: spine → left cover → right cover →
-// page edges, then the ledger entries write themselves onto the pages.
-
-const MARK_STRUCTURE = [
-  "M24 13 V 40", // spine
-  "M24 13 C 18 7.5 10 6 4.5 8.5 V 35.5 C 10 33.5 18 34.5 24 40", // left cover
-  "M24 13 C 30 7.5 38 6 43.5 8.5 V 35.5 C 38 33.5 30 34.5 24 40", // right cover
-];
-
-// Ledger entries, written top-to-bottom, left page then right — staggered
-// delays read as the books writing themselves.
-const MARK_ENTRIES = [
-  "M9.5 15.5 C 13 14.8 17 15.6 20 17.4",
-  "M9.5 21.5 C 13 20.8 17 21.6 20 23.4",
-  "M9.5 27.5 C 13 26.8 17 27.6 20 29.4",
-  "M28 17.4 C 31 15.6 35 14.8 38.5 15.5",
-  "M28 23.4 C 31 21.6 35 20.8 38.5 21.5",
-  "M28 29.4 C 31 27.6 35 26.8 38.5 27.5",
-];
-
-function MarkArt({ mode }: { mode: Mode }) {
-  const strokeCls =
-    mode === "intro"
-      ? "brand-stroke-intro"
-      : mode === "draw"
-        ? "brand-stroke-draw"
-        : mode === "loop"
-          ? "brand-stroke-loop"
-          : undefined;
-  const entryCls =
-    mode === "intro"
-      ? "brand-ray-intro"
-      : mode === "draw"
-        ? "brand-ray-draw"
-        : mode === "loop"
-          ? "brand-ray-loop"
-          : undefined;
+function Mark({ mode, x = 0, y = 0, size = 48 }: { mode: Mode; x?: number; y?: number; size?: number }) {
   return (
-    <>
-      <g
-        fill="none"
-        stroke="currentColor"
-        strokeWidth={3.2}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        {MARK_STRUCTURE.map((d, i) => (
-          <path
-            key={d}
-            d={d}
-            {...(strokeCls
-              ? { pathLength: 1, className: strokeCls, style: delay(0.05 + i * 0.14) }
-              : {})}
-          />
-        ))}
-      </g>
-      <g
-        fill="none"
-        strokeWidth={2.6}
-        strokeLinecap="round"
-        className="text-[#0f766e] dark:text-[#2dd4bf]"
-        stroke="currentColor"
-      >
-        {MARK_ENTRIES.map((d, i) => (
-          <path
-            key={d}
-            d={d}
-            {...(entryCls
-              ? {
-                  pathLength: 1,
-                  className: entryCls,
-                  style: rayDelay(0.55 + i * 0.1, (i % 3) * 0.5),
-                }
-              : {})}
-          />
-        ))}
-      </g>
-    </>
+    <image
+      href={MARK_SRC}
+      x={x}
+      y={y}
+      width={size}
+      height={size}
+      preserveAspectRatio="xMidYMid meet"
+      className={markClass(mode)}
+    />
   );
 }
 
-/* ----------------------------- The wordmark ------------------------------ */
-// The wordmark is set type, not hand-drawn strokes — geometric and legible.
-// It fades/rises in after the mark draws (mode 'draw'); otherwise it's static.
 function WordmarkText({ mode }: { mode: Mode }) {
   const fadeCls = mode === "draw" || mode === "intro" ? "brand-word-in" : undefined;
   return (
     <text
-      x={64}
-      y={38}
-      fontSize={34}
-      fontWeight={700}
-      letterSpacing={-1.2}
+      x={60}
+      y={39}
+      fontSize={30}
+      fontWeight={800}
+      letterSpacing={-0.8}
       fontFamily="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"
       className={fadeCls}
     >
-      <tspan fill="currentColor">open</tspan>
       <tspan className="text-[#0f766e] dark:text-[#2dd4bf]" fill="currentColor">
-        books
+        MA
+      </tspan>
+      <tspan className="text-[#7c3aed] dark:text-[#c4b5fd]" fill="currentColor">
+        {" Medics"}
       </tspan>
     </text>
   );
 }
 
-/* -------------------------------- Exports -------------------------------- */
-
 type LogoProps = SVGProps<SVGSVGElement> & { animated?: boolean; draw?: boolean; intro?: boolean };
 
+function modeOf({ animated, draw, intro }: Pick<LogoProps, "animated" | "draw" | "intro">): Mode {
+  return intro ? "intro" : draw ? "draw" : animated ? "loop" : "static";
+}
+
 export function LogoMark({ animated, draw, intro, className, ...rest }: LogoProps) {
-  const mode: Mode = intro ? "intro" : draw ? "draw" : animated ? "loop" : "static";
   return (
     <svg
       viewBox="0 0 48 56"
@@ -143,35 +77,30 @@ export function LogoMark({ animated, draw, intro, className, ...rest }: LogoProp
       className={cn("h-7 w-auto", INK_CLASS, className)}
       {...rest}
     >
-      <MarkArt mode={mode} />
+      <Mark mode={modeOf({ animated, draw, intro })} y={4} />
     </svg>
   );
 }
 
 export function Logo({ animated, draw, intro, className, ...rest }: LogoProps) {
-  const mode: Mode = intro ? "intro" : draw ? "draw" : animated ? "loop" : "static";
+  const mode = modeOf({ animated, draw, intro });
   return (
     <svg
-      // 260 wide: the wordmark starts at x=64 in 34px bold, and "openbooks"
-      // runs ~175-190 units depending on which system font the stack lands
-      // on. At 238 the final "s" clipped (the logo read "openbook").
-      viewBox="0 0 260 56"
+      // 220 wide: "MA Medics" in 30px heavy type runs ~150 units from x=60
+      // across the system font stack, with room so the final "s" never clips.
+      viewBox="0 0 220 56"
       role="img"
-      aria-label="openbooks"
+      aria-label={BRAND.company}
       className={cn("h-8 w-auto", INK_CLASS, className)}
       {...rest}
     >
-      {/* nudge the book down a few units so its optical center lines up with
-          the wordmark's x-height instead of sitting high */}
-      <g transform="translate(0,5)">
-        <MarkArt mode={mode} />
-      </g>
+      <Mark mode={mode} y={4} />
       <WordmarkText mode={mode} />
     </svg>
   );
 }
 
-/** Full-screen draw-in used by the splash screen and route fallbacks. */
+/** Full-screen brand moment used by the splash screen and route fallbacks. */
 export function BrandSplash() {
   return (
     <div className="grid h-full w-full place-items-center bg-slate-50 dark:bg-slate-950">
@@ -180,11 +109,11 @@ export function BrandSplash() {
   );
 }
 
-/** Centered animated mark for heavy in-shell loading states. */
+/** Centered pulsing mark for heavy in-shell loading states. */
 export function LogoLoader({ label }: { label?: string }) {
   return (
     <div className="flex h-full min-h-48 w-full flex-col items-center justify-center gap-3">
-      <LogoMark draw className="h-10 w-auto" />
+      <LogoMark animated className="h-10 w-auto" />
       {label ? <p className="text-sm text-slate-500 dark:text-slate-400">{label}</p> : null}
     </div>
   );

@@ -305,7 +305,7 @@
     "removed": "{date} : retiré de {target}",
     "link": "Voir votre planning",
     "footer": "Vous recevez ce message parce que {board} prévient les personnes lorsque leur planning change.",
-    "noTransport": "L’e-mail n’est pas configuré : les personnes ont donc été prévenues uniquement dans OpenBooks. Configurez l’e-mail dans Administration → E-mail.",
+    "noTransport": "L’e-mail n’est pas configuré : les personnes ont donc été prévenues uniquement dans MA Medics ERP. Configurez l’e-mail dans Administration → E-mail.",
     "nativeDistribution": "Envoyez les plannings par courriel via un Flow de distribution du planning vérifié."
   },
   "mine": {

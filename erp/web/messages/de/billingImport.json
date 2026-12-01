@@ -1,6 +1,6 @@
 {
   "title": "Abrechnungsverlauf importieren",
-  "subtitle": "Kunden, Pläne, Abonnements, Rechnungen, Zahlungen und Nutzung aus Chargebee, Recurly, Maxio oder Zuora nach OpenBooks übernehmen und vor der Umstellung abstimmen.",
+  "subtitle": "Kunden, Pläne, Abonnements, Rechnungen, Zahlungen und Nutzung aus Chargebee, Recurly, Maxio oder Zuora nach MA Medics ERP übernehmen und vor der Umstellung abstimmen.",
   "newImport": "Neuer Import",
   "loading": "Importläufe werden geladen…",
   "emptyTitle": "Noch keine Abrechnungsimporte",
@@ -47,7 +47,7 @@
   "tiesNo": "Abstimmung weist Differenzen auf — vor der Umstellung prüfen",
   "differencesEmpty": "Keine Differenzen.",
   "sourceValue": "Quelle",
-  "openbooksValue": "OpenBooks",
+  "openbooksValue": "MA Medics ERP",
   "close": "Schließen",
   "rerun": "Erneut ausführen",
   "rerunStarted": "Erneute Ausführung gestartet",

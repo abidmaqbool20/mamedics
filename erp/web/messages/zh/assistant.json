@@ -70,7 +70,7 @@
     "applied": "已应用命令。",
     "failed": "无法应用该命令。",
     "commandFailed": "命令失败",
-    "confirmDestructive": "要应用破坏性命令“{title}”吗？此操作仍受 OpenBooks 控制约束。"
+    "confirmDestructive": "要应用破坏性命令“{title}”吗？此操作仍受 MA Medics ERP 控制约束。"
   },
   "entities": {
     "dueOn": "到期 {date}",

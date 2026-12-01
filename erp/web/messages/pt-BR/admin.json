@@ -679,7 +679,7 @@
   "webhooks": {
     "advanced": {
       "autoDisable": "{failures, plural, one {# falha seguida} other {# falhas seguidas}} — o extremo se desativa sozinho ao chegar a {threshold}.",
-      "envelope": "Cada POST envia um identificador, o nome do evento, a marca temporal e os dados com os cabeçalhos OpenBooks-Event, OpenBooks-Delivery e OpenBooks-Signature. Os valores são unidades menores inteiras com moeda.",
+      "envelope": "Cada POST envia um identificador, o nome do evento, a marca temporal e os dados com os cabeçalhos MA Medics ERP-Event, MA Medics ERP-Delivery e MA Medics ERP-Signature. Os valores são unidades menores inteiras com moeda.",
       "retry": "As tentativas com falha são repetidas por 3 dias com espera exponencial e jitter, e depois a entrega é encerrada. Um 410 (Gone) desativa o extremo na hora.",
       "summary": "Tentativas com espera por 3 dias · desativa após {threshold} falhas",
       "title": "Política de entrega"
@@ -741,7 +741,7 @@
       "saveChanges": "Salvar alterações",
       "saveFailed": "O extremo não foi salvo.",
       "secretCreated": "Segredo de assinatura — copie agora",
-      "secretCreatedHint": "Esta é a única vez que o segredo aparece. O receptor o usa para verificar o cabeçalho OpenBooks-Signature.",
+      "secretCreatedHint": "Esta é a única vez que o segredo aparece. O receptor o usa para verificar o cabeçalho MA Medics ERP-Signature.",
       "copied": "Segredo copiado.",
       "copy": "Copiar",
       "updated": "Extremo atualizado.",
@@ -772,7 +772,7 @@
       "rotate": "Girar segredo",
       "rotateConfirm": "Girar o segredo de assinatura? As entregas levam ambas as assinaturas até a próxima rotação, para o receptor continuar verificando durante a troca.",
       "rotated": "Segredo girado — copie o novo agora.",
-      "signingBody": "Cada POST leva um cabeçalho OpenBooks-Signature calculado com este segredo. Gire-o se ele pode ter vazado; as entregas levam ambas as assinaturas até a próxima rotação.",
+      "signingBody": "Cada POST leva um cabeçalho MA Medics ERP-Signature calculado com este segredo. Gire-o se ele pode ter vazado; as entregas levam ambas as assinaturas até a próxima rotação.",
       "signingTitle": "Segredo de assinatura"
     },
     "tabs": {
@@ -793,7 +793,7 @@
       "subsidiariesLink": "Abrir subsidiárias",
       "displayName": "Nome de exibição",
       "displayNamePlaceholder": "Nome da sua empresa",
-      "displayNameHint": "O nome da empresa exibido no OpenBooks. Não precisa ser igual à razão social registrada.",
+      "displayNameHint": "O nome da empresa exibido no MA Medics ERP. Não precisa ser igual à razão social registrada.",
       "legalName": "Razão social",
       "legalNamePlaceholder": "Razão social registrada",
       "legalNameHint": "O nome registrado da empresa usado em registros, relatórios e documentos formais.",
@@ -4613,7 +4613,7 @@
       "externalId": "ID externo",
       "externalAccount": "Conta externa",
       "lastSyncedAt": "Última sincronização",
-      "nativeId": "Registro do OpenBooks",
+      "nativeId": "Registro do MA Medics ERP",
       "bufferQuantity": "Estoque reservado",
       "stopSellingAtZero": "Parar de vender no zero",
       "scheme": "Esquema",
@@ -6461,7 +6461,7 @@
       },
       "billingImport": {
         "title": "Importar dados de cobrança",
-        "description": "Traz medidores, preços, clientes, assinaturas e uso do Stripe para o faturamento por uso do OpenBooks.",
+        "description": "Traz medidores, preços, clientes, assinaturas e uso do Stripe para o faturamento por uso do MA Medics ERP.",
         "loadFailed": "Não foi possível carregar o estado da importação.",
         "lastRun": "Última importação {date}: {records} registros de uso, {customers} clientes, {prices} preços em rascunho.",
         "statusOk": "Concluído",
@@ -6500,7 +6500,7 @@
         "createCustomer": "Novo cliente",
         "createAndLink": "Criar e vincular",
         "createCustomerTitle": "Criar cliente",
-        "createCustomerMessage": "Crie um cliente OpenBooks para {email} e vincule agora.",
+        "createCustomerMessage": "Crie um cliente MA Medics ERP para {email} e vincule agora.",
         "createCustomerName": "Nome do cliente",
         "createFailed": "Não foi possível criar o cliente.",
         "skip": "Ignorar",
@@ -6526,7 +6526,7 @@
       "error": "Algo deu errado. Tente de novo.",
       "welcome": {
         "title": "Vamos montar sua contabilidade",
-        "description": "Conte como sua empresa funciona e o OpenBooks molda um workspace inicial focado em torno dela. Você revisa cada escolha antes que qualquer coisa mude.",
+        "description": "Conte como sua empresa funciona e o MA Medics ERP molda um workspace inicial focado em torno dela. Você revisa cada escolha antes que qualquer coisa mude.",
         "f1": "Plano de contas",
         "f2": "Um workspace sob medida",
         "f3": "Go-live guiado"
@@ -6558,10 +6558,10 @@
       },
       "profile": {
         "title": "Encontre sua empresa onde ela está",
-        "description": "O OpenBooks pode seguir lindamente simples hoje e revelar controles mais profundos conforme equipe e necessidades contábeis crescem.",
-        "teamQuestion": "Quantas pessoas vão trabalhar no OpenBooks?",
+        "description": "O MA Medics ERP pode seguir lindamente simples hoje e revelar controles mais profundos conforme equipe e necessidades contábeis crescem.",
+        "teamQuestion": "Quantas pessoas vão trabalhar no MA Medics ERP?",
         "complexityQuestion": "Como o trabalho financeiro é revisado?",
-        "adapting": "O OpenBooks usa estes hábitos concretos de trabalho — não um rótulo vago de porte — para recomendar controles. Você revisará cada recurso ativado antes de aplicar.",
+        "adapting": "O MA Medics ERP usa estes hábitos concretos de trabalho — não um rótulo vago de porte — para recomendar controles. Você revisará cada recurso ativado antes de aplicar.",
         "team": {
           "solo": {
             "title": "Só eu",
@@ -6600,7 +6600,7 @@
         "description": "Confirme o trabalho que você realmente faz e a estrutura financeira em que opera. Suas respostas de setor já estão refletidas abaixo.",
         "workTitle": "Trabalho que sua empresa faz",
         "structureTitle": "Estrutura financeira",
-        "structureDescription": "Responda diretamente. O OpenBooks nunca presume entidades jurídicas extras ou contabilidade em moeda estrangeira por número de funcionários ou setor.",
+        "structureDescription": "Responda diretamente. O MA Medics ERP nunca presume entidades jurídicas extras ou contabilidade em moeda estrangeira por número de funcionários ou setor.",
         "note": "Isto é um ponto de partida revisável. Cada chave segue autoritativa e ajustável em Configurações da empresa → Funcionalidades, com verificações de segurança que preservam dados.",
         "agentsNote": "Quando os livros estiverem rodando, pacotes de agentes que os vigiam ficam em Configurações da empresa → Agentes: instale pacotes, ajuste verificações e roteie achados por lá.",
         "projects": {
@@ -6642,7 +6642,7 @@
       },
       "rhythm": {
         "title": "Defina seu ritmo contábil",
-        "description": "Volume muda quanto a automação ajuda. Cadência de fechamento muda quais rotinas o OpenBooks deve pôr à sua frente.",
+        "description": "Volume muda quanto a automação ajuda. Cadência de fechamento muda quais rotinas o MA Medics ERP deve pôr à sua frente.",
         "activityQuestion": "Aproximadamente quanto movimento você trata por mês?",
         "activityHint": "Conte documentos de clientes e fornecedores, despesas, pagamentos e transações bancárias ou de cartão — não linhas de diário.",
         "activity": {
@@ -6674,7 +6674,7 @@
             "description": "Cadência formal mínima; a conciliação de rotina segue importante."
           }
         },
-        "note": "São preferências iniciais, não limites. O OpenBooks nunca vai afrouxar integridade de lançamentos ou controles de fechamento porque o movimento é baixo.",
+        "note": "São preferências iniciais, não limites. O MA Medics ERP nunca vai afrouxar integridade de lançamentos ou controles de fechamento porque o movimento é baixo.",
         "optional": "Configurar agora o volume e a frequência de fechamento (opcional)"
       },
       "launch": {
@@ -6730,7 +6730,7 @@
         "currency": "Moeda",
         "fiscalYear": "Ano fiscal começa em",
         "timeZone": "Fuso horário comercial",
-        "teamSize": "Equipe no OpenBooks",
+        "teamSize": "Equipe no MA Medics ERP",
         "complexity": "Workspace inicial",
         "bookStart": "Ponto de partida",
         "taxPosition": "Posição fiscal",
@@ -6912,7 +6912,7 @@
       "hero": {
         "kicker": "Guia de entrada em produção",
         "title": "Faça o primeiro lançamento ser sem graça — no melhor sentido.",
-        "description": "O OpenBooks moldou o workspace em torno da sua empresa. Este guia verifica as decisões que tornam faturas, contas a pagar, bancos e fechamento confiáveis desde o dia um.",
+        "description": "O MA Medics ERP moldou o workspace em torno da sua empresa. Este guia verifica as decisões que tornam faturas, contas a pagar, bancos e fechamento confiáveis desde o dia um.",
         "badgeReady": "Base contábil pronta",
         "badgeNeeds": "Base precisa de atenção",
         "progressLabel": "Progresso da configuração",
@@ -6936,7 +6936,7 @@
       "profile": {
         "title": "Perfil da empresa e do workspace",
         "descReady": "Setor, responsabilidades da equipe, {activity}, cadência de fechamento {close} e recomendações de funcionalidades foram revisados.",
-        "descWaiting": "Conte ao OpenBooks como sua empresa opera para o workspace começar no nível certo.",
+        "descWaiting": "Conte ao MA Medics ERP como sua empresa opera para o workspace começar no nível certo.",
         "actionReady": "Revisar perfil",
         "actionWaiting": "Executar passo a passo"
       },
@@ -6982,7 +6982,7 @@
         "titleAnnual": "Primeiro fechamento anual",
         "descDone": "{count, plural, one {# fechamento concluído} other {# fechamentos concluídos}} com checklist preservado, sign-off, travas e pacote de fechamento.",
         "descReview": "Há movimento real. Concilie o período, revise demonstrações, complete o checklist de {close}, ateste ou aprove, trave e publique.",
-        "descWaiting": "Quando o movimento real começar, o OpenBooks vai guiar o primeiro fechamento {close} da conciliação aos livros travados e pacote preservado.",
+        "descWaiting": "Quando o movimento real começar, o MA Medics ERP vai guiar o primeiro fechamento {close} da conciliação aos livros travados e pacote preservado.",
         "actionDone": "Revisar fechamentos",
         "actionReview": "Abrir workspace de fechamento"
       }
@@ -8033,7 +8033,7 @@
         "emailAddress": "O endereço no seu provedor de e-mail para o qual os fornecedores enviam faturas. Exibido na página de captura com um botão de copiar.",
         "provider": "Postmark, Mailgun e SendGrid enviam seus próprios formatos; JSON genérico aceita o formato JSON documentado.",
         "allowedSenders": "Endereços exatos (ap@vendor.com) ou domínios inteiros (@vendor.com). Deixe em branco para aceitar qualquer remetente.",
-        "signingSecret": "Mailgun: a chave de assinatura do webhook. Postmark e SendGrid: a senha nas credenciais da URL do webhook. JSON genérico: a chave HMAC para X-OpenBooks-Signature. Deixe em branco para manter o segredo armazenado.",
+        "signingSecret": "Mailgun: a chave de assinatura do webhook. Postmark e SendGrid: a senha nas credenciais da URL do webhook. JSON genérico: a chave HMAC para X-MA Medics ERP-Signature. Deixe em branco para manter o segredo armazenado.",
         "clearSigningSecret": "As entregas passam a ser autenticadas apenas pelo token do webhook.",
         "rotateToken": "A URL atual do webhook para de funcionar imediatamente. Atualize seu provedor de e-mail com a nova.",
         "enabled": "Desativado por padrão. Quando desativado, toda captura aguarda revisão.",
@@ -8506,7 +8506,7 @@
     },
     "mcpAccess": {
       "title": "Acesso MCP",
-      "description": "Exponha ferramentas governadas do OpenBooks a clientes MCP via autenticação de chave de API com escopo."
+      "description": "Exponha ferramentas governadas do MA Medics ERP a clientes MCP via autenticação de chave de API com escopo."
     },
     "queryConsole": {
       "title": "Console de consultas",

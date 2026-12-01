@@ -22,7 +22,7 @@ export const quickBooksDesktopConnector: DocArticle = {
 
 The QuickBooks Desktop connector is a read-only bridge built on Intuit's
 **QuickBooks Web Connector** and **qbXML**. The Windows computer initiates every
-HTTPS connection to OpenBooks, so you do not open an inbound Windows firewall
+HTTPS connection to MA Medics ERP, so you do not open an inbound Windows firewall
 port or expose the company file as a network share.
 
 QuickBooks must be open while the initial authorization and each capture run.
@@ -39,7 +39,7 @@ You need:
   computer;
 - the company file open with no modal dialog displayed;
 - a QuickBooks administrator for the one-time authorization;
-- an HTTPS OpenBooks deployment reachable from that Windows computer; and
+- an HTTPS MA Medics ERP deployment reachable from that Windows computer; and
 - the earliest posting date you want to migrate.
 
 QuickBooks Desktop editions are region-specific. Choose the connection's
@@ -82,7 +82,7 @@ the chart of accounts, customers, vendors, employees, items, preferences, compan
 information, and an accrual-basis trial balance. Monthly chunks keep an individual
 report response bounded even for a large company file.
 
-OpenBooks imports every posting transaction as a balanced **journal transaction**
+MA Medics ERP imports every posting transaction as a balanced **journal transaction**
 identified by the source **TxnID**. It preserves posting date, reference number,
 memo, account, amount, and the customer or vendor on AR/AP lines when QuickBooks
 reports it. This connector intentionally prioritizes an exact, reconcilable GL;
@@ -146,7 +146,7 @@ the full-capture duration for the company file.
 ## Troubleshooting
 
 **Web Connector has not connected yet** — confirm the **.QWC** file was imported,
-the password was entered, the row is checked, and the OpenBooks URL is reachable
+the password was entered, the row is checked, and the MA Medics ERP URL is reachable
 from Windows over HTTPS.
 
 **QuickBooks could not start** — open the intended company manually, dismiss any

@@ -64,13 +64,13 @@ lines from several projects, entry sources, and Field Tickets.
 **Pending approval** — only when the tenant has enabled an **on submit** Flow
 for field tickets and that Flow creates an approval gate. The tenant chooses
 the conditions, assignees, quorum, signatures, reminders, and escalation in
-the visual Flows editor. OpenBooks does not install a default approver or
+the visual Flows editor. MA Medics ERP does not install a default approver or
 hardcode an approval threshold. When no Flow creates a gate, submission moves
 directly to Approved.
 
 **Approved** — the ticket's commercial review is complete. Item lines
 materialize as a **posted project charge** so job cost and T&M billing see them.
-At the same boundary, OpenBooks captures a versioned commercial labor snapshot:
+At the same boundary, MA Medics ERP captures a versioned commercial labor snapshot:
 the exact people, classes, dates, hour categories, hours, labels, rates, and
 source provenance the approval released. The gate decision, snapshot, project
 charge, provenance, status, and audit evidence commit atomically; if a
@@ -99,7 +99,7 @@ linkage live on the one-to-one native Field Ticket header. Signatures and
 delivery requests have dedicated evidence tables. Approved labor snapshots and
 their lines are append-only, tenant-scoped evidence; they never post labor,
 approve time, or become a parallel payroll ledger. Tenant custom fields and
-source-system provenance remain extensions; OpenBooks does not store its own
+source-system provenance remain extensions; MA Medics ERP does not store its own
 Field Ticket state in a tenant custom-field payload.
 
 ## Invoicing

@@ -28,6 +28,7 @@ import { resolveReport, type ReportKind } from "@/lib/report-run";
 import { exportDataToPdf, orgBranding, resolveLayout, type Translator } from "@/lib/report-pdf";
 import { safeName } from "@/lib/export";
 import { pickStatementEmail } from "@/lib/statement-batch";
+import { BRAND } from "./brand";
 
 export type StatementSide = "ar" | "ap";
 
@@ -119,7 +120,7 @@ export async function sendPartyStatement(
   const query = parseReportQuery(reportParams);
   const period = await resolvePeriod(query.period, { customFrom: query.from, customTo: query.to });
   let pdf: Buffer;
-  let orgName = "OpenBooks";
+  let orgName: string = BRAND.company;
   try {
     const resolved = await resolveReport("partner-statement" as ReportKind, reportParams, {
       orgId: authz.user.orgId,

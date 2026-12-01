@@ -20,7 +20,7 @@ export const itemRates: DocArticle = {
   ],
   body: `# Item Rates and Equipment
 
-OpenBooks keeps the financial definition of a charge on an **item** and the
+MA Medics ERP keeps the financial definition of a charge on an **item** and the
 physical unit that performs the work in **Equipment**. One excavator charge item
 can therefore supply the same rates to many individually tracked excavators,
 while each unit retains its own purchase price, serial number, usage, recovery,
@@ -44,7 +44,7 @@ Field tickets, project charges, and other transaction lines use them directly.
 
 Configure **Advanced rate pricing** only when an item needs dated prices,
 customer or project overrides, multiple currencies, or package units such as
-day/week/month. When advanced pricing is enabled, OpenBooks tries the matching
+day/week/month. When advanced pricing is enabled, MA Medics ERP tries the matching
 rate books first and retains the item Price and Cost as the final fallback.
 
 The rate names have distinct purposes:
@@ -96,7 +96,7 @@ simple day/week/month ladder.
 
 Manage rate-book headers and assignments under **Settings → Company Setup →
 Billing**. Assign a book to a project or customer with optional effective dates.
-When a project charge is created, OpenBooks resolves the most specific active
+When a project charge is created, MA Medics ERP resolves the most specific active
 book in this order:
 
 1. project assignment;
@@ -126,7 +126,7 @@ Open **Accounting → Equipment** to create a unit. An active unit requires an
 - a rate-book override, when the unit has negotiated rates; and
 - purchase price and capacity, for ROI and utilization analysis.
 
-Choose an equipment unit when adding a project charge. OpenBooks selects its
+Choose an equipment unit when adding a project charge. MA Medics ERP selects its
 item automatically, resolves the effective rates, posts cost recovery when the
 cost is nonzero, and carries the bill value into time-and-materials billing.
 

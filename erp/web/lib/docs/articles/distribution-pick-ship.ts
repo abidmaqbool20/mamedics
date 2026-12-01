@@ -67,7 +67,7 @@ stock lines to pick and, for each, the bin to take it from and the quantity;
 add the lot or serial when the item is tracked. A line may be picked from
 several bins, one pick line per bin.
 
-OpenBooks refuses a pick list, and says why, when:
+MA Medics ERP refuses a pick list, and says why, when:
 
 - the order is not issued (a draft order must be issued first);
 - a line is a service or other non-stock line;
@@ -92,7 +92,7 @@ yet hold any bin stock.
 Flows: when an approval rule applies to pick lists, the pick list waits in
 **Approvals** until it is approved; otherwise it is released immediately.
 
-At release, OpenBooks checks every bin again: the stock on hand there for the
+At release, MA Medics ERP checks every bin again: the stock on hand there for the
 order's legal entity, less what other released pick lists already hold, must
 cover the pick list. If it does not, release is refused with the bin, the item,
 what is on hand, what other pick lists hold and what this one asks for; pick
@@ -167,7 +167,7 @@ Carriers are set up on the Warehouse page, under **Carriers**. Each carrier
 has a code, a name, the list of **services** it offers (for example Ground or
 Overnight, at least one), and an optional **tracking link template**: the
 carrier's tracking page address with **{tracking}** where the tracking number
-goes, for example https://carrier.example/track?number={tracking}. OpenBooks
+goes, for example https://carrier.example/track?number={tracking}. MA Medics ERP
 refuses a template that is not a web address or has no **{tracking}** in it.
 
 Carriers are never deleted, because shipments keep the carrier they name.
@@ -180,7 +180,7 @@ a shipment, and shipments that already name it are unchanged.
 
 Turning Fulfillment off, or turning off Orders or Warehousing that it
 depends on, hides the Pick Lists and Shipments pages, the carrier setup and
-the assistant's pick-list and shipment answers, and OpenBooks refuses every
+the assistant's pick-list and shipment answers, and MA Medics ERP refuses every
 pick-list, shipment and carrier change until Warehousing and Fulfillment are
 turned back on under Company Settings → Features. Nothing is deleted: pick
 lists, shipments, carriers, the fulfilments already recorded and the audit

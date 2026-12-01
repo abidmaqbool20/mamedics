@@ -236,7 +236,7 @@ charge, and which government return the ledger settles to. It starts with a
   withholding accounts, recoverable percent, and price-inclusive behavior.
   Effective-dated **Tax Rates** live inside each code's flyout.
 - **Tax Groups** — bundle several codes that apply together.
-- **Tax Returns** — a configurable government return. OpenBooks computes the
+- **Tax Returns** — a configurable government return. MA Medics ERP computes the
   boxes from the ledger, renders a form-faithful facsimile, and routes filing to
   the jurisdiction's real channel. The box-to-ledger mapping lives in each
   return's **Tax Return Boxes** flyout.

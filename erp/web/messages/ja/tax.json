@@ -242,7 +242,7 @@
     "retryConfirmDescription": "{document}を{provider}に再送信します。同じ伝票コードで再送されるため、プロバイダー側で二重計上されることはありません。",
     "retryStarted": "再試行をキューに入れました。次回のスキャンで送信されます。",
     "retryFailed": "再試行を開始できませんでした。もう一度お試しください。",
-    "mismatchNotice": "{provider}は{providerTax}を記録しましたが、OpenBooksには自社税額{merchantTax}が計上されています。プロバイダーの数値は確認用に保持され、自動調整されることはありません。"
+    "mismatchNotice": "{provider}は{providerTax}を記録しましたが、MA Medics ERPには自社税額{merchantTax}が計上されています。プロバイダーの数値は確認用に保持され、自動調整されることはありません。"
   },
   "registration": "申告用登録",
   "oss": {

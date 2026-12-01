@@ -93,7 +93,7 @@ display the selector.
 At approval, a wage is converted to the project's subsidiary functional
 currency using the latest **spot FX rate on or before the work date**. Entries
 without a project fall back to the employee's subsidiary, then the organization.
-Approval stops if no applicable rate exists; OpenBooks never silently treats
+Approval stops if no applicable rate exists; MA Medics ERP never silently treats
 unlike currencies as equal. The time entry retains the source hourly wage,
 wage currency, FX rate, resolved wage-rate ID, functional currency, and
 resulting cost rate, so the posting remains auditable after rates change.
@@ -156,7 +156,7 @@ markups, applicability, and negotiated terms.
 
 ## The payroll true-up
 
-Payroll runs in your payroll system; its accounting journal enters OpenBooks
+Payroll runs in your payroll system; its accounting journal enters MA Medics ERP
 as an ordinary journal — imported through **Data → Import** or entered
 manually — debiting the **labor clearing** account (and the real statutory
 burden accounts) that the standard postings credited.

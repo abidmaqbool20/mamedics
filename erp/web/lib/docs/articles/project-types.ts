@@ -105,7 +105,7 @@ project in the primary book. Applications for Payment add to it and
 **Retainage release** invoices draw it down; a release can never exceed the
 held balance.
 
-To bring retainage already held at cutover into OpenBooks, post one manual
+To bring retainage already held at cutover into MA Medics ERP, post one manual
 journal per project, dated on or before the cutover date:
 
 - debit the Retainage Receivable control account for the amount held, with the

@@ -79,7 +79,7 @@ NetSuite and QuickBooks Desktop have their own detailed setup guides — see
 ## Run the initial migration
 
 Choose **Run migration** on the connection card. The connector reads your
-configured history and rebuilds it as native OpenBooks activity: the chart of
+configured history and rebuilds it as native MA Medics ERP activity: the chart of
 accounts, customers, vendors, employees, items, and every posting transaction as
 a balanced entry that ties to the source. Use **Sync attachments** to bring over
 source evidence (invoices, bills, receipts) where the connector supports it.
@@ -91,7 +91,7 @@ diagnostics for you to resolve.
 ## Mirror daily and run in parallel
 
 After the initial migration passes validation, choose **Enable mirror**. A mirror
-keeps OpenBooks aligned with the source on a schedule and supports parallel
+keeps MA Medics ERP aligned with the source on a schedule and supports parallel
 comparison using current activity before cutover. Use **Mirror now** to run an
 on-demand pull and **Pause mirror** to stop it.
 
@@ -144,7 +144,7 @@ When all reconciliation gates pass:
 2. run a final **Mirror now** to capture the last delta;
 3. confirm the reconciliation gates one last time;
 4. obtain accounting and operational approval;
-5. **Pause mirror** and begin production entry in OpenBooks; and
+5. **Pause mirror** and begin production entry in MA Medics ERP; and
 6. retain the source read-only per your policy.
 
 Deleting a connection removes only the link; migrated data is retained. Keep the

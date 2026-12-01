@@ -5,19 +5,19 @@ export const switchingFromSmallBusinessSystems: DocArticle = {
   title: "Switching from a Small Business System",
   category: "switching",
   order: 1,
-  summary: "Map familiar lists, forms, bank workflows, reports, and close controls into OpenBooks.",
+  summary: "Map familiar lists, forms, bank workflows, reports, and close controls into MA Medics ERP.",
   updated: "2026-07-21",
   keywords: ["small business", "migration", "classes", "bank feed", "familiarization"],
   related: ["quick-start", "banking-and-reconciliation", "migration-and-cutover"],
   body: `# Switching from a Small Business System
 
-OpenBooks separates business transactions from their ledger entries and adds
+MA Medics ERP separates business transactions from their ledger entries and adds
 deeper configuration, approval, close, and audit controls. Daily sales,
 purchasing, and banking concepts remain familiar.
 
 ## Familiar concepts
 
-| Source concept | OpenBooks destination |
+| Source concept | MA Medics ERP destination |
 | --- | --- |
 | Customers and vendors | Role-specific views of shared parties |
 | Products and services | **Operations → Catalog → Items & Services** |
@@ -71,19 +71,19 @@ export const switchingFromEnterpriseSystems: DocArticle = {
   category: "switching",
   order: 2,
   summary:
-    "Map entities, dimensions, subledgers, workflows, reporting, and extensions into OpenBooks.",
+    "Map entities, dimensions, subledgers, workflows, reporting, and extensions into MA Medics ERP.",
   updated: "2026-07-21",
   keywords: ["enterprise", "migration", "dimensions", "subledgers", "familiarization"],
   related: ["navigation-and-records", "migration-and-cutover", "analytics-and-saved-views"],
   body: `# Switching from an Enterprise System
 
-OpenBooks covers the accounting and operations jobs expected from an enterprise
+MA Medics ERP covers the accounting and operations jobs expected from an enterprise
 suite without reproducing another product's screens field for field. Start with
 the business purpose of each record and use the shared list-and-drawer workflow.
 
 ## Familiar concepts
 
-| Source concept | OpenBooks destination |
+| Source concept | MA Medics ERP destination |
 | --- | --- |
 | Legal entities and hierarchies | **Settings → Company Setup → Subsidiaries** |
 | Chart of accounts | **Accounting → Chart of Accounts** |

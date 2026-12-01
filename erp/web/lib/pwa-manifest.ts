@@ -1,12 +1,13 @@
 import type { MetadataRoute } from "next";
+import { BRAND } from "./brand";
 
 /** Installation identity is stable across organizations, sessions and releases. */
 export function appManifest(): MetadataRoute.Manifest {
   return {
     id: "/",
-    name: "OpenBooks",
-    short_name: "OpenBooks",
-    description: "Accounting and business management with OpenBooks.",
+    name: BRAND.product,
+    short_name: BRAND.short,
+    description: BRAND.description,
     start_url: "/",
     scope: "/",
     display: "standalone",
@@ -24,8 +25,8 @@ export function appManifest(): MetadataRoute.Manifest {
 export function employeeManifest(): MetadataRoute.Manifest {
   return {
     id: "/me",
-    name: "OpenBooks",
-    short_name: "OpenBooks",
+    name: BRAND.product,
+    short_name: BRAND.short,
     start_url: "/me",
     scope: "/",
     display: "standalone",

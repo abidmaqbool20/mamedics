@@ -13,7 +13,7 @@ export const retainersDrawdownsRecognition: DocArticle = {
   body: `# Retainers, Drawdowns, and Recognition
 
 A retainer is prepaid work: the customer pays up front, in hours or in fees,
-and project work draws the balance down. OpenBooks keeps three concerns
+and project work draws the balance down. MA Medics ERP keeps three concerns
 separate so none can quietly borrow from another: the prepaid terms, the
 weekly drawdowns that consume them, and the revenue recognition that follows
 the work actually done.

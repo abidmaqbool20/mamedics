@@ -81,7 +81,7 @@ A cancellation:
   the cancelled quantity. An order whose lines are billed up to that point
   counts as fully converted.
 
-Cancellations are permanent. OpenBooks refuses to cancel more than the line's
+Cancellations are permanent. MA Medics ERP refuses to cancel more than the line's
 open quantity, a line on an order that is not issued, and a line that is not a
 stock line. If a remainder was cancelled by mistake, enter a new sales order for
 the quantity the customer still wants.

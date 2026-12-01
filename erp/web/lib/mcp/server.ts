@@ -29,6 +29,7 @@ import { AssistantToolFailure, mapMcpError, mcpErrorStatus } from "./errors";
 import { MCP_SKILLS } from "./skills";
 import { withAwaitedToolAudit } from "./audited-catalog";
 import type { OpenBooksMcpRequestContext } from "./types";
+import { BRAND } from "../brand";
 
 const VERSION = process.env.OPENBOOKS_VERSION || "development";
 
@@ -38,7 +39,7 @@ const VERSION = process.env.OPENBOOKS_VERSION || "development";
  * surface itself, not in client-side folklore.
  */
 const INSTRUCTIONS = [
-  "OpenBooks is an accounting system of record; you act as the authenticated user, never as the platform.",
+  `${BRAND.product} is an accounting system of record; you act as the authenticated user, never as the platform.`,
   "Read before you write: fetch the records you are about to change and report the tool's own numbers, never recalled or estimated ones.",
   "Never invent identifiers, account codes, monetary amounts, periods, or approval decisions — resolve every reference through the find_* and list_* tools and use the stable UUIDs they return.",
   "Draft first: creating or updating a draft is routine; submitting, posting, voiding, or deciding an approval is a separate deliberate step subject to OpenBooks permissions, workflows, confirmations, period locks, and accounting controls.",
@@ -196,7 +197,7 @@ export async function createOpenBooksMcpServer(
     {
       name: "record-type-schema",
       uri: "openbooks://schema/record-types",
-      title: "OpenBooks record-type schema",
+      title: `${BRAND.product} record-type schema`,
       description:
         "Live tenant-specific record types and fields visible to the authenticated actor.",
       mimeType: "application/json",

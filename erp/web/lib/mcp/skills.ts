@@ -1,4 +1,5 @@
 import { MIGRATION_PLAYBOOK } from "../assistant/migration-prompt";
+import { BRAND } from "../brand";
 
 /**
  * The MCP skill pack: operating playbooks shipped on the surface itself as
@@ -20,10 +21,10 @@ export interface McpSkill {
 export const MCP_SKILLS: readonly McpSkill[] = [
   {
     slug: "migrate-into-openbooks",
-    title: "Migrate an organization into OpenBooks",
+    title: `Migrate an organization into ${BRAND.product}`,
     description:
       "Plan, rehearse, load, verify, cut over and go live from a previous system by connector or spreadsheets.",
-    body: ["# Migrate into OpenBooks", "", MIGRATION_PLAYBOOK].join("\n"),
+    body: [`# Migrate into ${BRAND.product}`, "", MIGRATION_PLAYBOOK].join("\n"),
   },
   {
     slug: "build-an-app",
@@ -44,12 +45,12 @@ export const MCP_SKILLS: readonly McpSkill[] = [
   },
   {
     slug: "ground-rules",
-    title: "Ground rules for working in OpenBooks",
+    title: `Ground rules for working in ${BRAND.product}`,
     description: "Read this first: the operating doctrine every playbook assumes.",
     body: [
       "# Ground rules",
       "",
-      "OpenBooks is an accounting system of record. You act as the authenticated user; every tool call passes the same permissions, workflows, period locks, and accounting controls the UI enforces. Nothing here lets you do what that user could not do on screen.",
+      `${BRAND.product} is an accounting system of record. You act as the authenticated user; every tool call passes the same permissions, workflows, period locks, and accounting controls the UI enforces. Nothing here lets you do what that user could not do on screen.`,
       "",
       "1. Read before you write. Fetch the records you are about to change (get_record, get_document, list_open_items) and confirm state before mutating it. Never assume a draft is still a draft. Document reads return an exact persisted updatedAt revision; for every draft update or correction, copy it verbatim to expectedUpdatedAt and never generate, parse, or reformat it.",
       "2. Never invent identifiers or amounts. Resolve accounts with find_accounts, parties with find_parties, documents with find_documents, open items with list_open_items, record types and their fields with list_record_types. Use the stable UUIDs those tools return. If you cannot resolve a reference, stop and say so — do not guess.",

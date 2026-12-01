@@ -22,7 +22,7 @@ export const issueReporting: DocArticle = {
   ],
   body: `# Reporting a Product Issue
 
-When something in OpenBooks behaves wrongly, the report control in the
+When something in MA Medics ERP behaves wrongly, the report control in the
 application header opens a short conversation about it. It is for defects in
 the product itself — not a help desk, and not a second assistant. Questions
 about how to do your work belong in the assistant or in this documentation.

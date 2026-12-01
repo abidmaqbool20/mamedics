@@ -270,7 +270,7 @@
       "label": "Alterações em transações lançadas na origem",
       "review": "Parar e exigir revisão",
       "automatic": "Anexar reversão e substituição automaticamente",
-      "help": "Correções automáticas nunca reescrevem o histórico lançado. O OpenBooks mantém o original, lança uma reversão e uma substituição vinculadas, transfere as aplicações elegíveis e ainda para diante de conciliações, períodos fechados, estoque, reconhecimento de receita ou documentos derivados."
+      "help": "Correções automáticas nunca reescrevem o histórico lançado. O MA Medics ERP mantém o original, lança uma reversão e uma substituição vinculadas, transfere as aplicações elegíveis e ainda para diante de conciliações, períodos fechados, estoque, reconhecimento de receita ou documentos derivados."
     },
     "outOfPeriodDates": {
       "label": "Datas de origem fora do período contábil",
@@ -550,7 +550,7 @@
       ]
     }
   },
-  "confirmRetainSourceDeletion": "Manter no OpenBooks a transação {ref} excluída na origem e registrar como decisão do controller?",
+  "confirmRetainSourceDeletion": "Manter no MA Medics ERP a transação {ref} excluída na origem e registrar como decisão do controller?",
   "confirmVoidSourceDeletion": "Reverter e anular a transação {ref} excluída na origem? Isso lança uma reversão contábil e não pode ser desfeito nesta tela.",
   "migrationAssistant": {
     "title": "Assistente de migração",
@@ -722,12 +722,12 @@
         "cutover": {
           "title": "Migrar em uma data de virada",
           "description": "Migre o histórico por meio de um conector, confira-o centavo por centavo e depois faça a entrada em produção.",
-          "prompt": "Queremos mudar completamente para o OpenBooks em uma data de virada. Conduza-me pela migração."
+          "prompt": "Queremos mudar completamente para o MA Medics ERP em uma data de virada. Conduza-me pela migração."
         },
         "mirror": {
           "title": "Espelhar meu sistema atual",
           "description": "Mantenha esta contabilidade sincronizada com o sistema que você usa hoje enquanto avalia ou opera em paralelo.",
-          "prompt": "Gostaria de espelhar nosso sistema contábil atual no OpenBooks enquanto avaliamos. Ajude-me a configurar o espelhamento."
+          "prompt": "Gostaria de espelhar nosso sistema contábil atual no MA Medics ERP enquanto avaliamos. Ajude-me a configurar o espelhamento."
         },
         "spreadsheet": {
           "title": "Trazer meus dados de planilhas",

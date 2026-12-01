@@ -31,6 +31,7 @@ import {
   feedbackToolPartsFromResult,
   feedbackTurnBody,
 } from "@/lib/feedback/turn";
+import { BRAND } from "../../../../lib/brand";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -183,7 +184,7 @@ export const POST = defineRoute({
     try {
       const generated = await generateText({
         model,
-        system: feedbackSystemPrompt({ productName: "OpenBooks", forceFile: request.forceFile }),
+        system: feedbackSystemPrompt({ productName: BRAND.product, forceFile: request.forceFile }),
         prompt: composeFeedbackUserMessage({
           text: request.text,
           pathname: context.pathname,

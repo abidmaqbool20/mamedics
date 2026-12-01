@@ -63,7 +63,7 @@ state, so it works even without an AI provider.
 
 ## Start with a connector
 
-If OpenBooks has a connector for your current system, use it. A connector
+If MA Medics ERP has a connector for your current system, use it. A connector
 migrates your history and then mirrors the source on a schedule so you can run
 both systems in parallel and reconcile on real activity before cutover, with no
 spreadsheets or hand-mapping. See **Migrate with a Connector**.
@@ -106,7 +106,7 @@ scope. Time each stage, keep diagnostics, and make the process idempotent so a
 retry does not create duplicates.
 
 Test complete workflows on the migrated data: find a source transaction, inspect
-its OpenBooks record and ledger entry, apply cash, run aging, reconcile a bank
+its MA Medics ERP record and ledger entry, apply cash, run aging, reconcile a bank
 account, and produce statements.
 
 ## Migrate source attachments
@@ -134,7 +134,7 @@ projects, and issued reports. Investigate differences to a documented conclusion
 3. run the final delta or capture;
 4. repeat every reconciliation gate;
 5. obtain accounting and operational approval;
-6. enable production entry in OpenBooks; and
+6. enable production entry in MA Medics ERP; and
 7. retain the source read-only according to policy.
 
 Prepare a rollback decision window in advance. Rollback means returning to a
@@ -167,7 +167,7 @@ contain wrong accounts, periods, parties, dimensions, currencies, or open items.
 
 ## Ledger gates
 
-Compare source and OpenBooks for every migrated book, subsidiary, and currency:
+Compare source and MA Medics ERP for every migrated book, subsidiary, and currency:
 
 - trial balance by account at the opening date and every comparative period end;
 - debit-positive account activity by posting period;
@@ -191,7 +191,7 @@ subledger difference with an unexplained control-account journal.
 
 Select samples across old and recent periods, currencies, entities, high and low
 values, credits, reversals, taxes, closed periods, and custom dimensions. Trace
-each sample from source evidence to the OpenBooks transaction, ledger entry,
+each sample from source evidence to the MA Medics ERP transaction, ledger entry,
 subledger report, and financial statement.
 
 ## Operational gates

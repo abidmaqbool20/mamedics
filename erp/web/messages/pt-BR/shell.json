@@ -440,7 +440,7 @@
     "notFoundDescription": "A página procurada não existe ou você não tem acesso a ela.",
     "backToDashboard": "Ir ao painel",
     "backToSignIn": "Ir ao login",
-    "updatedTitle": "O OpenBooks foi atualizado",
+    "updatedTitle": "O MA Medics ERP foi atualizado",
     "updatedDescription": "Esta página foi carregada de uma versão anterior. Recarregue para continuar com a versão atual.",
     "reload": "Recarregar"
   },
@@ -512,7 +512,7 @@
   "localNavigation": "Navegação local",
   "shortcuts": {
     "title": "Atalhos de teclado",
-    "description": "Todos os atalhos de teclado do OpenBooks. Pressione ? para abrir esta referência.",
+    "description": "Todos os atalhos de teclado do MA Medics ERP. Pressione ? para abrir esta referência.",
     "scopes": {
       "form": "Neste formulário",
       "page": "Nesta página",

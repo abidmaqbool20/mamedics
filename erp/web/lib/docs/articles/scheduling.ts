@@ -173,7 +173,7 @@ are available, choose one before filling. Review the crew and labor items,
 then save through the ticket's normal approval workflow.
 
 With **Email people their changes** on, everyone whose published bookings
-change receives a notification in OpenBooks and, when the organization has
+change receives a notification in MA Medics ERP and, when the organization has
 email set up and the person has an address, an email listing the days that
 changed. Everyone can see their own published bookings under Me, then
 Schedule.

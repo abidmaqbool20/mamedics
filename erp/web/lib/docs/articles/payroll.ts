@@ -78,7 +78,7 @@ pay run can mix employees across them.
 The Canada pack computes statutory deductions with the CRA T4127 formulas —
 the same publication the CRA gives payroll software vendors — using constants
 pinned to the edition in force on each pay date. The CRA publishes the guide
-twice a year (January and July); each edition ships with OpenBooks as
+twice a year (January and July); each edition ships with MA Medics ERP as
 versioned data, never as user-editable formulas, and every calculation stores
 its full factor trace (A, K1 through K4, T1 through T4, and so on) on the pay
 stub so any amount can be explained line by line.

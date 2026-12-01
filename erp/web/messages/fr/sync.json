@@ -270,7 +270,7 @@
       "label": "Modifications des transactions comptabilisées à la source",
       "review": "Arrêter et exiger une révision",
       "automatic": "Ajouter automatiquement la contre-passation et le remplacement",
-      "help": "Les corrections automatiques ne réécrivent jamais l’historique comptabilisé. OpenBooks conserve l’original, comptabilise une contre-passation et un remplacement liés, transfère les affectations admissibles, et s’arrête quand même pour les rapprochements, les périodes clôturées, les stocks, la comptabilisation du revenu ou les documents en aval."
+      "help": "Les corrections automatiques ne réécrivent jamais l’historique comptabilisé. MA Medics ERP conserve l’original, comptabilise une contre-passation et un remplacement liés, transfère les affectations admissibles, et s’arrête quand même pour les rapprochements, les périodes clôturées, les stocks, la comptabilisation du revenu ou les documents en aval."
     },
     "outOfPeriodDates": {
       "label": "Dates source hors de leur période comptable",
@@ -550,7 +550,7 @@
       ]
     }
   },
-  "confirmRetainSourceDeletion": "Conserver la transaction {ref} supprimée à la source dans OpenBooks et consigner la décision du contrôleur ?",
+  "confirmRetainSourceDeletion": "Conserver la transaction {ref} supprimée à la source dans MA Medics ERP et consigner la décision du contrôleur ?",
   "confirmVoidSourceDeletion": "Contre-passer et annuler la transaction {ref} supprimée à la source ? Une contre-passation comptable sera comptabilisée et ne pourra pas être annulée depuis cet écran.",
   "migrationAssistant": {
     "title": "Assistant de migration",
@@ -722,12 +722,12 @@
         "cutover": {
           "title": "Basculer à une date définie",
           "description": "Migrez l’historique via un connecteur, vérifiez-le au centime près, puis passez en production.",
-          "prompt": "Nous voulons passer entièrement à OpenBooks à une date de bascule. Guidez-moi tout au long de la migration."
+          "prompt": "Nous voulons passer entièrement à MA Medics ERP à une date de bascule. Guidez-moi tout au long de la migration."
         },
         "mirror": {
           "title": "Synchroniser mon système actuel en miroir",
           "description": "Gardez cette comptabilité synchronisée avec le système que vous utilisez actuellement pendant votre évaluation ou une exploitation en parallèle.",
-          "prompt": "J’aimerais mettre en place une synchronisation miroir de notre système comptable actuel vers OpenBooks pendant notre évaluation. Aidez-moi à la configurer."
+          "prompt": "J’aimerais mettre en place une synchronisation miroir de notre système comptable actuel vers MA Medics ERP pendant notre évaluation. Aidez-moi à la configurer."
         },
         "spreadsheet": {
           "title": "Importer mes données depuis des tableurs",

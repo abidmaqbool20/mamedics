@@ -177,7 +177,7 @@ because its mapping was missing.
 
 ## Map fields
 
-Map every required source column to its OpenBooks field and review transforms for
+Map every required source column to its MA Medics ERP field and review transforms for
 status, account, date, currency, tax, and dimension values. Save the source file
 and mapping version as migration evidence.
 

@@ -13,6 +13,7 @@ import { subsidiaryScopeAllows } from "../../../../lib/authz";
 import { isFeatureEnabled } from "../../../../lib/features";
 import { allowedSubsidiaryIds } from "../../../../lib/subsidiaries";
 import { loadFlowSubjectSubsidiary } from "../_lib";
+import { BRAND } from "../../../../lib/brand";
 
 export const runtime = "nodejs";
 
@@ -48,12 +49,12 @@ function page(title: string, bodyHtml: string, status = 200): NextResponse {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>${esc(title)} — OpenBooks</title>
+<title>${esc(title)} — ${BRAND.product}</title>
 </head>
 <body style="margin:0;background:#f4f4f5;font-family:ui-sans-serif,system-ui,sans-serif;color:#18181b">
   <div style="max-width:480px;margin:48px auto;padding:0 16px">
     <div style="background:#fff;border:1px solid #e4e4e7;border-radius:12px;padding:28px">
-      <div style="font-size:13px;color:#71717a;margin-bottom:12px">OpenBooks approvals</div>
+      <div style="font-size:13px;color:#71717a;margin-bottom:12px">${BRAND.product} approvals</div>
       <h1 style="font-size:20px;margin:0 0 16px">${esc(title)}</h1>
       ${bodyHtml}
     </div>
@@ -129,7 +130,7 @@ async function loadAssigneeGateScope(
 function notFoundPage(): NextResponse {
   return page(
     "This approval link is invalid or has expired",
-    `<p style="color:#52525b">This approval was not found. Open <strong>OpenBooks → Approvals</strong> to decide there.</p>`,
+    `<p style="color:#52525b">This approval was not found. Open <strong>${BRAND.product} → Approvals</strong> to decide there.</p>`,
     404,
   );
 }
@@ -166,7 +167,7 @@ function approvalLinkExpiryLabel(): string {
 const invalidTokenPage = () =>
   page(
     "This approval link is invalid or has expired",
-    `<p style="color:#52525b">Approval links expire after ${approvalLinkExpiryLabel()}. Open <strong>OpenBooks → Approvals</strong> to decide there.</p>`,
+    `<p style="color:#52525b">Approval links expire after ${approvalLinkExpiryLabel()}. Open <strong>${BRAND.product} → Approvals</strong> to decide there.</p>`,
     400,
   );
 
@@ -272,7 +273,7 @@ async function legacyPOST(req: Request) {
     console.error("[flows] email-action decide failed:", e);
     return page(
       "Something went wrong",
-      `<p style="color:#52525b">Your decision was not recorded. Please try again from OpenBooks → Approvals.</p>`,
+      `<p style="color:#52525b">Your decision was not recorded. Please try again from ${BRAND.product} → Approvals.</p>`,
       500,
     );
   }

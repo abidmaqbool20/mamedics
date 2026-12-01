@@ -305,7 +305,7 @@
     "removed": "{date}: removed from {target}",
     "link": "See your schedule",
     "footer": "You receive this because {board} notifies people when their schedule changes.",
-    "noTransport": "Email is not set up, so people were notified in OpenBooks only. Set up email in Admin → Email.",
+    "noTransport": "Email is not set up, so people were notified in MA Medics ERP only. Set up email in Admin → Email.",
     "nativeDistribution": "Email schedules through a reviewed Schedule distribution Flow."
   },
   "mine": {

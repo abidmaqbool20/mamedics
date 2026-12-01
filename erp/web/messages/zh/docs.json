@@ -16,11 +16,11 @@
   "home": {
     "title": "文档",
     "subtitle": "了解会计模型，配置您的组织，执行日常工作流程，并从其他系统安全迁移。",
-    "eyebrow": "OpenBooks 帮助中心",
+    "eyebrow": "MA Medics ERP 帮助中心",
     "startHere": "从这里开始",
     "step": "第 {number} 步",
     "switchingTitle": "正在从其他系统迁移？",
-    "switchingSubtitle": "请先阅读熟悉指南，将您已知的概念和工作流程对应到 OpenBooks。",
+    "switchingSubtitle": "请先阅读熟悉指南，将您已知的概念和工作流程对应到 MA Medics ERP。",
     "browseTitle": "浏览全部文档",
     "browseSubtitle": "按主题浏览完整指南，或从侧边栏搜索。",
     "articleCount": "{count} 篇文章"
@@ -28,10 +28,10 @@
   "categories": {
     "getting-started": {
       "title": "入门指南",
-      "description": "OpenBooks 的方向指引与核心概念。"
+      "description": "MA Medics ERP 的方向指引与核心概念。"
     },
     "switching": {
-      "title": "切换到 OpenBooks",
+      "title": "切换到 MA Medics ERP",
       "description": "帮助来自其他会计系统的团队快速熟悉的指南。"
     },
     "accounting": {
@@ -76,7 +76,7 @@
       "title": "第一步"
     },
     "getting-started-using-openbooks": {
-      "title": "使用 OpenBooks"
+      "title": "使用 MA Medics ERP"
     },
     "switching-small-business": {
       "title": "小企业系统"

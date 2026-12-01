@@ -25,6 +25,7 @@ import { PDF_RECORD_TYPE_BY_KEY } from "./catalog";
 import { mergeAndPrintPdf } from "./render";
 import { loadRecordDesignatedTemplateName, resolvePdfTemplate } from "./store";
 import { loadPdfRecordValues } from "./values";
+import { BRAND } from "../brand";
 
 /**
  * Email a transaction to its party with the rendered PDF attached. Reuses the
@@ -215,7 +216,7 @@ export async function sendRecordPdfEmail(args: {
       "no recipient email — add an email address to the customer or vendor first",
     );
 
-  const orgName = (typeof v.org_name === "string" && v.org_name) || "OpenBooks";
+  const orgName = (typeof v.org_name === "string" && v.org_name) || BRAND.company;
   const partyName = typeof v.party_name === "string" && v.party_name ? v.party_name : undefined;
   const stamp = await businessToday(args.orgId);
   const attachmentName = `${meta.docTitle}-${record.reference}-${stamp}.pdf`.replace(/\s+/g, "-");

@@ -28,7 +28,7 @@ export const revenueRecognition: DocArticle = {
   ],
   body: `# Revenue Recognition
 
-OpenBooks recognizes revenue the ASC 606 / IFRS 15 way: when a customer invoice
+MA Medics ERP recognizes revenue the ASC 606 / IFRS 15 way: when a customer invoice
 posts, each line whose item carries a **recognition rule** becomes a
 **performance obligation** on a **revenue contract**. The invoice parks the
 line's revenue in the item's deferred account; the recognition run then drains
@@ -66,7 +66,7 @@ order:
 ## Fair value range checking
 
 A fair value price can also carry a **Low value** and **High value** — the
-acceptable range for allocation review. After allocation, OpenBooks compares
+acceptable range for allocation review. After allocation, MA Medics ERP compares
 each obligation's **allocated per-unit price** (the allocated amount divided by
 the line quantity) against the matched range:
 

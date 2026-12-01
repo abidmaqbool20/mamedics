@@ -16,6 +16,7 @@ import { FieldTicketError, lockTicketLifecycleRevision } from "./field-tickets";
 import { resolvePdfTemplate } from "./pdf-templates/store";
 import { mergeAndPrintPdf } from "./pdf-templates/render";
 import { loadPdfRecordValues } from "./pdf-templates/values";
+import { BRAND } from "./brand";
 
 /**
  * Send an approved ticket to the customer for signature: the email carries the
@@ -68,7 +69,7 @@ export async function sendTicketForSignature(args: {
   const expiresAt = new Date(Date.now() + 14 * 24 * 60 * 60 * 1000);
   const token = mintSigningToken(args.orgId, args.ticketId, requestId, expiresAt);
   const signUrl = `${args.appBaseUrl.replace(/\/$/, "")}/sign/field-tickets/${token}`;
-  const orgName = org[0]?.name ?? "OpenBooks";
+  const orgName = org[0]?.name ?? BRAND.company;
   const subject = `${orgName} — timesheet ${row.document_number} for your approval`;
   const messageHtml = args.message
     ? `<p style="margin:0 0 16px;color:#334155;font-size:14px;line-height:1.6;">${args.message

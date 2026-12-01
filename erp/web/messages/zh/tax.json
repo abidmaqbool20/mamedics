@@ -242,7 +242,7 @@
     "retryConfirmDescription": "将{document}重新发送至{provider}。提交使用相同的单据编号重放，服务商不会重复记账。",
     "retryStarted": "重试已排队——下次扫描将提交。",
     "retryFailed": "重试未能启动，请再试一次。",
-    "mismatchNotice": "{provider}记录的税额为{providerTax}，但OpenBooks过账的商家税额为{merchantTax}。服务商数值将保留以供复核，绝不会被自动调整。"
+    "mismatchNotice": "{provider}记录的税额为{providerTax}，但MA Medics ERP过账的商家税额为{merchantTax}。服务商数值将保留以供复核，绝不会被自动调整。"
   },
   "registration": "申报登记",
   "oss": {

@@ -124,7 +124,7 @@ close evidence so another reviewer can reproduce the result.
 
 An active custom-report schedule requires at least one validated recipient. The
 cadence is interpreted in the selected IANA time zone. When an occurrence is
-due, OpenBooks first commits a unique scheduled run and advances the schedule in
+due, MA Medics ERP first commits a unique scheduled run and advances the schedule in
 the same database transaction. The background queue is only a dispatcher: if it
 is unavailable after that commit, the worker rebuilds it from the durable run
 outbox instead of losing or duplicating the occurrence.
@@ -175,7 +175,7 @@ export const analyticsAndSavedViews: DocArticle = {
   related: ["financial-reports", "switching-from-enterprise-systems", "apps"],
   body: `# Analytics, Dashboards, and Saved Views
 
-OpenBooks offers several reporting surfaces because financial statements,
+MA Medics ERP offers several reporting surfaces because financial statements,
 operational monitoring, and reusable record searches solve different problems.
 
 ## Reports
@@ -390,7 +390,7 @@ export const yearEndClosing: DocArticle = {
   related: ["period-close", "financial-reports", "audit-log"],
   body: `# Year-End Closing Journals
 
-OpenBooks computes retained earnings in every statement, so most organizations
+MA Medics ERP computes retained earnings in every statement, so most organizations
 never need a closing journal. Some jurisdictions require the books to record
 the closing explicitly: income and expense accounts are zeroed into retained
 earnings at the fiscal year end, and in some regimes the balance sheet is

@@ -440,7 +440,7 @@
     "notFoundDescription": "お探しのページは存在しないか、アクセス権がありません。",
     "backToDashboard": "ダッシュボードへ移動",
     "backToSignIn": "サインインへ移動",
-    "updatedTitle": "OpenBooks が更新されました",
+    "updatedTitle": "MA Medics ERP が更新されました",
     "updatedDescription": "このページは以前のバージョンで読み込まれています。再読み込みして最新のバージョンで続行してください。",
     "reload": "再読み込み"
   },
@@ -512,7 +512,7 @@
   "localNavigation": "ローカルナビゲーション",
   "shortcuts": {
     "title": "キーボードショートカット",
-    "description": "OpenBooksのすべてのキーボードショートカット。? でこの一覧を開きます。",
+    "description": "MA Medics ERPのすべてのキーボードショートカット。? でこの一覧を開きます。",
     "scopes": {
       "form": "このフォーム内",
       "page": "このページ内",

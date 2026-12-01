@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { BRAND } from "../lib/brand";
 
 /** Register once without reloading open forms when a new worker activates. */
 export function PwaRegistration() {
@@ -18,7 +19,7 @@ export function PwaRegistration() {
         updateViaCache: "none",
       })
       .catch((error: unknown) => {
-        console.error("OpenBooks offline support could not be registered.", error);
+        console.error(`${BRAND.product} offline support could not be registered.`, error);
       });
   }, []);
 

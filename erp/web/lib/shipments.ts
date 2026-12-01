@@ -24,6 +24,7 @@ import { findUnownedCustomReferences, loadFieldDefs, validateCustomValues } from
 import { kitComponentMovesStock, loadKitComponents } from "@openbooks/engine/inventory";
 import { fromUnits, toUnits } from "@openbooks/engine/money";
 import { fulfillSalesOrderInTx, type SalesFulfillmentLineInput } from "./order-cycle";
+import { BRAND } from "./brand";
 
 type Scope = ReadonlySet<string> | null;
 type Tx = Parameters<Parameters<typeof db.transaction>[0]>[0];
@@ -377,7 +378,7 @@ export async function sendShipmentTracking(
   }
   const transport = delivery.transport;
   const body = shipmentTrackingEmail({
-    orgName: party?.org_name || "OpenBooks",
+    orgName: party?.org_name || BRAND.company,
     shipmentNumber: shipment.documentNumber,
     orderNumber: shipment.salesOrder?.number,
     partyName: shipment.customer?.name || undefined,

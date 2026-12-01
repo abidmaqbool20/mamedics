@@ -63,7 +63,7 @@ remedy. A merge is refused when:
 
 When nothing refuses, the preview shows every consequence, and confirming
 applies exactly that preview (if anything changed in between, you are asked
-to review the refreshed preview). In one transaction OpenBooks:
+to review the refreshed preview). In one transaction MA Medics ERP:
 
 1. moves configuration that drives future postings — item and category
    accounts, tax codes, customer and vendor accounts, open subledger records,

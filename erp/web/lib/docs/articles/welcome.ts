@@ -2,15 +2,15 @@ import type { DocArticle } from "../types";
 
 export const welcome: DocArticle = {
   slug: "welcome",
-  title: "Welcome to OpenBooks",
+  title: "Welcome to MA Medics ERP",
   category: "getting-started",
   order: 1,
-  summary: "What OpenBooks is, how the documentation is organized, and where to start.",
+  summary: "What MA Medics ERP is, how the documentation is organized, and where to start.",
   updated: "2026-07-19",
   keywords: ["intro", "overview", "help", "start"],
-  body: `# Welcome to OpenBooks
+  body: `# Welcome to MA Medics ERP
 
-OpenBooks is a configurable accounting and operations platform. Core accounting
+MA Medics ERP is a configurable accounting and operations platform. Core accounting
 behavior, including project costing, invoice construction, revenue recognition,
 and document presentation, is controlled through organization settings. This
 documentation describes those settings and their operational effects.
@@ -20,7 +20,7 @@ documentation describes those settings and their operational effects.
 Documentation is grouped into categories you can browse from the sidebar:
 
 - **Getting Started** — orientation and core concepts.
-- **Switching to OpenBooks** — familiarization guides for teams moving from
+- **Switching to MA Medics ERP** — familiarization guides for teams moving from
   small-business or enterprise accounting systems.
 - **Accounting Foundations** — the ledger model, transaction lifecycle, accounts,
   dimensions, and master data.

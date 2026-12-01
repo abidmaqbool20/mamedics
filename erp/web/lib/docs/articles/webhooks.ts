@@ -40,7 +40,7 @@ Security tab: rotate the signing secret with confirmation. After a rotation the 
 
 ## Verifying signatures
 
-Every POST carries **OpenBooks-Event** (the event name), **OpenBooks-Delivery** (the delivery id), and **OpenBooks-Signature** headers. The signature value is **t=<unix time>,v1=<hex>**, where **<hex>** is the lowercase hex HMAC-SHA256 of the string **timestamp + "." + raw JSON body**, keyed with the endpoint secret. During a rotation overlap a second **v1=** value signed with the previous secret is appended — accept the delivery when ANY value verifies. Recompute the HMAC over the raw body bytes (before JSON parsing) and compare in constant time; reject when the timestamp is more than a few minutes old.
+Every POST carries **MA Medics ERP-Event** (the event name), **MA Medics ERP-Delivery** (the delivery id), and **MA Medics ERP-Signature** headers. The signature value is **t=<unix time>,v1=<hex>**, where **<hex>** is the lowercase hex HMAC-SHA256 of the string **timestamp + "." + raw JSON body**, keyed with the endpoint secret. During a rotation overlap a second **v1=** value signed with the previous secret is appended — accept the delivery when ANY value verifies. Recompute the HMAC over the raw body bytes (before JSON parsing) and compare in constant time; reject when the timestamp is more than a few minutes old.
 
 Node verification:
 

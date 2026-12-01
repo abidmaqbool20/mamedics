@@ -242,7 +242,7 @@
     "retryConfirmDescription": "Enviar {document} a {provider} novamente. O envio é repetido com o mesmo código de documento, então o provedor não pode registrá-lo duas vezes.",
     "retryStarted": "Nova tentativa na fila — o próximo ciclo a enviará.",
     "retryFailed": "A nova tentativa não foi iniciada. Tente de novo.",
-    "mismatchNotice": "{provider} registrou {providerTax}, mas o OpenBooks lançou {merchantTax} de imposto próprio. O valor do provedor é mantido para revisão e nunca ajustado automaticamente."
+    "mismatchNotice": "{provider} registrou {providerTax}, mas o MA Medics ERP lançou {merchantTax} de imposto próprio. O valor do provedor é mantido para revisão e nunca ajustado automaticamente."
   },
   "registration": "Registro para declarações",
   "oss": {

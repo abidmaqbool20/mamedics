@@ -1,5 +1,5 @@
 {
-  "title": "AI assistant",
+  "title": "AI Control",
   "history": "History",
   "newChat": "New chat",
   "deleteChat": "Delete conversation",
@@ -10,12 +10,12 @@
   "noConversations": "No conversations yet.",
   "welcomeTitle": "How can I help with the books?",
   "welcome": "Ask about your books — balances, statements, aging, specific bills or entries. The assistant only sees what your permissions allow.",
-  "notConfiguredTitle": "Assistant not set up yet",
+  "notConfiguredTitle": "AI Control not set up yet",
   "placeholder": "Ask about your accounts, transactions, or reports…",
   "context": { "attached": "Finding context attached", "remove": "Remove finding context" },
   "send": "Send",
   "stop": "Stop",
-  "responding": "Assistant is responding",
+  "responding": "AI is responding",
   "jumpToLatest": "Jump to latest",
   "loadEarlier": "Load earlier messages",
   "loadingEarlier": "Loading earlier messages…",
@@ -76,7 +76,7 @@
     "applied": "Command applied.",
     "failed": "The command could not be applied.",
     "commandFailed": "Command failed",
-    "confirmDestructive": "Apply the destructive command “{title}”? This action remains subject to OpenBooks controls."
+    "confirmDestructive": "Apply the destructive command “{title}”? This action remains subject to MA Medics ERP controls."
   },
   "entities": {
     "dueOn": "Due {date}",

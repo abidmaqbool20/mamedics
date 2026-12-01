@@ -10,6 +10,7 @@ import {
 import { enforceRateLimit, guardApiKeyFeature, resolveApiKeyAuth } from "../api-auth";
 import { insertApiKeyEvent, transportEvent } from "../application/api-key-audit";
 import { createOpenBooksMcpServer } from "./server";
+import { BRAND } from "../brand";
 
 function configured(name: string): string[] {
   return (process.env[name] ?? "")
@@ -56,7 +57,7 @@ export async function handleMcpPost(request: Request): Promise<Response> {
   const auth = await resolveApiKeyAuth(request);
   if (!auth) {
     const response = jsonRpcErrorResponse(401, -32001, "Invalid or missing bearer token");
-    response.headers.set("www-authenticate", 'Bearer realm="OpenBooks MCP"');
+    response.headers.set("www-authenticate", `Bearer realm="${BRAND.product} MCP"`);
     return response;
   }
   const featureGate = await guardApiKeyFeature(auth, "mcpAccess");

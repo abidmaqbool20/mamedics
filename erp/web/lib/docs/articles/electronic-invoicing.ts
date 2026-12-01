@@ -48,7 +48,7 @@ invoice XML enter the existing supplier-invoice review and matching workflow.
 An administrator enables **Electronic invoicing** in **Company Settings →
 Features**. The feature is off by default. Its configuration does not require a
 separate country-pack installation: supported standards profiles ship with
-OpenBooks.
+MA Medics ERP.
 
 1. Open [E-invoice seller settings](/admin/setup/einvoice-settings) in **Setup →
    Billing**. Create the settings for the legal entity that issues the invoice.

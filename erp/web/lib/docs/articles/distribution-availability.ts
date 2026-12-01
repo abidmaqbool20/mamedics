@@ -94,7 +94,7 @@ proposed.
 
 ### Create purchase orders
 
-Select proposal lines and choose **Create purchase orders**. OpenBooks creates
+Select proposal lines and choose **Create purchase orders**. MA Medics ERP creates
 one draft purchase order per vendor for the selected lines, at the proposed
 quantity, for you to price, review and issue. Nothing is ordered
 automatically. A selected line with no vendor stops the action and is named,

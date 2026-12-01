@@ -48,7 +48,7 @@
     "retryConfirmDescription": "Send {document} to {provider} again. The commit replays under the same document code, so the provider cannot book it twice.",
     "retryStarted": "Retry queued — the next scan commits it.",
     "retryFailed": "The retry did not start. Try again.",
-    "mismatchNotice": "{provider} recorded {providerTax} but OpenBooks posted {merchantTax} of merchant tax. The provider figure is kept for review and never adjusted automatically."
+    "mismatchNotice": "{provider} recorded {providerTax} but MA Medics ERP posted {merchantTax} of merchant tax. The provider figure is kept for review and never adjusted automatically."
   },
   "notice": "Notice",
   "period": "{from} to {to}",

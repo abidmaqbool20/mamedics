@@ -1076,7 +1076,7 @@
       },
       "billing_import_reconciliation": {
         "label": "請求インポート照合",
-        "description": "インポートごとの照合:月次MRRのソース対OpenBooks、顧客別売掛残高、切り替えを保留する差異。"
+        "description": "インポートごとの照合:月次MRRのソース対MA Medics ERP、顧客別売掛残高、切り替えを保留する差異。"
       },
       "shipment_labels": {
         "label": "配送ラベル",
@@ -2717,7 +2717,7 @@
         "section": "区分",
         "ref": "月 / 顧客 / レコード",
         "source_major": "ソース金額",
-        "openbooks_major": "OpenBooks金額",
+        "openbooks_major": "MA Medics ERP金額",
         "diff_major": "差異",
         "explanation": "説明"
       },
@@ -3777,7 +3777,7 @@
     },
     "billing-import-reconciliation": {
       "name": "請求インポート照合",
-      "description": "インポート実行：月別MRRのOpenBooksとの比較、得意先別の未収売掛金、切替の阻害要因。"
+      "description": "インポート実行：月別MRRのMA Medics ERPとの比較、得意先別の未収売掛金、切替の阻害要因。"
     },
     "collection-recovery": {
       "name": "回収実績",

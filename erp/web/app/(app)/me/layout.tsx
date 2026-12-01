@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { BRAND } from "../../../lib/brand";
 
 export const metadata: Metadata = {
   manifest: "/employee-app/manifest.webmanifest",
-  appleWebApp: { capable: true, title: "OpenBooks", statusBarStyle: "default" },
+  appleWebApp: { capable: true, title: BRAND.short, statusBarStyle: "default" },
   icons: { apple: "/employee-app/apple-touch-icon.png" },
 };
 

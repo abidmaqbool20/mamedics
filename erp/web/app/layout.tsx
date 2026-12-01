@@ -15,6 +15,7 @@ import { PwaRegistration } from "../components/pwa-registration";
 import { clientCatalogUrl, publishClientCatalog } from "../i18n/catalog";
 import type { Locale } from "../i18n/config";
 import { ensureRequestSeams } from "../lib/process-seams";
+import { BRAND } from "../lib/brand";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("shell");
@@ -27,22 +28,22 @@ export async function generateMetadata(): Promise<Metadata> {
   };
   return {
     metadataBase: new URL(process.env.OPENBOOKS_APP_URL ?? "http://localhost:4780"),
-    title: { default: "openbooks", template: "%s · openbooks" },
+    title: { default: BRAND.product, template: `%s · ${BRAND.product}` },
     description,
-    applicationName: "openbooks",
+    applicationName: BRAND.product,
     manifest: "/manifest.webmanifest",
-    appleWebApp: { capable: true, title: "OpenBooks", statusBarStyle: "default" },
+    appleWebApp: { capable: true, title: BRAND.short, statusBarStyle: "default" },
     icons: { apple: [{ url: "/pwa/apple-touch-icon.png", sizes: "180x180", type: "image/png" }] },
     openGraph: {
       type: "website",
-      siteName: "openbooks",
-      title: "openbooks",
+      siteName: BRAND.product,
+      title: BRAND.product,
       description,
       images: [socialImage],
     },
     twitter: {
       card: "summary_large_image",
-      title: "openbooks",
+      title: BRAND.product,
       description,
       images: [socialImage],
     },

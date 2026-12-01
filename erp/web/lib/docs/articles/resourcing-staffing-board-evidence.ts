@@ -69,7 +69,7 @@ There is no connector import behind this board. Teams arriving from other
 systems should check whether their capacity history corresponds to a staffing
 board cell before attempting a row-for-row mapping. Staffing plans arrive as
 assignment imports through the assignment plan resource, and capacity is rebuilt from work
-schedules in OpenBooks — the evidence chain starts clean on day one rather
+schedules in MA Medics ERP — the evidence chain starts clean on day one rather
 than inheriting numbers nobody can audit.
 `,
 };

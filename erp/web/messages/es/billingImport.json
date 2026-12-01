@@ -1,6 +1,6 @@
 {
   "title": "Importar historial de facturación",
-  "subtitle": "Traiga clientes, planes, suscripciones, facturas, pagos y uso desde Chargebee, Recurly, Maxio o Zuora a OpenBooks y concilie antes del cambio.",
+  "subtitle": "Traiga clientes, planes, suscripciones, facturas, pagos y uso desde Chargebee, Recurly, Maxio o Zuora a MA Medics ERP y concilie antes del cambio.",
   "newImport": "Nueva importación",
   "loading": "Cargando importaciones…",
   "emptyTitle": "Aún no hay importaciones de facturación",
@@ -47,7 +47,7 @@
   "tiesNo": "La conciliación tiene diferencias — revise antes del cambio",
   "differencesEmpty": "Sin diferencias.",
   "sourceValue": "Origen",
-  "openbooksValue": "OpenBooks",
+  "openbooksValue": "MA Medics ERP",
   "close": "Cerrar",
   "rerun": "Repetir",
   "rerunStarted": "Repetición iniciada",

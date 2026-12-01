@@ -111,7 +111,7 @@ export const navigationAndRecords: DocArticle = {
   related: ["quick-start", "transaction-lifecycle"],
   body: `# Navigation, Lists, and Record Drawers
 
-OpenBooks uses the same interaction model across accounting, sales, purchases,
+MA Medics ERP uses the same interaction model across accounting, sales, purchases,
 projects, and administration. Consistent patterns reduce variation between
 workspaces.
 
@@ -205,7 +205,7 @@ it as an error.
 
 export const glossary: DocArticle = {
   slug: "glossary",
-  title: "OpenBooks Glossary",
+  title: "MA Medics ERP Glossary",
   category: "getting-started",
   order: 4,
   summary:
@@ -222,7 +222,7 @@ export const glossary: DocArticle = {
     "party",
   ],
   related: ["accounting-model", "transaction-lifecycle"],
-  body: `# OpenBooks Glossary
+  body: `# MA Medics ERP Glossary
 
 ## Accounting terms
 

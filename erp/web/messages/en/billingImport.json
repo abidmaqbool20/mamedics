@@ -1,6 +1,6 @@
 {
   "title": "Billing history import",
-  "subtitle": "Bring customers, plans, subscriptions, invoices, payments and usage from Chargebee, Recurly, Maxio or Zuora into OpenBooks, then reconcile before cut-over.",
+  "subtitle": "Bring customers, plans, subscriptions, invoices, payments and usage from Chargebee, Recurly, Maxio or Zuora into MA Medics ERP, then reconcile before cut-over.",
   "newImport": "New import",
   "loading": "Loading import runs…",
   "emptyTitle": "No billing imports yet",
@@ -47,7 +47,7 @@
   "tiesNo": "Reconciliation has differences — review before cut-over",
   "differencesEmpty": "No differences.",
   "sourceValue": "Source",
-  "openbooksValue": "OpenBooks",
+  "openbooksValue": "MA Medics ERP",
   "close": "Close",
   "rerun": "Re-run",
   "rerunStarted": "Re-run started",

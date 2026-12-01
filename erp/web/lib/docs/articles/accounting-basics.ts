@@ -2,7 +2,7 @@ import type { DocArticle } from "../types";
 
 export const accountingModel: DocArticle = {
   slug: "accounting-model",
-  title: "How Accounting Works in OpenBooks",
+  title: "How Accounting Works in MA Medics ERP",
   category: "accounting",
   order: 1,
   summary:
@@ -19,9 +19,9 @@ export const accountingModel: DocArticle = {
     "immutability",
   ],
   related: ["transaction-lifecycle", "chart-of-accounts-and-dimensions", "period-close"],
-  body: `# How Accounting Works in OpenBooks
+  body: `# How Accounting Works in MA Medics ERP
 
-OpenBooks keeps the business record separate from its general-ledger projection.
+MA Medics ERP keeps the business record separate from its general-ledger projection.
 An invoice describes a sale; its journal entry records the accounting effect.
 Posting connects the two.
 
@@ -139,7 +139,7 @@ period locks, currency rates, and your permissions.
 ## Amend an open-period transaction
 
 Authorized users can edit certain posted transactions while all affected scopes
-remain open. OpenBooks re-materializes the same ledger entry atomically and writes
+remain open. MA Medics ERP re-materializes the same ledger entry atomically and writes
 a complete before/after audit record. The history is not erased.
 
 An amendment that moves a date, book, subsidiary, account, or other accounting

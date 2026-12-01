@@ -18,6 +18,7 @@ import {
   OrgEmailConfigConflictError,
 } from "@openbooks/engine/delivery/email-config/module";
 import { isDocumentRevisionToken } from "@openbooks/engine/records/revision";
+import { BRAND } from "../brand";
 
 export const emailSettingsFieldsSchema = z.object({
   enabled: z.boolean().optional().describe("Whether outbound email delivery is enabled."),
@@ -142,7 +143,7 @@ export async function testEmailTransportAction(input: {
   if (resolution.state !== "ready")
     return { status: 422, body: { error: emailDeliveryBlockedMessage(resolution) } };
   const transport = resolution.transport;
-  const subject = "OpenBooks email test";
+  const subject = `${BRAND.product} email test`;
   const logId = await insertEmailLog({
     orgId,
     provider: transport.provider,
@@ -161,8 +162,8 @@ export async function testEmailTransportAction(input: {
       {
         to,
         subject,
-        text: `This is a test email from OpenBooks, sent via ${transport.provider}.`,
-        html: `<p>This is a test email from OpenBooks, sent via <strong>${transport.provider}</strong>.</p>`,
+        text: `This is a test email from ${BRAND.product}, sent via ${transport.provider}.`,
+        html: `<p>This is a test email from ${BRAND.product}, sent via <strong>${transport.provider}</strong>.</p>`,
       },
       { deliveryKey: deriveEmailDeliveryKey({ orgId, scope: `test:${logId}`, to }) },
     );

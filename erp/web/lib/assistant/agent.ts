@@ -14,6 +14,7 @@ import {
 import { AIDisabledError, getModel, type AiConfig, type ModelTier } from "./client";
 import { createChatPrepareStep } from "./registry";
 import { withModelCompaction } from "./result-compaction";
+import { temperatureFor } from "./sampling";
 
 /**
  * Agentic, multi-step tool-using turn. The caller passes a permission-bound ToolSet plus
@@ -97,7 +98,7 @@ export async function runBackgroundAgent(
     tools: withModelCompaction(args.tools),
     stopWhen: stepCountIs(maxSteps),
     prepareStep: createChatPrepareStep(maxSteps),
-    temperature: args.temperature ?? 0.2,
+    temperature: temperatureFor(model, args.temperature ?? 0.2),
     abortSignal: args.abortSignal,
   });
   return {
@@ -135,7 +136,7 @@ export function runAgentTurn(
     // line that makes the loop genuinely agentic.
     stopWhen: stepCountIs(maxSteps),
     prepareStep: createChatPrepareStep(maxSteps, args.activeTools),
-    temperature: args.temperature ?? 0.3,
+    temperature: temperatureFor(model, args.temperature ?? 0.3),
     abortSignal: args.abortSignal,
   });
 

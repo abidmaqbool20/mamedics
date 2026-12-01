@@ -1076,7 +1076,7 @@
       },
       "billing_import_reconciliation": {
         "label": "Conciliación de importación de facturación",
-        "description": "Conciliación por importación: MRR mensual origen frente a OpenBooks, cuentas por cobrar abiertas por cliente y las diferencias que bloquean el cambio."
+        "description": "Conciliación por importación: MRR mensual origen frente a MA Medics ERP, cuentas por cobrar abiertas por cliente y las diferencias que bloquean el cambio."
       },
       "shipment_labels": {
         "label": "Etiquetas de envío",
@@ -2717,7 +2717,7 @@
         "section": "Sección",
         "ref": "Mes / cliente / registro",
         "source_major": "Importe origen",
-        "openbooks_major": "Importe OpenBooks",
+        "openbooks_major": "Importe MA Medics ERP",
         "diff_major": "Diferencia",
         "explanation": "Explicación"
       },
@@ -3756,7 +3756,7 @@
     },
     "billing-import-reconciliation": {
       "name": "Conciliación de importación de facturación",
-      "description": "Ejecuciones de importación: MRR por mes frente a OpenBooks, cuentas por cobrar abiertas por cliente y bloqueos de la migración."
+      "description": "Ejecuciones de importación: MRR por mes frente a MA Medics ERP, cuentas por cobrar abiertas por cliente y bloqueos de la migración."
     },
     "collection-recovery": {
       "name": "Recuperación de cobros",

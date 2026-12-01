@@ -36,6 +36,7 @@ import {
   audit,
 } from "./pre-billing-core";
 import { lockPrebillForLifecycle } from "./pre-billing-lifecycle";
+import { BRAND } from "./brand";
 
 // ---------------------------------------------------------------------------
 // Customer review and delivery
@@ -221,7 +222,7 @@ export async function sendPrebillToCustomer(
   } else {
     const transport = delivery.transport;
     const mail = billingReviewRequestEmail({
-      orgName: orgName?.name ?? "OpenBooks",
+      orgName: orgName?.name ?? BRAND.company,
       portalName: orgName?.portal_name ?? "Customer portal",
       partyName: context.customer_name,
       reference: context.worksheet_number,

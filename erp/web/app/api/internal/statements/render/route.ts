@@ -24,6 +24,7 @@ import {
   readStatementBatchRunForRender,
   readStatementParty,
 } from "../../../../../lib/statement-batch";
+import { BRAND } from "../../../../../lib/brand";
 
 export const runtime = "nodejs";
 
@@ -141,7 +142,7 @@ export async function GET(req: Request) {
         "content-type": "application/pdf",
         "cache-control": "no-store",
         "x-statement-filename": encodeURIComponent(attachmentName),
-        "x-statement-org": encodeURIComponent(branding.orgName || "OpenBooks"),
+        "x-statement-org": encodeURIComponent(branding.orgName || BRAND.company),
         "x-statement-reference": encodeURIComponent(`as of ${period.to}`),
       });
       return new NextResponse(new Uint8Array(pdf), { status: 200, headers });

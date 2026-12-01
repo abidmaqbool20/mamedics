@@ -65,7 +65,7 @@ says so.
 
 ## Recall and duplicates
 
-- When you pick a vendor, OpenBooks offers the lines of their last bill.
+- When you pick a vendor, MA Medics ERP offers the lines of their last bill.
   **Ctrl+Alt+L** (or **Use its lines**) fills them in; change anything that
   differs, or choose **Undo**. A personal preference can fill them
   automatically or turn the offer off.

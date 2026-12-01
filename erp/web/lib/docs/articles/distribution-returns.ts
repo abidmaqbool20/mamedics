@@ -16,9 +16,9 @@ Return Authorizations track a customer's return from approval through receiving 
 
 ## Authorize and receive
 
-Create an RMA from **Operations → Returns**, select a customer, legal entity, item and returnable shipment for each line, and save it. The authorization is released through the configured approval flow. If the shipment has already been fully returned, OpenBooks names the credit that consumed its quantity.
+Create an RMA from **Operations → Returns**, select a customer, legal entity, item and returnable shipment for each line, and save it. The authorization is released through the configured approval flow. If the shipment has already been fully returned, MA Medics ERP names the credit that consumed its quantity.
 
-When goods arrive, record the quantity received on each line. OpenBooks refuses an arrival above its authorized amount. A requested authorization can instead be rejected with a reason.
+When goods arrive, record the quantity received on each line. MA Medics ERP refuses an arrival above its authorized amount. A requested authorization can instead be rejected with a reason.
 
 ## Inspect and decide
 

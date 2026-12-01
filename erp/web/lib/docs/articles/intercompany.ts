@@ -29,7 +29,7 @@ export const intercompany: DocArticle = {
 
 When one legal entity sells to, buys from, ships for or pays another entity of
 the same organization, both entities record the event in their own books and
-consolidation must remove it. OpenBooks handles this with four capabilities,
+consolidation must remove it. MA Medics ERP handles this with four capabilities,
 each a switch under **Multi-subsidiary** in **Company Settings → Features**:
 
 | Feature | What it adds |

@@ -6,7 +6,7 @@ export const mcpControl: DocArticle = {
   category: "apps",
   order: 8,
   summary:
-    "Connect an authorized AI or automation client to OpenBooks through the first-class MCP endpoint, with tenant, permission, workflow, and accounting controls preserved.",
+    "Connect an authorized AI or automation client to MA Medics ERP through the first-class MCP endpoint, with tenant, permission, workflow, and accounting controls preserved.",
   updated: "2026-10-27",
   keywords: [
     "MCP",
@@ -24,12 +24,12 @@ export const mcpControl: DocArticle = {
   related: ["rest-api", "roles-and-permissions", "flows", "audit-log", "transaction-lifecycle"],
   body: `# Model Context Protocol (MCP)
 
-OpenBooks exposes a first-class, Streamable HTTP Model Context Protocol endpoint
+MA Medics ERP exposes a first-class, Streamable HTTP Model Context Protocol endpoint
 at **/mcp**. MCP clients can discover governed tools and tenant-specific record
 metadata, read financial information, and perform authorized record operations
 without controlling the browser.
 
-MCP is an application interface, not a bypass around OpenBooks. Every call runs
+MCP is an application interface, not a bypass around MA Medics ERP. Every call runs
 as the user who owns the credential and preserves the same organization scope,
 role permissions, subsidiary restrictions, feature controls, validation,
 approval routing, period locks, accounting kernel, and audit evidence as the web
@@ -40,7 +40,7 @@ application.
 Treat an MCP credential like an integration credential with authority to act.
 An administrator should:
 
-1. create or choose a dedicated OpenBooks user for the integration;
+1. create or choose a dedicated MA Medics ERP user for the integration;
 2. assign only the roles required for the intended workflows;
 3. create a scoped key in **Settings → Extend → API Keys**;
 4. set an expiry and a finite requests-per-minute limit;
@@ -54,7 +54,7 @@ existing key's authority immediately.
 
 ## Connect a client
 
-The production endpoint is the OpenBooks base URL followed by **/mcp**. Send the
+The production endpoint is the MA Medics ERP base URL followed by **/mcp**. Send the
 key as a Bearer token in the **Authorization** header. The endpoint uses
 stateless Streamable HTTP, so it works behind a horizontally scaled deployment
 without session affinity.
@@ -90,7 +90,7 @@ AI prompt.
 When browser-originated development clients are required, configure
 **OPENBOOKS_MCP_ALLOWED_ORIGINS** as a comma-separated exact-origin allowlist.
 When a deployment terminates requests on additional trusted host names,
-configure **OPENBOOKS_MCP_ALLOWED_HOSTS**. OpenBooks rejects unexpected Host and
+configure **OPENBOOKS_MCP_ALLOWED_HOSTS**. MA Medics ERP rejects unexpected Host and
 Origin values to reduce DNS-rebinding and cross-origin credential risk.
 
 ## Discovery and available surfaces
@@ -118,7 +118,7 @@ The core MCP surface includes:
 - **list_close_runs**, **get_close_run**, **start_close_run**, and the explicit
   refresh, approval, attestation, lock, publish, and controlled-reopen commands
   for the period-close lifecycle;
-- financial searches and reports made available by the OpenBooks assistant
+- financial searches and reports made available by the MA Medics ERP assistant
   registry, such as accounts, journals, documents, statements, aging, budgets,
   project profitability, and continuous-close findings;
 - **list_report_definitions** and **run_report** — the saved-report catalog
@@ -185,14 +185,14 @@ forking financial behavior.
 Every MCP mutation requires an **idempotencyKey**. Generate a fresh opaque key
 for each intended business action and retain it until the outcome is known. If a
 timeout leaves the client uncertain, retry the exact same operation with the
-same key. OpenBooks returns the original committed response and does not create a
+same key. MA Medics ERP returns the original committed response and does not create a
 second record. Reusing a key with different input is rejected as a conflict.
 
 Idempotency evidence, the financial write, and the stored response commit in one
 tenant-scoped database transaction. A failed operation rolls back completely and
 may be retried safely.
 
-Deletion is marked destructive for MCP clients, but OpenBooks still refuses to
+Deletion is marked destructive for MCP clients, but MA Medics ERP still refuses to
 delete retained financial evidence or referenced records. Use the applicable
 void, reversal, correction, archive, or deactivate lifecycle rather than trying
 to force a delete.
@@ -210,11 +210,11 @@ workaround.
 
 ## Approvals and confirmations
 
-Configure the MCP client to prompt for write tools. OpenBooks tool annotations
+Configure the MCP client to prompt for write tools. MA Medics ERP tool annotations
 identify read-only and destructive operations, but client confirmation is an
 additional control rather than the authorization boundary.
 
-OpenBooks Flows remain authoritative. A signature-required approval accepts a
+MA Medics ERP Flows remain authoritative. A signature-required approval accepts a
 typed signature only when the actor explicitly supplied it, and the decision is
 still checked for gate visibility, assignment or delegation, quorum, and
 segregation of duties. It cannot be bulk-decided or silently satisfied by a
@@ -223,7 +223,7 @@ use the returned record status and audit evidence.
 
 ## Audit and monitoring
 
-OpenBooks records both the MCP transport request and each tool execution in the
+MA Medics ERP records both the MCP transport request and each tool execution in the
 API key execution history. Tool events use paths such as
 **/mcp/tools/create_record**, which lets an administrator separate discovery,
 reads, writes, errors, and latency by credential. Financial mutations also carry
@@ -256,7 +256,7 @@ execution events remain available for investigation.
 
 ## Production operating requirements
 
-Terminate MCP traffic with TLS, keep OpenBooks private unless external access is
+Terminate MCP traffic with TLS, keep MA Medics ERP private unless external access is
 required, and enforce network policy appropriate to the organization. Production
 deployments should also maintain database and object-storage backups, centralized
 logs, alerting, time synchronization, key rotation, dependency patching, and a

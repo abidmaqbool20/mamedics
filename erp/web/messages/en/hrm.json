@@ -1916,13 +1916,13 @@
     },
     "installApp": {
       "action": "Install app",
-      "title": "OpenBooks on your device",
+      "title": "MA Medics ERP on your device",
       "close": "Close",
       "ios": "In Safari, open Share, choose Add to Home Screen, then confirm Add. If this page is in another app, open it in Safari first.",
-      "mac": "In Safari, open File and choose Add to Dock. In another browser, open its menu and choose Install OpenBooks or Install app.",
-      "browser": "Open your browser menu and choose Install OpenBooks or Install app. If installation is unavailable, use an updated browser that supports installed web apps.",
-      "online": "OpenBooks requires an internet connection. Sign in normally to access your current employee information.",
-      "failed": "The browser could not open installation. Use the browser instructions to add OpenBooks to your device."
+      "mac": "In Safari, open File and choose Add to Dock. In another browser, open its menu and choose Install MA Medics ERP or Install app.",
+      "browser": "Open your browser menu and choose Install MA Medics ERP or Install app. If installation is unavailable, use an updated browser that supports installed web apps.",
+      "online": "MA Medics ERP requires an internet connection. Sign in normally to access your current employee information.",
+      "failed": "The browser could not open installation. Use the browser instructions to add MA Medics ERP to your device."
     },
     "training": {
       "title": "Your training",

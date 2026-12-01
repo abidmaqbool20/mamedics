@@ -69,6 +69,7 @@ import {
   markEmailUncertain,
   resolveOrgEmailTransportDetailed,
 } from "@openbooks/engine/delivery/email-config/module";
+import { BRAND } from "./brand";
 
 export type ReturnSourceSelection = {
   lineNumber: number;
@@ -1431,12 +1432,12 @@ export async function sendReturnAuthorizationEmail(input: {
   const body =
     input.type === "received"
       ? returnReceivedEmail({
-          orgName: party?.org_name || "OpenBooks",
+          orgName: party?.org_name || BRAND.company,
           recipientName: party?.display_name,
           rmaNumber: authorization.documentNumber,
         })
       : returnDecisionEmail({
-          orgName: party?.org_name || "OpenBooks",
+          orgName: party?.org_name || BRAND.company,
           recipientName: party?.display_name,
           rmaNumber: authorization.documentNumber,
           customerCreditNumber: linkedCredit,

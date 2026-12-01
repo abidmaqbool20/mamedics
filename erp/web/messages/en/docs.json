@@ -16,7 +16,7 @@
   "home": {
     "title": "Documentation",
     "subtitle": "Learn the accounting model, configure your organization, run daily workflows, and move safely from another system.",
-    "eyebrow": "OpenBooks help center",
+    "eyebrow": "MA Medics ERP help center",
     "startHere": "Start here",
     "step": "Step {number}",
     "switchingTitle": "Moving from another system?",
@@ -28,10 +28,10 @@
   "categories": {
     "getting-started": {
       "title": "Getting Started",
-      "description": "Orientation and the core concepts behind OpenBooks."
+      "description": "Orientation and the core concepts behind MA Medics ERP."
     },
     "switching": {
-      "title": "Switching to OpenBooks",
+      "title": "Switching to MA Medics ERP",
       "description": "Familiarization guides for teams moving from another accounting system."
     },
     "accounting": {
@@ -76,7 +76,7 @@
       "title": "First Steps"
     },
     "getting-started-using-openbooks": {
-      "title": "Using OpenBooks"
+      "title": "Using MA Medics ERP"
     },
     "switching-small-business": {
       "title": "Small Business Systems"

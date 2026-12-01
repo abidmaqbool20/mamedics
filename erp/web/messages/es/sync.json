@@ -270,7 +270,7 @@
       "label": "Cambios en transacciones contabilizadas en origen",
       "review": "Detener y requerir revisión",
       "automatic": "Anexar reversión y reemplazo automáticamente",
-      "help": "Las correcciones automáticas nunca reescriben el historial contabilizado. OpenBooks conserva el original, contabiliza una reversión y un reemplazo vinculados, transfiere las aplicaciones elegibles y aun así se detiene ante conciliaciones, períodos cerrados, inventario, reconocimiento de ingresos o documentos derivados."
+      "help": "Las correcciones automáticas nunca reescriben el historial contabilizado. MA Medics ERP conserva el original, contabiliza una reversión y un reemplazo vinculados, transfiere las aplicaciones elegibles y aun así se detiene ante conciliaciones, períodos cerrados, inventario, reconocimiento de ingresos o documentos derivados."
     },
     "outOfPeriodDates": {
       "label": "Fechas de origen fuera de su período contable",
@@ -550,7 +550,7 @@
       ]
     }
   },
-  "confirmRetainSourceDeletion": "¿Conservar en OpenBooks la transacción {ref} eliminada en origen y registrarlo como decisión del contralor?",
+  "confirmRetainSourceDeletion": "¿Conservar en MA Medics ERP la transacción {ref} eliminada en origen y registrarlo como decisión del contralor?",
   "confirmVoidSourceDeletion": "¿Revertir y anular la transacción {ref} eliminada en origen? Esto contabiliza una reversión contable y no se puede deshacer desde esta pantalla.",
   "migrationAssistant": {
     "title": "Asistente de migración",
@@ -722,12 +722,12 @@
         "cutover": {
           "title": "Cambiar en una fecha de corte",
           "description": "Migre el historial mediante un conector, verifíquelo hasta el último céntimo y luego realice la puesta en marcha.",
-          "prompt": "Queremos pasarnos por completo a OpenBooks en una fecha de corte. Guíeme durante la migración."
+          "prompt": "Queremos pasarnos por completo a MA Medics ERP en una fecha de corte. Guíeme durante la migración."
         },
         "mirror": {
           "title": "Crear un espejo de mi sistema actual",
           "description": "Mantenga esta contabilidad sincronizada con el sistema que usa ahora mientras evalúa o trabaja en paralelo.",
-          "prompt": "Me gustaría crear un espejo de nuestro sistema contable actual en OpenBooks mientras lo evaluamos. Ayúdeme a configurarlo."
+          "prompt": "Me gustaría crear un espejo de nuestro sistema contable actual en MA Medics ERP mientras lo evaluamos. Ayúdeme a configurarlo."
         },
         "spreadsheet": {
           "title": "Traer mis datos desde hojas de cálculo",

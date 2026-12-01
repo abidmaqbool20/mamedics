@@ -305,7 +305,7 @@
     "removed": "{date}: retirado de {target}",
     "link": "Ver su planificación",
     "footer": "Recibe este mensaje porque {board} avisa a las personas cuando cambia su planificación.",
-    "noTransport": "El correo electrónico no está configurado, así que solo se avisó a las personas en OpenBooks. Configure el correo en Administración → Correo electrónico.",
+    "noTransport": "El correo electrónico no está configurado, así que solo se avisó a las personas en MA Medics ERP. Configure el correo en Administración → Correo electrónico.",
     "nativeDistribution": "Envíe los horarios por correo mediante un Flujo de distribución de horarios revisado."
   },
   "mine": {

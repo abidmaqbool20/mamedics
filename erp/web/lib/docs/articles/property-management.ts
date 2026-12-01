@@ -27,7 +27,7 @@ export const propertyManagement: DocArticle = {
   body: `# Property Management
 
 The Property Management module joins day-to-day lease operations to the native
-OpenBooks receivables and general-ledger controls. Rent and CAM charges become
+MA Medics ERP receivables and general-ledger controls. Rent and CAM charges become
 ordinary customer invoices or credits, while security deposits post to a bank
 account and a dedicated liability account. This keeps the tenant subledger,
 open receivables, cash, and financial statements in agreement.

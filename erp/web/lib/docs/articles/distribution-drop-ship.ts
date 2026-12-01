@@ -14,7 +14,7 @@ export const distributionDropShip: DocArticle = {
 
 Drop shipping lets a vendor ship an item directly to your customer. The sales
 order remains the customer commitment, and the purchase order records what the
-vendor must ship. OpenBooks keeps the two order lines paired so the vendor's
+vendor must ship. MA Medics ERP keeps the two order lines paired so the vendor's
 confirmation fulfils the customer order without bringing the item into your
 warehouse.
 
@@ -32,7 +32,7 @@ vendor shipment**. A line with fulfilled quantity cannot be routed. Routing
 removes its open quantity from warehouse backorders and stock availability,
 because the vendor will supply it directly to the customer.
 
-Choose **Create drop-ship PO**, then select an active vendor. OpenBooks creates
+Choose **Create drop-ship PO**, then select an active vendor. MA Medics ERP creates
 the purchase order through the standard order workflow, copies the customer's
 default shipping address onto the drop-ship record, and pairs each purchase
 line with its routed sales line. The purchase cost comes from the item's
@@ -57,7 +57,7 @@ through the normal invoice workflow.
 ## Correct a confirmation
 
 Void either the receipt or its paired fulfilment through the controlled void
-workflow. OpenBooks reverses both documents and the confirmation journal in
+workflow. MA Medics ERP reverses both documents and the confirmation journal in
 one transaction, and restores the purchase and sales order quantities. A
 confirmation cannot be voided after the related quantity has been billed or
 when its reversal period is closed.

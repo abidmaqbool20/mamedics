@@ -440,7 +440,7 @@
     "notFoundDescription": "Die gesuchte Seite existiert nicht oder Sie haben keinen Zugriff darauf.",
     "backToDashboard": "Zum Dashboard",
     "backToSignIn": "Zur Anmeldung",
-    "updatedTitle": "OpenBooks wurde aktualisiert",
+    "updatedTitle": "MA Medics ERP wurde aktualisiert",
     "updatedDescription": "Diese Seite stammt aus einer früheren Version. Laden Sie sie neu, um mit der aktuellen Version fortzufahren.",
     "reload": "Neu laden"
   },
@@ -512,7 +512,7 @@
   "localNavigation": "Lokale Navigation",
   "shortcuts": {
     "title": "Tastenkürzel",
-    "description": "Alle Tastenkürzel in OpenBooks. Drücken Sie ?, um diese Übersicht zu öffnen.",
+    "description": "Alle Tastenkürzel in MA Medics ERP. Drücken Sie ?, um diese Übersicht zu öffnen.",
     "scopes": {
       "form": "In diesem Formular",
       "page": "Auf dieser Seite",

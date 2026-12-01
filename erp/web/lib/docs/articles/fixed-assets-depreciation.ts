@@ -134,7 +134,7 @@ The charge is:
 (acquisition cost - salvage value) × period units ÷ expected lifetime units
 ~~~
 
-OpenBooks performs the ratio with exact fixed-point arithmetic. Cumulative usage
+MA Medics ERP performs the ratio with exact fixed-point arithmetic. Cumulative usage
 cannot exceed expected lifetime units, and cumulative depreciation cannot cross
 the salvage floor. A separately evidenced negative usage entry corrects an
 overstated posted meter reading without editing it; cumulative usage and

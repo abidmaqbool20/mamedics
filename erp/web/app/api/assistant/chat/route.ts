@@ -57,6 +57,7 @@ import { isUuid, uuidString } from "@openbooks/engine/platform/identifiers";
 import { CONVERSATION_SCOPES, conversationScope } from "@/lib/assistant/conversation-scopes";
 import { migrationModeSection } from "@/lib/assistant/migration-prompt";
 import { loadMigrationJourney } from "@/lib/migration/journey";
+import { temperatureFor } from "@/lib/assistant/sampling";
 
 /**
  * The agentic turn endpoint.
@@ -345,7 +346,7 @@ export const POST = defineRoute({
                     model,
                     system: "You summarise accounting-assistant conversations for continuity.",
                     prompt: buildSummaryPrompt(transcript, storedSummary),
-                    temperature: 0.2,
+                    temperature: temperatureFor(model, 0.2),
                   });
                   const parsed = parseSummaryModelOutput(generated.text);
                   const turnPins = foldPartsIntoPins(

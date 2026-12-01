@@ -1076,7 +1076,7 @@
       },
       "billing_import_reconciliation": {
         "label": "账单导入对账",
-        "description": "按导入记录对账:月度 MRR 来源与 OpenBooks 对比、按客户的应收账款余额，以及阻止切换的差异。"
+        "description": "按导入记录对账:月度 MRR 来源与 MA Medics ERP 对比、按客户的应收账款余额，以及阻止切换的差异。"
       },
       "shipment_labels": {
         "label": "配送面单",
@@ -2717,7 +2717,7 @@
         "section": "部分",
         "ref": "月份 / 客户 / 记录",
         "source_major": "来源金额",
-        "openbooks_major": "OpenBooks 金额",
+        "openbooks_major": "MA Medics ERP 金额",
         "diff_major": "差异",
         "explanation": "说明"
       },
@@ -3777,7 +3777,7 @@
     },
     "billing-import-reconciliation": {
       "name": "账单导入对账",
-      "description": "导入运行：按月的 MRR 与 OpenBooks 对比、按客户的未清应收款及切换阻碍项。"
+      "description": "导入运行：按月的 MRR 与 MA Medics ERP 对比、按客户的未清应收款及切换阻碍项。"
     },
     "collection-recovery": {
       "name": "催收回收",

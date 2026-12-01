@@ -270,7 +270,7 @@
       "label": "已记账源端交易变更",
       "review": "停止并要求复核",
       "automatic": "自动追加冲销与替代",
-      "help": "自动更正从不改写已记账历史。OpenBooks 保留原文，记账关联的冲销与替代，结转符合条件的核销，但在对账、已结期间、库存、收入确认或下游单据处仍会停止。"
+      "help": "自动更正从不改写已记账历史。MA Medics ERP 保留原文，记账关联的冲销与替代，结转符合条件的核销，但在对账、已结期间、库存、收入确认或下游单据处仍会停止。"
     },
     "outOfPeriodDates": {
       "label": "超出过账期间的来源日期",
@@ -550,7 +550,7 @@
       ]
     }
   },
-  "confirmRetainSourceDeletion": "在 OpenBooks 中保留源端删除的交易 {ref}，并记录为管理层决定？",
+  "confirmRetainSourceDeletion": "在 MA Medics ERP 中保留源端删除的交易 {ref}，并记录为管理层决定？",
   "confirmVoidSourceDeletion": "冲销并作废源端删除的交易 {ref}？这将记账一笔会计冲销，且无法在此页面撤销。",
   "migrationAssistant": {
     "title": "迁移助手",
@@ -722,12 +722,12 @@
         "cutover": {
           "title": "在切换日期完成切换",
           "description": "通过连接器迁移历史数据，精确核对到分，然后上线。",
-          "prompt": "我们希望在切换日期完全改用 OpenBooks。请引导我完成迁移。"
+          "prompt": "我们希望在切换日期完全改用 MA Medics ERP。请引导我完成迁移。"
         },
         "mirror": {
           "title": "镜像我当前的系统",
           "description": "在评估或并行运行期间，使这些账簿与您当前使用的系统保持同步。",
-          "prompt": "我想在评估期间将我们当前的会计系统镜像到 OpenBooks。请帮我完成设置。"
+          "prompt": "我想在评估期间将我们当前的会计系统镜像到 MA Medics ERP。请帮我完成设置。"
         },
         "spreadsheet": {
           "title": "从电子表格导入数据",

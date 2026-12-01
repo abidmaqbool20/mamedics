@@ -19,7 +19,7 @@ shipment's saved ship-to address.
 ## Carton labels
 
 Assign packed shipment lines to cartons, then choose **Carton labels** in the
-shipment drawer. OpenBooks prints one page for each distinct carton assigned
+shipment drawer. MA Medics ERP prints one page for each distinct carton assigned
 to a shipment line. Each label shows the shipment number, the carton number,
 the ship-to name and address, and a Code 128 barcode identifying that shipment
 and carton. The action is unavailable when no line has a carton assignment.

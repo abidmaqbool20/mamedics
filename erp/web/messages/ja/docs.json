@@ -16,7 +16,7 @@
   "home": {
     "title": "ドキュメント",
     "subtitle": "会計モデルを理解し、組織を構成し、日々のワークフローを実行し、別のシステムから安全に移行します。",
-    "eyebrow": "OpenBooks ヘルプセンター",
+    "eyebrow": "MA Medics ERP ヘルプセンター",
     "startHere": "ここから始める",
     "step": "ステップ {number}",
     "switchingTitle": "別のシステムから移行しますか？",
@@ -28,10 +28,10 @@
   "categories": {
     "getting-started": {
       "title": "はじめに",
-      "description": "OpenBooks の方向付けと中心概念。"
+      "description": "MA Medics ERP の方向付けと中心概念。"
     },
     "switching": {
-      "title": "OpenBooks への切り替え",
+      "title": "MA Medics ERP への切り替え",
       "description": "他の会計システムから移行するチーム向けの案内ガイド。"
     },
     "accounting": {
@@ -76,7 +76,7 @@
       "title": "最初のステップ"
     },
     "getting-started-using-openbooks": {
-      "title": "OpenBooks の使い方"
+      "title": "MA Medics ERP の使い方"
     },
     "switching-small-business": {
       "title": "中小企業システム"

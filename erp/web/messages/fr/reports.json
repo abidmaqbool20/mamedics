@@ -1076,7 +1076,7 @@
       },
       "billing_import_reconciliation": {
         "label": "Rapprochement d'import de facturation",
-        "description": "Rapprochement par import : MRR mensuel source face à OpenBooks, créances ouvertes par client et écarts bloquant la bascule."
+        "description": "Rapprochement par import : MRR mensuel source face à MA Medics ERP, créances ouvertes par client et écarts bloquant la bascule."
       },
       "shipment_labels": {
         "label": "Étiquettes d’expédition",
@@ -2717,7 +2717,7 @@
         "section": "Section",
         "ref": "Mois / client / enregistrement",
         "source_major": "Montant source",
-        "openbooks_major": "Montant OpenBooks",
+        "openbooks_major": "Montant MA Medics ERP",
         "diff_major": "Écart",
         "explanation": "Explication"
       },
@@ -3756,7 +3756,7 @@
     },
     "billing-import-reconciliation": {
       "name": "Rapprochement d’import de facturation",
-      "description": "Exécutions d’import : MRR par mois face à OpenBooks, créances clients ouvertes par client et blocages de la bascule."
+      "description": "Exécutions d’import : MRR par mois face à MA Medics ERP, créances clients ouvertes par client et blocages de la bascule."
     },
     "collection-recovery": {
       "name": "Recouvrement des encaissements",

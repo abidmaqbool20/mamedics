@@ -1,4 +1,5 @@
 import { createHash, createHmac, randomBytes, timingSafeEqual } from "node:crypto";
+import { BRAND } from "./brand";
 
 const BASE32 = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
 
@@ -96,7 +97,7 @@ export function totpProvisioningUri(input: {
   email: string;
   issuer?: string;
 }): string {
-  const issuer = input.issuer?.trim() || "OpenBooks";
+  const issuer = input.issuer?.trim() || BRAND.short;
   const label = `${issuer}:${input.email}`;
   const params = new URLSearchParams({
     secret: input.secret,

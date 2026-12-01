@@ -1,6 +1,6 @@
 {
   "title": "Importer l'historique de facturation",
-  "subtitle": "Importez clients, offres, abonnements, factures, paiements et usage depuis Chargebee, Recurly, Maxio ou Zuora dans OpenBooks, puis rapprochez avant la bascule.",
+  "subtitle": "Importez clients, offres, abonnements, factures, paiements et usage depuis Chargebee, Recurly, Maxio ou Zuora dans MA Medics ERP, puis rapprochez avant la bascule.",
   "newImport": "Nouvel import",
   "loading": "Chargement des imports…",
   "emptyTitle": "Aucun import de facturation",
@@ -47,7 +47,7 @@
   "tiesNo": "Le rapprochement présente des écarts — à revoir avant la bascule",
   "differencesEmpty": "Aucun écart.",
   "sourceValue": "Source",
-  "openbooksValue": "OpenBooks",
+  "openbooksValue": "MA Medics ERP",
   "close": "Fermer",
   "rerun": "Relancer",
   "rerunStarted": "Relance démarrée",

@@ -440,7 +440,7 @@
     "operatorDescription": "The platform console is reserved for platform operators. Your organization's settings live under Administration.",
     "backToDashboard": "Go to dashboard",
     "backToSignIn": "Go to sign in",
-    "updatedTitle": "OpenBooks has been updated",
+    "updatedTitle": "MA Medics ERP has been updated",
     "updatedDescription": "This page was loaded from an earlier version. Reload to continue with the current version.",
     "reload": "Reload"
   },
@@ -512,7 +512,7 @@
   "localNavigation": "Local navigation",
   "shortcuts": {
     "title": "Keyboard shortcuts",
-    "description": "Every keyboard shortcut in OpenBooks. Press ? to open this reference.",
+    "description": "Every keyboard shortcut in MA Medics ERP. Press ? to open this reference.",
     "scopes": {
       "form": "In this form",
       "page": "On this page",

@@ -76,7 +76,7 @@
     "applied": "Comando aplicado.",
     "failed": "No se pudo aplicar el comando.",
     "commandFailed": "El comando falló",
-    "confirmDestructive": "¿Aplicar el comando destructivo “{title}”? Esta acción sigue sujeta a los controles de OpenBooks."
+    "confirmDestructive": "¿Aplicar el comando destructivo “{title}”? Esta acción sigue sujeta a los controles de MA Medics ERP."
   },
   "entities": {
     "dueOn": "Vence {date}",

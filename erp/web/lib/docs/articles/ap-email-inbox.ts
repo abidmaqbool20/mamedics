@@ -34,8 +34,8 @@ each attachment becomes a capture for that entity.
 ## How inbound email works
 
 Email itself is received by an email provider you already use. The provider
-posts each message to OpenBooks through a webhook URL that is unique to one
-inbound address. OpenBooks then:
+posts each message to MA Medics ERP through a webhook URL that is unique to one
+inbound address. MA Medics ERP then:
 
 1. checks the address token in the URL (an unknown token is refused, an inactive
    address is refused);
@@ -74,7 +74,7 @@ stops working at once.
 ### Postmark
 
 1. In Postmark, open the server's inbound message stream and set the inbound
-   webhook URL to the webhook URL from OpenBooks.
+   webhook URL to the webhook URL from MA Medics ERP.
 2. To authenticate deliveries, add credentials to the URL, for example
    **https://inbound:SECRET@your-openbooks-host/api/inbound/ap/TOKEN**, and enter
    the same SECRET as the address's signing secret.
@@ -84,17 +84,17 @@ stops working at once.
 ### Mailgun
 
 1. Create a route that matches the receiving address and uses the action
-   **forward()** with the OpenBooks webhook URL. Attachments must arrive with the
+   **forward()** with the MA Medics ERP webhook URL. Attachments must arrive with the
    message; a **store()** route that sends download links instead is refused with
    that remedy.
 2. Copy Mailgun's webhook signing key into the address's signing secret.
-   OpenBooks checks the signature and rejects deliveries older than fifteen
+   MA Medics ERP checks the signature and rejects deliveries older than fifteen
    minutes.
 
 ### SendGrid
 
 1. Under Inbound Parse, add the receiving host and set the destination URL to the
-   OpenBooks webhook URL.
+   MA Medics ERP webhook URL.
 2. Leave **POST the raw, full MIME message** turned off; the parsed form carries
    the attachments.
 3. To authenticate deliveries, put credentials in the URL as described for
@@ -117,7 +117,7 @@ application/json:
 ~~~
 
 When the address has a signing secret, send the header
-**X-OpenBooks-Signature: sha256=HEX**, where HEX is the HMAC-SHA256 of the exact
+**X-MA Medics ERP-Signature: sha256=HEX**, where HEX is the HMAC-SHA256 of the exact
 request body under the secret. A message without a message id is identified by
 a digest of its sender, subject and attachments.
 

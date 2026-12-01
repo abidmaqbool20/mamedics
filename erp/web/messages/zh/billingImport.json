@@ -1,6 +1,6 @@
 {
   "title": "导入账单历史记录",
-  "subtitle": "将 Chargebee、Recurly、Maxio 或 Zuora 中的客户、套餐、订阅、发票、付款和用量引入 OpenBooks，并在切换前完成对账。",
+  "subtitle": "将 Chargebee、Recurly、Maxio 或 Zuora 中的客户、套餐、订阅、发票、付款和用量引入 MA Medics ERP，并在切换前完成对账。",
   "newImport": "新建导入",
   "loading": "正在加载导入记录…",
   "emptyTitle": "暂无账单导入",
@@ -47,7 +47,7 @@
   "tiesNo": "对账存在差异 — 切换前请检查",
   "differencesEmpty": "无差异。",
   "sourceValue": "来源",
-  "openbooksValue": "OpenBooks",
+  "openbooksValue": "MA Medics ERP",
   "close": "关闭",
   "rerun": "重新运行",
   "rerunStarted": "已开始重新运行",
