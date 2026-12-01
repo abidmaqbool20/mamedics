@@ -12,6 +12,7 @@ Tokens: {{root}}  relative path to the site root
         {{year}}  current year
 """
 import datetime
+import hashlib
 import json
 import os
 import re
@@ -324,6 +325,23 @@ def layout(meta, body, rel):
 """
 
 
+ASSET_REF = re.compile(r'((?:href|src)="[^"]*?)((?:assets/[^"?#]+|favicon\.ico))"')
+
+
+def fingerprint(html, rel):
+    """Append a content hash to local asset URLs so caches refresh when files change."""
+    def sub(m):
+        target = (DIST / rel).parent / (m.group(1).split('"', 1)[1] + m.group(2))
+        if m.group(1).split('"', 1)[1].startswith("/"):
+            target = DIST / (m.group(1).split('"', 1)[1].lstrip("/") + m.group(2))
+        try:
+            digest = hashlib.sha256(target.resolve().read_bytes()).hexdigest()[:10]
+        except OSError:
+            return m.group(0)
+        return f'{m.group(1)}{m.group(2)}?v={digest}"'
+    return ASSET_REF.sub(sub, html)
+
+
 TOKEN = re.compile(r"\{\{\s*([^}]+?)\s*\}\}")
 
 
@@ -385,7 +403,7 @@ def main():
             raise SystemExit(f"{rel}: contains an em dash")
         out = DIST / rel
         out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(html, encoding="utf-8")
+        out.write_text(fingerprint(html, rel), encoding="utf-8")
         if rel != "404.html":
             lastmod = datetime.date.fromtimestamp(path.stat().st_mtime).isoformat()
             urls.append((SITE["url"].rstrip("/") + "/" + ("" if rel == "index.html" else rel), lastmod))
