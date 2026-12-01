@@ -1,38 +1,48 @@
 name: erp
 
+# Deploys the ERP to production on pushes to master (Docker build, database
+# migrations, rolling restart, health check). Pull requests run the static
+# checks, typecheck and lint. Everything runs on the self-hosted runner on
+# the MA Medics server, so no GitHub-hosted minutes are used.
+
 on:
   push:
     branches: [master]
-    paths: ["erp/**", ".github/workflows/erp.yml"]
+    paths: ["erp/**", "deploy/erp.sh", ".github/workflows/erp.yml"]
   pull_request:
     paths: ["erp/**", ".github/workflows/erp.yml"]
   workflow_dispatch:
-
-concurrency:
-  group: erp-${{ github.ref }}
-  cancel-in-progress: true
 
 permissions:
   contents: read
 
 jobs:
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
+    runs-on: [self-hosted, mamedics-prod]
+    timeout-minutes: 60
+    concurrency:
+      group: erp-deploy
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and deploy
+        run: deploy/erp.sh "${GITHUB_SHA::7}"
+
   check:
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
+    # Never run code from forks on the production server
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: [self-hosted, mamedics-prod]
+    timeout-minutes: 45
+    concurrency:
+      group: erp-check-${{ github.ref }}
+      cancel-in-progress: true
     defaults:
       run:
         working-directory: erp
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-          cache: npm
-          cache-dependency-path: erp/package-lock.json
-      - run: npm ci
-      - name: Static checks
-        run: npm run check:static
-      - name: Typecheck
-        run: npm run typecheck --workspaces --if-present && npm run typecheck:scripts
-      - name: Lint
-        run: npm run lint
+      - name: Install
+        run: docker run --rm -u "$(id -u):$(id -g)" -v "$PWD:/w" -w /w -e npm_config_cache=/w/.npm-cache node:24 npm ci --no-audit --no-fund
+      - name: Static checks, typecheck and lint
+        run: docker run --rm -u "$(id -u):$(id -g)" -v "$PWD:/w" -w /w node:24 sh -c "npm run check:static && npm run typecheck --workspaces --if-present && npm run typecheck:scripts && npm run lint"

@@ -1,38 +1,37 @@
 name: website
 
+# Builds the website on every change and deploys it to production on pushes
+# to master. Runs on the self-hosted runner on the MA Medics server, so no
+# GitHub-hosted minutes are used.
+
 on:
   push:
     branches: [master]
-    paths: ["website/**", ".github/workflows/website.yml"]
+    paths: ["website/**", "deploy/website.sh", ".github/workflows/website.yml"]
   pull_request:
-    paths: ["website/**", ".github/workflows/website.yml"]
+    paths: ["website/**", "deploy/website.sh", ".github/workflows/website.yml"]
   workflow_dispatch:
 
 concurrency:
   group: website-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
 
 jobs:
-  build:
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    defaults:
-      run:
-        working-directory: website
+  build-deploy:
+    # Never run code from forks on the production server
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: [self-hosted, mamedics-prod]
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - name: Build site
-        run: python3 build.py
       - name: Check for em and en dashes in sources
-        run: "! grep -rnP '\\x{2014}|\\x{2013}' src"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: website-dist
-          path: website/dist
-          retention-days: 14
+        run: "! grep -rnP '\\x{2014}|\\x{2013}' website/src"
+      - name: Build
+        if: github.event_name == 'pull_request'
+        run: cd website && python3 build.py
+      - name: Deploy to production
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
+        run: deploy/website.sh "${GITHUB_SHA::7}"

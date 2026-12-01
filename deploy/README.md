@@ -1,0 +1,75 @@
+# Production deployment
+
+Everything runs on one server, `vps-db897ffb.vps.ovh.ca` (139.99.106.21, Ubuntu 26.04),
+behind Cloudflare.
+
+| Site | Served by | Source |
+| --- | --- | --- |
+| https://mamedics.com (www redirects) | nginx, static files in `/var/www/mamedics/current` | `website/` |
+| https://erp.mamedics.com | nginx reverse proxy to Docker Compose on 127.0.0.1:4780 | `erp/` |
+
+## Automatic deploys
+
+A GitHub Actions **self-hosted runner** (`mamedics-prod`) runs on the server as the `deploy`
+user, so no GitHub-hosted minutes are used.
+
+- Push to `master` touching `website/**` runs `.github/workflows/website.yml`, which calls
+  `deploy/website.sh`: build, publish to a new release folder, switch `current` atomically,
+  keep the last 5 releases, smoke test.
+- Push to `master` touching `erp/**` runs `.github/workflows/erp.yml`, which calls
+  `deploy/erp.sh`: pin the current stable Chromium for the PDF renderer, build
+  `mamedics-erp:<sha>`, run migrations (bootstrap), restart web and worker, wait for
+  `/api/v1/health`, keep the last 3 images.
+- Pull requests from branches in this repository build the website or run ERP checks. Pull
+  requests from forks never run on the server, and GitHub requires approval for all outside
+  contributors.
+
+Manual deploy or rollback, on the server:
+
+```bash
+sudo -u deploy /srv/mamedics/repo/deploy/website.sh            # deploy current checkout
+ls /var/www/mamedics/releases                                   # website rollback:
+sudo -u deploy ln -sfn /var/www/mamedics/releases/<release> /var/www/mamedics/current
+docker images mamedics-erp                                      # ERP rollback: set
+sudo -u deploy nano /etc/mamedics/erp.env                       # OPENBOOKS_IMAGE=mamedics-erp:<old-sha>
+cd /srv/mamedics/repo/erp && sudo -u deploy docker compose -p mamedics-erp --env-file /etc/mamedics/erp.env up -d
+```
+
+## Server layout
+
+| Path | Purpose |
+| --- | --- |
+| `/etc/mamedics/erp.env` | ERP secrets and settings (owner `deploy`, mode 600) |
+| `/etc/mamedics/cloudflare.env` | Cloudflare API token, zone and account IDs (root only) |
+| `/etc/letsencrypt/cloudflare.ini` | Token for certbot DNS validation (root only) |
+| `/var/www/mamedics/releases`, `current` | Website releases and the live symlink |
+| `/srv/mamedics/repo` | Checkout for manual operations |
+| `/srv/mamedics/cache` | Cached Chromium pins |
+| `/home/deploy/actions-runner` | GitHub runner (systemd service `actions.runner.*`) |
+
+## TLS and Cloudflare
+
+- DNS: `mamedics.com` and `erp.mamedics.com` A records and a `www` CNAME, all proxied.
+- Cloudflare SSL mode **Full (strict)**, Always Use HTTPS, minimum TLS 1.2.
+- Origin certificate from Let's Encrypt via the Cloudflare DNS challenge, renewed automatically
+  by `certbot.timer`; nginx reloads after renewal.
+
+## Security
+
+- SSH: user `ubuntu` only, key or password, no root login, 3 attempts per connection,
+  fail2ban (1 hour ban, 1 week for repeat offenders).
+- Firewall (ufw): SSH open; ports 80 and 443 accept **Cloudflare only**, so the origin cannot
+  be reached directly. `mamedics-cloudflare-ips` refreshes the ranges weekly (nginx real IP and
+  firewall).
+- nginx: version hidden, HSTS, CSP on the website, nosniff, frame and referrer policies,
+  unknown hosts rejected.
+- Docker services bind to 127.0.0.1 only; logs rotated; secrets generated with `openssl rand`.
+- Kernel network hardening (`/etc/sysctl.d/99-mamedics-hardening.conf`) and unattended
+  security upgrades.
+
+Config files in `deploy/nginx/` and `deploy/cloudflare-ips.sh` are the sources for the
+server copies. nginx changes are applied manually:
+
+```bash
+sudo cp deploy/nginx/mamedics.conf /etc/nginx/sites-available/ && sudo nginx -t && sudo systemctl reload nginx
+```

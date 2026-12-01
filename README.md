@@ -16,7 +16,8 @@ CI and conventions.
 
 ```
 .
-├── .github/            CI workflows, Dependabot, code owners, PR template
+├── .github/            CI/CD workflows, Dependabot, code owners, PR template
+├── deploy/             Production deploy scripts, nginx config, server docs
 ├── erp/                ERP application (npm workspaces: schema, engine, web, packages/*)
 ├── website/            Marketing website generator
 │   ├── src/pages/      Page content (HTML fragments with front matter)
@@ -60,14 +61,19 @@ Configuration, database setup and running the application are documented in
 [`erp/README.md`](erp/README.md). Copy `erp/.env.example` to `erp/.env` and never commit real
 credentials. `erp/.env.compose` and `erp/compose.override.yaml` are local only and ignored.
 
-## Continuous integration
+## Continuous integration and deployment
 
-Workflows in [`.github/workflows`](.github/workflows) run only when their project changes:
+Every push to `master` deploys automatically to production, using a self-hosted GitHub Actions
+runner on the MA Medics server (no GitHub-hosted minutes):
 
 | Workflow | Trigger | What it does |
 | --- | --- | --- |
-| `website.yml` | changes under `website/` | Builds the site and uploads `dist/` as an artifact |
-| `erp.yml` | changes under `erp/` | Installs dependencies, runs static checks, typecheck and lint |
+| `website.yml` | changes under `website/` | Builds the site and publishes it to https://mamedics.com |
+| `erp.yml` | changes under `erp/` | Builds the ERP image, migrates and restarts https://erp.mamedics.com |
+
+Pull requests from branches in this repository build or check the affected project without
+deploying. Server layout, rollback and security are documented in
+[`deploy/README.md`](deploy/README.md).
 
 The upstream openbooks workflows are kept in `erp/.github/` for reference. GitHub does not run
 workflows from subfolders, so they are inactive here.
