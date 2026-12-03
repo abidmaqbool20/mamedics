@@ -165,6 +165,8 @@ def layout(meta, body, rel):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="{{{{root}}}}assets/js/gtm.js"></script>
+<script async src="https://www.googletagmanager.com/gtm.js?id={{{{site.gtmId}}}}"></script>
 <title>{title}</title>
 <meta name="description" content="{desc}">
 {robots}
@@ -198,6 +200,7 @@ def layout(meta, body, rel):
 {schema}
 </head>
 <body class="{body_class}" data-wa="{{{{site.whatsapp}}}}" data-email="{{{{site.email}}}}" data-turnstile="{{{{site.turnstileSiteKey}}}}">
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id={{{{site.gtmId}}}}" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
 <a class="skip" href="#main">Skip to content</a>
 <div class="progress" aria-hidden="true"></div>
 <svg class="svg-defs" aria-hidden="true" focusable="false"><defs>
