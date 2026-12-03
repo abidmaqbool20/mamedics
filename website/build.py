@@ -553,7 +553,6 @@ def write_robots(base):
 def write_sitemap(urls):
     (DIST / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
-        '<?xml-stylesheet type="text/xsl" href="/sitemap.xsl"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
         'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
         + "".join(
@@ -562,7 +561,6 @@ def write_sitemap(urls):
                if u == SITE["url"] + "/" else "")
             + "  </url>\n" for u, m in urls)
         + "</urlset>\n", encoding="utf-8")
-    shutil.copy2(SRC / "sitemap.xsl", DIST / "sitemap.xsl")
 
 
 def main():
@@ -608,6 +606,8 @@ def main():
         if rel != "404.html":
             urls.append((base + "/" + seo.clean_path(rel), meta["lastmod"]))
 
+    # Home page first, then the rest in path order.
+    urls.sort(key=lambda u: (u[0] != base + "/", u[0]))
     write_sitemap(urls)
     write_robots(base)
     write_llms(pages, base)
