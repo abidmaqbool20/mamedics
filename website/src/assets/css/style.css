@@ -687,3 +687,21 @@ table.compare { width: 100%; border-collapse: collapse; min-width: 620px; font-s
   .marquee-track { flex-wrap: wrap; width: auto; }
   .marquee-track > [aria-hidden="true"] { display: none; }
 }
+
+/* Key takeaways (answer-first summary at the top of guides) */
+.takeaways { position: relative; margin: 0 0 36px; padding: 24px 28px 22px; border-radius: var(--radius); background: linear-gradient(#fff, #fff) padding-box, var(--grad) border-box; border: 1.5px solid transparent; box-shadow: var(--shadow); }
+.takeaways h2 { margin: 0 0 10px; font-size: 1.15rem; }
+.takeaways ul { margin: 0; padding-left: 1.2em; }
+.takeaways li { margin: 6px 0; color: var(--ink-2); }
+.takeaways li::marker { color: var(--link); }
+
+/* HTML sitemap */
+.sitemap-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 24px; }
+.sitemap-group { background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 26px 28px; }
+.sitemap-group h2 { font-size: 1.15rem; margin: 0 0 14px; }
+.sitemap-list { list-style: none; margin: 0; padding: 0; }
+.sitemap-list li { padding: 10px 0; border-top: 1px solid var(--line); }
+.sitemap-list li:first-child { border-top: 0; padding-top: 0; }
+.sitemap-list a { color: var(--ink); text-decoration: none; }
+.sitemap-list a:hover strong { color: var(--link); }
+.sitemap-list small { display: block; font-size: .86rem; line-height: 1.5; color: var(--ink-3); margin-top: 2px; }

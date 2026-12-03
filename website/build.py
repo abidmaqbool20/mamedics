@@ -13,10 +13,12 @@ Tokens: {{root}}  relative path to the site root
 """
 import datetime
 import hashlib
+import html as htmllib
 import json
 import os
 import re
 import shutil
+import subprocess
 import sys
 from pathlib import Path
 
@@ -152,7 +154,7 @@ def render_nav(active):
 
 def layout(meta, body, rel):
     base = SITE["url"].rstrip("/")
-    canonical = base + "/" + ("" if rel == "index.html" else rel)
+    canonical = base + "/" + seo.clean_path(rel)
     title = f'{meta["title"]} | {SITE["name"]}' if meta.get("title") else f'{SITE["name"]} | {SITE["tagline"]}'
     desc = meta.get("description", "")
     body_class = meta.get("bodyclass", "")
@@ -171,6 +173,14 @@ def layout(meta, body, rel):
 <meta name="description" content="{desc}">
 {robots}
 <link rel="canonical" href="{canonical}">
+<link rel="alternate" hreflang="en-pk" href="{canonical}">
+<link rel="alternate" hreflang="x-default" href="{canonical}">
+<link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
+<meta name="author" content="{SITE['name']}">
+<meta name="geo.region" content="PK-PB">
+<meta name="geo.placename" content="{SITE['city']}, {SITE['country']}">
+<meta name="geo.position" content="{SITE['mapLat']};{SITE['mapLng']}">
+<meta name="ICBM" content="{SITE['mapLat']}, {SITE['mapLng']}">
 <meta property="og:type" content="{og_type}">
 <meta property="og:locale" content="en_PK">
 <meta property="og:site_name" content="{SITE['name']}">
@@ -178,6 +188,7 @@ def layout(meta, body, rel):
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{canonical}">
 <meta property="og:image" content="{base}/assets/img/logo.png">
+<meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1536">
 <meta property="og:image:height" content="1024">
 <meta property="og:image:alt" content="MA Medics, human and veterinary ultrasound">
@@ -315,6 +326,8 @@ def layout(meta, body, rel):
         <a href="{{{{root}}}}warranty.html">Warranty Policy</a>
         <a href="{{{{root}}}}terms.html">Terms of Sale</a>
         <a href="{{{{root}}}}privacy-policy.html">Privacy Policy</a>
+        <a href="{{{{root}}}}sitemap.html">Sitemap</a>
+        <a href="/sitemap.xml" download="mamedics-sitemap.xml" type="application/xml">Download XML Sitemap</a>
       </nav>
     </div>
     <p class="disclaimer">Toshiba, Canon, GE, Hitachi, Aloka, Fujifilm, Siemens, Mindray, SonoScape, Chison and other names are trademarks of their respective owners. {SITE['name']} is an independent supplier and service provider and is not affiliated with or authorised by these manufacturers unless stated in writing.</p>
@@ -378,6 +391,180 @@ def parse(text, rel):
     return meta, text[m.end():]
 
 
+LOCAL_PAGE_LINK = re.compile(r'(href=")((?:\./|(?:\.\./)+|/)?)([^"#?:]*?)\.html((?:[?#][^"]*)?)"')
+
+
+def clean_links(html):
+    """Drop .html from internal page links: /about, ../services/probe-repair, ./ for the home page."""
+    def sub(m):
+        prefix, path, tail = m.group(2), m.group(3), m.group(4)
+        if path == "index" or path.endswith("/index"):
+            path = path[:-5]
+            return f'{m.group(1)}{prefix or "./"}{path}{tail}"'
+        return f'{m.group(1)}{prefix}{path}{tail}"'
+    return LOCAL_PAGE_LINK.sub(sub, html)
+
+
+def last_modified(path, meta):
+    """Front matter 'modified' wins, then the file's last git commit date, then its mtime."""
+    if meta.get("modified"):
+        return meta["modified"]
+    try:
+        out = subprocess.run(["git", "log", "-1", "--format=%cs", "--", str(path)], cwd=HERE,
+                             capture_output=True, text=True, timeout=10).stdout.strip()
+        if out:
+            return out
+    except (OSError, subprocess.SubprocessError):
+        pass
+    return datetime.date.fromtimestamp(path.stat().st_mtime).isoformat()
+
+
+# Human sitemap groups: (heading, [rel paths]). Pages not listed fall into "More".
+SITEMAP_GROUPS = [
+    ("Main pages", ["index.html", "products.html", "services.html", "about.html", "contact.html"]),
+    ("Ultrasound products", ["products/ultrasound-machines.html", "products/probes.html",
+                             "products/wireless-doppler.html", "refurbishment-standard.html"]),
+    ("Repair and maintenance services", ["services/probe-repair.html", "services/hardware-repair.html",
+                                         "services/software-services.html", "services/doorstep-maintenance.html"]),
+    ("Solutions", ["for-doctors.html", "veterinary-ultrasound.html", "dealers-and-vendors.html",
+                   "service-areas.html"]),
+    ("Guides and answers", ["resources.html", "resources/ultrasound-machine-buying-guide.html",
+                            "resources/ultrasound-machine-price-guide.html",
+                            "resources/ultrasound-probe-care-guide.html", "faq.html"]),
+    ("Quotes and bookings", ["request-quote.html", "book-service.html"]),
+    ("Policies", ["warranty.html", "terms.html", "privacy-policy.html"]),
+]
+
+SITEMAP_META = {
+    "title": "Sitemap",
+    "description": "Every page on the MA Medics website: human and veterinary ultrasound machines, probes, "
+                   "repair services, guides, FAQs, quotes and policies.",
+    "nav": "",
+    "bodyclass": "",
+}
+
+
+def sitemap_body(pages):
+    by_rel = {rel: meta for rel, meta, _ in pages}
+    listed, groups = set(), []
+    for heading, rels in SITEMAP_GROUPS:
+        items = [r for r in rels if r in by_rel]
+        listed.update(items)
+        groups.append((heading, items))
+    rest = [r for r in by_rel if r not in listed and r not in ("404.html", "sitemap.html")]
+    if rest:
+        groups.append(("More", rest))
+    cards = []
+    for heading, rels in groups:
+        links = "".join(
+            f'<li><a href="{{{{root}}}}{r}"><strong>{htmllib.escape(by_rel[r].get("title") or SITE["name"])}</strong></a>'
+            f'<small>{htmllib.escape(by_rel[r].get("description", ""))}</small></li>' for r in rels)
+        cards.append(f'<div class="sitemap-group reveal"><h2>{heading}</h2><ul class="sitemap-list">{links}</ul></div>')
+    return f"""
+<section class="page-hero">
+  <div class="container">
+    <nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="{{{{root}}}}index.html">Home</a></li><li aria-current="page">Sitemap</li></ol></nav>
+    <h1>Sitemap</h1>
+    <p class="lead">Every page on the {SITE['name']} website in one place. Search engines and AI assistants can use the
+    <a href="/sitemap.xml">XML sitemap</a> and the <a href="/llms.txt">llms.txt summary</a>.</p>
+    <p><a class="btn btn-outline" href="/sitemap.xml" download="mamedics-sitemap.xml" type="application/xml">Download XML Sitemap {{{{icon:arrow}}}}</a></p>
+  </div>
+</section>
+<section class="section">
+  <div class="container sitemap-grid">{"".join(cards)}</div>
+</section>
+"""
+
+
+def page_text(body):
+    """Readable plain text of a page body for llms-full.txt."""
+    body = re.sub(r"<(script|style|svg|form|nav)\b.*?</\1>", " ", body, flags=re.S)
+    body = re.sub(r"\{\{[^}]+\}\}", " ", body)
+    body = re.sub(r"<h([1-3])[^>]*>(.*?)</h\1>", lambda m: "\n\n" + "#" * (int(m.group(1)) + 1) + " "
+                  + re.sub(r"<[^>]+>", "", m.group(2)).strip() + "\n", body, flags=re.S)
+    body = re.sub(r"<summary>(.*?)</summary>", r"\n\nQ: \1\nA: ", body, flags=re.S)
+    body = re.sub(r"<li[^>]*>", "\n- ", body)
+    body = re.sub(r"</(p|li|div|section|ul|ol|details|tr)>", "\n", body)
+    body = re.sub(r"<[^>]+>", " ", body)
+    body = htmllib.unescape(body)
+    lines = [re.sub(r"[ \t]+", " ", ln).strip() for ln in body.splitlines()]
+    return re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).strip()
+
+
+def write_llms(pages, base):
+    by_rel = {rel: meta for rel, meta, _ in pages}
+    def line(r):
+        m = by_rel[r]
+        return f"- [{m.get('title') or SITE['name']}]({base}/{seo.clean_path(r)}): {m.get('description', '')}"
+    sections = []
+    for heading, rels in SITEMAP_GROUPS:
+        items = [line(r) for r in rels if r in by_rel]
+        if items:
+            sections.append(f"## {heading}\n\n" + "\n".join(items))
+    facts = f"""# {SITE['name']}
+
+> {SITE['name']} supplies new and refurbished human and veterinary ultrasound machines, ultrasound probes
+> (transducers) and wireless color Doppler scanners in Pakistan, and repairs and maintains them nationwide:
+> probe repair, board level hardware repair, software and DICOM services, and doorstep maintenance (AMC).
+
+Key facts:
+
+- Serves human healthcare (hospitals, diagnostic centres, clinics, doctors) and veterinary practice
+  (vets, animal hospitals, dairy and livestock farms, equine practices, veterinary universities).
+- Head office: {SITE['street']}, {SITE['region']}, {SITE['country']}. Sales and service across all of Pakistan.
+- Phone and WhatsApp: {SITE['phone']} and {SITE['phone2']}. Email: {SITE['email']}.
+- Hours: {SITE['hours']} (Pakistan Standard Time).
+- Prices are quoted per configuration; request a quote at {base}/request-quote. Book repairs at {base}/book-service.
+- Independent supplier and service provider; not affiliated with equipment manufacturers unless stated in writing.
+"""
+    (DIST / "llms.txt").write_text(facts + "\n" + "\n\n".join(sections)
+                                    + f"\n\n## Optional\n\n- [Full text of every page]({base}/llms-full.txt)\n",
+                                    encoding="utf-8")
+    full = [facts]
+    for rel, meta, body in pages:
+        if rel == "404.html":
+            continue
+        full.append(f"\n---\n\n# {meta.get('title') or SITE['name']}\n\nURL: {base}/{seo.clean_path(rel)}\n\n"
+                    f"{meta.get('description', '')}\n\n{page_text(body)}\n")
+    (DIST / "llms-full.txt").write_text("".join(full), encoding="utf-8")
+
+
+ROBOTS_AI_AGENTS = [
+    "Googlebot", "Bingbot", "Applebot", "DuckDuckBot", "YandexBot",
+    "OAI-SearchBot", "ChatGPT-User", "GPTBot",
+    "Claude-SearchBot", "Claude-User", "ClaudeBot",
+    "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot-Extended",
+    "meta-externalagent", "Amazonbot", "MistralAI-User", "DuckAssistBot",
+]
+
+
+def write_robots(base):
+    rules = "Allow: /\nDisallow: /api/\nDisallow: /404\n"
+    agents = "".join(f"User-agent: {a}\n" for a in ROBOTS_AI_AGENTS)
+    (DIST / "robots.txt").write_text(
+        f"# {SITE['name']}: {base}/\n"
+        "# Search engines and AI answer engines are welcome to crawl, index and cite this site.\n"
+        "# Business systems (erp., webmail.) are separate hosts with their own robots.txt that block all crawling.\n\n"
+        f"User-agent: *\n{rules}\n"
+        f"# Named search and AI assistant crawlers\n{agents}{rules}\n"
+        f"Sitemap: {base}/sitemap.xml\n", encoding="utf-8")
+
+
+def write_sitemap(urls):
+    (DIST / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<?xml-stylesheet type="text/xsl" href="/sitemap.xsl"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+        'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
+        + "".join(
+            f"  <url>\n    <loc>{u}</loc>\n    <lastmod>{m}</lastmod>\n"
+            + (f"    <image:image><image:loc>{SITE['url']}/assets/img/logo.png</image:loc></image:image>\n"
+               if u == SITE["url"] + "/" else "")
+            + "  </url>\n" for u, m in urls)
+        + "</urlset>\n", encoding="utf-8")
+    shutil.copy2(SRC / "sitemap.xsl", DIST / "sitemap.xsl")
+
+
 def main():
     if DIST.exists():
         shutil.rmtree(DIST)
@@ -386,6 +573,7 @@ def main():
     (DIST / "site.webmanifest").write_text(json.dumps({
         "name": SITE["name"],
         "short_name": SITE["name"],
+        "description": SITE["tagline"],
         "icons": [
             {"src": "/assets/img/icon-192.png", "sizes": "192x192", "type": "image/png"},
             {"src": "/assets/img/icon-512.png", "sizes": "512x512", "type": "image/png"},
@@ -394,28 +582,37 @@ def main():
         "background_color": "#000000",
         "display": "standalone",
         "start_url": "/",
+        "lang": "en-PK",
     }, indent=2) + "\n", encoding="utf-8")
-    urls = []  # (url, lastmod)
+    base = SITE["url"].rstrip("/")
+
+    pages = []  # (rel, meta, body)
     for path in sorted(PAGES.rglob("*.html")):
         rel = path.relative_to(PAGES).as_posix()
         meta, body = parse(path.read_text(encoding="utf-8"), rel)
+        meta["lastmod"] = last_modified(path, meta)
+        pages.append((rel, meta, body))
+    sitemap_meta = dict(SITEMAP_META, lastmod=max(m["lastmod"] for _, m, _ in pages))
+    pages.append(("sitemap.html", sitemap_meta, sitemap_body(pages)))
+
+    urls = []  # (url, lastmod)
+    for rel, meta, body in pages:
         # The error page is served at arbitrary URLs, so it links from the site root.
         root = "/" if rel == "404.html" else ("../" * rel.count("/") or "./")
         html = resolve(layout(meta, body, rel), root, rel)
-        if "—" in html:
-            raise SystemExit(f"{rel}: contains an em dash")
+        if "—" in html or "–" in html:
+            raise SystemExit(f"{rel}: contains an em or en dash")
         out = DIST / rel
         out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(fingerprint(html, rel), encoding="utf-8")
+        out.write_text(clean_links(fingerprint(html, rel)), encoding="utf-8")
         if rel != "404.html":
-            lastmod = datetime.date.fromtimestamp(path.stat().st_mtime).isoformat()
-            urls.append((SITE["url"].rstrip("/") + "/" + ("" if rel == "index.html" else rel), lastmod))
-    (DIST / "sitemap.xml").write_text(
-        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        + "".join(f"  <url><loc>{u}</loc><lastmod>{m}</lastmod></url>\n" for u, m in urls)
-        + "</urlset>\n", encoding="utf-8")
-    (DIST / "robots.txt").write_text(
-        f"User-agent: *\nAllow: /\nSitemap: {SITE['url'].rstrip('/')}/sitemap.xml\n", encoding="utf-8")
+            urls.append((base + "/" + seo.clean_path(rel), meta["lastmod"]))
+
+    write_sitemap(urls)
+    write_robots(base)
+    write_llms(pages, base)
+    if SITE.get("indexNowKey"):
+        (DIST / f"{SITE['indexNowKey']}.txt").write_text(SITE["indexNowKey"], encoding="utf-8")
     print(f"Built {len(urls) + 1} pages into {DIST}")
 
 

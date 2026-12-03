@@ -43,3 +43,20 @@ fi
 code=$(curl -s -o /dev/null -w '%{http_code}' --resolve mamedics.com:443:127.0.0.1 https://mamedics.com/ || true)
 [ "$code" = "200" ] || { echo "Smoke test failed: HTTP $code"; exit 1; }
 echo "Website deployed (HTTP $code)"
+
+# IndexNow: tell Bing, Yandex and other IndexNow engines (Bing also feeds
+# ChatGPT and Copilot search) that pages changed. Best effort, never fails the deploy.
+KEY=$(python3 -c 'import json;print(json.load(open("site.json")).get("indexNowKey",""))')
+if [ -n "$KEY" ] && [ -f "$WEB_ROOT/current/$KEY.txt" ]; then
+  python3 - "$KEY" "$WEB_ROOT/current/sitemap.xml" > /tmp/indexnow.json <<'PY'
+import json, re, sys
+key, sitemap = sys.argv[1], sys.argv[2]
+urls = re.findall(r"<loc>(.*?)</loc>", open(sitemap, encoding="utf-8").read())
+print(json.dumps({"host": "mamedics.com", "key": key,
+                  "keyLocation": f"https://mamedics.com/{key}.txt", "urlList": urls}))
+PY
+  status=$(curl -s -o /dev/null -w '%{http_code}' -m 20 -H 'Content-Type: application/json; charset=utf-8' \
+    --data @/tmp/indexnow.json https://api.indexnow.org/indexnow || true)
+  rm -f /tmp/indexnow.json
+  echo "IndexNow submitted (HTTP $status)"
+fi

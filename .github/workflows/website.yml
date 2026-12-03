@@ -27,6 +27,9 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Full history: the sitemap's lastmod comes from each page's last commit
+          fetch-depth: 0
       - name: Check for em and en dashes in sources
         run: "! grep -rnP '\\x{2014}|\\x{2013}' website/src"
       - name: Build
