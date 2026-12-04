@@ -163,7 +163,7 @@ def layout(meta, body, rel):
     robots = ('<meta name="robots" content="noindex, follow">' if rel == "404.html" else
               '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">')
     return f"""<!doctype html>
-<html lang="en">
+<html lang="en-PK">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -479,7 +479,6 @@ def sitemap_body(pages):
 def page_text(body):
     """Readable plain text of a page body for llms-full.txt."""
     body = re.sub(r"<(script|style|svg|form|nav)\b.*?</\1>", " ", body, flags=re.S)
-    body = re.sub(r"\{\{[^}]+\}\}", " ", body)
     body = re.sub(r"<h([1-3])[^>]*>(.*?)</h\1>", lambda m: "\n\n" + "#" * (int(m.group(1)) + 1) + " "
                   + re.sub(r"<[^>]+>", "", m.group(2)).strip() + "\n", body, flags=re.S)
     body = re.sub(r"<summary>(.*?)</summary>", r"\n\nQ: \1\nA: ", body, flags=re.S)
@@ -525,16 +524,16 @@ Key facts:
         if rel == "404.html":
             continue
         full.append(f"\n---\n\n# {meta.get('title') or SITE['name']}\n\nURL: {base}/{seo.clean_path(rel)}\n\n"
-                    f"{meta.get('description', '')}\n\n{page_text(body)}\n")
+                    f"{meta.get('description', '')}\n\n{page_text(resolve(body, '/', rel))}\n")
     (DIST / "llms-full.txt").write_text("".join(full), encoding="utf-8")
 
 
 ROBOTS_AI_AGENTS = [
     "Googlebot", "Bingbot", "Applebot", "DuckDuckBot", "YandexBot",
-    "OAI-SearchBot", "ChatGPT-User", "GPTBot",
-    "Claude-SearchBot", "Claude-User", "ClaudeBot",
-    "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot-Extended",
-    "meta-externalagent", "Amazonbot", "MistralAI-User", "DuckAssistBot",
+    "OAI-SearchBot", "ChatGPT-User",
+    "Claude-SearchBot", "Claude-User",
+    "PerplexityBot", "Perplexity-User",
+    "MistralAI-User", "DuckAssistBot",
 ]
 
 

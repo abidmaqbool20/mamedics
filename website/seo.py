@@ -10,8 +10,7 @@ breadcrumb trail. Pages opt into additional types through front matter:
     pagetype: <type>       WebPage subtype (AboutPage, ContactPage, CollectionPage)
     audience: <text>       Audience for the Service node (defaults to human and veterinary)
 
-Any page whose body holds <details class="faq-item"> questions also gets an
-FAQPage node, so answer engines can quote each answer on its own. URLs are
+Supplementary FAQ sections are WebPageElements with visible questions and answers. URLs are
 the clean, extensionless form (/about, /services/probe-repair).
 """
 import html
@@ -39,10 +38,10 @@ KNOWS_ABOUT = [
 
 CATALOG = {
     "Ultrasound equipment": [
-        ("Product", "New and refurbished ultrasound machines", "products/ultrasound-machines.html"),
-        ("Product", "Ultrasound probes and transducers", "products/probes.html"),
-        ("Product", "Wireless color Doppler ultrasound scanners", "products/wireless-doppler.html"),
-        ("Product", "Veterinary ultrasound machines and probes", "veterinary-ultrasound.html"),
+        ("OfferCatalog", "New and refurbished ultrasound machines", "products/ultrasound-machines.html"),
+        ("OfferCatalog", "Ultrasound probes and transducers", "products/probes.html"),
+        ("OfferCatalog", "Wireless color Doppler ultrasound scanners", "products/wireless-doppler.html"),
+        ("OfferCatalog", "Veterinary ultrasound machines and probes", "veterinary-ultrasound.html"),
     ],
     "Ultrasound services": [
         ("Service", "Ultrasound probe repair", "services/probe-repair.html"),
@@ -104,6 +103,18 @@ def graph(site, meta, body, rel, canonical, title):
         {"@type": "AdministrativeArea", "name": p} for p in PROVINCES] + [
         {"@type": "City", "name": c} for c in CITIES]
 
+    catalog_groups = []
+    for group, items in CATALOG.items():
+        entries = []
+        for kind, name, href in items:
+            url = f"{base}/{clean_path(href)}"
+            entry = {"@type": kind, "name": name, "url": url}
+            if kind == "Service":
+                entry["@id"] = url + "#service"
+                entry = {"@type": "Offer", "itemOffered": entry}
+            entries.append(entry)
+        catalog_groups.append({"@type": "OfferCatalog", "name": group, "itemListElement": entries})
+
     nodes = [
         {
             "@type": "Organization", "@id": org_id, "name": site["name"], "url": base + "/",
@@ -113,10 +124,10 @@ def graph(site, meta, body, rel, canonical, title):
             "areaServed": {"@type": "Country", "name": "Pakistan"}, "knowsAbout": KNOWS_ABOUT,
             "knowsLanguage": ["en", "ur"],
             "contactPoint": [
-                {"@type": "ContactPoint", "telephone": site["phone"], "contactType": "sales",
-                 "email": "sales@" + site["domain"],
+                {"@type": "ContactPoint", "telephone": site["phone"], "contactType": "customer enquiries",
+                 "email": site["email"],
                  "areaServed": "PK", "availableLanguage": ["English", "Urdu"]},
-                {"@type": "ContactPoint", "telephone": site["phone2"], "contactType": "technical support",
+                {"@type": "ContactPoint", "telephone": site["phone2"], "contactType": "customer enquiries",
                  "areaServed": "PK", "availableLanguage": ["English", "Urdu"]},
             ],
         },
@@ -139,11 +150,7 @@ def graph(site, meta, body, rel, canonical, title):
             "parentOrganization": {"@id": org_id}, "sameAs": [site["facebook"]],
             "hasOfferCatalog": {
                 "@type": "OfferCatalog", "name": "Ultrasound equipment and services",
-                "itemListElement": [
-                    {"@type": "OfferCatalog", "name": group, "itemListElement": [
-                        {"@type": "Offer", "itemOffered": {"@type": kind, "name": name, "url": f"{base}/{clean_path(href)}"}}
-                        for kind, name, href in items]}
-                    for group, items in CATALOG.items()],
+                "itemListElement": catalog_groups,
             },
         },
         {
@@ -157,7 +164,7 @@ def graph(site, meta, body, rel, canonical, title):
         "@type": meta.get("pagetype") or ("FAQPage" if meta.get("faq") == "yes" else "WebPage"),
         "@id": page_id, "url": canonical, "name": title, "description": meta.get("description", ""),
         "isPartOf": {"@id": web_id}, "about": {"@id": biz_id}, "inLanguage": "en-PK",
-        "primaryImageOfPage": logo, "publisher": {"@id": org_id},
+        "publisher": {"@id": org_id},
     }
     if meta.get("lastmod"):
         page["dateModified"] = meta["lastmod"]
@@ -170,10 +177,9 @@ def graph(site, meta, body, rel, canonical, title):
     faqs = faq_entities(body)
     if meta.get("faq") == "yes":
         page["mainEntity"] = faqs
-        page["speakable"] = {"@type": "SpeakableSpecification", "cssSelector": ["h1", ".faq-item summary"]}
     elif faqs:
-        nodes.append({"@type": "FAQPage", "@id": canonical + "#faq", "url": canonical, "name": title,
-                      "isPartOf": {"@id": web_id}, "about": {"@id": biz_id}, "inLanguage": "en-PK",
+        nodes.append({"@type": "WebPageElement", "@id": canonical + "#faq", "name": "Frequently asked questions",
+                      "isPartOf": {"@id": page_id}, "about": {"@id": biz_id}, "inLanguage": "en-PK",
                       "mainEntity": faqs})
         page["hasPart"] = {"@id": canonical + "#faq"}
 
@@ -184,6 +190,15 @@ def graph(site, meta, body, rel, canonical, title):
             "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": name,
                                  "url": f"{base}/{clean_path(href)}"}
                                 for i, (_, name, href) in enumerate(CATALOG[listing])]}
+
+    if page_type == "CollectionPage" and not listing:
+        cards = re.findall(r'<article class="product-card\b[^"]*"[^>]*>(.*?)</article>', body, re.S)
+        names = [_text(m[1]) for card in cards if (m := re.search(r"<h3>(.*?)</h3>", card, re.S))]
+        if names:
+            page["mainEntity"] = {
+                "@type": "ItemList", "numberOfItems": len(names), "itemListElement": [
+                    {"@type": "ListItem", "position": i, "name": name} for i, name in enumerate(names, 1)],
+            }
 
     crumbs = breadcrumbs(body, base)
     if crumbs:
@@ -204,7 +219,7 @@ def graph(site, meta, body, rel, canonical, title):
             "audience": {"@type": "Audience", "audienceType": meta.get("audience") or
                          "Hospitals, diagnostic centres, clinics, doctors, veterinarians, animal hospitals and livestock farms"},
             "category": "Medical and veterinary ultrasound equipment service",
-            "termsOfService": base + "/terms", "isRelatedTo": {"@id": biz_id},
+            "termsOfService": base + "/terms",
             "availableChannel": {"@type": "ServiceChannel", "servicePhone": {
                 "@type": "ContactPoint", "telephone": site["phone"], "contactType": "customer service"},
                 "serviceUrl": base + "/book-service"},
@@ -212,15 +227,17 @@ def graph(site, meta, body, rel, canonical, title):
         page["mainEntity"] = {"@id": canonical + "#service"}
 
     if meta.get("article") == "yes":
+        page["mainEntity"] = {"@id": canonical + "#article"}
         nodes.append({
             "@type": "Article", "@id": canonical + "#article", "headline": meta.get("headline", meta["title"]),
             "description": meta.get("description", ""), "datePublished": meta["published"],
             "dateModified": meta.get("modified", meta["published"]), "inLanguage": "en-PK",
-            "author": {"@id": org_id}, "publisher": {"@id": org_id}, "image": logo["url"],
+            "author": {"@type": "Organization", "@id": base + "/about#technical-team",
+                       "name": site["name"] + " technical team", "url": base + "/about#technical-team",
+                       "parentOrganization": {"@id": org_id}}, "publisher": {"@id": org_id},
             "mainEntityOfPage": {"@id": page_id}, "articleSection": "Guides",
-            "about": {"@id": biz_id}, "wordCount": len(_text(body).split()),
+            "url": canonical,
             "audience": {"@type": "Audience", "audienceType": "Doctors, clinics, hospitals and veterinary practices in Pakistan"},
-            "speakable": {"@type": "SpeakableSpecification", "cssSelector": ["h1", ".takeaways", ".faq-item summary"]},
         })
 
     return '<script type="application/ld+json">' + json.dumps(
