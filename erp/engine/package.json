@@ -29,7 +29,7 @@
     "quickjs-emscripten-core": "^0.31.0",
     "sharp": "0.35.5",
     "ssh2": "^1.17.0",
-    "typescript": "6.0.3",
+    "typescript": "7.0.2",
     "xmllint-wasm": "5.3.0",
     "zod": "^4.6.7"
   },
