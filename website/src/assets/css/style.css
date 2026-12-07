@@ -195,6 +195,7 @@ main { margin-top: calc(-1 * var(--hh) - 1px); }
 .badge-pill { display: inline-flex; align-items: center; gap: 7px; padding: 7px 14px; border-radius: 999px; font-size: .82rem; font-weight: 600; color: #d5e2f3; background: rgba(255, 255, 255, .05); border: 1px solid rgba(255, 255, 255, .12); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); transition: border-color .25s, background .25s; }
 .badge-pill:hover { border-color: rgba(20, 220, 207, .5); background: rgba(20, 220, 207, .08); }
 .badge-pill .i { color: var(--cyan); width: 15px; height: 15px; }
+.hero-copy .link-arrow { color: var(--cyan); }
 .hero .btn-row { animation: rise .8s .15s var(--ease) both; }
 .hero-points { display: grid; grid-template-columns: repeat(3, auto); gap: 30px; margin-top: 46px; padding-top: 28px; border-top: 1px solid rgba(255, 255, 255, .1); justify-content: start; animation: rise .8s .3s var(--ease) both; }
 .hero-points div { position: relative; display: flex; flex-direction: column; gap: 4px; font-size: .88rem; padding-left: 14px; }
@@ -420,6 +421,14 @@ table.compare { width: 100%; border-collapse: collapse; min-width: 620px; font-s
 .plan .btn { margin-top: auto; }
 
 /* FAQ */
+.faq-library { max-width: 58rem; margin-inline: auto; }
+.faq-topic { border-bottom: 1px solid var(--line-2); }
+.faq-topic > summary { padding: 18px 0; font: 700 1.15rem/1.4 var(--head); cursor: pointer; color: var(--ink); }
+.faq-topic > summary::marker { color: var(--link); }
+.faq-topic > summary small { color: var(--ink-3); font-size: .85rem; }
+.faq-topic > .faq { margin-bottom: 22px; }
+.faq-library summary:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+.faq-library [id] { scroll-margin-top: 8rem; }
 .faq { display: grid; gap: 12px; }
 .faq-item { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); transition: border-color .25s, box-shadow .25s; }
 .faq-item:hover { border-color: var(--line-2); }
