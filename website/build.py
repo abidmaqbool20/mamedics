@@ -582,11 +582,17 @@ def main():
     }, indent=2) + "\n", encoding="utf-8")
     base = SITE["url"].rstrip("/")
 
+    faq_path = SRC / "partials" / "ultrasound-faq.html"
+    faq_library = faq_path.read_text(encoding="utf-8")
+    faq_modified = last_modified(faq_path, {})
     pages = []  # (rel, meta, body)
     for path in sorted(PAGES.rglob("*.html")):
         rel = path.relative_to(PAGES).as_posix()
         meta, body = parse(path.read_text(encoding="utf-8"), rel)
         meta["lastmod"] = last_modified(path, meta)
+        if "{{faq-library}}" in body:
+            body = body.replace("{{faq-library}}", faq_library)
+            meta["lastmod"] = max(meta["lastmod"], faq_modified)
         pages.append((rel, meta, body))
     sitemap_meta = dict(SITEMAP_META, lastmod=max(m["lastmod"] for _, m, _ in pages))
     pages.append(("sitemap.html", sitemap_meta, sitemap_body(pages)))

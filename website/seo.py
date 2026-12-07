@@ -174,9 +174,11 @@ def graph(site, meta, body, rel, canonical, title):
     elif page_type == "ContactPage":
         page["mainEntity"] = {"@id": biz_id}
 
-    faqs = faq_entities(body)
+    faqs = faq_entities(body) if meta.get("faq") != "shared" else []
     if meta.get("faq") == "yes":
         page["mainEntity"] = faqs
+    elif meta.get("faq") == "shared":
+        page["relatedLink"] = base + "/faq"
     elif faqs:
         nodes.append({"@type": "WebPageElement", "@id": canonical + "#faq", "name": "Frequently asked questions",
                       "isPartOf": {"@id": page_id}, "about": {"@id": biz_id}, "inLanguage": "en-PK",
