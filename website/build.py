@@ -198,9 +198,7 @@ def layout(meta, body, rel):
 <meta name="twitter:image" content="{base}/assets/img/logo.png">
 <meta name="format-detection" content="telephone=no">
 <meta name="theme-color" content="#000000">
-<link rel="icon" href="{{{{root}}}}favicon.ico" sizes="48x48">
-<link rel="icon" href="{{{{root}}}}assets/img/favicon-32.png" sizes="32x32" type="image/png">
-<link rel="icon" href="{{{{root}}}}assets/img/favicon-16.png" sizes="16x16" type="image/png">
+<link rel="icon" href="/favicon.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="{{{{root}}}}assets/img/apple-touch-icon.png" sizes="180x180">
 <link rel="manifest" href="{{{{root}}}}site.webmanifest">
 <link rel="preload" as="image" href="{{{{root}}}}assets/img/logo.png" fetchpriority="high">
@@ -567,6 +565,7 @@ def main():
         shutil.rmtree(DIST)
     shutil.copytree(SRC / "assets", DIST / "assets")
     shutil.copy2(SRC / "favicon.ico", DIST / "favicon.ico")
+    shutil.copy2(SRC / "assets/img/icon-192.png", DIST / "favicon.png")
     (DIST / "site.webmanifest").write_text(json.dumps({
         "name": SITE["name"],
         "short_name": SITE["name"],
