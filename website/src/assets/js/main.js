@@ -241,6 +241,9 @@
         })
         .then(function (result) {
           if (result.ok && result.data.ok) {
+            if (!honeypot && result.data.ref && window.gtag) {
+              window.gtag("event", "generate_lead", { form_type: form.getAttribute("data-form") });
+            }
             form.reset();
             show("ok", "Thank you. Your enquiry has been sent, reference " + result.data.ref + ". " +
               (result.data.confirmation ? "A confirmation is on its way to your email. " : "") +
