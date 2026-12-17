@@ -130,7 +130,7 @@ def logo(cls, height, eager=False):
     """The MA Medics logo artwork, as supplied by the company."""
     width = round(height * 1536 / 1024)
     loading = 'fetchpriority="high"' if eager else 'loading="lazy"'
-    return (f'<img class="{cls}" src="{{{{root}}}}assets/img/logo.png" alt="MA Medics human and veterinary ultrasound machines and service" '
+    return (f'<img class="{cls}" src="{{{{root}}}}assets/img/logo-540.webp" alt="MA Medics" '
             f'width="{width}" height="{height}" decoding="async" {loading}>')
 
 
@@ -201,7 +201,7 @@ def layout(meta, body, rel):
 <link rel="icon" href="/favicon.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="{{{{root}}}}assets/img/apple-touch-icon.png" sizes="180x180">
 <link rel="manifest" href="{{{{root}}}}site.webmanifest">
-<link rel="preload" as="image" href="{{{{root}}}}assets/img/logo.png" fetchpriority="high">
+<link rel="preload" as="image" href="{{{{root}}}}assets/img/logo-540.webp" type="image/webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
@@ -396,6 +396,9 @@ def clean_links(html):
     """Drop .html from internal page links: /about, ../services/probe-repair, ./ for the home page."""
     def sub(m):
         prefix, path, tail = m.group(2), m.group(3), m.group(4)
+        # Form selections are UI state. Point every crawler at the clean form URL.
+        if path in ("book-service", "request-quote") and tail.startswith("?"):
+            tail = "#prefill=" + tail[1:]
         if path == "index" or path.endswith("/index"):
             path = path[:-5]
             return f'{m.group(1)}{prefix or "./"}{path}{tail}"'

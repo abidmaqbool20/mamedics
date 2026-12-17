@@ -121,6 +121,20 @@
     reveals.forEach(function (el) { el.classList.add("in"); });
   }
 
+  /* A fragment can point inside two closed FAQ disclosures. */
+  function revealAnswer() {
+    var target = document.getElementById(window.location.hash.slice(1));
+    if (!target || !target.closest(".faq-library")) return;
+    for (var item = target.closest("details"); item; item = item.parentElement.closest("details")) {
+      item.open = true;
+    }
+    target.scrollIntoView({ block: "start" });
+  }
+  if (document.querySelector(".faq-library")) {
+    revealAnswer();
+    window.addEventListener("hashchange", revealAnswer);
+  }
+
   /* Catalogue filters */
   document.querySelectorAll("[data-filter-group]").forEach(function (bar) {
     var target = document.getElementById(bar.getAttribute("data-filter-group"));
@@ -149,8 +163,15 @@
     });
   });
 
-  /* Prefill form fields from the query string, e.g. ?product=GE%20Logiq */
+  /* Retain old inbound quote links. New selections stay local to the browser. */
   var params = new URLSearchParams(window.location.search);
+  if (window.location.hash.indexOf("#prefill=") === 0) {
+    new URLSearchParams(window.location.hash.slice("#prefill=".length)).forEach(function (value, key) {
+      if (["sector", "service", "plan", "category", "product", "condition"].includes(key)) {
+        params.set(key, value);
+      }
+    });
+  }
   params.forEach(function (value, key) {
     var field = document.querySelector('form [name="' + CSS.escape(key) + '"]');
     if (!field) return;

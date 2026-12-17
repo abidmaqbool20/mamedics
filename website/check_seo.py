@@ -1,0 +1,93 @@
+"""Check the generated site with python3 check_seo.py after python3 build.py."""
+import json
+from html.parser import HTMLParser
+from urllib.parse import urljoin, urlsplit
+from xml.etree import ElementTree
+
+from build import DIST, SITE
+
+
+class Page(HTMLParser):
+    def __init__(self, path):
+        super().__init__()
+        self.urls, self.canonicals, self.titles, self.graphs = [], [], [], []
+        self.ids, self.meta = set(), {}
+        self.headings = 0
+        self.capture = None
+        self.feed(path.read_text(encoding="utf-8"))
+        self.close()
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if tag == "title" or (tag == "script" and a.get("type") == "application/ld+json"):
+            self.capture = []
+        if tag == "h1":
+            self.headings += 1
+        if tag == "meta":
+            self.meta[a.get("name")] = a.get("content", "")
+        if tag == "link" and a.get("rel") == "canonical":
+            self.canonicals.append(a["href"])
+        if "id" in a:
+            self.ids.add(a["id"])
+        if tag in {"a", "link", "script", "img"}:
+            url = a.get("href") or a.get("src")
+            if url:
+                self.urls.append(url)
+
+    def handle_data(self, data):
+        if self.capture is not None:
+            self.capture.append(data)
+
+    def handle_endtag(self, tag):
+        if self.capture is not None and tag in {"title", "script"}:
+            content = "".join(self.capture)
+            if tag == "title":
+                self.titles.append(content)
+            else:
+                self.graphs.extend(json.loads(content)["@graph"])
+            self.capture = None
+
+
+def main():
+    base = SITE["url"].rstrip("/")
+    urls = [e.text for e in ElementTree.parse(DIST / "sitemap.xml").findall("{*}url/{*}loc")]
+    pages = {}
+    for path in DIST.rglob("*.html"):
+        route = path.relative_to(DIST).with_suffix("").as_posix()
+        pages["/" if route == "index" else "/" + route] = Page(path)
+    assert "noindex" in pages.pop("/404").meta["robots"]
+    assert sorted(urls) == sorted(base + route for route in pages), "Sitemap coverage"
+    assert f"Sitemap: {base}/sitemap.xml" in (DIST / "robots.txt").read_text()
+    titles, descriptions, linked = set(), set(), set()
+    prefills = 0
+    for route, page in pages.items():
+        url = base + route
+        assert page.headings == 1 and page.canonicals == [url], route
+        assert "noindex" not in page.meta["robots"].lower(), route
+        assert len(page.titles) == 1 and page.titles[0] and page.titles[0] not in titles, route
+        titles.add(page.titles[0])
+        desc = page.meta["description"]
+        assert desc and desc not in descriptions, route
+        descriptions.add(desc)
+        assert any(n.get("url") == url for n in page.graphs), route
+        for href in page.urls:
+            u = urlsplit(urljoin(url, href))
+            if u.netloc != urlsplit(base).netloc:
+                continue
+            if u.path not in pages:
+                assert (DIST / u.path.lstrip("/")).is_file(), (route, href)
+                continue
+            assert not u.query, (route, href)
+            if u.fragment.startswith("prefill="):
+                assert u.path in {"/book-service", "/request-quote"}, (route, href)
+                prefills += 1
+            elif u.fragment:
+                assert u.fragment in pages[u.path].ids, (route, href)
+            if route != u.path and route != "/sitemap":
+                linked.add(u.path)
+    assert linked == set(pages), sorted(set(pages) - linked)
+    print(f"Checked {len(pages)} sitemap pages, internal links, metadata, JSON-LD and {prefills} prefilled links.")
+
+
+if __name__ == "__main__":
+    main()

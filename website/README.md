@@ -11,6 +11,7 @@ Static multi-page website. No dependencies beyond Python 3.
 
 ## Build
     python3 build.py
+    python3 check_seo.py
 
 Output is written to `dist/`, including `sitemap.xml` and `robots.txt`.
 
@@ -33,4 +34,7 @@ Every page starts with a front matter comment. Keys:
 
 Organization, LocalBusiness (address, map, hours, both phone numbers, service area), WebSite and
 BreadcrumbList data are generated for every page by `seo.py`. The sitemap's `lastmod` comes from each
-source file's modification date.
+explicit modified date or the source file's last Git commit, falling back to the file modification date.
+
+The build converts internal quote and service parameters to browser-only form presets. Keep the existing query syntax in page sources. Legacy inbound query links still work.
+The SEO check reads generated pages and validates sitemap coverage, metadata, structured data, internal destinations and fragments.
