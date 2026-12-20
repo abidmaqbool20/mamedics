@@ -46,7 +46,9 @@ for candidate in (HERE, HERE.parent):
         break
 import catalog  # noqa: E402
 
-CATALOG_DIR = Path(os.environ.get("CATALOG_DIR") or HERE.parent / ".catalog")
+# Repository checkout: website/.catalog. Installed copy on the server: /var/lib/mamedics-catalog.
+CATALOG_DIR = Path(os.environ.get("CATALOG_DIR") or (HERE.parent / ".catalog" if (HERE.parent / "build.py").is_file()
+                                                     else "/var/lib/mamedics-catalog"))
 MEDIA_DIR = CATALOG_DIR / "media" / "products"
 STORE = CATALOG_DIR / "products.json"
 USERS = CATALOG_DIR / "users.json"

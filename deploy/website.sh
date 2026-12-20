@@ -67,6 +67,7 @@ if [ "$ROOT" != "$SITE_SRC" ] && [ -d "$SITE_SRC" ]; then
     mkdir -p "$STAGE/static"
     cp "$ROOT/website/admin/catalog_admin.py" "$ROOT/website/catalog.py" "$STAGE/"
     cp "$ROOT/website/admin/static/"* "$STAGE/static/"
+    chmod -R u=rwX,go=rX "$STAGE"  # mktemp -d is private; the service user must read the code
     if ! diff -rq "$STAGE" "$ADMIN_DST" >/dev/null 2>&1; then
       python3 -m py_compile "$STAGE/catalog_admin.py" "$STAGE/catalog.py"
       rsync -a --delete --exclude __pycache__ "$STAGE/" "$ADMIN_DST/"
