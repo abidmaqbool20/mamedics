@@ -163,6 +163,104 @@
     });
   });
 
+  /* Available products: filters, search and sorting on the listing */
+  document.querySelectorAll("[data-stock-tools]").forEach(function (tools) {
+    var grid = document.getElementById(tools.getAttribute("data-stock-tools"));
+    if (!grid) return;
+    var cards = Array.prototype.slice.call(grid.querySelectorAll(".stock-card"));
+    var original = cards.slice();
+    var search = tools.querySelector("[data-stock-search]");
+    var sort = tools.querySelector("[data-stock-sort]");
+    var empty = document.querySelector("[data-stock-empty]");
+    var filter = "all";
+    function apply() {
+      var q = search ? search.value.trim().toLowerCase() : "";
+      var words = q ? q.split(/\s+/) : [];
+      var shown = 0;
+      cards.forEach(function (card) {
+        var tags = card.getAttribute("data-tags").split(" ");
+        var text = card.getAttribute("data-search");
+        var ok = (filter === "all" || tags.indexOf(filter) !== -1) &&
+          words.every(function (w) { return text.indexOf(w) !== -1; });
+        card.hidden = !ok;
+        if (ok) shown++;
+      });
+      if (empty) empty.hidden = shown > 0;
+    }
+    tools.addEventListener("click", function (e) {
+      var btn = e.target.closest(".filter-btn");
+      if (!btn) return;
+      filter = btn.getAttribute("data-filter");
+      tools.querySelectorAll(".filter-btn").forEach(function (b) {
+        b.classList.toggle("is-active", b === btn);
+        b.setAttribute("aria-pressed", String(b === btn));
+      });
+      apply();
+    });
+    if (search) search.addEventListener("input", apply);
+    if (sort) sort.addEventListener("change", function () {
+      var v = sort.value;
+      var price = function (c) { return Number(c.getAttribute("data-price")) || (v === "price-asc" ? Infinity : 0); };
+      cards = original.slice();
+      if (v === "price-asc") cards.sort(function (a, b) { return price(a) - price(b); });
+      if (v === "price-desc") cards.sort(function (a, b) { return price(b) - price(a); });
+      if (v === "newest") cards.sort(function (a, b) { return b.getAttribute("data-date").localeCompare(a.getAttribute("data-date")); });
+      cards.forEach(function (c) { grid.appendChild(c); });
+    });
+  });
+
+  /* Product page gallery: thumbnails swap the main picture, which opens full size */
+  document.querySelectorAll("[data-gallery]").forEach(function (gallery) {
+    var mainBtn = gallery.querySelector("[data-zoom]");
+    var main = mainBtn && mainBtn.querySelector("img");
+    var dialog = gallery.querySelector("dialog");
+    var dialogImg = gallery.querySelector("[data-dialog-img]");
+    gallery.querySelectorAll(".pd-thumb").forEach(function (thumb) {
+      thumb.addEventListener("click", function () {
+        if (!main) return;
+        main.srcset = thumb.getAttribute("data-srcset");
+        main.src = thumb.getAttribute("data-src");
+        main.alt = thumb.getAttribute("data-alt");
+        main.width = thumb.getAttribute("data-w");
+        main.height = thumb.getAttribute("data-h");
+        mainBtn.setAttribute("data-full", thumb.getAttribute("data-full"));
+        gallery.querySelectorAll(".pd-thumb").forEach(function (t) {
+          t.classList.toggle("is-active", t === thumb);
+          if (t === thumb) t.setAttribute("aria-current", "true"); else t.removeAttribute("aria-current");
+        });
+      });
+    });
+    if (mainBtn && dialog && dialog.showModal) {
+      mainBtn.addEventListener("click", function () {
+        dialogImg.src = mainBtn.getAttribute("data-full");
+        dialogImg.alt = main ? main.alt : "";
+        dialog.showModal();
+      });
+      dialog.addEventListener("click", function (e) { if (e.target === dialog) dialog.close(); });
+    }
+  });
+
+  /* YouTube videos load only when played (privacy-enhanced mode) */
+  document.querySelectorAll("[data-yt]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var frame = document.createElement("iframe");
+      frame.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(btn.getAttribute("data-yt")) + "?autoplay=1&rel=0";
+      frame.title = btn.getAttribute("data-title") || "Product video";
+      frame.allow = "accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen";
+      frame.allowFullscreen = true;
+      frame.loading = "lazy";
+      btn.replaceWith(frame);
+    });
+  });
+
+  /* Measure product enquiries sent to WhatsApp */
+  document.addEventListener("click", function (e) {
+    var link = e.target.closest && e.target.closest("[data-wa-product]");
+    if (!link) return;
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: "whatsapp_product_click", product_name: link.getAttribute("data-wa-product") });
+  });
+
   /* Retain old inbound quote links. New selections stay local to the browser. */
   var params = new URLSearchParams(window.location.search);
   if (window.location.hash.indexOf("#prefill=") === 0) {

@@ -20,8 +20,10 @@ import re
 import shutil
 import subprocess
 import sys
+import urllib.parse
 from pathlib import Path
 
+import catalog
 import seo
 
 HERE = Path(__file__).resolve().parent
@@ -107,6 +109,7 @@ NAV = [
         ("machine", "Ultrasound Machines", "New and refurbished systems", "products/ultrasound-machines.html"),
         ("convex", "Probes and Transducers", "Convex, linear, phased array, TVS", "products/probes.html"),
         ("wireless", "Wireless Doppler", "Brand new handheld scanners", "products/wireless-doppler.html"),
+        ("package", "Available Products", "In stock now, with prices", "available-products.html"),
         ("award", "Refurbishment Standard", "How every system is prepared", "refurbishment-standard.html"),
     ]),
     ("services", "Services", "services.html", [
@@ -156,10 +159,28 @@ def layout(meta, body, rel):
     base = SITE["url"].rstrip("/")
     canonical = base + "/" + seo.clean_path(rel)
     title = f'{meta["title"]} | {SITE["name"]}' if meta.get("title") else f'{SITE["name"]} | {SITE["tagline"]}'
-    desc = meta.get("description", "")
     body_class = meta.get("bodyclass", "")
-    schema = "" if rel == "404.html" else seo.graph(SITE, meta, body, rel, canonical, title)
-    og_type = "article" if meta.get("article") == "yes" else "website"
+    schema = "" if rel == "404.html" else seo.graph(SITE, meta, body, rel, canonical, title, meta.get("extra"))
+    og_type = meta.get("ogtype") or ("article" if meta.get("article") == "yes" else "website")
+    og = meta.get("og") or {"url": f"{base}/assets/img/logo.png", "type": "image/png", "w": 1536, "h": 1024,
+                            "alt": "MA Medics, human and veterinary ultrasound"}
+    og_tags = "".join(f'<meta property="{k}" content="{htmllib.escape(str(v))}">\n' for k, v in (
+        ("og:image", og["url"]), ("og:image:type", og.get("type")), ("og:image:width", og.get("w")),
+        ("og:image:height", og.get("h")), ("og:image:alt", og.get("alt"))) if v)
+    if meta.get("ogprice"):
+        og_tags += (f'<meta property="product:price:amount" content="{meta["ogprice"]}">\n'
+                    '<meta property="product:price:currency" content="PKR">\n')
+    if meta.get("ogavailability"):
+        og_tags += f'<meta property="product:availability" content="{meta["ogavailability"]}">\n'
+    if meta.get("ogcondition"):
+        og_tags += f'<meta property="product:condition" content="{meta["ogcondition"]}">\n'
+    keywords = (f'<meta name="keywords" content="{htmllib.escape(meta["keywords"])}">\n'
+                if meta.get("keywords") else "")
+    wa_link = "https://wa.me/{{site.whatsapp}}"
+    if meta.get("watext"):
+        wa_link += "?text=" + urllib.parse.quote(meta["watext"], safe="")
+    title = htmllib.escape(title)
+    desc = htmllib.escape(meta.get("description", ""))
     robots = ('<meta name="robots" content="noindex, follow">' if rel == "404.html" else
               '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">')
     return f"""<!doctype html>
@@ -171,7 +192,7 @@ def layout(meta, body, rel):
 <script async src="https://www.googletagmanager.com/gtm.js?id={{{{site.gtmId}}}}"></script>
 <title>{title}</title>
 <meta name="description" content="{desc}">
-{robots}
+{keywords}{robots}
 <link rel="canonical" href="{canonical}">
 <link rel="alternate" hreflang="en-pk" href="{canonical}">
 <link rel="alternate" hreflang="x-default" href="{canonical}">
@@ -187,15 +208,10 @@ def layout(meta, body, rel):
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{canonical}">
-<meta property="og:image" content="{base}/assets/img/logo.png">
-<meta property="og:image:type" content="image/png">
-<meta property="og:image:width" content="1536">
-<meta property="og:image:height" content="1024">
-<meta property="og:image:alt" content="MA Medics, human and veterinary ultrasound">
-<meta name="twitter:card" content="summary_large_image">
+{og_tags}<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{title}">
 <meta name="twitter:description" content="{desc}">
-<meta name="twitter:image" content="{base}/assets/img/logo.png">
+<meta name="twitter:image" content="{htmllib.escape(og["url"])}">
 <meta name="format-detection" content="telephone=no">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="/favicon.png" sizes="192x192" type="image/png">
@@ -267,6 +283,7 @@ def layout(meta, body, rel):
         <a href="{{{{root}}}}products/ultrasound-machines.html">Ultrasound Machines</a>
         <a href="{{{{root}}}}products/probes.html">Probes and Transducers</a>
         <a href="{{{{root}}}}products/wireless-doppler.html">Wireless Doppler</a>
+        <a href="{{{{root}}}}available-products.html">Available Products</a>
         <a href="{{{{root}}}}refurbishment-standard.html">Refurbishment Standard</a>
       </div>
       <div class="footer-col">
@@ -332,7 +349,7 @@ def layout(meta, body, rel):
   </div>
 </footer>
 <a class="to-top" href="#top" aria-label="Back to top">{{{{icon:up}}}}</a>
-<a class="wa-float" href="https://wa.me/{{{{site.whatsapp}}}}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">{{{{icon:chat}}}}</a>
+<a class="wa-float" href="{wa_link}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">{{{{icon:chat}}}}</a>
 <script src="{{{{root}}}}assets/js/main.js" defer></script>
 </body>
 </html>
@@ -406,17 +423,32 @@ def clean_links(html):
     return LOCAL_PAGE_LINK.sub(sub, html)
 
 
+# Commit dates per source file. Builds from a git checkout record them here so a later build
+# from a plain copy (the admin panel's rebuild on the server) keeps the same lastmod dates.
+LASTMOD_CACHE = HERE / ".lastmod.json"
+try:
+    _LASTMODS = json.loads(LASTMOD_CACHE.read_text(encoding="utf-8"))
+except (OSError, ValueError):
+    _LASTMODS = {}
+_LASTMODS_SEEN = {}
+
+
 def last_modified(path, meta):
     """Front matter 'modified' wins, then the file's last git commit date, then its mtime."""
     if meta.get("modified"):
         return meta["modified"]
+    key = path.relative_to(HERE).as_posix()
     try:
         out = subprocess.run(["git", "log", "-1", "--format=%cs", "--", str(path)], cwd=HERE,
                              capture_output=True, text=True, timeout=10).stdout.strip()
         if out:
+            _LASTMODS_SEEN[key] = out
             return out
     except (OSError, subprocess.SubprocessError):
         pass
+    if key in _LASTMODS:
+        _LASTMODS_SEEN[key] = _LASTMODS[key]
+        return _LASTMODS[key]
     return datetime.date.fromtimestamp(path.stat().st_mtime).isoformat()
 
 
@@ -424,7 +456,9 @@ def last_modified(path, meta):
 SITEMAP_GROUPS = [
     ("Main pages", ["index.html", "products.html", "services.html", "about.html", "contact.html"]),
     ("Ultrasound products", ["products/ultrasound-machines.html", "products/probes.html",
-                             "products/wireless-doppler.html", "refurbishment-standard.html"]),
+                             "products/wireless-doppler.html", "available-products.html",
+                             "refurbishment-standard.html"]),
+    ("Available products", []),  # filled with the published products at build time
     ("Repair and maintenance services", ["services/probe-repair.html", "services/hardware-repair.html",
                                          "services/software-services.html", "services/doorstep-maintenance.html"]),
     ("Solutions", ["for-doctors.html", "veterinary-ultrasound.html", "dealers-and-vendors.html",
@@ -453,6 +487,7 @@ def sitemap_body(pages):
         listed.update(items)
         groups.append((heading, items))
     rest = [r for r in by_rel if r not in listed and r not in ("404.html", "sitemap.html")]
+    groups = [(h, items) for h, items in groups if items]
     if rest:
         groups.append(("More", rest))
     cards = []
@@ -498,7 +533,10 @@ def write_llms(pages, base):
         return f"- [{m.get('title') or SITE['name']}]({base}/{seo.clean_path(r)}): {m.get('description', '')}"
     sections = []
     for heading, rels in SITEMAP_GROUPS:
-        items = [line(r) for r in rels if r in by_rel]
+        if heading == "Available products":
+            items = catalog.llms_lines(PRODUCTS, base)
+        else:
+            items = [line(r) for r in rels if r in by_rel]
         if items:
             sections.append(f"## {heading}\n\n" + "\n".join(items))
     facts = f"""# {SITE['name']}
@@ -515,6 +553,7 @@ Key facts:
 - Phone and WhatsApp: {SITE['phone']} and {SITE['phone2']}. Email: {SITE['email']}.
 - Hours: {SITE['hours']} (Pakistan Standard Time).
 - Prices are quoted per configuration; request a quote at {base}/request-quote. Book repairs at {base}/book-service.
+- Products in stock, with prices in PKR, pictures and videos: {base}/available-products
 - Independent supplier and service provider; not affiliated with equipment manufacturers unless stated in writing.
 """
     (DIST / "llms.txt").write_text(facts + "\n" + "\n\n".join(sections)
@@ -539,7 +578,7 @@ ROBOTS_AI_AGENTS = [
 
 
 def write_robots(base):
-    rules = "Allow: /\nDisallow: /api/\nDisallow: /404\n"
+    rules = "Allow: /\nDisallow: /api/\nDisallow: /admin/\nDisallow: /404\n"
     agents = "".join(f"User-agent: {a}\n" for a in ROBOTS_AI_AGENTS)
     (DIST / "robots.txt").write_text(
         f"# {SITE['name']}: {base}/\n"
@@ -550,20 +589,27 @@ def write_robots(base):
         f"Sitemap: {base}/sitemap.xml\n", encoding="utf-8")
 
 
-def write_sitemap(urls):
+def write_sitemap(urls, images=None):
+    images = dict(images or {})
+    images.setdefault(SITE["url"] + "/", [f"{SITE['url']}/assets/img/logo.png"])
     (DIST / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
         'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
         + "".join(
             f"  <url>\n    <loc>{u}</loc>\n    <lastmod>{m}</lastmod>\n"
-            + (f"    <image:image><image:loc>{SITE['url']}/assets/img/logo.png</image:loc></image:image>\n"
-               if u == SITE["url"] + "/" else "")
+            + "".join(f"    <image:image><image:loc>{htmllib.escape(i)}</image:loc></image:image>\n"
+                      for i in images.get(u, [])[:20])
             + "  </url>\n" for u, m in urls)
         + "</urlset>\n", encoding="utf-8")
 
 
+PRODUCTS = []  # published catalogue products, loaded in main()
+CATALOG_TOKEN = re.compile(r"\{\{catalog:([a-z]+)\}\}")
+
+
 def main():
+    global PRODUCTS
     if DIST.exists():
         shutil.rmtree(DIST)
     shutil.copytree(SRC / "assets", DIST / "assets")
@@ -588,6 +634,18 @@ def main():
     faq_path = SRC / "partials" / "ultrasound-faq.html"
     faq_library = faq_path.read_text(encoding="utf-8")
     faq_modified = last_modified(faq_path, {})
+    # Available products from the admin panel's catalogue (CATALOG_DIR)
+    cat_dir = catalog.catalog_dir()
+    store = catalog.read_store(cat_dir)
+    PRODUCTS = catalog.published(cat_dir)
+    if (cat_dir / "media").is_dir():
+        # Production serves /media/ from the catalogue directly (nginx); the link serves local previews.
+        (DIST / "media").symlink_to((cat_dir / "media").resolve(), target_is_directory=True)
+    catalog_mod = max((catalog.lastmod(p) for p in PRODUCTS), default=None)
+    offers = catalog.offer_catalog(PRODUCTS, base)
+    if offers:
+        seo.CATALOG_EXTRA = [{"@type": "OfferCatalog", "name": "Available products", "itemListElement": offers}]
+
     pages = []  # (rel, meta, body)
     for path in sorted(PAGES.rglob("*.html")):
         rel = path.relative_to(PAGES).as_posix()
@@ -596,7 +654,26 @@ def main():
         if "{{faq-library}}" in body:
             body = body.replace("{{faq-library}}", faq_library)
             meta["lastmod"] = max(meta["lastmod"], faq_modified)
+        if CATALOG_TOKEN.search(body):
+            body = CATALOG_TOKEN.sub(lambda m: catalog.embed(m.group(1), PRODUCTS, SITE), body)
+            if catalog_mod:
+                meta["lastmod"] = max(meta["lastmod"], catalog_mod)
         pages.append((rel, meta, body))
+
+    meta, body, extra = catalog.listing_page(PRODUCTS, SITE)
+    meta["extra"] = extra
+    meta["lastmod"] = max(filter(None, [meta["lastmod"], last_modified(HERE / "catalog.py", {})]))
+    pages.append((catalog.LISTING_REL, meta, body))
+    sitemap_images = {}
+    for product in PRODUCTS:
+        meta, body, extra = catalog.product_page(product, PRODUCTS, SITE)
+        meta["extra"] = extra
+        pages.append((catalog.rel_path(product), meta, body))
+        sitemap_images[base + "/" + seo.clean_path(catalog.rel_path(product))] = [
+            u for u, _ in catalog.sitemap_images(product, base)]
+    for i, (heading, _) in enumerate(SITEMAP_GROUPS):
+        if heading == "Available products":
+            SITEMAP_GROUPS[i] = (heading, [catalog.rel_path(p) for p in PRODUCTS])
     sitemap_meta = dict(SITEMAP_META, lastmod=max(m["lastmod"] for _, m, _ in pages))
     pages.append(("sitemap.html", sitemap_meta, sitemap_body(pages)))
 
@@ -615,12 +692,20 @@ def main():
 
     # Home page first, then the rest in path order.
     urls.sort(key=lambda u: (u[0] != base + "/", u[0]))
-    write_sitemap(urls)
+    write_sitemap(urls, sitemap_images)
     write_robots(base)
     write_llms(pages, base)
     if SITE.get("indexNowKey"):
         (DIST / f"{SITE['indexNowKey']}.txt").write_text(SITE["indexNowKey"], encoding="utf-8")
-    print(f"Built {len(urls) + 1} pages into {DIST}")
+    # The catalogue revision this build published (read by the admin panel; nginx hides dotfiles).
+    (DIST / ".catalog-revision").write_text(str(store.get("revision", 0)), encoding="utf-8")
+    merged = {**_LASTMODS, **_LASTMODS_SEEN}
+    if merged != _LASTMODS:
+        try:
+            LASTMOD_CACHE.write_text(json.dumps(merged, indent=0, sort_keys=True), encoding="utf-8")
+        except OSError:
+            pass
+    print(f"Built {len(urls) + 1} pages into {DIST} ({len(PRODUCTS)} available products)")
 
 
 if __name__ == "__main__":

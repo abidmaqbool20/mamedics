@@ -64,11 +64,14 @@ gunzip -c /srv/mamedics/backups/erp-<date>.sql.gz | docker exec -i mamedics-erp-
 ## Email (Mailcow)
 
 Business email runs on the same server with [Mailcow](https://mailcow.email) in
-`/opt/mailcow-dockerized` (Postfix, Dovecot, Rspamd spam filtering, ClamAV, SOGo webmail).
+`/opt/mailcow-dockerized` (Postfix, Dovecot, Rspamd spam filtering, ClamAV and SOGo).
+SnappyMail is the staff webmail frontend; see [the mail deployment guide](mail/README.md)
+for the 2026-12-05 integration, employee mailbox creation, validation and rollback.
 
 | Address | Purpose |
 | --- | --- |
-| https://webmail.mamedics.com | Webmail for staff (SOGo) |
+| https://webmail.mamedics.com | Webmail for staff (SnappyMail) |
+| https://webmail.mamedics.com/SOGo/ | Existing SOGo calendars, contacts and webmail |
 | https://webmail.mamedics.com/admin | Admin panel: create mailboxes, aliases, quotas, 2FA |
 | `mail.mamedics.com` | IMAP 993 (SSL), SMTP 465 (SSL) or 587 (STARTTLS) for phones and Outlook |
 
@@ -127,6 +130,36 @@ List recent enquiries on the server:
 sudo sqlite3 -header -column /var/lib/mamedics-enquiry/enquiries.db \
   "SELECT ref, created_at, form, name, phone, email, team_email_status FROM enquiries ORDER BY id DESC LIMIT 20"
 ```
+
+## Website admin panel (available products)
+
+https://mamedics.com/admin/ manages the products in stock. nginx proxies `/admin/` (100 MB uploads)
+to `mamedics-catalog-admin`, a hardened service running `website/admin/catalog_admin.py` as the
+`catalog` user on 127.0.0.1:8092, and serves uploaded media from `/media/products/` directly.
+
+| Path | Purpose |
+| --- | --- |
+| `/var/lib/mamedics-catalog/products.json` | Product catalogue (with a revision number) |
+| `/var/lib/mamedics-catalog/media/products/` | Pictures (WebP 480/960/1600 px plus a JPEG for social previews) and videos |
+| `/var/lib/mamedics-catalog/users.json` | Admin users, scrypt password hashes (mode 600) |
+| `/srv/mamedics/catalog-admin` | Installed service code (`deploy/website.sh` updates and restarts it) |
+| `/srv/mamedics/site-src` | Copy of the deployed website source used for catalogue rebuilds |
+
+Publishing: each change writes `rebuild.request`; `mamedics-website-rebuild.path` starts
+`mamedics-website-rebuild.service` (user `deploy`), which runs `deploy/website.sh` from
+`/srv/mamedics/site-src` and publishes a new release within about a minute. The admin panel shows
+"Updating website" until the live release carries the new revision. A daily timer (00:05 PKT)
+rebuilds so ended promotions disappear. IndexNow receives only the URLs whose `lastmod` changed.
+
+Users:
+
+```bash
+sudo -u catalog python3 -I /srv/mamedics/catalog-admin/catalog_admin.py set-password <username>
+sudo -u catalog python3 -I /srv/mamedics/catalog-admin/catalog_admin.py remove-user <username>
+```
+
+Sign-in is limited to 6 failed attempts per IP in 15 minutes; sessions last 12 hours (4 idle).
+Back up `/var/lib/mamedics-catalog` with the other data; media can be large (videos up to 95 MB).
 
 ## TLS and Cloudflare
 

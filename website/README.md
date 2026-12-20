@@ -9,6 +9,24 @@ Static multi-page website. No dependencies beyond Python 3.
 - Header, footer, navigation and icons: `build.py`
 - Styles and scripts: `src/assets/`
 
+## Available products (website admin panel)
+Products are managed at https://mamedics.com/admin/ (see `admin/catalog_admin.py`) and stored outside
+git in `CATALOG_DIR` (`/var/lib/mamedics-catalog` on the server, `website/.catalog` locally):
+`products.json` plus `media/products/`. Every published product gets its own page at
+`/available-products/<slug>` with gallery, videos, price (and an optional cut-off promotional price),
+a WhatsApp button that pre-fills the product details, specifications, automatic and custom FAQs,
+20+ keywords, Product/Offer/VideoObject/FAQ/Breadcrumb structured data, sitemap image entries and
+llms.txt lines. `/available-products` lists them with filters, search and sorting, and
+`{{catalog:featured|all|machine|probe|wireless|veterinary}}` in a page source embeds a stock section.
+Shared model, validation, keywords and page rendering: `catalog.py`.
+
+Local admin panel (needs Pillow):
+
+    python3 admin/catalog_admin.py set-password me
+    CATALOG_LISTEN=127.0.0.1:8093 CATALOG_ORIGIN=http://127.0.0.1:8093 CATALOG_SECURE_COOKIE=0 \
+      CATALOG_SITE_URL=http://127.0.0.1:8000 CATALOG_REBUILD_CMD="python3 build.py" \
+      python3 admin/catalog_admin.py serve
+
 ## Build
     python3 build.py
     python3 check_seo.py

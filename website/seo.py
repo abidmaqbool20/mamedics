@@ -61,6 +61,9 @@ def clean_path(rel):
     return rel[:-5] if rel.endswith(".html") else rel
 
 
+# Extra OfferCatalog groups for the business (the admin panel's available products), set by build.py.
+CATALOG_EXTRA = []
+
 # CollectionPages that list a catalog group as their main entity.
 LISTINGS = {"products.html": "Ultrasound equipment", "services.html": "Ultrasound services"}
 
@@ -92,7 +95,10 @@ def faq_entities(body):
     return out
 
 
-def graph(site, meta, body, rel, canonical, title):
+def graph(site, meta, body, rel, canonical, title, extra=None):
+    """The page's JSON-LD. `extra` (generated catalogue pages) may supply "main_entity", additional
+    "nodes" and a "primary_image" URL."""
+    extra = extra or {}
     base = site["url"].rstrip("/")
     org_id, biz_id, web_id = base + "/#organization", base + "/#business", base + "/#website"
     page_id = canonical + "#webpage"
@@ -114,6 +120,7 @@ def graph(site, meta, body, rel, canonical, title):
                 entry = {"@type": "Offer", "itemOffered": entry}
             entries.append(entry)
         catalog_groups.append({"@type": "OfferCatalog", "name": group, "itemListElement": entries})
+    catalog_groups.extend(CATALOG_EXTRA)
 
     nodes = [
         {
@@ -199,6 +206,14 @@ def graph(site, meta, body, rel, canonical, title):
                 "@type": "ItemList", "numberOfItems": len(names), "itemListElement": [
                     {"@type": "ListItem", "position": i, "name": name} for i, name in enumerate(names, 1)],
             }
+
+    if extra.get("main_entity"):
+        page["mainEntity"] = extra["main_entity"]
+    if extra.get("primary_image"):
+        page["primaryImageOfPage"] = {"@type": "ImageObject", "url": extra["primary_image"]}
+    nodes.extend(extra.get("nodes", []))
+    if meta.get("keywords"):
+        page["keywords"] = meta["keywords"]
 
     crumbs = breadcrumbs(body, base)
     if crumbs:

@@ -1,0 +1,14 @@
+[Unit]
+Description=Rebuild the MA Medics website from the product catalogue
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=deploy
+Group=deploy
+Environment=CATALOG_DIR=/var/lib/mamedics-catalog
+# Consume the request first: an edit made during the build triggers one more run.
+ExecStartPre=+/usr/bin/rm -f /var/lib/mamedics-catalog/rebuild.request
+ExecStart=/srv/mamedics/site-src/deploy/website.sh
+TimeoutStartSec=15min
+Nice=5

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Website Admin | MA Medics</title>
+<link rel="icon" href="/admin/static/favicon.png" type="image/png">
+<link rel="stylesheet" href="/admin/static/admin.css">
+<script src="/admin/static/admin.js" defer></script>
+</head>
+<body>
+<header class="topbar" hidden>
+  <a class="brand" href="#/products"><img src="/admin/static/favicon.png" alt="" width="28" height="28"><span>MA Medics <small>Website admin</small></span></a>
+  <div class="top-right">
+    <span class="status-pill" id="site-status" title="Website status">Checking website...</span>
+    <span class="who" id="who"></span>
+    <button class="btn btn-quiet" type="button" id="logout">Sign out</button>
+  </div>
+</header>
+<main id="app" aria-live="polite"></main>
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+<noscript><p class="noscript">The admin panel needs JavaScript.</p></noscript>
+</body>
+</html>

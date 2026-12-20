@@ -1,0 +1,46 @@
+[Unit]
+Description=MA Medics website admin panel (available products)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=catalog
+Group=catalog
+Environment=CATALOG_DIR=/var/lib/mamedics-catalog
+Environment=CATALOG_LISTEN=127.0.0.1:8092
+Environment=CATALOG_ORIGIN=https://mamedics.com
+Environment=CATALOG_LIVE_REVISION=/var/www/mamedics/current/.catalog-revision
+ExecStart=/usr/bin/python3 -I /srv/mamedics/catalog-admin/catalog_admin.py serve
+Restart=on-failure
+RestartSec=3
+# Product data and media: readable by nginx (media) and the deploy user (site builds)
+StateDirectory=mamedics-catalog
+StateDirectoryMode=0755
+UMask=0022
+
+# Hardening
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+RestrictNamespaces=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+CapabilityBoundingSet=
+AmbientCapabilities=
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+MemoryMax=768M
+
+[Install]
+WantedBy=multi-user.target

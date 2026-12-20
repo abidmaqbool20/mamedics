@@ -1,0 +1,9 @@
+[Unit]
+Description=Rebuild the MA Medics website when the website admin panel changes products
+
+[Path]
+PathExists=/var/lib/mamedics-catalog/rebuild.request
+Unit=mamedics-website-rebuild.service
+
+[Install]
+WantedBy=multi-user.target

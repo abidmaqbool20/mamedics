@@ -1,0 +1,10 @@
+[Unit]
+Description=Daily website rebuild (ends expired promotions on product pages)
+
+[Timer]
+OnCalendar=*-*-* 00:05:00 Asia/Karachi
+Persistent=true
+Unit=mamedics-website-rebuild.service
+
+[Install]
+WantedBy=timers.target

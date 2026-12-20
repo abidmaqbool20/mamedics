@@ -730,3 +730,102 @@ table.compare { width: 100%; border-collapse: collapse; min-width: 620px; font-s
   .cost-grid > span, .cost-grid > .cost-label { grid-column: 1 / -1; }
   .cost-grid > span:first-child { display: none; }
 }
+
+/* Available products (website admin catalogue) */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.btn-wa { background: #25d366; color: #fff; border-color: #25d366; box-shadow: 0 12px 26px -12px rgba(37, 211, 102, .8); }
+.btn-wa:hover { background: #1ebe5b; border-color: #1ebe5b; color: #fff; }
+.tag-sale { background: #ffe3ef; color: #a3195b; }
+.tag-sold { background: #fde4e4; color: #a12a2f; }
+.stock-grid { align-items: stretch; }
+.stock-card { overflow: hidden; }
+.sc-media { position: relative; display: grid; place-items: center; aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--radius-lg) var(--radius-lg) 0 0; background: var(--bg-soft); }
+.sc-media img { width: 100%; height: 100%; object-fit: contain; transition: transform .5s var(--ease); }
+.stock-card:hover .sc-media img { transform: scale(1.04); }
+.sc-icon { color: var(--cyan); }
+.sc-icon .i { width: 78px; height: 78px; stroke-width: 1.1; stroke: url(#g-deep) #9b6cf0; }
+.sc-tags { position: absolute; top: 12px; left: 12px; display: flex; flex-wrap: wrap; gap: 6px; }
+.sc-tags .tag { box-shadow: 0 4px 12px -6px rgba(8, 24, 52, .4); }
+.sc-by { font: 700 .74rem/1 var(--head); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 10px; }
+.stock-card h3 { font-size: 1.08rem; }
+.stock-card h3 a { color: var(--ink); }
+.stock-card h3 a:hover { color: var(--link); }
+.sc-price, .pd-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 2px 0 6px; }
+.sc-price strong { font: 800 1.2rem/1.2 var(--head); color: var(--ink); }
+.sc-price s, .pd-price s { color: var(--ink-3); font-size: .92rem; }
+.sc-stock, .pd-stock { display: inline-flex; align-items: center; gap: 7px; font-size: .84rem; font-weight: 600; color: #0f6e3c; margin-bottom: 18px; }
+.sc-stock::before, .pd-stock::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.is-on_order { color: #8a5200; }
+.is-sold { color: #a12a2f; }
+.stock-card .pc-actions .btn-wa { flex: 0 0 auto; width: 46px; padding: 0; }
+.stock-card .pc-actions .btn-wa .i { width: 20px; height: 20px; }
+.stock-tools { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px 24px; margin-bottom: 28px; }
+.stock-tools .filter-bar { margin: 0; }
+.filter-btn span { font-weight: 500; opacity: .75; }
+.stock-controls { display: flex; gap: 10px; flex-wrap: wrap; }
+.stock-search { position: relative; display: flex; align-items: center; }
+.stock-search .i { position: absolute; left: 14px; color: var(--ink-3); pointer-events: none; }
+.stock-search input, .stock-sort select { font: 500 .92rem/1 var(--body); padding: 12px 16px; border: 1px solid var(--line-2); border-radius: 999px; background: #fff; color: var(--ink); min-height: 44px; }
+.stock-search input { padding-left: 40px; width: 260px; }
+.stock-empty { text-align: center; padding: 40px 0; color: var(--ink-3); }
+
+.pd-hero { padding-bottom: 64px; }
+.pd-hero h1 { font-size: clamp(1.9rem, 3.6vw, 2.8rem); }
+.pd-hero .container::after { bottom: -64px; }
+.pd-top { padding-top: 56px; }
+.pd-grid { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); gap: 48px; align-items: start; }
+.pd-gallery { position: sticky; top: calc(var(--hh) + 20px); display: grid; gap: 12px; }
+.pd-main { position: relative; display: grid; place-items: center; width: 100%; aspect-ratio: 4 / 3; padding: 0; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--bg-soft); overflow: hidden; cursor: zoom-in; }
+.pd-main img { width: 100%; height: 100%; object-fit: contain; }
+.pd-placeholder { cursor: default; color: var(--cyan); }
+.pd-placeholder .i { width: 120px; height: 120px; stroke-width: 1; stroke: url(#g-deep) #9b6cf0; }
+.pd-zoom { position: absolute; right: 12px; bottom: 12px; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: rgba(255, 255, 255, .9); color: var(--ink); box-shadow: var(--shadow-sm); }
+.pd-thumbs { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
+.pd-thumb { flex: 0 0 84px; height: 66px; padding: 0; border: 2px solid var(--line); border-radius: 12px; background: var(--bg-soft); overflow: hidden; cursor: pointer; transition: border-color .2s; }
+.pd-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.pd-thumb.is-active, .pd-thumb:hover { border-color: var(--blue); }
+.pd-dialog { max-width: min(1200px, 94vw); max-height: 92vh; padding: 0; border: 0; border-radius: var(--radius); background: #000; }
+.pd-dialog::backdrop { background: rgba(0, 0, 0, .82); }
+.pd-dialog img { max-width: 94vw; max-height: 92vh; object-fit: contain; }
+.pd-close { position: absolute; top: 10px; right: 10px; display: grid; place-items: center; width: 42px; height: 42px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .92); color: #000; cursor: pointer; }
+.pd-by { font: 700 .8rem/1 var(--head); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 12px; }
+.pd-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+.pd-price strong { font: 800 clamp(1.8rem, 3vw, 2.3rem)/1.1 var(--head); color: var(--ink); letter-spacing: -.02em; }
+.pd-price s { font-size: 1.1rem; }
+.pd-save { display: inline-block; margin: 0 0 6px; padding: 5px 12px; border-radius: 999px; background: #e3f8ec; color: #0f6e3c; font-weight: 700; font-size: .88rem; }
+.pd-note { margin: 0 0 6px; color: var(--ink-3); font-size: .92rem; }
+.pd-stock { margin: 8px 0 14px; }
+.pd-summary { font-size: 1.04rem; color: var(--ink-2); }
+.pd-highlights { margin: 6px 0 24px; }
+.pd-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.pd-actions .btn { white-space: normal; text-align: center; }
+.pd-wa-hint { margin: 10px 0 0; font-size: .84rem; color: var(--ink-3); }
+.pd-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; margin: 0; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 6px 22px; }
+.pd-facts div { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px dashed var(--line); }
+.pd-facts dt { color: var(--ink-3); font-size: .92rem; }
+.pd-facts dd { margin: 0; color: var(--ink); font-weight: 600; text-align: right; font-size: .94rem; }
+.pd-specs th { width: 36%; }
+.pd-videos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.pd-video { margin: 0; }
+.pd-video video, .yt-lite, .pd-video iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: var(--radius); background: #000; }
+.pd-video figcaption { margin-top: 8px; font-size: .9rem; color: var(--ink-3); }
+.yt-lite { position: relative; padding: 0; overflow: hidden; cursor: pointer; }
+.yt-lite img { width: 100%; height: 100%; object-fit: cover; opacity: .85; transition: opacity .25s; }
+.yt-lite:hover img { opacity: 1; }
+.yt-play { position: absolute; left: 50%; top: 50%; width: 68px; height: 48px; margin: -24px 0 0 -34px; border-radius: 14px; background: #f00; }
+.yt-play::after { content: ""; position: absolute; left: 28px; top: 14px; border-style: solid; border-width: 10px 0 10px 16px; border-color: transparent transparent transparent #fff; }
+.kw-list { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; }
+.kw-list li { padding: 7px 13px; border-radius: 999px; background: #fff; border: 1px solid var(--line); font-size: .86rem; color: var(--ink-2); }
+.aside-cta .btn-wa { width: 100%; margin-top: 8px; }
+
+@media (max-width: 1000px) {
+  .pd-grid { grid-template-columns: 1fr; gap: 32px; }
+  .pd-gallery { position: static; }
+}
+@media (max-width: 760px) {
+  .stock-tools, .stock-controls, .stock-search, .stock-search input, .stock-sort, .stock-sort select { width: 100%; }
+  .pd-facts { grid-template-columns: 1fr; padding: 4px 16px; }
+  .pd-videos { grid-template-columns: 1fr; }
+  .pd-actions { grid-template-columns: 1fr; }
+  .pd-top { padding-top: 32px; }
+}
