@@ -1,11 +1,12 @@
-"""Available products: the catalogue managed in the website admin panel.
+"""Stock: the product catalogue managed in the website admin panel.
 
 The admin service (admin/catalog_admin.py) stores products in
 CATALOG_DIR/products.json and their pictures and videos in CATALOG_DIR/media.
 The site build (build.py) reads the same file and generates:
 
-    /available-products            listing with filters, search and sorting
-    /available-products/<slug>     one page per published product
+    /stock            listing with filters, search and sorting (main menu: Stock)
+    /stock/<slug>     one page per published product
+    (old /available-products addresses redirect permanently in nginx)
     stock sections on the home, products and category pages
     Product, Offer, VideoObject, FAQ and ItemList structured data,
     sitemap image entries and llms.txt lines for every product
@@ -24,8 +25,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 MEDIA_URL = "/media/products/"
-LISTING_REL = "available-products.html"
-PRODUCT_DIR = "available-products"
+LISTING_REL = "stock.html"
+PRODUCT_DIR = "stock"
 
 CATEGORIES = {
     "machine": {"label": "Ultrasound Machines", "short": "Machines", "noun": "ultrasound machine",
@@ -460,6 +461,15 @@ def og_image(p, base):
             "alt": img.get("alt", "")}
 
 
+def video_poster(v, images, width=960):
+    """Cover picture for a video: its own captured frame, YouTube's thumbnail, else the product's main picture."""
+    if v.get("poster"):
+        return image_url(v["poster"], width)
+    if v.get("kind") == "youtube":
+        return f"https://i.ytimg.com/vi/{v['youtube_id']}/hqdefault.jpg"
+    return image_url(images[0], width) if images else ""
+
+
 def youtube_id(url):
     """The video id from a YouTube watch, share, shorts or embed link."""
     url = str(url or "").strip()
@@ -638,7 +648,7 @@ def section_html(products, site, heading, intro, eyebrow="Available now", limit=
       <p>{intro}</p>
     </div>
     <div class="product-grid stock-grid">{cards}</div>
-    <p class="mt-40"><a class="btn btn-outline" href="{{{{root}}}}{LISTING_REL}">View All Available Products {{{{icon:arrow}}}}</a></p>
+    <p class="mt-40"><a class="btn btn-outline" href="{{{{root}}}}{LISTING_REL}">View All Stock {{{{icon:arrow}}}}</a></p>
   </div>
 </section>
 """
@@ -652,7 +662,7 @@ def embed(token, products, site):
                             "Current stock with prices in PKR. Open any product for pictures, videos and "
                             "specifications, or send it to us on WhatsApp in one tap.")
     if token == "all":
-        return section_html(products, site, "Available products with prices",
+        return section_html(products, site, "Ultrasound stock with prices",
                             "Machines, probes and scanners in stock today, with pictures, videos and prices in PKR.")
     if token == "veterinary":
         items = [p for p in products if p["application"] in ("veterinary", "both")]
@@ -707,7 +717,7 @@ def listing_page(products, site):
     body = f"""
 <section class="page-hero">
   <div class="container">
-    <ol class="crumbs"><li><a href="{{{{root}}}}index.html">Home</a></li><li><a href="{{{{root}}}}products.html">Products</a></li><li aria-current="page">Available Products</li></ol>
+    <ol class="crumbs"><li><a href="{{{{root}}}}index.html">Home</a></li><li aria-current="page">Stock</li></ol>
     <h1>Ultrasound machines, probes and scanners <span class="grad">in stock</span></h1>
     <p class="lead">Every product below is available from MA Medics today, with real pictures, videos and prices in PKR. Brand new and refurbished ultrasound machines, probes and wireless Doppler scanners for clinics, hospitals and veterinary practice, delivered across Pakistan from {site['city']}.</p>
     <div class="btn-row">
@@ -751,6 +761,7 @@ def listing_page(products, site):
         <details class="faq-item" open><summary>Are the prices on this page final?</summary><div class="faq-body"><p>Prices are shown in PKR for the configuration listed on each product. MA Medics confirms the final price, delivery and warranty in writing on your quotation before you pay.</p></div></details>
         <details class="faq-item"><summary>How do I ask about a product on WhatsApp?</summary><div class="faq-body"><p>Press the WhatsApp button on any product. WhatsApp opens with the product name, condition, price and link already written, so our team knows exactly which item you mean.</p></div></details>
         <details class="faq-item"><summary>Do you deliver ultrasound machines outside {site['city']}?</summary><div class="faq-body"><p>Yes. MA Medics delivers across Pakistan, including {DELIVERY_CITIES}. Delivery time depends on stock and location and is confirmed when you order.</p></div></details>
+        <details class="faq-item"><summary>Where can I see MA Medics stock in person?</summary><div class="faq-body"><p>All stock is kept at the MA Medics head office, {site['street']}, {site['region']}. Visit {site['hours']} for a live demonstration, or ask on WhatsApp for a video call of any machine.</p></div></details>
         <details class="faq-item"><summary>What if the machine or probe I need is not listed?</summary><div class="faq-body"><p>Stock changes often and not every item is listed. Send us the brand, model, application or animal species on WhatsApp or through the quote form and we will source suitable options.</p></div></details>
       </div>
     </div>
@@ -773,10 +784,10 @@ def listing_page(products, site):
 </section>
 """
     meta = {
-        "title": "Ultrasound Machines and Probes in Stock",
-        "description": "Ultrasound machines, probes and wireless Doppler scanners in stock at MA Medics with prices in "
-                       "PKR, pictures and videos. Delivery across Pakistan.",
-        "nav": "products", "pagetype": "CollectionPage",
+        "title": "Ultrasound Stock: Machines and Probes",
+        "description": "Ultrasound machines, probes and wireless Doppler scanners in stock at MA Medics, Faisalabad, with "
+                       "prices in PKR, pictures and videos. Delivery across Pakistan.",
+        "nav": "stock", "pagetype": "CollectionPage",
         "keywords": "ultrasound machine price in Pakistan, ultrasound machine for sale, ultrasound probe price in "
                     "Pakistan, refurbished ultrasound machine, wireless ultrasound scanner Pakistan",
         "lastmod": max([lastmod(p) for p in products], default=None),
@@ -791,7 +802,7 @@ def listing_page(products, site):
         if p.get("images"):
             item["image"] = base + image_url(p["images"][0])
         items.append(item)
-    extra = {"main_entity": {"@type": "ItemList", "@id": canonical + "#products", "name": "Available products",
+    extra = {"main_entity": {"@type": "ItemList", "@id": canonical + "#products", "name": "MA Medics ultrasound stock",
                              "numberOfItems": len(items), "itemListOrder": "https://schema.org/ItemListUnordered",
                              "itemListElement": items}}
     return meta, body, extra
@@ -808,25 +819,46 @@ def product_page(p, products, site):
     wa = wa_href(site, p, url)
     keywords = page_keywords(p)
 
-    # Gallery
+    # Gallery: pictures and videos in one strip; the main stage plays videos in place and
+    # opens a full screen viewer with previous / next (main.js builds both from the thumbnails).
     images = p.get("images") or []
+    items = []
+    for i, img in enumerate(images):
+        items.append(
+            f'<button class="pd-thumb" type="button" data-kind="image" data-src="{image_url(img, 960)}" '
+            f'data-srcset="{srcset(img)}" data-full="{image_url(img)}" data-alt="{esc(img.get("alt"))}" '
+            f'data-w="{img.get("w")}" data-h="{img.get("h")}" aria-label="Show picture {i + 1}">'
+            f'{img_tag(img, "96px", 120)}</button>')
+    for v in p.get("videos") or []:
+        label = esc(v.get("title") or f"{p['title']} video")
+        poster = video_poster(v, images, 480)
+        big = video_poster(v, images, 960)
+        if v.get("kind") == "youtube":
+            data = f'data-kind="youtube" data-yt="{v["youtube_id"]}"'
+        else:
+            data = f'data-kind="video" data-video="{MEDIA_URL}{v["file"]}" data-type="{v.get("type", "video/mp4")}"'
+        items.append(
+            f'<button class="pd-thumb pd-thumb-video" type="button" {data} data-poster="{big}" data-title="{label}" '
+            f'aria-label="Play video: {label}">'
+            + (f'<img src="{poster}" alt="" width="120" height="90" loading="lazy" decoding="async">' if poster else "")
+            + '<span class="pd-play" aria-hidden="true"></span></button>')
     if images:
         main = img_tag(images[0], "(max-width: 1000px) 92vw, 640px", 960, cls="pd-main-img", eager=True)
-        thumbs = ""
-        if len(images) > 1:
-            thumbs = '<div class="pd-thumbs" role="list">' + "".join(
-                f'<button class="pd-thumb{" is-active" if i == 0 else ""}" type="button" role="listitem" '
-                f'data-src="{image_url(img, 960)}" data-srcset="{srcset(img)}" data-full="{image_url(img)}" '
-                f'data-alt="{esc(img.get("alt"))}" data-w="{img.get("w")}" data-h="{img.get("h")}" '
-                f'aria-label="Show picture {i + 1}"{' aria-current="true"' if i == 0 else ""}>'
-                f'{img_tag(img, "96px", 120)}</button>'
-                for i, img in enumerate(images)) + "</div>"
-        gallery = (f'<div class="pd-gallery" data-gallery><button class="pd-main" type="button" data-zoom '
-                   f'data-full="{image_url(images[0])}" aria-label="Enlarge picture">{main}'
-                   f'<span class="pd-zoom">{{{{icon:search}}}}</span></button>{thumbs}'
-                   f'<dialog class="pd-dialog" aria-label="Product picture"><form method="dialog">'
-                   f'<button class="pd-close" aria-label="Close">{{{{icon:close}}}}</button></form>'
-                   f'<img alt="" src="data:," data-dialog-img></dialog></div>')
+        count = len(items)
+        thumbs = (f'<div class="pd-thumbs{" is-single" if count < 2 else ""}" aria-label="Pictures and videos">'
+                  + "".join(items) + "</div>")
+        gallery = (f'<div class="pd-gallery" data-gallery>'
+                   f'<div class="pd-stage" data-stage><button class="pd-main" type="button" data-open '
+                   f'aria-label="Open picture 1 of {count} full screen">{main}</button>'
+                   f'<button class="pd-expand" type="button" data-open aria-label="Full screen">{{{{icon:search}}}}</button></div>'
+                   f'{thumbs}'
+                   f'<dialog class="pd-viewer" aria-label="{esc(p["title"])} pictures and videos">'
+                   f'<div class="pv-top"><span class="pv-count" data-count></span>'
+                   f'<button class="pv-btn" type="button" data-close aria-label="Close">{{{{icon:close}}}}</button></div>'
+                   f'<div class="pv-stage" data-viewer-stage></div>'
+                   f'<button class="pv-btn pv-prev" type="button" data-prev aria-label="Previous">{{{{icon:arrow}}}}</button>'
+                   f'<button class="pv-btn pv-next" type="button" data-next aria-label="Next">{{{{icon:arrow}}}}</button>'
+                   f'<p class="pv-caption" data-caption></p></dialog></div>')
     else:
         gallery = f'<div class="pd-gallery"><div class="pd-main pd-placeholder">{{{{icon:{cat["icon"]}}}}}</div></div>'
 
@@ -890,8 +922,8 @@ def product_page(p, products, site):
     videos = ""
     if p.get("videos"):
         blocks = []
-        poster = image_url(images[0], 960) if images else ""
         for v in p["videos"]:
+            poster = video_poster(v, images)
             label = esc(v.get("title") or f"{p['title']} video")
             if v.get("kind") == "youtube":
                 blocks.append(
@@ -936,7 +968,7 @@ def product_page(p, products, site):
     cat_link = (f'<li><a href="{{{{root}}}}{cat["page"]}">{esc(cat["label"])}</a></li>' if cat["page"] else "")
     aside_links = "".join(
         f'<a href="{{{{root}}}}{href}">{{{{icon:{ic}}}}} {label}</a>' for ic, label, href in (
-            ("package", "All available products", LISTING_REL),
+            ("package", "All stock", LISTING_REL),
             (cat["icon"], cat["label"], cat["page"] or "products.html"),
             ("award", "Refurbishment standard", "refurbishment-standard.html"),
             ("report", "Ultrasound price guide", "resources/ultrasound-machine-price-guide.html"),
@@ -945,9 +977,9 @@ def product_page(p, products, site):
     body = f"""
 <section class="page-hero pd-hero">
   <div class="container">
-    <ol class="crumbs"><li><a href="{{{{root}}}}index.html">Home</a></li><li><a href="{{{{root}}}}{LISTING_REL}">Available Products</a></li>{cat_link}<li aria-current="page">{esc(p['title'])}</li></ol>
+    <ol class="crumbs"><li><a href="{{{{root}}}}index.html">Home</a></li><li><a href="{{{{root}}}}{LISTING_REL}">Stock</a></li>{cat_link}<li aria-current="page">{esc(p['title'])}</li></ol>
     <h1>{esc(p['title'])}</h1>
-    <p class="lead">{esc(cond['label'])} {esc(cat['noun'])} for sale in Pakistan from {site['name']}, {site['city']}.{' Price ' + money(p['price']) + '.' if p.get('price') and p['availability'] != 'sold' else ''} Delivered and supported nationwide.</p>
+    <p class="lead">{esc(cond['label'])} {esc(cat['noun'])} in stock at {site['name']}, {site['city']}, {site['region']}, for sale across Pakistan.{' Price ' + money(p['price']) + '.' if p.get('price') and p['availability'] != 'sold' else ''} Delivered and supported nationwide.</p>
   </div>
 </section>
 
@@ -960,7 +992,7 @@ def product_page(p, products, site):
 
 <section class="section section-soft">
   <div class="container svc-layout">
-    <div class="svc-main">
+    <div class="svc-main">{videos}
       <section id="overview">
         <h2>About the {esc(p['title'])}</h2>
         <div class="prose">{render_markup(p.get('description'))}</div>
@@ -968,7 +1000,7 @@ def product_page(p, products, site):
       <section id="quick-facts">
         <h2>Quick facts</h2>
         <dl class="pd-facts">{facts_html}</dl>
-      </section>{specs}{videos}
+      </section>{specs}
       <section id="faq">
         <h2>{esc(p['title'])}: questions and answers</h2>
         <div class="faq">{faq_html}</div>
@@ -999,7 +1031,7 @@ def product_page(p, products, site):
     description = seo_description(p)
     meta = {
         "title": seo_title(p), "description": description,
-        "nav": "products", "pagetype": "ItemPage", "lastmod": lastmod(p),
+        "nav": "stock", "pagetype": "ItemPage", "lastmod": lastmod(p),
         "keywords": ", ".join(keywords), "watext": wa_message(p, url), "ogtype": "product",
         "og": og_image(p, base),
     }
@@ -1040,6 +1072,8 @@ def product_page(p, products, site):
             "availability": avail["schema"], "itemCondition": cond["schema"], "seller": {"@id": biz_id},
             "areaServed": {"@type": "Country", "name": "Pakistan"},
             "eligibleRegion": {"@type": "Country", "name": "PK"},
+            # Where the item is: the Faisalabad office (a LocalBusiness is a Place)
+            "availableAtOrFrom": {"@id": biz_id},
         }
         if promo_active(p):
             offer["priceSpecification"] = [
@@ -1060,8 +1094,8 @@ def product_page(p, products, site):
             vid["embedUrl"] = f"https://www.youtube.com/embed/{v['youtube_id']}"
         else:
             vid["contentUrl"] = base + MEDIA_URL + v["file"]
-            if images:
-                vid["thumbnailUrl"] = base + image_url(images[0])
+            if video_poster(v, images):
+                vid["thumbnailUrl"] = base + video_poster(v, images, 1600)
         if vid.get("thumbnailUrl"):
             video_nodes.append(vid)
     if video_nodes:
@@ -1082,7 +1116,8 @@ def llms_lines(products, base):
         if promo_active(p) and p["availability"] != "sold":
             price += f" (reduced from {money(p['compare_price'])})"
         lines.append(f"- [{p['title']}]({base}/{rel_path(p)[:-5]}): {CONDITIONS[p['condition']]['label']} "
-                     f"{CATEGORIES[p['category']]['noun']}, {price}, {AVAILABILITY[p['availability']]['label'].lower()}."
+                     f"{CATEGORIES[p['category']]['noun']}, {price}, {AVAILABILITY[p['availability']]['label'].lower()} "
+                     f"at the MA Medics office in Faisalabad, delivered across Pakistan."
                      f" {shorten(p.get('summary'), 160)}")
     return lines
 

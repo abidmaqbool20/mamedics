@@ -78,6 +78,26 @@
     });
   }
 
+  /* A cover frame for a video, captured in the browser (the server has no video tools). */
+  function captureFrame(src) {
+    return new Promise(function (resolve, reject) {
+      var v = document.createElement("video");
+      v.muted = true; v.playsInline = true; v.preload = "auto"; v.crossOrigin = "anonymous";
+      var done = false;
+      function fail() { if (!done) { done = true; reject(new Error("Could not read a frame from this video.")); } }
+      v.addEventListener("loadedmetadata", function () { v.currentTime = Math.min(1.5, (v.duration || 2) / 3); });
+      v.addEventListener("seeked", function () {
+        var w = Math.min(960, v.videoWidth), h = Math.round(v.videoHeight * w / v.videoWidth);
+        var c = document.createElement("canvas"); c.width = w; c.height = h;
+        c.getContext("2d").drawImage(v, 0, 0, w, h);
+        c.toBlob(function (b) { done = true; b ? resolve(b) : fail(); }, "image/jpeg", 0.86);
+      });
+      v.addEventListener("error", fail);
+      setTimeout(fail, 20000);
+      v.src = src;
+    });
+  }
+
   /* ------------------------------------------------------------ auth */
   function showLogin(message) {
     topbar.hidden = true;
@@ -98,7 +118,7 @@
     } },
       h("img", { src: "/admin/static/favicon.png", alt: "", width: 56, height: 56, class: "login-logo" }),
       h("h1", { text: "Website admin" }),
-      h("p", { class: "muted", text: "MA Medics available products" }),
+      h("p", { class: "muted", text: "MA Medics stock" }),
       err,
       h("label", null, "Username", user),
       h("label", null, "Password", pass),
@@ -209,7 +229,7 @@
           h("div", { class: "pr-date muted", text: "Updated " + fmtDate(p.updated_at) }),
           h("div", { class: "pr-actions" },
             h("a", { class: "btn btn-small", href: "#/products/" + p.id, text: "Edit" }),
-            p.status === "published" ? h("a", { class: "btn btn-small btn-quiet", href: siteUrl("/available-products/" + p.slug), target: "_blank", rel: "noopener", text: "View" }) : null,
+            p.status === "published" ? h("a", { class: "btn btn-small btn-quiet", href: siteUrl("/stock/" + p.slug), target: "_blank", rel: "noopener", text: "View" }) : null,
             h("button", { class: "btn btn-small btn-quiet", type: "button", text: "Duplicate", onclick: function () {
               api("POST", "products/" + p.id + "/duplicate", {}).then(function (d) { toast("Copy created as a draft (pictures are not copied)."); location.hash = "#/products/" + d.product.id; })
                 .catch(function (e) { toast(e.message, "error"); });
@@ -218,8 +238,8 @@
     }
     clear(app).appendChild(h("div", { class: "page" },
       h("div", { class: "page-head" },
-        h("div", null, h("h1", { text: "Available products" }),
-          h("p", { class: "muted", text: "Products you publish appear on mamedics.com/available-products, with their own page, Google product data and a WhatsApp button." })),
+        h("div", null, h("h1", { text: "Stock" }),
+          h("p", { class: "muted", text: "Products you publish appear on mamedics.com/stock, with their own page, Google product data and a WhatsApp button." })),
         h("button", { class: "btn btn-primary", type: "button", text: "+ Add product", onclick: newProduct })),
       h("div", { class: "list-tools" }, tabs, search),
       list));
@@ -312,7 +332,7 @@
       h("div", { class: "row3" }, field("Category", select("category", m.categories)), field("Condition", select("condition", m.conditions)), field("Suitable for", select("application", m.applications))),
       h("div", { class: "row3" }, field("Brand", input("brand", { placeholder: "e.g. Mindray" })), field("Model", input("model", { placeholder: "e.g. DC-70" })), field("Reference / SKU (optional)", input("sku", { placeholder: "e.g. MA-1024" }))),
       h("div", { class: "row2" }, field("Availability", select("availability", m.availability)), field("Warranty", input("warranty", { placeholder: "e.g. 6 months parts and service warranty" }))),
-      field("Web address", h("div", { class: "slug" }, h("span", { class: "muted", text: "mamedics.com/available-products/" }), slugEl),
+      field("Web address", h("div", { class: "slug" }, h("span", { class: "muted", text: "mamedics.com/stock/" }), slugEl),
         p.ever_published ? "Locked: this page is already published and may be shared or indexed." : "Created from the title. It cannot change after the product is first published."));
 
     /* Pricing */
@@ -383,10 +403,15 @@
       if (!p.videos.length) vidList.appendChild(h("p", { class: "muted", text: "No videos yet. A short demo of the machine working builds trust and helps the page rank." }));
       p.videos.forEach(function (v) {
         var t = h("input", { type: "text", value: v.title || "", maxlength: L.video_title, placeholder: "Video title", "aria-label": "Video title", oninput: function () { v.title = t.value; markDirty(); } });
+        var poster = v.poster ? m.mediaUrl + (v.poster.files["480"] || v.poster.files[Object.keys(v.poster.files)[0]]) : null;
         var preview = v.kind === "youtube" ? h("img", { src: "https://i.ytimg.com/vi/" + v.youtube_id + "/mqdefault.jpg", alt: "" }) :
-          h("video", { src: m.mediaUrl + v.file, controls: true, preload: "metadata" });
+          h("video", { src: m.mediaUrl + v.file, controls: true, preload: "metadata", poster: poster });
+        var coverBtn = v.kind === "file" ? h("button", { type: "button", class: "btn btn-small btn-quiet", text: v.poster ? "Retake cover from video" : "Create cover picture", onclick: function () {
+          coverBtn.disabled = true;
+          makeCover(v, m.mediaUrl + v.file).finally(function () { coverBtn.disabled = false; });
+        } }) : null;
         vidList.appendChild(h("div", { class: "video-item" }, h("div", { class: "video-prev" }, preview),
-          h("div", { class: "video-info" }, h("span", { class: "badge", text: v.kind === "youtube" ? "YouTube" : "Uploaded " + (v.size ? (v.size / 1048576).toFixed(1) + " MB" : "") }), t),
+          h("div", { class: "video-info" }, h("span", { class: "badge", text: v.kind === "youtube" ? "YouTube" : "Uploaded " + (v.size ? (v.size / 1048576).toFixed(1) + " MB" : "") }), t, coverBtn),
           h("button", { type: "button", class: "btn btn-icon btn-danger", "aria-label": "Delete video", title: "Delete video", text: "×", onclick: function () {
             if (!confirm("Delete this video?")) return;
             api("DELETE", "products/" + p.id + "/videos/" + v.id).then(function () { p.videos.splice(p.videos.indexOf(v), 1); drawVideos(); toast("Video deleted."); pollStatus(); })
@@ -397,9 +422,19 @@
     function uploadVideo(file) {
       var bar = progressItem(vidList, file.name);
       state.uploads++;
-      upload("products/" + p.id + "/videos", file, bar.set).then(function (d) { p.videos.push(d.video); drawVideos(); pollStatus(); toast("Video uploaded. Add a title, then save."); })
+      var local = URL.createObjectURL(file);
+      upload("products/" + p.id + "/videos", file, bar.set).then(function (d) {
+        p.videos.push(d.video); drawVideos(); pollStatus(); toast("Video uploaded. Add a title, then save.");
+        return makeCover(d.video, local);
+      }).finally(function () { URL.revokeObjectURL(local); })
         .catch(function (e) { bar.fail(e.message); toast(e.message, "error"); })
         .finally(function () { state.uploads--; });
+    }
+    function makeCover(v, src) {
+      return captureFrame(src).then(function (blob) {
+        return upload("products/" + p.id + "/videos/" + v.id + "/poster", new File([blob], "cover.jpg", { type: "image/jpeg" }));
+      }).then(function (d) { v.poster = d.poster; drawVideos(); pollStatus(); toast("Cover picture created for the video."); })
+        .catch(function (e) { toast(e.message, "error"); });
     }
     var videos = card("Videos", "Upload a short MP4 (up to " + m.maxVideoMB + " MB) or add a YouTube link. YouTube is best for long videos.",
       vidList,
@@ -541,14 +576,14 @@
       var title = d.seo_title || [d.title + " Price in Pakistan", d.title + " in Pakistan", d.title].filter(function (t) { return t.length <= 50; })[0] || d.title;
       var desc = d.seo_description || (d.title + " (" + cond.toLowerCase() + ") available in Pakistan" + (price && d.availability !== "sold" ? " for " + money(price) : "") + ". " + d.summary);
       if (desc.length > 158) desc = desc.slice(0, 155).replace(/\s+\S*$/, "") + "...";
-      clear(serp).append(h("small", { text: "mamedics.com › available-products › " + (d.slug || "...") }),
+      clear(serp).append(h("small", { text: "mamedics.com › stock › " + (d.slug || "...") }),
         h("strong", { text: title + " | MA Medics" }), h("p", { text: desc }));
 
       var lines = ["Hello MA Medics, I am interested in this product:", "", "*" + d.title + "*",
         [cond, [d.brand, d.model].filter(Boolean).join(" ")].filter(Boolean).join(" | ")];
       if (price) lines.push("Price: " + money(price) + (d.show_compare && compare > price ? " (was " + money(compare) + ")" : ""));
       if (d.sku) lines.push("Ref: " + d.sku);
-      lines.push("https://mamedics.com/available-products/" + (d.slug || ""), "", "Please share availability, delivery and warranty details.");
+      lines.push("https://mamedics.com/stock/" + (d.slug || ""), "", "Please share availability, delivery and warranty details.");
       waPrev.textContent = lines.join("\n");
 
       var checks = [
@@ -566,7 +601,7 @@
       ];
       clear(checklist);
       checks.forEach(function (c) { checklist.appendChild(h("li", { class: c[0] ? "ok" : "todo", text: c[1] })); });
-      var url = state.productUrl || siteUrl("/available-products/" + p.slug);
+      var url = state.productUrl || siteUrl("/stock/" + p.slug);
       viewLink.href = url;
       viewLink.hidden = p.status !== "published";
     }

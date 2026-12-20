@@ -209,35 +209,117 @@
     });
   });
 
-  /* Product page gallery: thumbnails swap the main picture, which opens full size */
-  document.querySelectorAll("[data-gallery]").forEach(function (gallery) {
-    var mainBtn = gallery.querySelector("[data-zoom]");
-    var main = mainBtn && mainBtn.querySelector("img");
-    var dialog = gallery.querySelector("dialog");
-    var dialogImg = gallery.querySelector("[data-dialog-img]");
-    gallery.querySelectorAll(".pd-thumb").forEach(function (thumb) {
-      thumb.addEventListener("click", function () {
-        if (!main) return;
-        main.srcset = thumb.getAttribute("data-srcset");
-        main.src = thumb.getAttribute("data-src");
-        main.alt = thumb.getAttribute("data-alt");
-        main.width = thumb.getAttribute("data-w");
-        main.height = thumb.getAttribute("data-h");
-        mainBtn.setAttribute("data-full", thumb.getAttribute("data-full"));
-        gallery.querySelectorAll(".pd-thumb").forEach(function (t) {
-          t.classList.toggle("is-active", t === thumb);
-          if (t === thumb) t.setAttribute("aria-current", "true"); else t.removeAttribute("aria-current");
-        });
-      });
-    });
-    if (mainBtn && dialog && dialog.showModal) {
-      mainBtn.addEventListener("click", function () {
-        dialogImg.src = mainBtn.getAttribute("data-full");
-        dialogImg.alt = main ? main.alt : "";
-        dialog.showModal();
-      });
-      dialog.addEventListener("click", function (e) { if (e.target === dialog) dialog.close(); });
+  /* Product gallery: pictures and videos. Thumbnails switch the main stage (videos play in
+     place); the stage opens a full screen viewer with previous / next, arrow keys and swipe. */
+  function ytFrame(id, title, autoplay) {
+    var f = document.createElement("iframe");
+    f.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id) + "?rel=0&playsinline=1" + (autoplay ? "&autoplay=1" : "");
+    f.title = title || "Product video";
+    f.allow = "accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen";
+    f.allowFullscreen = true;
+    return f;
+  }
+  function mediaNode(item, full, autoplay) {
+    if (item.kind === "image") {
+      var img = document.createElement("img");
+      if (!full && item.srcset) { img.srcset = item.srcset; img.sizes = "(max-width: 1000px) 92vw, 640px"; }
+      img.src = full ? item.full : item.src;
+      img.alt = item.alt || "";
+      if (item.w) { img.width = item.w; img.height = item.h; }
+      img.decoding = "async";
+      return img;
     }
+    if (item.kind === "youtube") return ytFrame(item.yt, item.title, autoplay);
+    var v = document.createElement("video");
+    v.controls = true; v.autoplay = !!autoplay; v.playsInline = true; v.preload = "metadata";
+    if (item.poster) v.poster = item.poster;
+    v.setAttribute("aria-label", item.title || "Product video");
+    var src = document.createElement("source");
+    src.src = item.video; src.type = item.type || "video/mp4";
+    v.appendChild(src);
+    return v;
+  }
+  document.querySelectorAll("[data-gallery]").forEach(function (gallery) {
+    var thumbs = Array.prototype.slice.call(gallery.querySelectorAll(".pd-thumb"));
+    var items = thumbs.map(function (t) {
+      var d = t.dataset;
+      return { kind: d.kind, src: d.src, srcset: d.srcset, full: d.full || d.src, alt: d.alt, w: d.w, h: d.h,
+               video: d.video, type: d.type, yt: d.yt, poster: d.poster, title: d.title };
+    });
+    var stage = gallery.querySelector("[data-stage]");
+    var viewer = gallery.querySelector(".pd-viewer");
+    var vStage = viewer && viewer.querySelector("[data-viewer-stage]");
+    var counter = viewer && viewer.querySelector("[data-count]");
+    var caption = viewer && viewer.querySelector("[data-caption]");
+    var current = 0;
+    if (!items.length || !stage) return;
+
+    function mark(i) {
+      thumbs.forEach(function (t, k) {
+        t.classList.toggle("is-active", k === i);
+        if (k === i) t.setAttribute("aria-current", "true"); else t.removeAttribute("aria-current");
+      });
+    }
+    function showStage(i, play) {
+      current = i;
+      mark(i);
+      var item = items[i];
+      var main = stage.querySelector(".pd-main");
+      var holder = document.createElement(item.kind === "image" ? "button" : "div");
+      holder.className = "pd-main" + (item.kind === "image" ? "" : " is-video");
+      if (item.kind === "image") {
+        holder.type = "button";
+        holder.setAttribute("data-open", "");
+        holder.setAttribute("aria-label", "Open picture " + (i + 1) + " of " + items.length + " full screen");
+      }
+      holder.appendChild(mediaNode(item, false, play));
+      main.replaceWith(holder);
+    }
+    thumbs.forEach(function (t, i) {
+      t.addEventListener("click", function () { showStage(i, true); });
+    });
+    mark(0);
+
+    if (!viewer || !viewer.showModal) return;
+    function showViewer(i) {
+      current = (i + items.length) % items.length;
+      var item = items[current];
+      while (vStage.firstChild) vStage.removeChild(vStage.firstChild);
+      vStage.appendChild(mediaNode(item, true, true));
+      counter.textContent = (current + 1) + " / " + items.length;
+      caption.textContent = item.kind === "image" ? (item.alt || "") : (item.title || "");
+      viewer.classList.toggle("is-single", items.length < 2);
+    }
+    function open() {
+      var playing = stage.querySelector("video");
+      if (playing) playing.pause();
+      showViewer(current);
+      viewer.showModal();
+      document.documentElement.classList.add("viewer-open");
+    }
+    function close() { viewer.close(); }
+    viewer.addEventListener("close", function () {
+      while (vStage.firstChild) vStage.removeChild(vStage.firstChild);  /* stops any playing video */
+      document.documentElement.classList.remove("viewer-open");
+      showStage(current, false);
+    });
+    stage.addEventListener("click", function (e) { if (e.target.closest("[data-open]")) open(); });
+    viewer.querySelector("[data-prev]").addEventListener("click", function () { showViewer(current - 1); });
+    viewer.querySelector("[data-next]").addEventListener("click", function () { showViewer(current + 1); });
+    viewer.querySelector("[data-close]").addEventListener("click", close);
+    viewer.addEventListener("click", function (e) { if (e.target === viewer || e.target === vStage) close(); });
+    viewer.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft") { e.preventDefault(); showViewer(current - 1); }
+      if (e.key === "ArrowRight") { e.preventDefault(); showViewer(current + 1); }
+    });
+    var startX = null, startY = null;
+    vStage.addEventListener("touchstart", function (e) { startX = e.touches[0].clientX; startY = e.touches[0].clientY; }, { passive: true });
+    vStage.addEventListener("touchend", function (e) {
+      if (startX === null) return;
+      var dx = e.changedTouches[0].clientX - startX, dy = e.changedTouches[0].clientY - startY;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) showViewer(current + (dx < 0 ? 1 : -1));
+      startX = null;
+    });
   });
 
   /* YouTube videos load only when played (privacy-enhanced mode) */

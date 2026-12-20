@@ -186,7 +186,7 @@ def media_stem(p):
     return f"{(p.get('slug') or catalog.slugify(p['title']) or 'product')[:50].rstrip('-')}-{secrets.token_hex(3)}"
 
 
-def process_image(raw, p):
+def process_image(raw, p, widths=IMAGE_WIDTHS, social=True):
     try:
         from PIL import Image, ImageOps
     except ImportError:
@@ -215,7 +215,7 @@ def process_image(raw, p):
     stem = media_stem(p)
     files, written = {}, []
     try:
-        for target in IMAGE_WIDTHS:
+        for target in widths:
             w = min(target, width)
             if str(w) in files:
                 break
@@ -228,10 +228,12 @@ def process_image(raw, p):
             last = (w, h)
         ow = min(1200, width)
         oh = round(height * ow / width)
-        og = im if ow == width else im.resize((ow, oh), Image.Resampling.LANCZOS)
-        og_name = f"{stem}-og.jpg"
-        og.save(MEDIA_DIR / og_name, "JPEG", quality=85, optimize=True, progressive=True)
-        written.append(og_name)
+        og_name = None
+        if social:
+            og = im if ow == width else im.resize((ow, oh), Image.Resampling.LANCZOS)
+            og_name = f"{stem}-og.jpg"
+            og.save(MEDIA_DIR / og_name, "JPEG", quality=85, optimize=True, progressive=True)
+            written.append(og_name)
     except Exception:
         remove_files(written)
         log.exception("image processing failed")
@@ -253,8 +255,15 @@ def media_files(p):
     names = []
     for img in p.get("images", []):
         names += list((img.get("files") or {}).values()) + [img.get("og")]
-    names += [v.get("file") for v in p.get("videos", []) if v.get("kind") == "file"]
+    for v in p.get("videos", []):
+        if v.get("kind") == "file":
+            names.append(v.get("file"))
+        names += poster_files(v)
     return names
+
+
+def poster_files(v):
+    return list((v.get("poster") or {}).get("files", {}).values())
 
 
 # ---------------------------------------------------------------- auth
@@ -582,6 +591,8 @@ class Handler(BaseHTTPRequestHandler):
 
         if sub in ("images", "videos") and method == "POST" and item is None:
             return self.upload(sub, pid)
+        if sub == "videos" and item and len(parts) > 3 and parts[3] == "poster" and method == "POST":
+            return self.poster(pid, item)
 
         with store_lock:
             data = load_store()
@@ -634,7 +645,7 @@ class Handler(BaseHTTPRequestHandler):
                 p["updated_at"] = now()
                 save_store(data, publish=p.get("status") == "published")
                 if video.get("kind") == "file":
-                    remove_files([video.get("file")])
+                    remove_files([video.get("file")] + poster_files(video))
                 return self.json(200, {"ok": True})
         raise ApiError(404, "Not found.")
 
@@ -670,6 +681,26 @@ class Handler(BaseHTTPRequestHandler):
             p["updated_at"] = now()
             save_store(data, publish=p.get("status") == "published")
         return self.json(201, {"image" if kind == "images" else "video": record})
+
+    def poster(self, pid, vid):
+        """Cover frame for an uploaded video, captured in the admin's browser."""
+        p = find(load_store(), pid)
+        record = process_image(self.rfile.read(self.body_length(MAX_IMAGE)), p, widths=(480, 960), social=False)
+        record.pop("og", None)
+        new_files = list(record["files"].values())
+        with store_lock:
+            data = load_store()
+            p = find(data, pid)
+            video = next((v for v in p.get("videos", []) if v["id"] == vid and v.get("kind") == "file"), None)
+            if not video:
+                remove_files(new_files)
+                raise ApiError(404, "Video not found.")
+            old = poster_files(video)
+            video["poster"] = record
+            p["updated_at"] = now()
+            save_store(data, publish=p.get("status") == "published")
+        remove_files(old)
+        return self.json(201, {"poster": record})
 
     def receive_video(self, p):
         length = self.body_length(MAX_VIDEO)

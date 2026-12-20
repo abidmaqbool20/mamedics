@@ -109,7 +109,6 @@ NAV = [
         ("machine", "Ultrasound Machines", "New and refurbished systems", "products/ultrasound-machines.html"),
         ("convex", "Probes and Transducers", "Convex, linear, phased array, TVS", "products/probes.html"),
         ("wireless", "Wireless Doppler", "Brand new handheld scanners", "products/wireless-doppler.html"),
-        ("package", "Available Products", "In stock now, with prices", "available-products.html"),
         ("award", "Refurbishment Standard", "How every system is prepared", "refurbishment-standard.html"),
     ]),
     ("services", "Services", "services.html", [
@@ -125,6 +124,7 @@ NAV = [
         ("map", "Areas We Serve", "Delivery and service across Pakistan", "service-areas.html"),
         ("report", "Guides and Resources", "Buying, pricing and probe care", "resources.html"),
     ]),
+    ("stock", "Stock", "stock.html", None),
     ("about", "About", "about.html", None),
     ("contact", "Contact", "contact.html", None),
 ]
@@ -283,7 +283,7 @@ def layout(meta, body, rel):
         <a href="{{{{root}}}}products/ultrasound-machines.html">Ultrasound Machines</a>
         <a href="{{{{root}}}}products/probes.html">Probes and Transducers</a>
         <a href="{{{{root}}}}products/wireless-doppler.html">Wireless Doppler</a>
-        <a href="{{{{root}}}}available-products.html">Available Products</a>
+        <a href="{{{{root}}}}stock.html">Stock: Available Now</a>
         <a href="{{{{root}}}}refurbishment-standard.html">Refurbishment Standard</a>
       </div>
       <div class="footer-col">
@@ -456,9 +456,9 @@ def last_modified(path, meta):
 SITEMAP_GROUPS = [
     ("Main pages", ["index.html", "products.html", "services.html", "about.html", "contact.html"]),
     ("Ultrasound products", ["products/ultrasound-machines.html", "products/probes.html",
-                             "products/wireless-doppler.html", "available-products.html",
+                             "products/wireless-doppler.html", "stock.html",
                              "refurbishment-standard.html"]),
-    ("Available products", []),  # filled with the published products at build time
+    ("Stock", []),  # filled with the published products at build time
     ("Repair and maintenance services", ["services/probe-repair.html", "services/hardware-repair.html",
                                          "services/software-services.html", "services/doorstep-maintenance.html"]),
     ("Solutions", ["for-doctors.html", "veterinary-ultrasound.html", "dealers-and-vendors.html",
@@ -533,7 +533,7 @@ def write_llms(pages, base):
         return f"- [{m.get('title') or SITE['name']}]({base}/{seo.clean_path(r)}): {m.get('description', '')}"
     sections = []
     for heading, rels in SITEMAP_GROUPS:
-        if heading == "Available products":
+        if heading == "Stock":
             items = catalog.llms_lines(PRODUCTS, base)
         else:
             items = [line(r) for r in rels if r in by_rel]
@@ -553,7 +553,8 @@ Key facts:
 - Phone and WhatsApp: {SITE['phone']} and {SITE['phone2']}. Email: {SITE['email']}.
 - Hours: {SITE['hours']} (Pakistan Standard Time).
 - Prices are quoted per configuration; request a quote at {base}/request-quote. Book repairs at {base}/book-service.
-- Products in stock, with prices in PKR, pictures and videos: {base}/available-products
+- Stock: ultrasound machines, probes and scanners available now at the {SITE['city']} office, with prices in PKR,
+  pictures and videos: {base}/stock
 - Independent supplier and service provider; not affiliated with equipment manufacturers unless stated in writing.
 """
     (DIST / "llms.txt").write_text(facts + "\n" + "\n\n".join(sections)
@@ -634,7 +635,7 @@ def main():
     faq_path = SRC / "partials" / "ultrasound-faq.html"
     faq_library = faq_path.read_text(encoding="utf-8")
     faq_modified = last_modified(faq_path, {})
-    # Available products from the admin panel's catalogue (CATALOG_DIR)
+    # Stock from the admin panel's catalogue (CATALOG_DIR)
     cat_dir = catalog.catalog_dir()
     store = catalog.read_store(cat_dir)
     PRODUCTS = catalog.published(cat_dir)
@@ -644,7 +645,7 @@ def main():
     catalog_mod = max((catalog.lastmod(p) for p in PRODUCTS), default=None)
     offers = catalog.offer_catalog(PRODUCTS, base)
     if offers:
-        seo.CATALOG_EXTRA = [{"@type": "OfferCatalog", "name": "Available products", "itemListElement": offers}]
+        seo.CATALOG_EXTRA = [{"@type": "OfferCatalog", "name": "Ultrasound stock", "url": base + "/stock", "itemListElement": offers}]
 
     pages = []  # (rel, meta, body)
     for path in sorted(PAGES.rglob("*.html")):
@@ -672,7 +673,7 @@ def main():
         sitemap_images[base + "/" + seo.clean_path(catalog.rel_path(product))] = [
             u for u, _ in catalog.sitemap_images(product, base)]
     for i, (heading, _) in enumerate(SITEMAP_GROUPS):
-        if heading == "Available products":
+        if heading == "Stock":
             SITEMAP_GROUPS[i] = (heading, [catalog.rel_path(p) for p in PRODUCTS])
     sitemap_meta = dict(SITEMAP_META, lastmod=max(m["lastmod"] for _, m, _ in pages))
     pages.append(("sitemap.html", sitemap_meta, sitemap_body(pages)))
@@ -705,7 +706,7 @@ def main():
             LASTMOD_CACHE.write_text(json.dumps(merged, indent=0, sort_keys=True), encoding="utf-8")
         except OSError:
             pass
-    print(f"Built {len(urls) + 1} pages into {DIST} ({len(PRODUCTS)} available products)")
+    print(f"Built {len(urls) + 1} pages into {DIST} ({len(PRODUCTS)} stock products)")
 
 
 if __name__ == "__main__":
