@@ -808,6 +808,7 @@ table.compare { width: 100%; border-collapse: collapse; min-width: 620px; font-s
 .pd-videos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
 .pd-video { margin: 0; }
 .pd-video video, .yt-lite, .pd-video iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: var(--radius); background: #000; }
+.pd-video video { aspect-ratio: auto; height: auto; max-height: 680px; object-fit: contain; }
 .pd-video figcaption { margin-top: 8px; font-size: .9rem; color: var(--ink-3); }
 .yt-lite { position: relative; padding: 0; overflow: hidden; cursor: pointer; }
 .yt-lite img { width: 100%; height: 100%; object-fit: cover; opacity: .85; transition: opacity .25s; }
