@@ -105,6 +105,7 @@ def icon(name):
 
 NAV = [
     ("home", "Home", "index.html", None),
+    ("stock", "Stock", "stock.html", None),
     ("products", "Products", "products.html", [
         ("machine", "Ultrasound Machines", "New and refurbished systems", "products/ultrasound-machines.html"),
         ("convex", "Probes and Transducers", "Convex, linear, phased array, TVS", "products/probes.html"),
@@ -124,7 +125,6 @@ NAV = [
         ("map", "Areas We Serve", "Delivery and service across Pakistan", "service-areas.html"),
         ("report", "Guides and Resources", "Buying, pricing and probe care", "resources.html"),
     ]),
-    ("stock", "Stock", "stock.html", None),
     ("about", "About", "about.html", None),
     ("contact", "Contact", "contact.html", None),
 ]

@@ -654,13 +654,60 @@ def section_html(products, site, heading, intro, eyebrow="Available now", limit=
 """
 
 
+def home_html(products, site, limit=8):
+    """The stock showcase under the home page hero: every product in stock, featured first."""
+    items = [p for p in products if p["availability"] != "sold"]
+    if not items:
+        return ""
+    counts = {}
+    for p in items:
+        counts[p["category"]] = counts.get(p["category"], 0) + 1
+    words = {"machine": ("machine", "machines"), "probe": ("probe", "probes"),
+             "wireless": ("wireless scanner", "wireless scanners"), "accessory": ("accessory", "accessories")}
+    parts = [f"{n} {words.get(key, (key, key))[n != 1]}" for key, n in counts.items()]
+    if len(counts) == 1:
+        key = next(iter(counts))
+        label = words.get(key, (key, key))[len(items) != 1] + " in stock"
+    else:
+        label = ("unit" if len(items) == 1 else "units") + " in stock: " + ", ".join(parts)
+    label = label[0].upper() + label[1:]
+    cards = "".join(card_html(p, site) for p in items[:limit])
+    wa = esc(f"https://wa.me/{site['whatsapp']}?text=" + urllib.parse.quote(
+        "Assalam o Alaikum MA Medics, I saw your stock on mamedics.com. Please share the latest available machines and prices.", safe=""))
+    return f"""
+<section class="home-stock" id="in-stock" aria-labelledby="home-stock-title">
+  <div class="container">
+    <div class="hs-head reveal">
+      <div class="hs-copy">
+        <span class="hs-live"><i aria-hidden="true"></i>Stock: available now</span>
+        <h2 id="home-stock-title">Ultrasound machines <span>in stock today</span></h2>
+        <p>Real units in our Faisalabad office, with their own pictures and videos. Open any product for
+        specifications and price, or ask about it on WhatsApp in one tap.</p>
+      </div>
+      <div class="hs-side">
+        <div class="hs-count"><strong>{len(items)}</strong><span>{esc(label)}<small>Ready for delivery across Pakistan</small></span></div>
+        <div class="hs-actions">
+          <a class="btn btn-primary" href="{{{{root}}}}{LISTING_REL}">View All Stock {{{{icon:arrow}}}}</a>
+          <a class="btn btn-wa-ghost" href="{wa}" target="_blank" rel="noopener" data-wa-product="Home stock">{{{{icon:chat}}}} Ask on WhatsApp</a>
+        </div>
+      </div>
+    </div>
+    <div class="hs-grid stock-grid">{cards}</div>
+    <ul class="hs-trust reveal">
+      <li>{{{{icon:check}}}} Tested before delivery</li>
+      <li>{{{{icon:truck}}}} Delivery across Pakistan</li>
+      <li>{{{{icon:eye}}}} Pictures and videos of the actual unit</li>
+      <li>{{{{icon:chat}}}} Quick reply on WhatsApp</li>
+    </ul>
+  </div>
+</section>
+"""
+
+
 def embed(token, products, site):
     """Body for a {{catalog:...}} token in a page source."""
     if token == "featured":
-        items = [p for p in products if p.get("featured")] or products
-        return section_html(items, site, "Ultrasound machines and probes in stock now",
-                            "Current stock with prices in PKR. Open any product for pictures, videos and "
-                            "specifications, or send it to us on WhatsApp in one tap.")
+        return home_html(products, site)
     if token == "all":
         return section_html(products, site, "Ultrasound stock with prices",
                             "Machines, probes and scanners in stock today, with pictures, videos and prices in PKR.")
