@@ -44,6 +44,9 @@ Enquiry forms open WhatsApp or the visitor's email app with the request pre-fill
 ## SEO
 Every page starts with a front matter comment. Keys:
 - `title` (keep under 50 characters; " | MA Medics" is appended) and `description` (under 160)
+- Optional `ogtitle` and `ogdescription` override the title and description for link previews only.
+  The default image is `src/assets/img/ma-medics-share.jpg` (1200 x 630, logo centered for square crops).
+  Stock pages use the catalog photo when available.
 - `service: <name>` adds Service structured data (service pages)
 - `faq: yes` builds FAQPage data from the page's FAQ items
 - `article: yes` with `published: YYYY-MM-DD` and `headline:` marks a guide as an Article

@@ -24,7 +24,7 @@ class Page(HTMLParser):
         if tag == "h1":
             self.headings += 1
         if tag == "meta":
-            self.meta[a.get("name")] = a.get("content", "")
+            self.meta[a.get("name") or a.get("property")] = a.get("content", "")
         if tag == "link" and a.get("rel") == "canonical":
             self.canonicals.append(a["href"])
         if "id" in a:
@@ -69,6 +69,18 @@ def main():
         desc = page.meta["description"]
         assert desc and desc not in descriptions, route
         descriptions.add(desc)
+        assert page.meta["og:url"] == url, route
+        for key in ("title", "description", "image"):
+            value = page.meta["og:" + key]
+            assert value and value == page.meta["twitter:" + key], (route, key)
+        image = page.meta["og:image"]
+        assert image.startswith(base + "/") and image == page.meta["og:image:secure_url"], route
+        asset = DIST / urlsplit(image).path.lstrip("/")
+        assert asset.is_file(), image
+        if route == "/":
+            assert page.meta["og:title"].startswith(SITE["name"]), route
+            assert page.meta["og:image:type"] == "image/jpeg" and asset.suffix == ".jpg", image
+            assert 0 < asset.stat().st_size < 300_000, "Keep the default chat thumbnail lightweight"
         assert any(n.get("url") == url for n in page.graphs), route
         for href in page.urls:
             u = urlsplit(urljoin(url, href))

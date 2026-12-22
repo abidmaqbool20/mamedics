@@ -162,10 +162,13 @@ def layout(meta, body, rel):
     body_class = meta.get("bodyclass", "")
     schema = "" if rel == "404.html" else seo.graph(SITE, meta, body, rel, canonical, title, meta.get("extra"))
     og_type = meta.get("ogtype") or ("article" if meta.get("article") == "yes" else "website")
-    og = meta.get("og") or {"url": f"{base}/assets/img/logo.png", "type": "image/png", "w": 1536, "h": 1024,
-                            "alt": "MA Medics, human and veterinary ultrasound"}
+    og_title = htmllib.escape(meta.get("ogtitle") or title)
+    og_desc = htmllib.escape(meta.get("ogdescription") or meta.get("description", ""))
+    og = meta.get("og") or {"url": f"{base}/assets/img/ma-medics-share.jpg", "type": "image/jpeg",
+                            "w": 1200, "h": 630, "alt": "MA Medics logo"}
     og_tags = "".join(f'<meta property="{k}" content="{htmllib.escape(str(v))}">\n' for k, v in (
-        ("og:image", og["url"]), ("og:image:type", og.get("type")), ("og:image:width", og.get("w")),
+        ("og:image", og["url"]), ("og:image:secure_url", og["url"]),
+        ("og:image:type", og.get("type")), ("og:image:width", og.get("w")),
         ("og:image:height", og.get("h")), ("og:image:alt", og.get("alt"))) if v)
     if meta.get("ogprice"):
         og_tags += (f'<meta property="product:price:amount" content="{meta["ogprice"]}">\n'
@@ -188,10 +191,21 @@ def layout(meta, body, rel):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="{{{{root}}}}assets/js/gtm.js"></script>
-<script async src="https://www.googletagmanager.com/gtm.js?id={{{{site.gtmId}}}}"></script>
 <title>{title}</title>
 <meta name="description" content="{desc}">
+<meta property="og:type" content="{og_type}">
+<meta property="og:locale" content="en_PK">
+<meta property="og:site_name" content="{SITE['name']}">
+<meta property="og:title" content="{og_title}">
+<meta property="og:description" content="{og_desc}">
+<meta property="og:url" content="{canonical}">
+{og_tags}<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{og_title}">
+<meta name="twitter:description" content="{og_desc}">
+<meta name="twitter:image" content="{htmllib.escape(og["url"])}">
+<meta name="twitter:image:alt" content="{htmllib.escape(og.get("alt") or "")}">
+<script src="{{{{root}}}}assets/js/gtm.js"></script>
+<script async src="https://www.googletagmanager.com/gtm.js?id={{{{site.gtmId}}}}"></script>
 {keywords}{robots}
 <link rel="canonical" href="{canonical}">
 <link rel="alternate" hreflang="en-pk" href="{canonical}">
@@ -202,16 +216,6 @@ def layout(meta, body, rel):
 <meta name="geo.placename" content="{SITE['city']}, {SITE['country']}">
 <meta name="geo.position" content="{SITE['mapLat']};{SITE['mapLng']}">
 <meta name="ICBM" content="{SITE['mapLat']}, {SITE['mapLng']}">
-<meta property="og:type" content="{og_type}">
-<meta property="og:locale" content="en_PK">
-<meta property="og:site_name" content="{SITE['name']}">
-<meta property="og:title" content="{title}">
-<meta property="og:description" content="{desc}">
-<meta property="og:url" content="{canonical}">
-{og_tags}<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="{title}">
-<meta name="twitter:description" content="{desc}">
-<meta name="twitter:image" content="{htmllib.escape(og["url"])}">
 <meta name="format-detection" content="telephone=no">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="/favicon.png" sizes="192x192" type="image/png">
