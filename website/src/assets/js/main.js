@@ -4,6 +4,16 @@
   var body = document.body;
   doc.classList.add("js");
 
+  var recordButton = document.querySelector("[data-print-record]");
+  if (recordButton) {
+    recordButton.hidden = false;
+    recordButton.addEventListener("click", function () {
+      body.classList.add("print-record");
+      window.print();
+    });
+    window.addEventListener("afterprint", function () { body.classList.remove("print-record"); });
+  }
+
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 

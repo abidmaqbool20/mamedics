@@ -788,7 +788,7 @@ def meta():
         "conditions": {k: v["label"] for k, v in catalog.CONDITIONS.items()},
         "availability": {k: v["label"] for k, v in catalog.AVAILABILITY.items()},
         "applications": catalog.APPLICATIONS,
-        "limits": catalog.LIMITS, "minKeywords": catalog.MIN_KEYWORDS, "maxKeywords": catalog.MAX_KEYWORDS,
+        "limits": catalog.LIMITS, "maxKeywords": catalog.MAX_KEYWORDS,
         "maxImageMB": MAX_IMAGE // (1024 * 1024), "maxVideoMB": MAX_VIDEO // (1024 * 1024),
         "siteUrl": SITE_URL, "mediaUrl": catalog.MEDIA_URL,
     }

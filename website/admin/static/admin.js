@@ -593,15 +593,15 @@
     kwEl.value = (p.keywords || []).join("\n");
     var kwInfo = h("small", { class: "counter" });
     function kwList() { return kwEl.value.split(/\n|,/).map(function (s) { return s.trim(); }).filter(Boolean); }
-    function kwCount() { var n = kwList().length; kwInfo.textContent = n + " keywords" + (n < m.minKeywords ? " (suggestions fill the page to " + m.minKeywords + ")" : ""); kwInfo.classList.toggle("warn", n < m.minKeywords); }
+    function kwCount() { kwInfo.textContent = kwList().length + " / " + m.maxKeywords; }
     kwCount();
-    var seoTitle = input("seo_title", { placeholder: "Automatic: product title + Price in Pakistan" });
+    var seoTitle = input("seo_title", { placeholder: "Automatic from model and price availability" });
     var seoDesc = input("seo_description", { multiline: true, rows: 3, placeholder: "Automatic: built from the condition, price and summary" });
-    var seo = card("Search engines (Google, Bing, AI assistants)", "Optional. Everything here is filled automatically; change it only to target a specific search.",
+    var seo = card("Search engines (Google, Bing, AI assistants)", "Titles and descriptions are automatic unless you edit them. Only promise a price when you publish one.",
       field("Search title", seoTitle, "Leave empty for the automatic title.", { max: L.seo_title, ideal: 50 }),
       field("Search description", seoDesc, "Leave empty for the automatic description.", { max: L.seo_description, ideal: 158 }),
-      h("label", { class: "field" }, h("span", { class: "flabel" }, "Keywords (one per line)", kwInfo), kwEl,
-        h("small", { class: "hint", text: "Search phrases buyers use, e.g. \"mindray dc 70 price in Pakistan\". They are shown as related searches, added to the page data and used in the automatic questions." })),
+      h("label", { class: "field" }, h("span", { class: "flabel" }, "Stock search terms (one per line)", kwInfo), kwEl,
+        h("small", { class: "hint", text: "Optional. Add alternate model names and common spellings for the stock search. No minimum." })),
       h("button", { type: "button", class: "btn btn-small", text: "Suggest keywords", onclick: function () {
         api("POST", "keywords", collect()).then(function (d) {
           var have = kwList(), lower = have.map(function (k) { return k.toLowerCase(); });
@@ -656,15 +656,17 @@
       } else pricePreview.append(h("span", { class: "muted", text: "Shown as: Price on request" }));
 
       var cond = m.conditions[d.condition];
-      var title = d.seo_title || [d.title + " Price in Pakistan", d.title + " in Pakistan", d.title].filter(function (t) { return t.length <= 50; })[0] || d.title;
+      var suffix = price && d.availability !== "sold" ? " Price in Pakistan" : " in Pakistan";
+      var title = d.seo_title || [d.title + suffix, d.title + " in Pakistan", d.title].filter(function (t) { return t.length <= 50; })[0] || d.title;
       var desc = d.seo_description || (d.title + " (" + cond.toLowerCase() + ") available in Pakistan" + (price && d.availability !== "sold" ? " for " + money(price) : "") + ". " + d.summary);
+      if (!d.seo_description && d.availability === "sold") desc = d.title + " (" + cond.toLowerCase() + "), recently sold by MA Medics. Ask for similar stock in Pakistan. " + d.summary;
       if (desc.length > 158) desc = desc.slice(0, 155).replace(/\s+\S*$/, "") + "...";
       clear(serp).append(h("small", { text: "mamedics.com › stock › " + (d.slug || "...") }),
         h("strong", { text: title + " | MA Medics" }), h("p", { text: desc }));
 
       var lines = ["Hello MA Medics, I am interested in this product:", "", "*" + d.title + "*",
         [cond, [d.brand, d.model].filter(Boolean).join(" ")].filter(Boolean).join(" | ")];
-      if (price) lines.push("Price: " + money(price) + (d.show_compare && compare > price ? " (was " + money(compare) + ")" : ""));
+      if (price && d.availability !== "sold") lines.push("Price: " + money(price) + (d.show_compare && compare > price ? " (was " + money(compare) + ")" : ""));
       if (d.sku) lines.push("Ref: " + d.sku);
       lines.push("https://mamedics.com/stock/" + (d.slug || ""), "", "Please share availability, delivery and warranty details.");
       waPrev.textContent = lines.join("\n");
@@ -679,7 +681,6 @@
         [d.description.replace(/\s+/g, " ").trim().length >= 600, "Detailed description (600+ characters)"],
         [d.specs.filter(function (s) { return s.label && s.value; }).length >= 4, "Four or more specifications"],
         [!!(d.brand && d.model), "Brand and model"],
-        [d.keywords.length >= m.minKeywords, m.minKeywords + "+ keywords (or use Suggest keywords)"],
         [d.highlights.length >= 3, "Three or more highlights"]
       ];
       clear(checklist);

@@ -1,7 +1,7 @@
 """Check the generated site with python3 check_seo.py after python3 build.py."""
 import json
 from html.parser import HTMLParser
-from urllib.parse import urljoin, urlsplit
+from urllib.parse import parse_qsl, urljoin, urlsplit
 from xml.etree import ElementTree
 
 from build import DIST, SITE
@@ -12,6 +12,7 @@ class Page(HTMLParser):
         super().__init__()
         self.urls, self.canonicals, self.titles, self.graphs = [], [], [], []
         self.ids, self.meta = set(), {}
+        self.options, self.select = {}, None
         self.headings = 0
         self.capture = None
         self.feed(path.read_text(encoding="utf-8"))
@@ -21,6 +22,11 @@ class Page(HTMLParser):
         a = dict(attrs)
         if tag == "title" or (tag == "script" and a.get("type") == "application/ld+json"):
             self.capture = []
+        if tag == "select" and a.get("name"):
+            self.select = self.options.setdefault(a["name"], set())
+        if tag == "option" and self.select is not None:
+            self.capture = []
+            self.option_value = a.get("value")
         if tag == "h1":
             self.headings += 1
         if tag == "meta":
@@ -39,6 +45,11 @@ class Page(HTMLParser):
             self.capture.append(data)
 
     def handle_endtag(self, tag):
+        if tag == "select":
+            self.select = None
+        if tag == "option" and self.select is not None:
+            self.select.add(self.option_value if self.option_value is not None else "".join(self.capture).strip())
+            self.capture = None
         if self.capture is not None and tag in {"title", "script"}:
             content = "".join(self.capture)
             if tag == "title":
@@ -46,6 +57,18 @@ class Page(HTMLParser):
             else:
                 self.graphs.extend(json.loads(content)["@graph"])
             self.capture = None
+
+
+def products(data):
+    """Catch nested product snippets as well as top-level ones."""
+    if isinstance(data, dict):
+        if data.get("@type") == "Product":
+            yield data
+        for item in data.values():
+            yield from products(item)
+    elif isinstance(data, list):
+        for item in data:
+            yield from products(item)
 
 
 def main():
@@ -99,6 +122,13 @@ def main():
             assert page.meta["og:image:type"] == "image/jpeg" and asset.suffix == ".jpg", image
             assert 0 < asset.stat().st_size < 300_000, "Keep the default chat thumbnail lightweight"
         assert any(n.get("url") == url for n in page.graphs), route
+        items = list(products(page.graphs))
+        if items:
+            assert route.startswith("/stock/") and len(items) == 1, route
+            offer = items[0]["offers"]
+            assert offer["url"] == url and offer["priceCurrency"] == "PKR", route
+            assert float(offer["price"]) > 0 and offer["price"] == page.meta["product:price:amount"], route
+        assert bool(items) == ("product:price:amount" in page.meta), route
         for href in page.urls:
             u = urlsplit(urljoin(url, href))
             if u.netloc != urlsplit(base).netloc:
@@ -109,6 +139,9 @@ def main():
             assert not u.query, (route, href)
             if u.fragment.startswith("prefill="):
                 assert u.path in {"/book-service", "/request-quote"}, (route, href)
+                for name, value in parse_qsl(u.fragment.removeprefix("prefill=")):
+                    if name != "product":
+                        assert value in pages[u.path].options[name], (route, href, name, value)
                 prefills += 1
             elif u.fragment:
                 assert u.fragment in pages[u.path].ids, (route, href)

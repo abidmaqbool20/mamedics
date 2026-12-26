@@ -570,8 +570,7 @@ Key facts:
 - Phone and WhatsApp: {SITE['phone']} and {SITE['phone2']}. Email: {SITE['email']}.
 - Hours: {SITE['hours']} (Pakistan Standard Time).
 - Prices are quoted per configuration; request a quote at {base}/request-quote. Book repairs at {base}/book-service.
-- Stock: ultrasound machines, probes and scanners available now at the {SITE['city']} office, with prices in PKR,
-  pictures and videos: {base}/stock
+- Stock: ultrasound machines, probes and scanners at the {SITE['city']} office, with availability and quote options: {base}/stock
 - Independent supplier and service provider; not affiliated with equipment manufacturers unless stated in writing.
 """
     (DIST / "llms.txt").write_text(facts + "\n" + "\n\n".join(sections)
@@ -664,10 +663,6 @@ def main():
         # Production serves /media/ from the catalogue directly (nginx); the link serves local previews.
         (DIST / "media").symlink_to((cat_dir / "media").resolve(), target_is_directory=True)
     catalog_mod = max((catalog.lastmod(p) for p in PRODUCTS), default=None)
-    offers = catalog.offer_catalog(PRODUCTS, base)
-    if offers:
-        seo.CATALOG_EXTRA = [{"@type": "OfferCatalog", "name": "Ultrasound stock", "url": base + "/stock", "itemListElement": offers}]
-
     pages = []  # (rel, meta, body)
     for path in sorted(PAGES.rglob("*.html")):
         rel = path.relative_to(PAGES).as_posix()
@@ -686,13 +681,15 @@ def main():
             meta["lastmod"] = max(meta["lastmod"], blog_mod)
         pages.append((rel, meta, body))
 
+    template_mod = last_modified(HERE / "catalog.py", {})
     meta, body, extra = catalog.listing_page(PRODUCTS, SITE)
     meta["extra"] = extra
-    meta["lastmod"] = max(filter(None, [meta["lastmod"], last_modified(HERE / "catalog.py", {})]))
+    meta["lastmod"] = max(filter(None, [meta["lastmod"], template_mod]))
     pages.append((catalog.LISTING_REL, meta, body))
     sitemap_images = {}
     for product in PRODUCTS:
         meta, body, extra = catalog.product_page(product, PRODUCTS, SITE)
+        meta["lastmod"] = max(meta["lastmod"], template_mod)
         meta["extra"] = extra
         pages.append((catalog.rel_path(product), meta, body))
         sitemap_images[base + "/" + seo.clean_path(catalog.rel_path(product))] = [
