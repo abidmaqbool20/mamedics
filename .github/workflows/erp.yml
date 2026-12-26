@@ -25,7 +25,7 @@ jobs:
       group: erp-deploy
       cancel-in-progress: false
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Build and deploy
         run: deploy/erp.sh "${GITHUB_SHA::7}"
 
@@ -41,7 +41,7 @@ jobs:
       run:
         working-directory: erp
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Install
         run: docker run --rm -u "$(id -u):$(id -g)" -v "$PWD:/w" -w /w -e npm_config_cache=/w/.npm-cache node:24 npm ci --no-audit --no-fund
       - name: Static checks, typecheck and lint
