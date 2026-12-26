@@ -1,0 +1,27 @@
+/* Loaded only on the equipment finder. */
+.model-library { max-width: 1060px; }
+.model-library .section-head { margin-bottom: 24px; }
+.model-controls:not([hidden]) { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto; align-items: end; gap: 16px; }
+.model-controls input, .model-controls select { background: white; }
+.model-controls .field, .model-controls input, .model-controls select, [data-model-picker] select { min-width: 0; }
+.model-method summary { cursor: pointer; font-weight: 600; color: var(--link); }
+.model-key, .model-status { font-size: .91rem; line-height: 1.6; }
+.model-status { margin: 16px 0 8px; font-weight: 700; color: var(--link); }
+.model-family { background: white; border: 1px solid var(--line-2); border-radius: 14px; margin: 10px 0; }
+.model-family summary { color: var(--ink); cursor: pointer; padding: 18px 20px; font-weight: 700; }
+.model-family summary::marker { color: var(--link); }
+.model-family summary small { margin-left: 12px; color: var(--ink-2); font-weight: 400; }
+.model-family dl, .model-family dd { margin: 0; }
+.model-entry:not([hidden]) { display: grid; grid-template-columns: 34% 1fr; border-top: 1px solid var(--line); padding: 16px 20px; gap: 16px; }
+.model-entry dt { font-weight: 700; color: var(--ink); }
+.model-entry .tag { margin-left: 4px; }
+.model-entry a { display: inline-block; text-decoration: underline; font-weight: 600; padding: 2px 4px; }
+#shortlist .panel { min-width: 0; background: white; }
+#shortlist .field select { background: var(--bg-soft); font-size: 1rem; }
+@media (max-width: 760px) {
+  .model-controls:not([hidden]) { grid-template-columns: minmax(0, 1fr) auto; gap: 10px; }
+  .model-controls .field:first-child { grid-column: 1 / -1; }
+  .model-family summary small { display: block; margin: 4px 0 0 16px; }
+  .model-entry:not([hidden]) { grid-template-columns: 1fr; gap: 6px; padding: 14px 18px; }
+  .model-entry a { padding: 8px 5px; }
+}
