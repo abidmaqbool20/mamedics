@@ -609,7 +609,7 @@ table.compare { width: 100%; border-collapse: collapse; min-width: 620px; font-s
   .nav-link::after { display: none; }
   .nav-list > li.is-active > .nav-link { color: var(--cyan); }
   .nav-link .i { display: none; }
-  .dd { position: static; opacity: 1; visibility: visible; transform: none; padding: 0 0 12px; }
+  .dd { position: static; opacity: 1; visibility: inherit; transform: none; padding: 0 0 12px; }
   .has-dd:hover .dd, .has-dd:focus-within .dd { transform: none; }
   .dd-inner { width: auto; border: 0; box-shadow: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
   .nav-actions { flex-direction: column; align-items: stretch; margin-top: 20px; gap: 10px; }
@@ -907,4 +907,58 @@ table.compare { width: 100%; border-collapse: collapse; min-width: 620px; font-s
   .hs-trust { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; margin-top: 28px; font-size: .86rem; }
   .hs-trust li { align-items: flex-start; }
   .hs-trust .i { margin-top: 3px; }
+}
+
+/* Ultrasound blog */
+.blog-page .page-hero { padding: calc(46px + var(--hh)) 0 52px; overflow-wrap: anywhere; }
+.blog-page .page-hero::before, .blog-page .page-hero::after, .blog-page .page-hero .lead, .blog-page .grad { animation: none; }
+.blog-page .page-hero .container::after { bottom: -52px; }
+.blog-page .page-hero h1 { font-size: clamp(1.85rem, 3.5vw, 2.95rem); }
+.blog-page .to-top, .blog-page .wa-float { display: none; }
+.blog-page .article-meta a { color: var(--cyan); }
+.blog-page .section { padding: clamp(28px, 4vw, 64px) 0; }
+.blog-heading { display: flex; flex-wrap: wrap; gap: 12px; align-items: baseline; justify-content: space-between; margin-bottom: 24px; }
+.blog-filters { margin-bottom: 32px; gap: 8px; }
+.blog-filters select { display: none; }
+.blog-filters button { min-height: 44px; overflow-wrap: anywhere; }
+.blog-card { overflow-wrap: anywhere; align-items: flex-start; }
+.blog-card[hidden] { display: none; }
+.blog-card h2 { font-size: 1.2rem; font-weight: 700; }
+.blog-card small { display: block; color: var(--ink-3); margin-bottom: 14px; }
+.blog-layout { overflow-wrap: anywhere; }
+.blog-body { max-width: 74ch; font-size: 1.09rem; line-height: 1.8; }
+.blog-body .chip { font-size: .85rem; text-decoration: none; }
+.blog-toc summary { color: var(--ink); cursor: pointer; font-weight: 700; }
+.blog-toc nav { margin-top: 12px; display: grid; font-size: .92rem; max-height: 37vh; overflow: auto; }
+.blog-toc a { padding: 6px 0; }
+.blog-layout .svc-aside { top: calc(var(--hh) + 24px); }
+@media (max-width: 1060px) {
+  .blog-layout { gap: 24px; max-width: 830px; }
+  .blog-layout .svc-aside { grid-row: 1; grid-template-columns: minmax(0, 1fr); }
+  .blog-toc { padding: 12px 18px; }
+  .blog-toc summary { line-height: 2; }
+  .blog-toc a { min-height: 44px; padding: 10px 0; }
+  .blog-layout .aside-cta { display: none; }
+  .blog-page .page-hero { padding-top: calc(28px + var(--hh)); padding-bottom: 32px; }
+  .blog-page .page-hero .lead { font-size: 1rem; }
+  .blog-body { font-size: 1.04rem; }
+}
+.blog-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+.blog-category { display: flex; gap: 14px; align-items: center; }
+.blog-category .card-icon { margin: 0; flex-shrink: 0; width: 46px; height: 46px; }
+.blog-mobile-action { display: none; }
+@media (max-width: 1060px) {
+  .blog-mobile-action { display: inline-flex; align-items: center; min-height: 44px; color: var(--cyan); font-weight: 600; gap: 8px; }
+}
+@media (min-width: 1061px) and (max-width: 1270px) {
+  .nav-link { padding-inline: 9px; }
+}
+@media (scripting: none) { .blog-filters { display: none; } }
+@media (max-width: 640px) {
+  .blog-card { padding: 22px; }
+  .blog-filters button { display: none; }
+  .blog-filters select { display: block; width: 100%; min-height: 48px; padding: 10px 14px; color: var(--ink); background: white; border: 1px solid var(--line-2); border-radius: var(--radius-sm); font: inherit; }
+  .blog-filters { margin-bottom: 20px; }
+  .blog-page .cta-band { padding: 28px 18px; }
+  .blog-page .btn-row .btn { white-space: normal; text-align: center; }
 }

@@ -10,7 +10,7 @@ website-build: ## Build the website into website/dist
 	cd website && python3 build.py
 
 website-serve: website-build ## Build and serve the website at http://localhost:$(PORT)
-	cd website/dist && python3 -m http.server $(PORT)
+	cd website && python3 preview.py $(PORT)
 
 website-clean: ## Remove the built website
 	rm -rf website/dist

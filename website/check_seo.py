@@ -58,6 +58,23 @@ def main():
     assert "noindex" in pages.pop("/404").meta["robots"]
     assert sorted(urls) == sorted(base + route for route in pages), "Sitemap coverage"
     assert f"Sitemap: {base}/sitemap.xml" in (DIST / "robots.txt").read_text()
+    articles = {base + route for route in pages if route.startswith("/blog/")}
+    feed = ElementTree.parse(DIST / "blog.xml").findall("channel/item/link")
+    assert sorted(item.text for item in feed) == sorted(articles), "Blog feed coverage"
+    blog = next(node for node in pages["/blog"].graphs if node["@type"] == "Blog")
+    assert {post["url"] for post in blog["blogPost"]} == articles, "Blog schema coverage"
+    for url in articles:
+        path = urlsplit(url).path
+        for source in ("/blog", "/sitemap"):
+            assert url in {urljoin(base + source, href) for href in pages[source].urls}, (source, path)
+        post = pages[path]
+        node = next(n for n in post.graphs if n["@type"] == "BlogPosting")
+        assert node["isPartOf"]["@id"] == blog["@id"] and node["url"] == url, path
+        assert node["datePublished"] == post.meta["article:published_time"], path
+        assert node["dateModified"] == post.meta["article:modified_time"], path
+        assert node["wordCount"] > 0 and node["keywords"] and post.meta["keywords"], path
+        assert any(href.startswith("/blog#tag-") for href in post.urls), path
+        assert any("#prefill=" in href for href in post.urls), path
     titles, descriptions, linked = set(), set(), set()
     prefills = 0
     for route, page in pages.items():
