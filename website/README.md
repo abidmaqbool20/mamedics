@@ -27,14 +27,36 @@ Local admin panel (needs Pillow):
       CATALOG_SITE_URL=http://127.0.0.1:8000 CATALOG_REBUILD_CMD="python3 build.py" \
       python3 admin/catalog_admin.py serve
 
+## Blog
+
+Open **Blog** at `/admin/#/posts` to create a draft, publish, edit or withdraw a post.
+Select a call to action for the enquiry form and related pages. The first tag labels
+the article. All tags appear in the topic filter at `/blog`. The editor accepts up to
+six tags and twelve search phrases, separated by commas. The first publication locks
+the URL. Publishing or withdrawing a post uses the same rebuild queue as stock.
+
+The five initial articles live in `posts/*.md`. The filename is the permanent slug.
+Separate the header from the body with a blank line. The editor supports paragraphs,
+`## Heading`, bullet lines starting with `- `, `**bold**`, `[stock](/stock)` and
+HTTPS reference links. Use a blank line between blocks. HTML is escaped.
+
+Admin edits and new posts live in the optional `posts` object in the existing
+catalogue file. An edited post overrides its source file on every rebuild, including
+when unpublished. Back up the catalogue with the stock media. Only published posts
+appear in generated pages, related links, both sitemaps, RSS at `/blog.xml` and
+the two llms files. Links to withdrawn articles revert to plain text.
+
 ## Build
+    python3 -m unittest test_blog
     python3 build.py
     python3 check_seo.py
 
 Output is written to `dist/`, including `sitemap.xml` and `robots.txt`.
 
 ## Preview
-    cd dist && python3 -m http.server 8000
+    python3 preview.py 8000
+
+Open http://127.0.0.1:8000/blog to check the public pages and clean URLs.
 
 ## Deploy
 Upload the contents of `dist/` to any static host (cPanel hosting, Netlify, Cloudflare Pages, Vercel).

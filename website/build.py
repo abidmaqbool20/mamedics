@@ -23,6 +23,7 @@ import sys
 import urllib.parse
 from pathlib import Path
 
+import blog
 import catalog
 import seo
 
@@ -125,6 +126,7 @@ NAV = [
         ("map", "Areas We Serve", "Delivery and service across Pakistan", "service-areas.html"),
         ("report", "Guides and Resources", "Buying, pricing and probe care", "resources.html"),
     ]),
+    ("blog", "Blog", "blog.html", None),
     ("about", "About", "about.html", None),
     ("contact", "Contact", "contact.html", None),
 ]
@@ -160,6 +162,10 @@ def layout(meta, body, rel):
     canonical = base + "/" + seo.clean_path(rel)
     title = f'{meta["title"]} | {SITE["name"]}' if meta.get("title") else f'{SITE["name"]} | {SITE["tagline"]}'
     body_class = meta.get("bodyclass", "")
+    fonts = "" if body_class == "blog-page" else """<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+"""
     schema = "" if rel == "404.html" else seo.graph(SITE, meta, body, rel, canonical, title, meta.get("extra"))
     og_type = meta.get("ogtype") or ("article" if meta.get("article") == "yes" else "website")
     og_title = htmllib.escape(meta.get("ogtitle") or title)
@@ -170,6 +176,10 @@ def layout(meta, body, rel):
         ("og:image", og["url"]), ("og:image:secure_url", og["url"]),
         ("og:image:type", og.get("type")), ("og:image:width", og.get("w")),
         ("og:image:height", og.get("h")), ("og:image:alt", og.get("alt"))) if v)
+    if meta.get("tags"):
+        for key, value in [("published_time", meta["published"]), ("modified_time", meta["modified"]),
+                           ("section", meta["tags"][0]), *(("tag", t) for t in meta["tags"])]:
+            og_tags += f'<meta property="article:{key}" content="{htmllib.escape(value)}">\n'
     if meta.get("ogprice"):
         og_tags += (f'<meta property="product:price:amount" content="{meta["ogprice"]}">\n'
                     '<meta property="product:price:currency" content="PKR">\n')
@@ -210,6 +220,7 @@ def layout(meta, body, rel):
 <link rel="canonical" href="{canonical}">
 <link rel="alternate" hreflang="en-pk" href="{canonical}">
 <link rel="alternate" hreflang="x-default" href="{canonical}">
+<link rel="alternate" type="application/rss+xml" title="MA Medics Blog" href="/blog.xml">
 <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
 <meta name="author" content="{SITE['name']}">
 <meta name="geo.region" content="PK-PB">
@@ -222,10 +233,7 @@ def layout(meta, body, rel):
 <link rel="apple-touch-icon" href="{{{{root}}}}assets/img/apple-touch-icon.png" sizes="180x180">
 <link rel="manifest" href="{{{{root}}}}site.webmanifest">
 <link rel="preload" as="image" href="{{{{root}}}}assets/img/logo-540.webp" type="image/webp" fetchpriority="high">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{{{{root}}}}assets/css/style.css">
+{fonts}<link rel="stylesheet" href="{{{{root}}}}assets/css/style.css">
 {schema}
 </head>
 <body class="{body_class}" data-wa="{{{{site.whatsapp}}}}" data-email="{{{{site.email}}}}" data-turnstile="{{{{site.turnstileSiteKey}}}}">
@@ -304,6 +312,7 @@ def layout(meta, body, rel):
         <a href="{{{{root}}}}veterinary-ultrasound.html">Veterinary Ultrasound</a>
         <a href="{{{{root}}}}dealers-and-vendors.html">Dealers and Vendors</a>
         <a href="{{{{root}}}}service-areas.html">Areas We Serve</a>
+        <a href="{{{{root}}}}blog.html">Ultrasound Blog</a>
         <a href="{{{{root}}}}resources.html">Guides and Resources</a>
         <a href="{{{{root}}}}faq.html">FAQ</a>
         <a href="{{{{root}}}}contact.html">Contact</a>
@@ -470,6 +479,7 @@ SITEMAP_GROUPS = [
     ("Guides and answers", ["resources.html", "resources/ultrasound-machine-buying-guide.html",
                             "resources/ultrasound-machine-price-guide.html",
                             "resources/ultrasound-probe-care-guide.html", "faq.html"]),
+    ("Ultrasound blog", []),
     ("Quotes and bookings", ["request-quote.html", "book-service.html"]),
     ("Policies", ["warranty.html", "terms.html", "privacy-policy.html"]),
 ]
@@ -642,7 +652,11 @@ def main():
     # Stock from the admin panel's catalogue (CATALOG_DIR)
     cat_dir = catalog.catalog_dir()
     store = catalog.read_store(cat_dir)
-    PRODUCTS = catalog.published(cat_dir)
+    PRODUCTS = catalog.published(cat_dir, store=store)
+    posts = blog.published(store)
+    blog_mod = max([last_modified(HERE / "blog.py", {}), store.get("blog_modified", "")[:10]]
+                   + [p["updated_at"][:10] for p in posts])
+    blog.write_feed(posts, base, DIST)
     if (cat_dir / "media").is_dir():
         # Production serves /media/ from the catalogue directly (nginx); the link serves local previews.
         (DIST / "media").symlink_to((cat_dir / "media").resolve(), target_is_directory=True)
@@ -663,6 +677,10 @@ def main():
             body = CATALOG_TOKEN.sub(lambda m: catalog.embed(m.group(1), PRODUCTS, SITE), body)
             if catalog_mod:
                 meta["lastmod"] = max(meta["lastmod"], catalog_mod)
+        highlights = blog.highlights(posts, rel)
+        if highlights:
+            body += highlights
+            meta["lastmod"] = max(meta["lastmod"], blog_mod)
         pages.append((rel, meta, body))
 
     meta, body, extra = catalog.listing_page(PRODUCTS, SITE)
@@ -676,7 +694,13 @@ def main():
         pages.append((catalog.rel_path(product), meta, body))
         sitemap_images[base + "/" + seo.clean_path(catalog.rel_path(product))] = [
             u for u, _ in catalog.sitemap_images(product, base)]
+    pages.append(blog.listing(posts, base, blog_mod))
+    routes = {"/" + seo.clean_path(rel) for rel, _, _ in pages if rel != "404.html"}
+    routes.update("/blog/" + p["slug"] for p in posts)
+    pages.extend(blog.article(p, posts, routes, SITE) for p in posts)
     for i, (heading, _) in enumerate(SITEMAP_GROUPS):
+        if heading == "Ultrasound blog":
+            SITEMAP_GROUPS[i] = (heading, ["blog.html"] + [f"blog/{p['slug']}.html" for p in posts])
         if heading == "Stock":
             SITEMAP_GROUPS[i] = (heading, [catalog.rel_path(p) for p in PRODUCTS])
     sitemap_meta = dict(SITEMAP_META, lastmod=max(m["lastmod"] for _, m, _ in pages))

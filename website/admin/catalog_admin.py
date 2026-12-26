@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""MA Medics website admin panel: available products.
+"""MA Medics website admin panel: stock and blog posts.
 
 Serves the admin panel at /admin/ (nginx proxies https://mamedics.com/admin/ to
 127.0.0.1:8092) and a JSON API under /admin/api/. Products are stored in
@@ -44,6 +44,7 @@ for candidate in (HERE, HERE.parent):
     if (candidate / "catalog.py").is_file():
         sys.path.insert(0, str(candidate))
         break
+import blog  # noqa: E402
 import catalog  # noqa: E402
 
 # Repository checkout: website/.catalog. Installed copy on the server: /var/lib/mamedics-catalog.
@@ -531,6 +532,8 @@ class Handler(BaseHTTPRequestHandler):
                                    "queued": REQUEST.exists()})
         if route == "keywords" and method == "POST":
             return self.json(200, {"keywords": catalog.suggest_keywords(self.read_json())})
+        if route == "posts":
+            return self.posts(method, parts[1:], s)
         if route == "products":
             return self.products(method, parts[1:], s)
         raise ApiError(404, "Not found.")
@@ -560,6 +563,49 @@ class Handler(BaseHTTPRequestHandler):
         log.info("signed in: %s from %s", username, ip)
         self.json(200, {"user": username, "csrf": s["csrf"], "meta": meta()},
                   {"Set-Cookie": self.cookie_header(token, SESSION_TTL)})
+
+    def posts(self, method, parts, session):
+        pid = parts[0] if parts else None
+        if len(parts) > 1:
+            raise ApiError(404, "Post not found.")
+        if method == "GET":
+            posts = blog.all_posts(load_store())
+            if not pid:
+                return self.json(200, {"posts": [
+                    {"id": key, "words": blog.words(p), **{k: v for k, v in p.items() if k != "body"}}
+                    for key, p in sorted(posts.items(), key=lambda item: item[1]["updated_at"], reverse=True)]})
+            if pid not in posts:
+                raise ApiError(404, "Post not found.")
+            return self.json(200, {"post": posts[pid]})
+        if not ((method == "POST" and not pid) or (method == "PUT" and pid)):
+            raise ApiError(405, "Use draft status to withdraw an article.")
+        payload = self.read_json()
+        with store_lock:
+            data = load_store()
+            posts = blog.all_posts(data)
+            if pid and pid not in posts:
+                raise ApiError(404, "Post not found.")
+            previous = posts.get(pid, {})
+            if previous and previous["updated_at"] != payload.get("updated_at"):
+                raise ApiError(409, "This post changed since you opened it. Copy your edits and reload.")
+            try:
+                post = blog.edit(payload, previous, datetime.datetime.now(PKT).isoformat())
+            except ValueError as exc:
+                raise ApiError(422, str(exc))
+            for key, other in posts.items():
+                if key == pid:
+                    continue
+                for field in ("slug", "title", "seo_title", "description"):
+                    if post[field] and post[field].casefold() == other[field].casefold():
+                        raise ApiError(422, f"Another post uses that {field.replace('_', ' ')}.")
+            pid = pid or secrets.token_hex(8)
+            data.setdefault("posts", {})[pid] = post
+            publish = "published" in (previous.get("status"), post["status"])
+            if publish:
+                data["blog_modified"] = post["updated_at"]
+            save_store(data, publish=publish)
+        log.info("%s saved blog post %s (%s)", session["user"], pid, post["status"])
+        return self.json(200, {"id": pid, "post": post})
 
     def products(self, method, parts, session):
         pid = parts[0] if parts else None
@@ -737,6 +783,7 @@ class Handler(BaseHTTPRequestHandler):
 
 def meta():
     return {
+        "blogTopics": {k: v[0] for k, v in blog.TOPICS.items()}, "blogLimits": blog.LIMITS,
         "categories": {k: v["label"] for k, v in catalog.CATEGORIES.items()},
         "conditions": {k: v["label"] for k, v in catalog.CONDITIONS.items()},
         "availability": {k: v["label"] for k, v in catalog.AVAILABILITY.items()},

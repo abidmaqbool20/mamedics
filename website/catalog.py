@@ -406,9 +406,11 @@ def promo_active(p, today=None):
     return not p.get("promo_ends") or p["promo_ends"] >= today
 
 
-def published(directory=None):
+def published(directory=None, *, store=None):
     """Published products in display order: featured, then available, newest first; sold last."""
-    items = [p for p in read_store(directory)["products"] if p.get("status") == "published" and p.get("slug")]
+    if store is None:
+        store = read_store(directory)
+    items = [p for p in store["products"] if p.get("status") == "published" and p.get("slug")]
     for p in items:
         # Pictures without a typed description get one from the product's current details.
         p["images"] = [dict(img, alt=img.get("alt") or default_alt(p, i)) for i, img in enumerate(p.get("images") or [])]

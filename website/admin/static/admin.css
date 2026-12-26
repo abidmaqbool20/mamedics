@@ -200,7 +200,6 @@ input:disabled { background: var(--bg); color: var(--ink-3); }
 }
 @media (max-width: 680px) {
   .page { padding: 16px; }
-  .topbar { padding: 10px 16px; }
   .who { display: none; }
   .row2, .row3 { grid-template-columns: 1fr; }
   .video-item { grid-template-columns: 1fr auto; }
@@ -208,4 +207,11 @@ input:disabled { background: var(--bg); color: var(--ink-3); }
   .video-add { grid-template-columns: 1fr; }
   .slug span { display: none; }
   .search { max-width: none; }
+  .topbar { padding: 6px 10px; gap: 4px; }
+  .brand span { display: none; }
+  .brand img { min-width: 28px; }
+  .top-right { gap: 2px; }
+  .top-right .btn { min-height: 44px; padding: 8px; }
+  .top-right .status-pill { order: 1; width: 100%; text-align: right; background: transparent; padding: 0 8px 4px; }
+  .field input, .field textarea, .field select { font-size: 16px; min-height: 44px; }
 }

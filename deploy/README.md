@@ -131,15 +131,15 @@ sudo sqlite3 -header -column /var/lib/mamedics-enquiry/enquiries.db \
   "SELECT ref, created_at, form, name, phone, email, team_email_status FROM enquiries ORDER BY id DESC LIMIT 20"
 ```
 
-## Website admin panel (stock)
+## Website admin panel (stock and blog)
 
-https://mamedics.com/admin/ manages the products in stock. nginx proxies `/admin/` (100 MB uploads)
+https://mamedics.com/admin/ manages products and blog posts. nginx proxies `/admin/` (100 MB uploads)
 to `mamedics-catalog-admin`, a hardened service running `website/admin/catalog_admin.py` as the
 `catalog` user on 127.0.0.1:8092, and serves uploaded media from `/media/products/` directly.
 
 | Path | Purpose |
 | --- | --- |
-| `/var/lib/mamedics-catalog/products.json` | Product catalogue (with a revision number) |
+| `/var/lib/mamedics-catalog/products.json` | Product catalogue, blog overrides and shared revision number |
 | `/var/lib/mamedics-catalog/media/products/` | Pictures (WebP 480/960/1600 px plus a JPEG for social previews) and videos |
 | `/var/lib/mamedics-catalog/users.json` | Admin users, scrypt password hashes (mode 600) |
 | `/srv/mamedics/catalog-admin` | Installed service code (`deploy/website.sh` updates and restarts it) |

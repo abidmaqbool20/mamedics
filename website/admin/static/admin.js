@@ -118,7 +118,7 @@
     } },
       h("img", { src: "/admin/static/favicon.png", alt: "", width: 56, height: 56, class: "login-logo" }),
       h("h1", { text: "Website admin" }),
-      h("p", { class: "muted", text: "MA Medics stock" }),
+      h("p", { class: "muted", text: "MA Medics stock and blog" }),
       err,
       h("label", null, "Username", user),
       h("label", null, "Password", pass),
@@ -157,13 +157,17 @@
   /* ------------------------------------------------------------ routing */
   function route() {
     if (!state.user) return;
+    state.editorHash = location.hash;
+    if (location.hash === "#/posts") return postList();
+    var post = location.hash.match(/^#\/posts\/([a-z0-9-]+)$/);
+    if (post) return postEditor(post[1]);
     var m = location.hash.match(/^#\/products\/([a-f0-9]+)/);
     if (m) return openEditor(m[1]);
     return showList();
   }
   window.addEventListener("hashchange", function () {
     if (state.dirty && !confirm("You have unsaved changes. Leave without saving?")) {
-      history.replaceState(null, "", "#/products/" + state.product.id);
+      history.replaceState(null, "", state.editorHash);
       return;
     }
     state.dirty = false;
@@ -172,6 +176,85 @@
   window.addEventListener("beforeunload", function (e) {
     if (state.dirty || state.uploads) { e.preventDefault(); e.returnValue = ""; }
   });
+
+  /* ------------------------------------------------------------ blog */
+  function postList() {
+    api("GET", "posts").then(function (data) {
+      if (location.hash !== "#/posts") return;
+      var page = h("div", { class: "page" },
+        h("div", { class: "page-head" }, h("div", null, h("h1", null, "Blog posts"),
+          h("a", { href: siteUrl("/blog"), target: "_blank", rel: "noopener" }, "View blog")),
+          h("a", { class: "btn btn-primary", href: "#/posts/new" }, "New post")));
+      data.posts.forEach(function (p) {
+        page.appendChild(h("article", { class: "card" },
+          h("a", { class: "pr-title", href: "#/posts/" + p.id }, p.title),
+          h("div", { class: "pr-meta" }, h("span", { class: "badge badge-" + p.status }, p.status),
+            h("span", null, p.words + " words"), h("span", null, p.tags), h("span", null, "Updated " + fmtDate(p.updated_at)),
+            p.status === "published" && h("a", { href: siteUrl("/blog/" + p.slug), target: "_blank", rel: "noopener" }, "View post"))));
+      });
+      clear(app).appendChild(page);
+    }).catch(function (e) { toast(e.message, "error"); });
+  }
+
+  function postEditor(id) {
+    var creating = id === "new";
+    var request = creating ? Promise.resolve({ post: {} }) : api("GET", "posts/" + id);
+    request.then(function (data) {
+      if (location.hash !== "#/posts/" + id) return;
+      var p = data.post;
+      var live = p.status === "published";
+      var form = h("form", { class: "card", oninput: function () { state.dirty = true; } });
+      function field(name, label, hint, rows) {
+        var props = { name: name, value: p[name] || "", maxlength: state.meta.blogLimits[name] };
+        var input = rows ? h("textarea", Object.assign(props, { rows: rows })) :
+          h("input", Object.assign(props, { type: "text", required: name === "title", readonly: name === "slug" && !!p.published_at }));
+        form.appendChild(h("label", { class: "field" }, h("span", { class: "flabel" }, label), input,
+          hint && h("span", { class: "hint" }, hint)));
+        return input;
+      }
+      field("title", "Headline");
+      field("slug", "Address under /blog/", p.published_at ? "Locked after first publication." : "Leave blank to use the headline.");
+      var topic = h("select", { name: "topic" }, Object.keys(state.meta.blogTopics).map(function (key) {
+        return h("option", { value: key, selected: key === p.topic }, state.meta.blogTopics[key]);
+      }));
+      form.appendChild(h("label", { class: "field" }, h("span", { class: "flabel" }, "Call to action"), topic));
+      field("seo_title", "SEO title", "MA Medics is added automatically.");
+      field("description", "Search description and card summary", "Up to 160 characters.", 3);
+      field("tags", "Tags", "Up to 6, separated by commas. The first appears on the card.");
+      field("keywords", "Search phrases", "Up to 12, separated by commas.");
+      var body = field("body", "Article", "Separate paragraphs and ## headings with a blank line. Use - for bullets, **bold** and [link text](/stock). HTML displays as text.", 24);
+      var count = h("span", { class: "muted" });
+      function recount() {
+        var text = body.value.replace(/\[([^\]\n]+)\]\([^)\n]*\)/g, "$1");
+        count.textContent = (text.match(/[\p{L}\p{N}_]+(?:['’-][\p{L}\p{N}_]+)*/gu) || []).length + " words";
+      }
+      body.addEventListener("input", recount);
+      recount();
+      var draft = h("button", { type: "submit", value: "draft", class: "btn" }, live ? "Unpublish to draft" : "Save draft");
+      var publish = h("button", { type: "submit", value: "published", class: "btn btn-primary" }, live ? "Update website" : "Publish");
+      form.appendChild(h("div", { class: "btn-line" }, draft, publish, count));
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (!e.submitter) return;
+        var status = e.submitter.value;
+        if (live && status === "draft" && !confirm("Remove this article from the public website and save it as a draft?")) return;
+        var payload = Object.fromEntries(new FormData(form));
+        payload.status = status;
+        payload.updated_at = p.updated_at;
+        draft.disabled = publish.disabled = true;
+        api(creating ? "POST" : "PUT", creating ? "posts" : "posts/" + id, payload).then(function () {
+          pollStatus();
+          toast(status === "published" || live ? "Website update queued." : "Draft saved.");
+          if (form.isConnected) {
+            state.dirty = false;
+            location.hash = "#/posts";
+          }
+        }).catch(function (err) { toast(err.message, "error"); draft.disabled = publish.disabled = false; });
+      });
+      clear(app).appendChild(h("div", { class: "page" }, h("a", { class: "back", href: "#/posts" }, "All posts"),
+        h("h1", null, creating ? "New blog post" : "Edit blog post"), form));
+    }).catch(function (e) { toast(e.message, "error"); });
+  }
 
   /* ------------------------------------------------------------ product list */
   function showList() {

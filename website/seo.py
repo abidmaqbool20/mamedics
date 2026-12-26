@@ -255,5 +255,13 @@ def graph(site, meta, body, rel, canonical, title, extra=None):
             "audience": {"@type": "Audience", "audienceType": "Doctors, clinics, hospitals and veterinary practices in Pakistan"},
         })
 
+        if meta.get("tags"):
+            nodes[-1].update({
+                "@type": "BlogPosting", "author": {"@id": org_id},
+                "isPartOf": {"@id": base + "/blog#blog"}, "articleSection": meta["tags"][0],
+                "keywords": meta["keywords"].split(", "), "wordCount": meta["word_count"],
+                "image": base + "/assets/img/ma-medics-share.jpg",
+            })
+
     return '<script type="application/ld+json">' + json.dumps(
-        {"@context": "https://schema.org", "@graph": nodes}, ensure_ascii=False) + "</script>"
+        {"@context": "https://schema.org", "@graph": nodes}, ensure_ascii=False).replace("<", r"\u003c") + "</script>"

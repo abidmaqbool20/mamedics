@@ -135,14 +135,22 @@
     window.addEventListener("hashchange", revealAnswer);
   }
 
+  var contents = document.querySelector(".blog-toc");
+  if (contents && window.matchMedia("(min-width: 1061px)").matches) contents.open = true;
+
   /* Catalogue filters */
   document.querySelectorAll("[data-filter-group]").forEach(function (bar) {
     var target = document.getElementById(bar.getAttribute("data-filter-group"));
     if (!target) return;
+    var topics = bar.querySelector("select");
     bar.addEventListener("click", function (e) {
       var btn = e.target.closest(".filter-btn");
       if (!btn) return;
       var value = btn.getAttribute("data-filter");
+      if (topics) {
+        topics.value = value;
+        history.replaceState(null, "", location.pathname + location.search + (btn.id ? "#" + btn.id : ""));
+      }
       bar.querySelectorAll(".filter-btn").forEach(function (b) {
         var active = b === btn;
         b.classList.toggle("is-active", active);
@@ -161,6 +169,17 @@
         }
       });
     });
+    if (topics) {
+      topics.addEventListener("change", function () {
+        bar.querySelector('[data-filter="' + topics.value + '"]').click();
+      });
+      function filterFromHash() {
+        var tag = document.getElementById(location.hash.slice(1));
+        if (tag && bar.contains(tag)) tag.click();
+      }
+      filterFromHash();
+      window.addEventListener("hashchange", filterFromHash);
+    }
   });
 
   /* Available products: filters, search and sorting on the listing */
