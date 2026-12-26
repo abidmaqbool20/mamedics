@@ -7,7 +7,7 @@ from pathlib import Path
 from urllib.parse import quote
 from xml.etree import ElementTree as ET
 
-from catalog import clean_text, esc, slugify
+from catalog import card_html, clean_text, esc, slugify
 
 POSTS = Path(__file__).with_name("posts")
 # Label, icon, enquiry form, prompt, related pages
@@ -192,7 +192,37 @@ def listing(posts, base, modified):
     <div class="grid blog-grid" id="articles">{cards}</div></div></section>"""
 
 
-def article(p, posts, routes, site):
+def stock_widget(topic, products, site):
+    """Show up to three available units, keeping catalogue order within each group."""
+    available = [p for p in products if p["availability"] == "in_stock"]
+    if topic == "veterinary":
+        available.sort(key=lambda p: p["application"] not in ("veterinary", "both"))
+    else:
+        category = {"probes": "probe", "wireless": "wireless"}.get(topic, "machine")
+        available.sort(key=lambda p: p["category"] != category)
+    grid = ""
+    if available:
+        cards = "".join(card_html(p, site) for p in available[:3])
+        grid = f'<div class="hs-grid stock-grid mt-24">{cards}</div>'
+    heading = "Ultrasound equipment in stock" if available else "Explore our ultrasound equipment"
+    return f"""
+    <section class="blog-stock" id="in-stock" aria-labelledby="stock-heading">
+      <div class="container">
+        <div class="blog-heading">
+          <div><h2 id="stock-heading">{heading}</h2>
+            <p>Check current availability or browse our full range of machines, probes and wireless scanners.</p>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="/stock">View All Stock {{{{icon:arrow}}}}</a>
+            <a class="btn btn-outline" href="/products">Browse All Products {{{{icon:arrow}}}}</a>
+          </div>
+        </div>
+        {grid}
+      </div>
+    </section>"""
+
+
+def article(p, posts, routes, site, products):
     base = site["url"].rstrip("/")
     slug = p["slug"]
     label, _, form, hint, _ = TOPICS[p["topic"]]
@@ -229,7 +259,8 @@ def article(p, posts, routes, site):
     <aside class="svc-aside">{toc}<div class="aside-card aside-cta"><h3>Talk to MA Medics</h3><p>{hint}</p>{actions}</div></aside>
     </div></section>
     <section class="section-sm"><div class="container"><div class="cta-band">
-    <div><h2>Planning your next step?</h2><p>{hint}</p></div><div class="btn-row">{actions}</div></div></div></section>{more}"""
+    <div><h2>Planning your next step?</h2><p>{hint}</p></div><div class="btn-row">{actions}</div></div></div></section>
+    {stock_widget(p["topic"], products, site)}{more}"""
 
 
 def write_feed(posts, base, dist):

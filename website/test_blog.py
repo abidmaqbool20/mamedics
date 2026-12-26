@@ -57,6 +57,22 @@ class BlogTests(unittest.TestCase):
         self.assertEqual(edited["tags"], "Care, Repair")
         self.assertEqual(edited["published_at"], self.stamp)
 
+    def test_stock_widget(self):
+        site = {"url": "https://example.com", "whatsapp": "123"}
+        item = dict(slug="scanner", title="Scanner", availability="in_stock", application="human",
+                    category="machine", condition="new")
+        unavailable = [dict(item, availability=status) for status in ("sold", "on_order")]
+        empty = blog.stock_widget("machines", unavailable, site)
+        self.assertIn('href="/stock"', empty)
+        self.assertIn('href="/products"', empty)
+        self.assertNotIn("stock-card", empty)
+        probe = dict(item, slug="probe", category="probe")
+        widget = blog.stock_widget("probes", unavailable + [item, item, item, probe], site)
+        self.assertEqual(widget.count("stock-card"), 3)
+        self.assertLess(widget.index("stock/probe.html"), widget.index("stock/scanner.html"))
+        self.assertNotIn("is-sold", widget)
+        self.assertNotIn("is-on_order", widget)
+
     def test_editor_text_is_not_code(self):
         for body in ("[Bad](javascript:alert)", "[Bad](//example.com)", "{{root}}", "a" * 90001):
             with self.assertRaises(ValueError):

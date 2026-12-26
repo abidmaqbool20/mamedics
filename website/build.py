@@ -250,10 +250,11 @@ def layout(meta, body, rel):
       <span class="tb-hide">{{{{icon:map}}}} Head Office: {{{{site.city}}}}</span>
       <span>{{{{icon:truck}}}} Serving all of Pakistan</span>
       <span class="tb-hide tb-wide">{{{{icon:paw}}}} Human and veterinary</span>
-      <span class="tb-hide">{{{{icon:clock}}}} {{{{site.hours}}}}</span>
+      <span class="tb-hide tb-hours">{{{{icon:clock}}}} {{{{site.hours}}}}</span>
     </div>
     <div class="tb-group">
       <a href="tel:{{{{site.phoneHref}}}}">{{{{icon:phone}}}} {{{{site.phone}}}}</a>
+      <a class="direct-wa" href="https://wa.me/{{{{site.whatsapp}}}}" target="_blank" rel="noopener" aria-label="Chat with MA Medics on WhatsApp">{{{{icon:chat}}}} WhatsApp</a>
       <a class="tb-hide" href="mailto:{{{{site.email}}}}">{{{{icon:mail}}}} {{{{site.email}}}}</a>
       <a class="tb-hide" href="{{{{site.facebook}}}}" target="_blank" rel="noopener" aria-label="MA Medics on Facebook">{{{{icon:facebook}}}}</a>
     </div>
@@ -321,7 +322,8 @@ def layout(meta, body, rel):
         <h3>Get in Touch</h3>
         <a href="tel:{{{{site.phoneHref}}}}">{{{{icon:phone}}}} {{{{site.phone}}}}</a>
         <a href="tel:{{{{site.phone2Href}}}}">{{{{icon:phone}}}} {{{{site.phone2}}}}</a>
-        <a href="https://wa.me/{{{{site.whatsapp}}}}" target="_blank" rel="noopener">{{{{icon:chat}}}} Both numbers on WhatsApp</a>
+        <a class="direct-wa" href="https://wa.me/{{{{site.whatsapp}}}}" target="_blank" rel="noopener">{{{{icon:chat}}}} WhatsApp {{{{site.phone}}}}</a>
+        <a class="direct-wa" href="https://wa.me/{{{{site.whatsapp2}}}}" target="_blank" rel="noopener">{{{{icon:chat}}}} WhatsApp {{{{site.phone2}}}}</a>
         <a href="mailto:{{{{site.email}}}}">{{{{icon:mail}}}} {{{{site.email}}}}</a>
         <span>{{{{icon:map}}}} {{{{site.street}}}}, {{{{site.region}}}}</span>
         <span>{{{{icon:truck}}}} Service across Pakistan</span>
@@ -350,10 +352,11 @@ def layout(meta, body, rel):
     </nav>
     <div class="footer-bottom">
       <p>&copy; {{{{year}}}} {SITE['name']}. All rights reserved.</p>
-      <nav class="footer-legal" aria-label="Legal">
+      <nav class="footer-legal" aria-label="Policies and site links">
         <a href="{{{{root}}}}warranty.html">Warranty Policy</a>
         <a href="{{{{root}}}}terms.html">Terms of Sale</a>
         <a href="{{{{root}}}}privacy-policy.html">Privacy Policy</a>
+        <a href="/blog">Blog</a>
         <a href="{{{{root}}}}sitemap.html">Sitemap</a>
         <a href="/sitemap.xml" download="mamedics-sitemap.xml" type="application/xml">Download XML Sitemap</a>
       </nav>
@@ -697,7 +700,7 @@ def main():
     pages.append(blog.listing(posts, base, blog_mod))
     routes = {"/" + seo.clean_path(rel) for rel, _, _ in pages if rel != "404.html"}
     routes.update("/blog/" + p["slug"] for p in posts)
-    pages.extend(blog.article(p, posts, routes, SITE) for p in posts)
+    pages.extend(blog.article(p, posts, routes, SITE, PRODUCTS) for p in posts)
     for i, (heading, _) in enumerate(SITEMAP_GROUPS):
         if heading == "Ultrasound blog":
             SITEMAP_GROUPS[i] = (heading, ["blog.html"] + [f"blog/{p['slug']}.html" for p in posts])
