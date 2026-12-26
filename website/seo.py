@@ -8,7 +8,7 @@ breadcrumb trail. Pages opt into additional types through front matter:
     faq: yes               FAQPage built from the page's <details class="faq-item">
     article: yes           Article, with published / modified dates
     pagetype: <type>       WebPage subtype (AboutPage, ContactPage, CollectionPage)
-    audience: <text>       Audience for the Service node (defaults to human and veterinary)
+    audience: <text>       Intended audience of the page and its service or article
 
 Supplementary FAQ sections are WebPageElements with visible questions and answers. URLs are
 the clean, extensionless form (/about, /services/probe-repair).
@@ -172,6 +172,8 @@ def graph(site, meta, body, rel, canonical, title, extra=None):
     }
     if meta.get("lastmod"):
         page["dateModified"] = meta["lastmod"]
+    if meta.get("audience"):
+        page["audience"] = {"@type": "Audience", "audienceType": meta["audience"]}
     page_type = page["@type"]
     if page_type == "AboutPage":
         page["mainEntity"] = {"@id": org_id}
@@ -203,6 +205,15 @@ def graph(site, meta, body, rel, canonical, title, extra=None):
                 "@type": "ItemList", "numberOfItems": len(names), "itemListElement": [
                     {"@type": "ListItem", "position": i, "name": name} for i, name in enumerate(names, 1)],
             }
+        if rel == "for-doctors.html":
+            specialties = re.findall(r'<article [^>]*id="([^"]+)">.*?<h3>(.*?)</h3>', body, re.S)
+            if specialties:
+                page["mainEntity"] = {
+                    "@type": "ItemList", "name": "Ultrasound equipment by medical specialty",
+                    "numberOfItems": len(specialties), "itemListElement": [
+                        {"@type": "ListItem", "position": i, "name": _text(name), "url": canonical + "#" + anchor}
+                        for i, (anchor, name) in enumerate(specialties, 1)],
+                }
 
     if extra.get("main_entity"):
         page["mainEntity"] = extra["main_entity"]
@@ -249,8 +260,17 @@ def graph(site, meta, body, rel, canonical, title, extra=None):
                        "parentOrganization": {"@id": org_id}}, "publisher": {"@id": org_id},
             "mainEntityOfPage": {"@id": page_id}, "articleSection": "Guides",
             "url": canonical,
-            "audience": {"@type": "Audience", "audienceType": "Doctors, clinics, hospitals and veterinary practices in Pakistan"},
+            "audience": page.get("audience") or {"@type": "Audience", "audienceType": "Doctors, clinics, hospitals and veterinary practices in Pakistan"},
         })
+        # Editorial comparisons describe equipment, independent of products for sale.
+        models = dict.fromkeys(_text(t) for t in re.findall(r'<span data-model>(.*?)</span>', body, re.S))
+        sources = re.findall(r'<a data-source href="(https://[^"]+)">(.*?)</a>', body, re.S)
+        if models:
+            nodes[-1]["author"] = {"@id": org_id}
+            nodes[-1]["mentions"] = [{"@type": "Thing", "name": name} for name in models]
+        if sources:
+            nodes[-1]["citation"] = [{"@type": "CreativeWork", "url": html.unescape(url),
+                                      "name": _text(label)} for url, label in sources]
 
         if meta.get("tags"):
             nodes[-1].update({

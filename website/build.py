@@ -166,6 +166,7 @@ def layout(meta, body, rel):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 """
+    guide_css = '<link rel="stylesheet" href="{{root}}assets/css/models.css">' if meta.get("modelguide") == "yes" else ""
     schema = "" if rel == "404.html" else seo.graph(SITE, meta, body, rel, canonical, title, meta.get("extra"))
     og_type = meta.get("ogtype") or ("article" if meta.get("article") == "yes" else "website")
     og_title = htmllib.escape(meta.get("ogtitle") or title)
@@ -233,7 +234,7 @@ def layout(meta, body, rel):
 <link rel="apple-touch-icon" href="{{{{root}}}}assets/img/apple-touch-icon.png" sizes="180x180">
 <link rel="manifest" href="{{{{root}}}}site.webmanifest">
 <link rel="preload" as="image" href="{{{{root}}}}assets/img/logo-540.webp" type="image/webp" fetchpriority="high">
-{fonts}<link rel="stylesheet" href="{{{{root}}}}assets/css/style.css">
+{fonts}<link rel="stylesheet" href="{{{{root}}}}assets/css/style.css">{guide_css}
 {schema}
 </head>
 <body class="{body_class}" data-wa="{{{{site.whatsapp}}}}" data-email="{{{{site.email}}}}" data-turnstile="{{{{site.turnstileSiteKey}}}}">
@@ -480,6 +481,7 @@ SITEMAP_GROUPS = [
     ("Solutions", ["for-doctors.html", "veterinary-ultrasound.html", "dealers-and-vendors.html",
                    "service-areas.html"]),
     ("Guides and answers", ["resources.html", "resources/ultrasound-machine-buying-guide.html",
+                            "resources/ultrasound-machine-models.html",
                             "resources/ultrasound-machine-price-guide.html",
                             "resources/ultrasound-probe-care-guide.html", "faq.html"]),
     ("Ultrasound blog", []),

@@ -13,6 +13,7 @@ class Page(HTMLParser):
         self.urls, self.canonicals, self.titles, self.graphs = [], [], [], []
         self.ids, self.meta = set(), {}
         self.options, self.select = {}, None
+        self.models, self.sources = [], []
         self.headings = 0
         self.capture = None
         self.feed(path.read_text(encoding="utf-8"))
@@ -20,6 +21,10 @@ class Page(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        if tag == "span" and "data-model" in a:
+            self.capture = []
+        if tag == "a" and "data-source" in a:
+            self.sources.append(a["href"])
         if tag == "title" or (tag == "script" and a.get("type") == "application/ld+json"):
             self.capture = []
         if tag == "select" and a.get("name"):
@@ -45,6 +50,9 @@ class Page(HTMLParser):
             self.capture.append(data)
 
     def handle_endtag(self, tag):
+        if tag == "span" and self.capture is not None:
+            self.models.append("".join(self.capture).strip())
+            self.capture = None
         if tag == "select":
             self.select = None
         if tag == "option" and self.select is not None:
@@ -80,6 +88,16 @@ def main():
         pages["/" if route == "index" else "/" + route] = Page(path)
     assert "noindex" in pages.pop("/404").meta["robots"]
     assert sorted(urls) == sorted(base + route for route in pages), "Sitemap coverage"
+    guide = pages["/resources/ultrasound-machine-models"]
+    comparison = next(n for n in guide.graphs if n["@type"] == "Article")
+    assert len(guide.models) == len(set(guide.models)) >= 50, "Unique model names"
+    assert [item["name"] for item in comparison["mentions"]] == guide.models
+    assert [item["url"] for item in comparison["citation"]] == guide.sources and guide.sources
+    assert str(len(guide.models)) in guide.meta["description"], "Update the model count"
+    doctors = pages["/for-doctors"]
+    listing = next(n for n in doctors.graphs if n["@type"] == "CollectionPage")["mainEntity"]
+    anchors = {urlsplit(item["url"]).fragment for item in listing["itemListElement"]}
+    assert len(anchors) == listing["numberOfItems"] and anchors <= doctors.ids, "Specialty links"
     assert f"Sitemap: {base}/sitemap.xml" in (DIST / "robots.txt").read_text()
     articles = {base + route for route in pages if route.startswith("/blog/")}
     feed = ElementTree.parse(DIST / "blog.xml").findall("channel/item/link")
