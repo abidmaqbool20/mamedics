@@ -15,10 +15,12 @@ git in `CATALOG_DIR` (`/var/lib/mamedics-catalog` on the server, `website/.catal
 `products.json` plus `media/products/`. Every published product gets its own page at
 `/stock/<slug>` with gallery, videos, price (and an optional cut-off promotional price),
 a WhatsApp button that pre-fills the product details, specifications, automatic and custom FAQs,
-20+ keywords, Product/Offer/VideoObject/FAQ/Breadcrumb structured data, sitemap image entries and
+ItemPage structured data, sitemap image entries and
 llms.txt lines. `/stock` (main menu: Stock) lists them with filters, search and sorting, and
 `{{catalog:featured|all|machine|probe|wireless|veterinary}}` in a page source embeds a stock section.
-Shared model, validation, keywords and page rendering: `catalog.py`.
+`{{catalog:comparison}}` lists in-stock machines and their probe details in the price guide.
+Product and Offer markup is limited to individual listings with visible prices. Search terms
+in the admin panel are optional aliases for the stock filter. Shared logic lives in `catalog.py`.
 
 Local admin panel (needs Pillow):
 

@@ -38,6 +38,7 @@ KNOWS_ABOUT = [
 
 CATALOG = {
     "Ultrasound equipment": [
+        ("OfferCatalog", "MA Medics stock", "stock.html"),
         ("OfferCatalog", "New and refurbished ultrasound machines", "products/ultrasound-machines.html"),
         ("OfferCatalog", "Ultrasound probes and transducers", "products/probes.html"),
         ("OfferCatalog", "Wireless color Doppler ultrasound scanners", "products/wireless-doppler.html"),
@@ -60,9 +61,6 @@ def clean_path(rel):
         return rel[: -len("index.html")]
     return rel[:-5] if rel.endswith(".html") else rel
 
-
-# Extra OfferCatalog groups for the business (the admin panel's available products), set by build.py.
-CATALOG_EXTRA = []
 
 # CollectionPages that list a catalog group as their main entity.
 LISTINGS = {"products.html": "Ultrasound equipment", "services.html": "Ultrasound services"}
@@ -120,7 +118,6 @@ def graph(site, meta, body, rel, canonical, title, extra=None):
                 entry = {"@type": "Offer", "itemOffered": entry}
             entries.append(entry)
         catalog_groups.append({"@type": "OfferCatalog", "name": group, "itemListElement": entries})
-    catalog_groups.extend(CATALOG_EXTRA)
 
     nodes = [
         {

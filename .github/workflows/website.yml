@@ -34,7 +34,7 @@ jobs:
         run: "! grep -rnP '\\x{2014}|\\x{2013}' website/src website/posts"
       - name: Build
         if: github.event_name == 'pull_request'
-        run: cd website && python3 -m unittest test_blog && python3 build.py && python3 check_seo.py
+        run: cd website && python3 -m unittest discover && python3 build.py && python3 check_seo.py
       - name: Deploy to production
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
         run: deploy/website.sh "${GITHUB_SHA::7}"

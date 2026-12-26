@@ -53,9 +53,7 @@ APPLICATIONS = {
     "veterinary": "Veterinary",
     "both": "Human and veterinary",
 }
-KEYWORD_CITIES = ["Lahore", "Karachi", "Islamabad", "Faisalabad", "Rawalpindi", "Multan"]
 DELIVERY_CITIES = "Lahore, Karachi, Islamabad, Rawalpindi, Multan, Peshawar, Quetta"
-MIN_KEYWORDS = 20
 MAX_KEYWORDS = 30
 
 LIMITS = {
@@ -285,9 +283,6 @@ def normalize(data, existing=None):
         warnings.append("No price: the page will say \"Price on request\" and Google cannot show a price.")
     if p["seo_title"] and len(p["seo_title"]) > 50:
         warnings.append("Search title is over 50 characters; Google may shorten it.")
-    if len(p["keywords"]) < MIN_KEYWORDS:
-        warnings.append(f"{len(p['keywords'])} keywords entered; suggested keywords will be added on the page to "
-                        f"reach {MIN_KEYWORDS}.")
     return p, errors, warnings
 
 
@@ -315,50 +310,19 @@ PROBE_TYPES = [
 
 
 def suggest_keywords(p):
-    """Search phrases buyers in Pakistan use for this product, most specific first."""
+    """Stock search aliases drawn from the item itself, subject to editor review."""
     title = clean_text(p.get("title"), LIMITS["title"])
-    brand = clean_text(p.get("brand"), LIMITS["brand"])
     model = clean_text(p.get("model"), LIMITS["model"])
-    cat = p.get("category") if p.get("category") in CATEGORIES else "machine"
-    noun = CATEGORIES[cat]["noun"]
-    cond = p.get("condition") if p.get("condition") in CONDITIONS else "new"
-    cond_word = {"new": "new", "refurbished": "refurbished", "used": "used"}[cond]
-    name = " ".join(x for x in (brand, model) if x) or title
-    app = p.get("application", "both")
-    lower = f"{title} {model}".lower()
-
-    kws = [title, f"{title} price in Pakistan"]
-    if name.lower() != title.lower():
-        kws += [f"{name} price in Pakistan", f"{name} {noun}"]
-    kws += [f"{name} for sale", f"{name} specifications", f"buy {name} in Pakistan"]
-    if brand:
-        kws += [f"{brand} {noun} price in Pakistan", f"{brand} {noun}"]
-    kws += [f"{cond_word} {noun} for sale", f"{cond_word} {noun} price in Pakistan",
-            f"{noun} price in Pakistan", f"{noun} for sale in Pakistan"]
-    if cat == "machine":
-        kws += ["color Doppler ultrasound machine", "portable ultrasound machine price in Pakistan",
-                "sonography machine price in Pakistan", "ultrasound scanner for clinic"]
-        kws += ["used ultrasound machine for sale in Pakistan"] if cond != "new" else \
-            ["new ultrasound machine price in Pakistan"]
-    elif cat == "probe":
-        kws += ["ultrasound transducer price in Pakistan", "replacement ultrasound probe"]
-        if model:
-            kws += [f"{model} probe", f"{model} transducer"]
-        kws += [f"{label} price in Pakistan" for key, label in PROBE_TYPES if re.search(rf"\b{key}\b", lower)][:2]
-    elif cat == "wireless":
-        kws += ["wireless ultrasound probe price in Pakistan", "handheld ultrasound scanner",
-                "wireless color Doppler ultrasound", "portable ultrasound for mobile phone",
-                "pocket ultrasound device in Pakistan"]
-    else:
-        kws += ["ultrasound machine parts in Pakistan", "ultrasound spare parts", "ultrasound accessories price"]
-    if app in ("veterinary", "both"):
-        kws += [f"veterinary {noun}", f"veterinary {noun} price in Pakistan"]
-        if cat in ("machine", "wireless"):
-            kws += ["ultrasound machine for cows and buffalo", "animal ultrasound scanner"]
-    if app in ("human", "both"):
-        kws += [f"{noun} for clinic", f"{noun} for hospital"]
-    kws += [f"{noun} in {city}" for city in KEYWORD_CITIES]
-
+    kws = [re.sub(r"[ -]+", "", model)] if model else []
+    if p.get("category") == "probe":
+        kws.append("transducer")
+        kws.extend(label for key, label in PROBE_TYPES if re.search(rf"\b{key}\b", f"{title} {model}".lower()))
+    if p.get("category") == "machine":
+        kws.extend(["sonography", "USG"])
+    if p.get("category") == "wireless":
+        kws.append("handheld")
+    if p.get("application") in ("veterinary", "both"):
+        kws.append("veterinary")
     seen, out = set(), []
     for kw in kws:
         kw = re.sub(r"\s+", " ", kw).strip()
@@ -366,19 +330,6 @@ def suggest_keywords(p):
             seen.add(kw.lower())
             out.append(kw)
     return out
-
-
-def page_keywords(p):
-    """The admin's keywords first, topped up with suggestions to at least MIN_KEYWORDS."""
-    out = list(p.get("keywords") or [])
-    seen = {k.lower() for k in out}
-    for kw in suggest_keywords(p):
-        if len(out) >= max(MIN_KEYWORDS + 4, len(p.get("keywords") or [])):
-            break
-        if kw.lower() not in seen:
-            seen.add(kw.lower())
-            out.append(kw)
-    return out[:MAX_KEYWORDS]
 
 
 # ---------------------------------------------------------------- store
@@ -485,7 +436,8 @@ def youtube_id(url):
 def seo_title(p):
     if p.get("seo_title"):
         return p["seo_title"]
-    for candidate in (f"{p['title']} Price in Pakistan", f"{p['title']} in Pakistan", p["title"]):
+    suffix = "Price in Pakistan" if p.get("price") and p["availability"] != "sold" else "in Pakistan"
+    for candidate in (f"{p['title']} {suffix}", f"{p['title']} in Pakistan", p["title"]):
         if len(candidate) <= 50:
             return candidate
     return p["title"]
@@ -508,7 +460,7 @@ def wa_message(p, url):
     if p.get("brand") or p.get("model"):
         details.append(" ".join(x for x in (p.get("brand"), p.get("model")) if x))
     lines.append(" | ".join(details))
-    if p.get("price"):
+    if p.get("price") and p["availability"] != "sold":
         price = f"Price: {money(p['price'])}"
         if promo_active(p):
             price += f" (was {money(p['compare_price'])})"
@@ -601,7 +553,7 @@ def price_html(p, cls="sc-price"):
     return f'<p class="{cls}"><strong>{money(p["price"])}</strong>{was}</p>'
 
 
-def card_html(p, site):
+def card_html(p, site, *, site_search=False):
     """A product card for the listing, category sections and related products."""
     href = "{{root}}" + rel_path(p)
     cat = CATEGORIES[p["category"]]
@@ -614,8 +566,11 @@ def card_html(p, site):
         tags.append("veterinary")
     if promo_active(p):
         tags.append("sale")
-    search = " ".join(x for x in (p["title"], p.get("brand"), p.get("model"), cat["label"],
-                                  CONDITIONS[p["condition"]]["label"]) if x).lower()
+    terms = [p["title"], p.get("brand"), p.get("model"), cat["label"], CONDITIONS[p["condition"]]["label"]]
+    if site_search:
+        terms.extend(p.get("keywords") or [])
+        terms.extend(spec["value"] for spec in p.get("specs", []))
+    search = " ".join(filter(None, terms)).lower()
     byline = " ".join(x for x in (p.get("brand"), cat["short"]) if x)
     stock = AVAILABILITY[p["availability"]]["label"]
     url = site["url"].rstrip("/") + "/" + rel_path(p)[:-5]
@@ -637,7 +592,7 @@ def card_html(p, site):
 
 def section_html(products, site, heading, intro, eyebrow="Available now", limit=6, soft=True):
     """A stock section embedded in another page. Empty when there is nothing to show."""
-    items = [p for p in products if p["availability"] != "sold"][:limit]
+    items = [p for p in products if p["availability"] == "in_stock"][:limit]
     if not items:
         return ""
     cards = "".join(card_html(p, site) for p in items)
@@ -658,7 +613,7 @@ def section_html(products, site, heading, intro, eyebrow="Available now", limit=
 
 def home_html(products, site, limit=8):
     """The stock showcase under the home page hero: every product in stock, featured first."""
-    items = [p for p in products if p["availability"] != "sold"]
+    items = [p for p in products if p["availability"] == "in_stock"]
     if not items:
         return ""
     counts = {}
@@ -682,9 +637,9 @@ def home_html(products, site, limit=8):
     <div class="hs-head reveal">
       <div class="hs-copy">
         <span class="hs-live"><i aria-hidden="true"></i>Stock: available now</span>
-        <h2 id="home-stock-title">Ultrasound machines <span>in stock today</span></h2>
+        <h2 id="home-stock-title">Ultrasound equipment <span>in stock today</span></h2>
         <p>Real units in our Faisalabad office, with their own pictures and videos. Open any product for
-        specifications and price, or ask about it on WhatsApp in one tap.</p>
+        specifications or ask for a price on WhatsApp.</p>
       </div>
       <div class="hs-side">
         <div class="hs-count"><strong>{len(items)}</strong><span>{esc(label)}<small>Ready for delivery across Pakistan</small></span></div>
@@ -706,13 +661,53 @@ def home_html(products, site, limit=8):
 """
 
 
+def quote_href(p):
+    """Use the exact option values from the quote form."""
+    category = {"machine": "Ultrasound Machine", "probe": "Probe", "wireless": "Wireless Doppler",
+                "accessory": "Accessories and Parts"}[p["category"]]
+    if p["application"] == "veterinary" and p["category"] == "machine":
+        category = "Veterinary Ultrasound Machine"
+    fields = {"category": category, "product": p["title"]}
+    if p["application"] != "both":
+        fields["sector"] = APPLICATIONS[p["application"]]
+    if p["condition"] != "used":
+        fields["condition"] = CONDITIONS[p["condition"]]["label"]
+    return "{{root}}request-quote.html?" + esc(urllib.parse.urlencode(fields, quote_via=urllib.parse.quote))
+
+
+def machine_comparison(products):
+    """Link real machines to their listed probes without promising a particular bundle."""
+    rows = []
+    for p in products:
+        if p["category"] != "machine" or p["availability"] != "in_stock":
+            continue
+        name = " ".join(filter(None, (p.get("brand"), p.get("model")))) if p.get("model") else p["title"]
+        probe = next((s["value"] for s in p.get("specs", [])
+                      if s["label"].lower() in {"probe in the pictures", "probes in the pictures",
+                                               "probes shown", "probes available", "probes", "probe"}), "Ask for details")
+        price = f'{money(p["price"])}<br>' if p.get("price") else ""
+        rows.append(
+            f'<tr><th scope="row"><a href="{{{{root}}}}{rel_path(p)}">{esc(name)}</a>'
+            f'<small>{CONDITIONS[p["condition"]]["label"]}</small></th><td>{esc(probe)}</td>'
+            f'<td>{price}<a href="{quote_href(p)}" aria-label="Request quote for {esc(name)}">Request quote</a></td></tr>')
+    if not rows:
+        return '<p>Ask us for the latest <a href="{{root}}request-quote.html?category=Ultrasound%20Machine">machine and probe quotation</a>.</p>'
+    return ('<p>Open a model to see its condition and photos. The probes shown or listed may cost extra. '
+            'Ask for a written price that names each probe, its warranty and the delivery charge.</p>'
+            '<div class="table-wrap"><table class="compare price-table"><thead><tr><th scope="col">Machine</th>'
+            '<th scope="col">Probes listed</th><th scope="col">Price</th></tr></thead>'
+            '<tbody>' + "".join(rows) + '</tbody></table></div>')
+
+
 def embed(token, products, site):
     """Body for a {{catalog:...}} token in a page source."""
+    if token == "comparison":
+        return machine_comparison(products)
     if token == "featured":
         return home_html(products, site)
     if token == "all":
-        return section_html(products, site, "Ultrasound stock with prices",
-                            "Machines, probes and scanners in stock today, with pictures, videos and prices in PKR.")
+        return section_html(products, site, "Ultrasound equipment in stock",
+                            "Check the condition and specifications of each unit and request a written quote in PKR.")
     if token == "veterinary":
         items = [p for p in products if p["application"] in ("veterinary", "both")]
         return section_html(items, site, "Veterinary ultrasound in stock",
@@ -721,7 +716,7 @@ def embed(token, products, site):
         cat = CATEGORIES[token]
         items = [p for p in products if p["category"] == token]
         return section_html(items, site, f"{cat['label']} available now",
-                            f"{cat['label']} in stock at MA Medics with prices in PKR, pictures and videos.")
+                            "View the actual units and ask for a written price including delivery and warranty.")
     raise SystemExit(f"Unknown catalogue token: catalog:{token}")
 
 
@@ -750,14 +745,14 @@ def listing_page(products, site):
     <div class="stock-tools" data-stock-tools="stock-grid">
       <div class="filter-bar" role="group" aria-label="Filter products">{buttons}</div>
       <div class="stock-controls">
-        <label class="stock-search"><span class="sr-only">Search products</span>{{{{icon:search}}}}<input type="search" placeholder="Search brand or model" data-stock-search></label>
+        <label class="stock-search"><span class="sr-only">Search products</span>{{{{icon:search}}}}<input type="search" placeholder="Search brand, model or probe" data-stock-search></label>
         <label class="stock-sort"><span class="sr-only">Sort products</span><select data-stock-sort>
           <option value="default">Recommended</option><option value="price-asc">Price: low to high</option>
           <option value="price-desc">Price: high to low</option><option value="newest">Newest first</option>
         </select></label>
       </div>
     </div>
-    <div class="product-grid stock-grid" id="stock-grid">{"".join(card_html(p, site) for p in products)}</div>
+    <div class="product-grid stock-grid" id="stock-grid">{"".join(card_html(p, site, site_search=True) for p in products)}</div>
     <p class="stock-empty" data-stock-empty hidden>No products match. <a href="https://wa.me/{{{{site.whatsapp}}}}" target="_blank" rel="noopener">Tell us what you need on WhatsApp</a> and we will source it.</p>"""
     else:
         grid = """
@@ -767,10 +762,11 @@ def listing_page(products, site):
 <section class="page-hero">
   <div class="container">
     <ol class="crumbs"><li><a href="{{{{root}}}}index.html">Home</a></li><li aria-current="page">Stock</li></ol>
-    <h1>Ultrasound machines, probes and scanners <span class="grad">in stock</span></h1>
-    <p class="lead">Every product below is available from MA Medics today, with real pictures, videos and prices in PKR. Brand new and refurbished ultrasound machines, probes and wireless Doppler scanners for clinics, hospitals and veterinary practice, delivered across Pakistan from {site['city']}.</p>
+    <h1>Ultrasound equipment <span class="grad">stock in Pakistan</span></h1>
+    <p class="lead">Check the condition, photos and specifications of equipment at MA Medics in {site['city']}. Where a price is on request, ask for a quote in PKR including delivery to your city.</p>
     <div class="btn-row">
       <a class="btn btn-primary btn-lg" href="#stock">Browse Stock {{{{icon:arrow}}}}</a>
+      <a class="btn btn-glass btn-lg" href="{{{{root}}}}resources/ultrasound-machine-price-guide.html#stock-comparison">Compare machines and probes</a>
       <a class="btn btn-glass btn-lg" href="https://wa.me/{{{{site.whatsapp}}}}" target="_blank" rel="noopener">{{{{icon:chat}}}} Ask on WhatsApp</a>
     </div>
   </div>
@@ -807,8 +803,8 @@ def listing_page(products, site):
         <a class="btn btn-outline mt-24" href="{{{{root}}}}resources/ultrasound-machine-price-guide.html">Ultrasound Price Guide {{{{icon:arrow}}}}</a>
       </div>
       <div class="faq reveal">
-        <details class="faq-item" open><summary>Are the prices on this page final?</summary><div class="faq-body"><p>Prices are shown in PKR for the configuration listed on each product. MA Medics confirms the final price, delivery and warranty in writing on your quotation before you pay.</p></div></details>
-        <details class="faq-item"><summary>How do I ask about a product on WhatsApp?</summary><div class="faq-body"><p>Press the WhatsApp button on any product. WhatsApp opens with the product name, condition, price and link already written, so our team knows exactly which item you mean.</p></div></details>
+        <details class="faq-item" open><summary>Are the prices on this page final?</summary><div class="faq-body"><p>Any listed price is in PKR. For items marked “Price on request”, tell us which accessories you need. MA Medics confirms the final price, delivery and warranty in writing on your quotation before you pay.</p></div></details>
+        <details class="faq-item"><summary>How do I ask about a product on WhatsApp?</summary><div class="faq-body"><p>Press the WhatsApp button on any product. WhatsApp opens with the product name, condition and link already written, so our team knows exactly which item you mean.</p></div></details>
         <details class="faq-item"><summary>Do you deliver ultrasound machines outside {site['city']}?</summary><div class="faq-body"><p>Yes. MA Medics delivers across Pakistan, including {DELIVERY_CITIES}. Delivery time depends on stock and location and is confirmed when you order.</p></div></details>
         <details class="faq-item"><summary>Where can I see MA Medics stock in person?</summary><div class="faq-body"><p>All stock is kept at the MA Medics head office, {site['street']}, {site['region']}. Visit {site['hours']} for a live demonstration, or ask on WhatsApp for a video call of any machine.</p></div></details>
         <details class="faq-item"><summary>What if the machine or probe I need is not listed?</summary><div class="faq-body"><p>Stock changes often and not every item is listed. Send us the brand, model, application or animal species on WhatsApp or through the quote form and we will source suitable options.</p></div></details>
@@ -833,9 +829,8 @@ def listing_page(products, site):
 </section>
 """
     meta = {
-        "title": "Ultrasound Stock: Machines and Probes",
-        "description": "Ultrasound machines, probes and wireless Doppler scanners in stock at MA Medics, Faisalabad, with "
-                       "prices in PKR, pictures and videos. Delivery across Pakistan.",
+        "title": "Ultrasound Stock in Pakistan by Model and Condition",
+        "description": "Browse ultrasound equipment from MA Medics in Faisalabad. Compare models, photos and condition, then request a quote for delivery across Pakistan.",
         "nav": "stock", "pagetype": "CollectionPage",
         "keywords": "ultrasound machine price in Pakistan, ultrasound machine for sale, ultrasound probe price in "
                     "Pakistan, refurbished ultrasound machine, wireless ultrasound scanner Pakistan",
@@ -866,7 +861,12 @@ def product_page(p, products, site):
     cond = CONDITIONS[p["condition"]]
     avail = AVAILABILITY[p["availability"]]
     wa = wa_href(site, p, url)
-    keywords = page_keywords(p)
+    if p["availability"] == "sold":
+        price_summary = "Ask us for similar equipment."
+    elif p.get("price"):
+        price_summary = f"Price {money(p['price'])}. Delivery across Pakistan."
+    else:
+        price_summary = f'<a href="{quote_href(p)}">Request a price in PKR</a> including delivery to your city.'
 
     # Gallery: pictures and videos in one strip; the main stage plays videos in place and
     # opens a full screen viewer with previous / next (main.js builds both from the thumbnails).
@@ -954,7 +954,7 @@ def product_page(p, products, site):
         <a class="btn btn-wa btn-lg" href="{esc(wa)}" target="_blank" rel="noopener" data-wa-product="{esc(p['title'])}">{{{{icon:chat}}}} Ask on WhatsApp</a>
         <a class="btn btn-outline btn-lg" href="tel:{{{{site.phoneHref}}}}">{{{{icon:phone}}}} Call {{{{site.phone}}}}</a>
       </div>
-      <p class="pd-wa-hint">WhatsApp opens with this product's name, price and link already written.</p>
+      <p class="pd-wa-hint">WhatsApp opens with this product's name and link already written.</p>
     </div>"""
 
     # Details
@@ -997,7 +997,6 @@ def product_page(p, products, site):
     faq_html = "".join(
         f'<details class="faq-item"{" open" if i == 0 else ""}><summary>{esc(q)}</summary>'
         f'<div class="faq-body"><p>{esc(a)}</p></div></details>' for i, (q, a) in enumerate(faqs))
-    kw_html = "".join(f"<li>{esc(k)}</li>" for k in keywords)
 
     related = [r for r in products if r["slug"] != p["slug"] and r["availability"] != "sold"]
     related.sort(key=lambda r: (r["category"] != p["category"], r["condition"] != p["condition"]))
@@ -1007,8 +1006,8 @@ def product_page(p, products, site):
 <section class="section section-soft">
   <div class="container">
     <div class="section-head reveal">
-      <span class="eyebrow">More in stock</span>
-      <h2>Similar products available now</h2>
+      <span class="eyebrow">More from MA Medics</span>
+      <h2>Compare similar equipment</h2>
     </div>
     <div class="product-grid stock-grid">{"".join(card_html(r, site) for r in related[:3])}</div>
   </div>
@@ -1020,7 +1019,8 @@ def product_page(p, products, site):
             ("package", "All stock", LISTING_REL),
             (cat["icon"], cat["label"], cat["page"] or "products.html"),
             ("award", "Refurbishment standard", "refurbishment-standard.html"),
-            ("report", "Ultrasound price guide", "resources/ultrasound-machine-price-guide.html"),
+            ("report", "Compare machines and probes", "resources/ultrasound-machine-price-guide.html#stock-comparison")
+            if p["category"] == "machine" else ("report", "Ultrasound price guide", "resources/ultrasound-machine-price-guide.html"),
             ("shield", "Warranty policy", "warranty.html"),
         ))
     body = f"""
@@ -1028,7 +1028,7 @@ def product_page(p, products, site):
   <div class="container">
     <ol class="crumbs"><li><a href="{{{{root}}}}index.html">Home</a></li><li><a href="{{{{root}}}}{LISTING_REL}">Stock</a></li>{cat_link}<li aria-current="page">{esc(p['title'])}</li></ol>
     <h1>{esc(p['title'])}</h1>
-    <p class="lead">{esc(cond['label'])} {esc(cat['noun'])} in stock at {site['name']}, {site['city']}, {site['region']}, for sale across Pakistan.{' Price ' + money(p['price']) + '.' if p.get('price') and p['availability'] != 'sold' else ''} Delivered and supported nationwide.</p>
+    <p class="lead">{esc(cond['label'])} {esc(cat['noun'])}. {avail['label']} at {site['name']}, {site['city']}. {price_summary}</p>
   </div>
 </section>
 
@@ -1054,17 +1054,13 @@ def product_page(p, products, site):
         <h2>{esc(p['title'])}: questions and answers</h2>
         <div class="faq">{faq_html}</div>
       </section>
-      <section id="related-searches">
-        <h2>Related searches</h2>
-        <ul class="kw-list">{kw_html}</ul>
-      </section>
     </div>
     <aside class="svc-aside">
       <div class="aside-card aside-cta">
         <h3>Interested in this {esc(cat['noun'])}?</h3>
         <p>Send the product to our team on WhatsApp in one tap, or call for price, delivery and warranty details.</p>
         <a class="btn btn-wa" href="{esc(wa)}" target="_blank" rel="noopener" data-wa-product="{esc(p['title'])}">{{{{icon:chat}}}} Ask on WhatsApp</a>
-        <a class="btn btn-glass" href="{{{{root}}}}request-quote.html?category={urllib.parse.quote(cat['label'])}&amp;product={urllib.parse.quote(p['title'])}">Request a Written Quote</a>
+        <a class="btn btn-glass" href="{quote_href(p)}">Request a Written Quote</a>
         <a class="contact-line" href="tel:{{{{site.phoneHref}}}}">{{{{icon:phone}}}} {{{{site.phone}}}}</a>
       </div>
       <div class="aside-card">
@@ -1081,7 +1077,7 @@ def product_page(p, products, site):
     meta = {
         "title": seo_title(p), "description": description,
         "nav": "stock", "pagetype": "ItemPage", "lastmod": lastmod(p),
-        "keywords": ", ".join(keywords), "watext": wa_message(p, url), "ogtype": "product",
+        "watext": wa_message(p, url), "ogtype": "product",
         "og": og_image(p, base),
     }
     if p.get("price") and p["availability"] != "sold":
@@ -1095,7 +1091,7 @@ def product_page(p, products, site):
     node = {
         "@type": "Product", "@id": product_id, "name": p["title"], "url": url,
         "description": shorten(f"{p.get('summary', '')} {plain(p.get('description'))}", 4900),
-        "category": cat["label"], "itemCondition": cond["schema"], "keywords": ", ".join(keywords),
+        "category": cat["label"], "itemCondition": cond["schema"],
         "mainEntityOfPage": {"@id": url + "#webpage"},
     }
     if images:
@@ -1104,7 +1100,6 @@ def product_page(p, products, site):
         node["brand"] = {"@type": "Brand", "name": p["brand"]}
     if p.get("model"):
         node["model"] = p["model"]
-        node["mpn"] = p["model"]
     node["sku"] = p.get("sku") or p["id"]
     props = [{"@type": "PropertyValue", "name": s["label"], "value": s["value"]} for s in p.get("specs", [])]
     props.append({"@type": "PropertyValue", "name": "Suitable for", "value": APPLICATIONS[p["application"]]})
@@ -1115,7 +1110,7 @@ def product_page(p, products, site):
         node["audience"] = {"@type": "Audience", "audienceType": "Veterinarians, animal hospitals and livestock farms"
                             if p["application"] == "veterinary" else
                             "Hospitals, clinics, doctors, veterinarians and livestock farms"}
-    if p.get("price"):
+    if p.get("price") and p["availability"] != "sold":
         offer = {
             "@type": "Offer", "url": url, "priceCurrency": "PKR", "price": str(p["price"]),
             "availability": avail["schema"], "itemCondition": cond["schema"], "seller": {"@id": biz_id},
@@ -1132,6 +1127,11 @@ def product_page(p, products, site):
             if p.get("promo_ends"):
                 offer["priceValidUntil"] = p["promo_ends"]
         node["offers"] = offer
+    else:
+        # A quote-only or sold listing has no public offer, reviews or rating.
+        # Keep the ItemPage and video links without declaring a Google product snippet.
+        node = {key: node[key] for key in ("@id", "name", "url", "description", "image") if key in node}
+        node["@type"] = "Thing"
     video_nodes = []
     for i, v in enumerate(p.get("videos", []), 1):
         vid = {"@type": "VideoObject", "@id": f"{url}#video-{i}", "name": v.get("title") or f"{p['title']} video",
@@ -1169,18 +1169,3 @@ def llms_lines(products, base):
                      f"at the MA Medics office in Faisalabad, delivered across Pakistan."
                      f" {shorten(p.get('summary'), 160)}")
     return lines
-
-
-def offer_catalog(products, base):
-    """Entries for the business's OfferCatalog on every page."""
-    entries = []
-    for p in products:
-        if p["availability"] == "sold":
-            continue
-        url = f"{base}/{rel_path(p)[:-5]}"
-        entry = {"@type": "Offer", "itemOffered": {"@type": "Product", "@id": url + "#product", "name": p["title"],
-                                                   "url": url}}
-        if p.get("price"):
-            entry.update({"price": str(p["price"]), "priceCurrency": "PKR"})
-        entries.append(entry)
-    return entries
