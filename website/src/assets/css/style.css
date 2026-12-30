@@ -539,6 +539,9 @@ table.price-table { min-width: 0; overflow-wrap: anywhere; }
 .prose li::marker { color: var(--blue); }
 .prose p, .prose li { color: var(--ink-2); }
 .prose .updated { color: var(--ink-3); font-size: .92rem; }
+.policy-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 0 24px; margin: 1.25rem 0 2rem; }
+.policy-links a { display: flex; align-items: center; min-height: 48px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: .96rem; }
+.form-note a { text-decoration: underline; text-underline-offset: 2px; }
 
 /* CTA band */
 .cta-band { position: relative; overflow: hidden; isolation: isolate; border-radius: 30px; padding: 60px; background: linear-gradient(115deg, #14dccf, #57ace2 38%, #9b6cf0 72%, #c29afa); background-size: 220% 220%; animation: gradshift 14s ease-in-out infinite alternate; color: rgba(0, 19, 31, .82); display: grid; grid-template-columns: 1.4fr auto; gap: 32px; align-items: center; box-shadow: 0 40px 80px -40px rgba(155, 108, 240, .8); }

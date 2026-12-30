@@ -15,7 +15,7 @@ nav: services
   <div class="container split split-wide top">
     <div class="form-card reveal">
       <h2>Service request</h2>
-      <form data-enquiry data-form="service" data-subject="Service request from website" class="mt-24">
+      <form method="post" data-enquiry data-form="service" data-subject="Service request from website" class="mt-24">
         <div class="form-grid">
           <div class="field"><label for="s-sector">Sector</label>
             <select id="s-sector" name="sector" data-label="Sector">
@@ -69,12 +69,13 @@ nav: services
         </div>
         <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="turnstile-slot"></div>
+        <p class="form-note"><strong>Leave out patient details and scan images.</strong> Send Enquiry saves your details on our server and emails our team. The WhatsApp option shares your entries with WhatsApp when the link opens. Read our <a href="{{root}}privacy-policy.html#enquiries">Privacy Policy</a> and <a href="{{root}}terms.html">Terms and Conditions</a>.</p>
+        <noscript><p class="form-note">Enable JavaScript to use this form or email <a href="mailto:{{site.email}}">{{site.email}}</a>.</p></noscript>
         <div class="form-actions">
           <button class="btn btn-primary btn-lg" type="submit">{{icon:mail}} Send Enquiry</button>
           <button class="btn btn-outline btn-lg" type="button" data-send-whatsapp>{{icon:chat}} Send via WhatsApp</button>
         </div>
         <div class="notice form-status" role="status" aria-live="polite">{{icon:check}}<p></p></div>
-        <p class="form-note">Your details are used only to respond to your request. See our <a href="{{root}}privacy-policy.html">Privacy Policy</a>.</p>
       </form>
     </div>
     <div class="reveal">
