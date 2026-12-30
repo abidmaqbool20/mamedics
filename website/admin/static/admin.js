@@ -534,7 +534,7 @@
     var description = card("Description", "Write for buyers first. Mention the applications, what is included and why this item is a good choice.",
       field("Short summary (shown on product cards and in search results)", input("summary", { multiline: true, rows: 2 }), "One or two sentences, at least 40 characters.", { max: L.summary }),
       field("Full description", input("description", { multiline: true, rows: 12 }),
-        "Formatting: an empty line starts a new paragraph. Start a line with ## for a subheading, - for a bullet point. Wrap words in **double stars** for bold. At least 150 characters.", { max: L.description }));
+        "An empty line starts a new paragraph. Use ## for a subheading, - for bullets and **double stars** for bold. To link an existing PDF, put [Download brochure](/media/products/file.pdf) on its own line. At least 150 characters.", { max: L.description }));
 
     /* Highlights */
     var hlBox = h("div", { class: "rows" });

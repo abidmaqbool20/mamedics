@@ -13,6 +13,17 @@ class StockTests(unittest.TestCase):
                       application="human", availability="in_stock", model="S8", brand="Test", price=None,
                       keywords=["alias"], specs=[{"label": "Probes shown", "value": "C1-5 & 9L"}])
 
+    def test_brochure_download(self):
+        url = "/media/products/scanner-123.pdf"
+        text = f"Details\n[Specs & <more>]({url})\n- Included"
+        rendered = catalog.render_markup(text)
+        self.assertIn(f'href="{url}" download>Specs &amp; &lt;more&gt;</a>', rendered)
+        self.assertEqual(catalog.plain(text), "Details Specs & <more> Included")
+        for unsafe in ("javascript:alert(1)", "//example.com/a.pdf", "/media/products/../a.pdf",
+                       "/media/products/a.html", url + '" onclick="x', url + "?redirect=x"):
+            with self.subTest(unsafe=unsafe):
+                self.assertNotIn("<a ", catalog.render_markup(f"[Download]({unsafe})"))
+
     def test_detail_schema(self):
         for state, price, eligible in [("sold", 90000, False), ("in_stock", None, False),
                                       ("in_stock", 90000, True), ("on_order", 90000, True)]:
