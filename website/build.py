@@ -355,7 +355,7 @@ def layout(meta, body, rel):
       <p>&copy; {{{{year}}}} {SITE['name']}. All rights reserved.</p>
       <nav class="footer-legal" aria-label="Policies and site links">
         <a href="{{{{root}}}}warranty.html">Warranty Policy</a>
-        <a href="{{{{root}}}}terms.html">Terms of Sale</a>
+        <a href="{{{{root}}}}terms.html">Terms and Conditions</a>
         <a href="{{{{root}}}}privacy-policy.html">Privacy Policy</a>
         <a href="/blog">Blog</a>
         <a href="{{{{root}}}}sitemap.html">Sitemap</a>
