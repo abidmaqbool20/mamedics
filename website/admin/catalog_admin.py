@@ -75,7 +75,7 @@ LOGIN_WINDOW = 900
 LOGIN_PER_IP = 6
 LOGIN_GLOBAL = 60
 PKT = datetime.timezone(datetime.timedelta(hours=5))
-MEDIA_NAME = re.compile(r"^[a-z0-9][a-z0-9-]{0,90}\.(webp|jpg|mp4|webm)$")
+MEDIA_NAME = re.compile(r"^[a-z0-9][a-z0-9-]{0,90}\.(webp|jpg|mp4|webm|pdf)$")
 ID_RE = re.compile(r"^[a-f0-9]{6,16}$")
 
 log = logging.getLogger("catalog-admin")
@@ -504,7 +504,7 @@ class Handler(BaseHTTPRequestHandler):
         """Media for local development; on the server nginx serves /media/ directly."""
         if not MEDIA_NAME.match(name) or not (MEDIA_DIR / name).is_file():
             raise ApiError(404, "Not found.")
-        ctype = {"webp": "image/webp", "jpg": "image/jpeg", "mp4": "video/mp4", "webm": "video/webm"}[
+        ctype = {"webp": "image/webp", "jpg": "image/jpeg", "mp4": "video/mp4", "webm": "video/webm", "pdf": "application/pdf"}[
             name.rsplit(".", 1)[1]]
         self.send(200, (MEDIA_DIR / name).read_bytes(), ctype)
 

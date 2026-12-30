@@ -98,9 +98,16 @@ def money(value):
     return f"PKR {int(value):,}"
 
 
+BROCHURE = re.compile(
+    r"^[ \t]*\[([^\[\]\r\n]{1,150})\]\((" + re.escape(MEDIA_URL) +
+    r"[a-z0-9][a-z0-9-]{0,90}\.pdf)\)[ \t]*$", re.M
+)
+
+
 def plain(text):
     """User markup (see render_markup) as plain text, for descriptions and structured data."""
-    text = re.sub(r"^\s*(##\s*|[-*]\s+)", "", str(text or ""), flags=re.M)
+    text = BROCHURE.sub(r"\1", str(text or ""))
+    text = re.sub(r"^\s*(##\s*|[-*]\s+)", "", text, flags=re.M)
     return re.sub(r"\s+", " ", text.replace("**", "")).strip()
 
 
@@ -116,7 +123,8 @@ def render_markup(text):
     """Small, safe text format used in the admin panel description box.
 
     Blank line: new paragraph. "## Heading": subheading. Lines starting with "- ": bullet list.
-    **bold**. Everything else is escaped.
+    **bold**. A standalone [label](/media/products/file.pdf) downloads a local brochure.
+    Everything else is escaped.
     """
     out = []
     for block in re.split(r"\n\s*\n", str(text or "").strip()):
@@ -137,6 +145,12 @@ def render_markup(text):
                 out.append('<ul class="checklist">' + "".join(f"<li>{_inline(l)}</li>" for l in run) + "</ul>")
                 run.clear()
         for line in lines:
+            pdf = BROCHURE.fullmatch(line)
+            if pdf:
+                flush()
+                label, url = pdf.groups()
+                out.append(f'<p><a class="btn btn-secondary" href="{esc(url)}" download>{esc(label)}</a></p>')
+                continue
             m = re.match(r"[-*]\s+(.*)", line)
             if m:
                 if para:
