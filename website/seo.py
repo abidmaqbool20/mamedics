@@ -175,6 +175,9 @@ def graph(site, meta, body, rel, canonical, title, extra=None):
     if meta.get("audience"):
         page["audience"] = {"@type": "Audience", "audienceType": meta["audience"]}
     page_type = page["@type"]
+    if page_type == "ItemPage" and extra.get("main_entity"):
+        page["about"] = extra["main_entity"]
+        page["spatialCoverage"] = {"@type": "Country", "name": "Pakistan"}
     if page_type == "AboutPage":
         page["mainEntity"] = {"@id": org_id}
     elif page_type == "ContactPage":
@@ -185,7 +188,7 @@ def graph(site, meta, body, rel, canonical, title, extra=None):
         page["mainEntity"] = faqs
     elif faqs:
         nodes.append({"@type": "WebPageElement", "@id": canonical + "#faq", "name": "Frequently asked questions",
-                      "isPartOf": {"@id": page_id}, "about": {"@id": biz_id}, "inLanguage": "en-PK",
+                      "isPartOf": {"@id": page_id}, "about": page["about"], "inLanguage": "en-PK",
                       "mainEntity": faqs})
         page["hasPart"] = {"@id": canonical + "#faq"}
 

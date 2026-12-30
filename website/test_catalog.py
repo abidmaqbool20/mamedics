@@ -1,10 +1,13 @@
 """Regression tests for quote links, availability, and visible prices."""
 import html
+import json
 import unittest
+from xml.etree import ElementTree
 from urllib.parse import parse_qs, urlsplit
 
 import catalog
-from build import SITE, clean_links
+import seo
+from build import SITE, clean_links, video_sitemap_entry
 
 
 class StockTests(unittest.TestCase):
@@ -23,6 +26,27 @@ class StockTests(unittest.TestCase):
                        "/media/products/a.html", url + '" onclick="x', url + "?redirect=x"):
             with self.subTest(unsafe=unsafe):
                 self.assertNotIn("<a ", catalog.render_markup(f"[Download]({unsafe})"))
+
+    def test_quote_only_scanner_resources(self):
+        item = dict(self.p, category="wireless", description="[Brochure](/media/products/guide.pdf)",
+                    images=[{"files": {"480": "front.webp"}}],
+                    videos=[{"kind": "file", "file": "clip.mp4", "title": "Probe & display"}])
+        meta, body, extra = catalog.product_page(item, [item], SITE)
+        product, video, pdf = extra["nodes"]
+        self.assertNotIn("offers", product)
+        self.assertEqual(pdf["url"], SITE["url"] + "/media/products/guide.pdf")
+        self.assertEqual(pdf["about"], extra["main_entity"])
+        self.assertIn(pdf["url"], "".join(catalog.llms_lines([item], SITE["url"])))
+        graph = seo.graph(SITE, meta, body, catalog.rel_path(item), product["url"], item["title"], extra)
+        nodes = json.loads(graph.split(">", 1)[1].split("</script>")[0])["@graph"]
+        for kind in ("ItemPage", "WebPageElement"):
+            self.assertEqual(next(n for n in nodes if n["@type"] == kind)["about"], extra["main_entity"])
+        for source, tag in [(video, "content_loc"), (dict(video, embedUrl="https://example.com/embed"), "player_loc")]:
+            if tag == "player_loc":
+                del source["contentUrl"]
+            xml = ElementTree.fromstring('<root xmlns:video="urn:video">' + video_sitemap_entry(source) + '</root>')
+            self.assertEqual(xml.findtext(".//{*}title"), "Probe & display")
+            self.assertEqual(xml.findtext(".//{*}" + tag), source.get("contentUrl") or source["embedUrl"])
 
     def test_detail_schema(self):
         for state, price, eligible in [("sold", 90000, False), ("in_stock", None, False),

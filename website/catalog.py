@@ -509,8 +509,11 @@ def auto_faqs(p, site):
                      f"The final price, delivery and warranty are confirmed in writing on your quotation."))
     else:
         faqs.append((f"What is the price of the {title} in Pakistan?",
-                     f"The price of the {title} depends on the configuration you need. Message MA Medics on WhatsApp "
-                     f"at {site['phone']} or request a quote and we will send a written price the same business day."))
+                     f"MA Medics quotes the {title} in PKR on request. Send your city and "
+                     + ("phone or tablet model and the scanning modes you need" if p["category"] == "wireless" else
+                        "console model and existing probe code" if p["category"] == "probe" else
+                        "equipment requirements")
+                     + f" to {site['phone']} on WhatsApp for an itemised quote including delivery."))
     cond_answer = {
         "new": f"The {title} is brand new and supplied with its accessories as listed on this page.",
         "refurbished": f"The {title} is refurbished: inspected, restored and tested by MA Medics engineers to our "
@@ -1032,7 +1035,8 @@ def product_page(p, products, site):
         f'<a href="{{{{root}}}}{href}">{{{{icon:{ic}}}}} {label}</a>' for ic, label, href in (
             ("package", "All stock", LISTING_REL),
             (cat["icon"], cat["label"], cat["page"] or "products.html"),
-            ("award", "Refurbishment standard", "refurbishment-standard.html"),
+            ("report", "Handheld vs portable ultrasound", "blog/wireless-vs-portable-ultrasound.html")
+            if p["category"] == "wireless" else ("award", "Refurbishment standard", "refurbishment-standard.html"),
             ("report", "Compare machines and probes", "resources/ultrasound-machine-price-guide.html#stock-comparison")
             if p["category"] == "machine" else ("report", "Ultrasound price guide", "resources/ultrasound-machine-price-guide.html"),
             ("shield", "Warranty policy", "warranty.html"),
@@ -1144,8 +1148,13 @@ def product_page(p, products, site):
     else:
         # A quote-only or sold listing has no public offer, reviews or rating.
         # Keep the ItemPage and video links without declaring a Google product snippet.
-        node = {key: node[key] for key in ("@id", "name", "url", "description", "image") if key in node}
+        node = {key: node[key] for key in ("@id", "name", "url", "description", "image", "mainEntityOfPage") if key in node}
         node["@type"] = "Thing"
+    documents = []
+    for _, path in BROCHURE.findall(p.get("description") or ""):
+        documents.append({"@type": "DigitalDocument", "@id": base + path, "url": base + path,
+                          "name": p["title"] + " brochure", "encodingFormat": "application/pdf",
+                          "about": {"@id": product_id}})
     video_nodes = []
     for i, v in enumerate(p.get("videos", []), 1):
         vid = {"@type": "VideoObject", "@id": f"{url}#video-{i}", "name": v.get("title") or f"{p['title']} video",
@@ -1161,9 +1170,10 @@ def product_page(p, products, site):
                 vid["thumbnailUrl"] = base + video_poster(v, images, 1600)
         if vid.get("thumbnailUrl"):
             video_nodes.append(vid)
-    if video_nodes:
-        node["subjectOf"] = [{"@id": v["@id"]} for v in video_nodes]
-    extra = {"main_entity": {"@id": product_id}, "nodes": [node] + video_nodes,
+    resources = video_nodes + documents
+    if resources:
+        node["subjectOf"] = [{"@id": v["@id"]} for v in resources]
+    extra = {"main_entity": {"@id": product_id}, "nodes": [node] + resources,
              "primary_image": node.get("image", [None])[0]}
     return meta, body, extra
 
@@ -1182,4 +1192,6 @@ def llms_lines(products, base):
                      f"{CATEGORIES[p['category']]['noun']}, {price}, {AVAILABILITY[p['availability']]['label'].lower()} "
                      f"at the MA Medics office in Faisalabad, delivered across Pakistan."
                      f" {shorten(p.get('summary'), 160)}")
+        for _, path in BROCHURE.findall(p.get("description") or ""):
+            lines.append(f"  - [{p['title']} brochure (PDF)]({base}{path})")
     return lines
