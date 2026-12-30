@@ -608,17 +608,30 @@ def write_robots(base):
         f"Sitemap: {base}/sitemap.xml\n", encoding="utf-8")
 
 
-def write_sitemap(urls, images=None):
+def video_sitemap_entry(video):
+    """Keep the sitemap in sync with the visible video and its VideoObject."""
+    source = ("content_loc", video["contentUrl"]) if video.get("contentUrl") else ("player_loc", video["embedUrl"])
+    fields = [("thumbnail_loc", video["thumbnailUrl"]), ("title", video["name"]),
+              ("description", video["description"]), source]
+    return ("    <video:video>\n"
+            + "".join(f"      <video:{tag}>{htmllib.escape(value)}</video:{tag}>\n" for tag, value in fields)
+            + "    </video:video>\n")
+
+
+def write_sitemap(urls, images=None, videos=None):
     images = dict(images or {})
+    videos = videos or {}
     images.setdefault(SITE["url"] + "/", [f"{SITE['url']}/assets/img/logo.png"])
     (DIST / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
-        'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
+        'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" '
+        'xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">\n'
         + "".join(
             f"  <url>\n    <loc>{u}</loc>\n    <lastmod>{m}</lastmod>\n"
             + "".join(f"    <image:image><image:loc>{htmllib.escape(i)}</image:loc></image:image>\n"
                       for i in images.get(u, [])[:20])
+            + "".join(video_sitemap_entry(v) for v in videos.get(u, []))
             + "  </url>\n" for u, m in urls)
         + "</urlset>\n", encoding="utf-8")
 
@@ -689,13 +702,15 @@ def main():
     meta["lastmod"] = max(filter(None, [meta["lastmod"], template_mod]))
     pages.append((catalog.LISTING_REL, meta, body))
     sitemap_images = {}
+    sitemap_videos = {}
     for product in PRODUCTS:
         meta, body, extra = catalog.product_page(product, PRODUCTS, SITE)
         meta["lastmod"] = max(meta["lastmod"], template_mod)
         meta["extra"] = extra
         pages.append((catalog.rel_path(product), meta, body))
-        sitemap_images[base + "/" + seo.clean_path(catalog.rel_path(product))] = [
-            u for u, _ in catalog.sitemap_images(product, base)]
+        product_url = base + "/" + seo.clean_path(catalog.rel_path(product))
+        sitemap_images[product_url] = [u for u, _ in catalog.sitemap_images(product, base)]
+        sitemap_videos[product_url] = [n for n in extra["nodes"] if n["@type"] == "VideoObject"]
     pages.append(blog.listing(posts, base, blog_mod))
     routes = {"/" + seo.clean_path(rel) for rel, _, _ in pages if rel != "404.html"}
     routes.update("/blog/" + p["slug"] for p in posts)
@@ -723,7 +738,7 @@ def main():
 
     # Home page first, then the rest in path order.
     urls.sort(key=lambda u: (u[0] != base + "/", u[0]))
-    write_sitemap(urls, sitemap_images)
+    write_sitemap(urls, sitemap_images, sitemap_videos)
     write_robots(base)
     write_llms(pages, base)
     if SITE.get("indexNowKey"):

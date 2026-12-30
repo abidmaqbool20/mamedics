@@ -777,7 +777,9 @@ table.price-table { min-width: 0; overflow-wrap: anywhere; }
 .stock-grid { align-items: stretch; }
 .stock-card { overflow: hidden; }
 .sc-media { position: relative; display: grid; place-items: center; aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--radius-lg) var(--radius-lg) 0 0; background: var(--bg-soft); }
-.sc-media img { width: 100%; height: 100%; object-fit: contain; transition: transform .5s var(--ease); }
+/* Keep portrait photos inside the 4:3 frame without enlarging the grid track. */
+.sc-media img, .pd-main img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding-block: 2.5%; background: #fff; }
+.sc-media img { transition: transform .5s var(--ease); }
 .stock-card:hover .sc-media img { transform: scale(1.04); }
 .sc-icon { color: var(--cyan); }
 .sc-icon .i { width: 78px; height: 78px; stroke-width: 1.1; stroke: url(#g-deep) #9b6cf0; }
@@ -814,7 +816,6 @@ table.price-table { min-width: 0; overflow-wrap: anywhere; }
 .pd-grid { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); gap: 48px; align-items: start; }
 .pd-gallery { position: sticky; top: calc(var(--hh) + 20px); display: grid; gap: 12px; }
 .pd-main { position: relative; display: grid; place-items: center; width: 100%; aspect-ratio: 4 / 3; padding: 0; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--bg-soft); overflow: hidden; cursor: zoom-in; }
-.pd-main img { width: 100%; height: 100%; object-fit: contain; }
 .pd-placeholder { cursor: default; color: var(--cyan); }
 .pd-placeholder .i { width: 120px; height: 120px; stroke-width: 1; stroke: url(#g-deep) #9b6cf0; }
 .pd-thumbs { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
